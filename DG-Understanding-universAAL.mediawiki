@@ -3,6 +3,7 @@ TBC
 
 ==Middleware==
 <!--[[File:DG_BasicMW1.jpg|thumb|right|200px|The Middleware delivers buses across multiple instances in different environments]]-->
+[[Basic-MW1.jpg]]
 The Middleware is the core part of uAAL platform and takes care that all uAAL nodes in a Space can cooperate one with each other. It establishes peer to peer communications between them so that they can share the different kinds of uAAL semantic communication: Context, Service and User Interaction, following the shared Ontological Model.
 ===What the middleware is composed of===
 The Container is the part that lets the Middleware logic execute in different environments. There are different Containers so that the Middleware can run on devices with plain Java, computers or embedded systems running OSGi, or in Android smartphones, so far.
