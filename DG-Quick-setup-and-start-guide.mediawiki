@@ -26,7 +26,7 @@ These instructions are for developers willing to build the uAAL source code them
 #*Regular uAAL projects are Maven projects. To compile them you have to do a Maven install. If you installed and configured standalone Maven, open a console command line, go to the folder that holds the POM.xml file of the project and type ''mvn install''. If you have the Eclipse Maven plugin, you can do this from Eclipse: ''right-click the project > Run as > Maven Install''.
 #'''Download Karaf Distro'''
 #*In the Support repository you will find folders with preset Karaf distributions ready to run uAAL: [https://github.com/universAAL/support/tree/master/karaf.distros]. Or, alternatively, direct download from [http://universaal.aaloa.org/ http://universaal.aaloa.org/]
-#*Choose either Linux or WIN versions. The 3.0.1 multiplatform is still experimental, and the prototype one is not aimed for ReAAL.
+#*Choose either Linux or WIN versions. The 3.0.1 multiplatform is still experimental, and the prototype one is no longer supported.
 #'''Run Karaf'''
 #*You can configure Karaf and uAAL with the configuration files and folders found in ''etc'' folder, but by default distros are properly set up for common usage. Logs can be found in ''data/logs''.
 #*Open the Karaf distro folder, go to ''bin'' folder and execute the ''karaf'' script.
