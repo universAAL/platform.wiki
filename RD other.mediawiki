@@ -1,0 +1,51 @@
+== Overview of more available tools ==
+
+Currently not all tools are included in the tutorial of section 5 from the Reference Documentation. Here we give a link the to according developer pages as well as a short description. Generally you can get an up to date overview anytime from the main-page of the [http://forge.universaal.org/wiki/uaaltools:Main_Page uAAL-tools Wiki].
+
+<b>Note: the example names used in the examples below are inspired by the Lighting example or other examples. To avoid any conflicts with the existing ontologies and examples, please select your own unique identifiers for group id and/or artefact id when creating new ontologies and services.</b>
+
+=== Service Modelling DSL Tool ===
+To provide services in a distributed system is a major issue of universAAL. To model such a service, create the project for it and write the code can be some kind of difficult anyway. To make this step more easy there not only exists a tool to [http://forge.universaal.org/wiki/RD Transformations model ontologies in UML], but also a tool to create services projects out of UML (based on the ontologies modeled in UML). In our lighting example this tool would make the creation of the lighting-server much more easy.<br>
+Tools developer page: [http://forge.universaal.org/wiki/uaaltools:Service_Modelling_DSL_Tool http://forge.universaal.org/wiki/uaaltools:Service_Modelling_DSL_Tool]
+<br>
+There also exists an alternative version of the tool based on OMG and SOAML: [http://forge.universaal.org/wiki/uaaltools:Service_Modelling_UML_Tool http://forge.universaal.org/wiki/uaaltools:Service_Modelling_UML_Tool]
+
+=== OWL2UML transformation ===
+The tree main representations of information like used in universAAL are Java-Classes, UML and OWL. We already introduced the tool to model the Java representation in UML. Also here is included a method to transform the ontology from Java to OWL. To complete the circle there is also a tools available to transform OWL files to UML.
+<br>
+Tools developer page: [http://forge.universaal.org/wiki/uaaltools:OWL2UML_Transformation_Tool http://forge.universaal.org/wiki/uaaltools:OWL2UML_Transformation_Tool]
+
+=== Coding Assistant Tool ===
+The use of OWL in Java can be some kind of complicated during writing of code. This is mainly given by the handling of the URI's. To make life easier for a developer the code code assistant provides functionality to parse and display available ontologies. Now URI's can be directly added to your code by using some clicks.<br>
+Tools developer page: [http://forge.universaal.org/wiki/uaaltools:Coding_Assistant_Tool http://forge.universaal.org/wiki/uaaltools:Coding_Assistant_Tool]
+
+=== Log Monitor ===
+Since universAAL manages distributed spaces and take heavy use of parallel computing debugging can be some kind of difficult. Also functionality like the matchmaking of services-profiles are not directly transparent to a user of the middleware. Therefor the Log Monitor can be used to display information from the inner processes in the data representation model, the context-bus and the service-bus.<br>
+Tools developer page: [http://forge.universaal.org/wiki/uaaltools:Log_Monitor http://forge.universaal.org/wiki/uaaltools:Log_Monitor]  
+
+<br>
+
+=== Video introduction to the usage of the tools ===
+
+'''How to use Service Modelling DSL tool:'''
+<center>{{#ev:local|service_modelling_dsl_v2.flv|750}}</center>
+<br>
+
+'''How to use OWL2UML Transformation tool:'''
+<center>{{#ev:local|owl2uml_transformation_v2.flv|750}}</center>
+<br>
+
+'''How to use Coding Assistant tool:'''
+<center>{{#ev:local|coding_assistant_v2.flv|750}}</center>
+<br>
+
+'''How to use Log Monitor:'''
+<center>{{#ev:local|log_monitor_v2.flv|750}}</center>
+<br>
+
+<hr>
+You reached the end of the universAAL life-cycle tutorial.
+
+<br>
+<hr>
+Previous page [[RD uCC | <<< using the uCC]] | [[Reference Documentation | Home ]]

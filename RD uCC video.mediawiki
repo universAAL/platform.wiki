@@ -1,0 +1,11 @@
+universAAL Control Center (uCC) supports an easy integration of uAAL services provided by the uStore into the AAL space and its different nodes. uCC reduces the time and the complexity of the integration process for new uAAL services.
+
+The video-tutorial below will guide you through the process of installing and using the tool.
+
+----
+<BR>
+{{#ev:local|uCC_v2.flv|750}}
+
+<br>
+<hr>
+[[RD Available Tools#Available videos | Videos Overview ]] | Appropriate detailed [[RD Runtime Support | textual description]] | Currently this is the last available video tutorial

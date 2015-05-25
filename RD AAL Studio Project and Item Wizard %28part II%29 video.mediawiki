@@ -1,0 +1,14 @@
+== How to create a client project ==
+
+This AAL Studio tool makes it easy to create new universAAL-compliant projects by providing a skeleton project with all the files you need and initial content to make the project work in universAAL.
+
+The tool provides wizards for creating universAAL resources in the Eclipse workspace. The Project wizard would generate a blank new universAAL  project in the workspace, ready to develop universAAL applications or components upon it. 
+
+The video-tutorial below will guide you through the process of creating a new client project that it will be universAAL compliant.  
+----
+
+{{#ev:local|create_project_item_wizard_2.flv|750}}
+
+<br>
+<hr>
+[[RD Available Tools#Available videos | Videos Overview ]] | Appropriate detailed [[RD Project and Item Wizard | textual description]] | Recommended next video to see [[support:RD_AAL_Studio_Project_and_Item_Wizard_(part_III)_video | >>> How to create a new item]]

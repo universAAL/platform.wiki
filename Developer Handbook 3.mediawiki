@@ -1,0 +1,289 @@
+<span style="font-size: small">[[Developer Handbook 2|<< prev]] </span> <span style="font-size: medium"> || [[Developer Handbook 0|0]] | [[Developer Handbook 1|1]] [[Developer Handbook 2|2]] ['''3'''] [[Developer Handbook 4|4]] [[Developer Handbook 5|5]] [[Developer Handbook 6|6]] [[Developer Handbook 7|7]] [[Developer Handbook 8|8]] | [[Developer Handbook 9|9]] [[Developer Handbook 10|10]] [[Developer Handbook 11|11]] | [[Developer Handbook 12|12]] [[Developer Handbook 13|13]] || </span> <span style="font-size: small"> [[Developer Handbook 4|next >>]] </span>
+
+
+
+<font size="6">Running the Platform</font>
+
+
+
+== Introduction ==
+
+This chapter of the Developer Handbook treats the so-called "Lighting Example", which is an exemplary universAAL-based application for demonstration purposes. By reading through this chapter you will learn how to run the Lighting Example on your local system (and through this, how to run universAAL applications in general). Before you proceed, make sure that you have set up your development environment correctly as described in the previous chapter.
+
+== Eclipse workspace setup ==
+
+In this chapter, we will introduce you to Eclipse launch configurations. Part of such is a specific working directory which will be used by universAAL's Middleware component to store its configuration files, among these a key for encrypting and decrypting the messages that are interchanged between different instances of the Middleware (= between different nodes of the AAL-system). This ensures that only authorized nodes can participate in the communication. There is not much left for you to do here, as all of the required files have already been prepared by us. You just need to copy them to the correct location.
+
+<div style="background:#F9F9F9; border:1px solid #AAAAAA;">
+
+*Step 3.1: Create a subfolder called "rundir" (without the quotation marks) in your local Eclipse workspace, which should result in the folder ''c:\universAAL\workspaces\001\rundir'' (if you have followed the steps in the previous chapter verbatim).
+
+*Step 3.2: Copy the entire folder ''C:\universAAL\svn\middleware\rundir\confadmin'' into the folder you created in the previous step, which should result in the folder ''c:\universAAL\workspaces\001\rundir\confadmin''.
+
+</div>
+
+While you are at it, repeat the process for the second workspace that you have created in the previous chapter (''c:\universAAL\workspaces\002''). 
+
+
+<div style="background:#FFC5C5; border:1px solid #FF5050;">
+
+:Note that you need to do this for every new workspace that you create, as otherwise, the Middleware component will lack the key it requires for identifying itself (which means that you will experience a lot of message delivery failures when you test your applications).
+
+</div>
+
+
+In the next section, we will use Maven to have it build the Middleware component for us.
+
+== Maven-installing a project from within Eclipse ==
+
+In this section we will show you how to "Maven-install" a project to our local Maven repository from within Eclipse. We need to do this before we can actually run the project. There is also a detailed tutorial available from [http://forge.universaal.org/wiki/External Runners here] which explains how to run the universAAL platform without Eclipse and Maven. Thanks to Alvaro Fides Valero for providing this.
+
+<div style="background:#F9F9F9; border:1px solid #AAAAAA;">
+
+*Step 3.3: Start Eclipse and make sure to select the correct workspace (''c:\universAAL\workspaces\001'').
+
+*Step 3.4: In Eclipse, open the "File" menu from the top menu bar and then click "Import..." (situated at the bottom of the menu). In the appearing wizard, expand the "Maven" node, select "Existing Maven project" and click the "Next >"-button.
+
+</div>
+
+You now need to specify, which project you intend to import. Because all Maven projects are centered around POM files, we have to point Eclipse to a POM file to make it import the corresponding Maven project. 
+
+<div style="background:#F9F9F9; border:1px solid #AAAAAA;">
+
+*Step 3.5: Browse to ''c:\universAAL\svn\middleware\trunk\samples\pom'' (you can actually copy and paste the link). You may have to confirm the address with the enter key on your keyboard. Make sure that all projects in the appearing list are checked (see figure 3.1) and then press "Finish".
+
+</div>
+
+
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/dhb016.jpg|frame|border|center|Fig. 3.1: Importing a Maven project]]
+
+
+
+Here is what is happening now: the M2Eclipse plugin checks the POM files for the dependencies it needs to resolve (that is, for the resources Maven has to download in order to successfully build the project) and looks into your local repository if these are already locally available. If not, it uses further info gained from the POM file of each project at hand (in this case from ''c:\universAAL\svn\middleware\trunk\pom\pom.xml'' that serves as the root POM for all of the projects being imported) in order to find out, which online repositories might provide the missing artifacts for download (if you would like to know which repositories these are, simply search for "repositories" in the root POM file). M2Eclipse then starts the downloading process, which may take a moment or two. The status bar in the lower right corner of the Eclipse frame ("Import Maven projects") tells you, how far the downloading process has proceeded yet. Obviously, importing the project for the first time may take quite a while (as most of the dependencies have to be downloaded to your local repository), while all subsequent imports will work a lot faster.
+
+After the importing process is complete, you need to build the project. Since this is a Maven project, we want to use Maven for this, or better put, we would like to have Maven build the project for us. Thanks to the M2Eclipse plugin, this can comfortably be done from within Eclipse (hurray for M2Eclipse).
+
+<div style="background:#F9F9F9; border:1px solid #AAAAAA;">
+
+*Step 3.6: In the "Package Explorer" of Eclipse (should be the leftmost panel if you have not rearranged the user interface manually), find the node "smp.pom" and right click it. From the context menu, select the item labeled "Run As" and then pick "Maven Install" (see figure 3.2).
+
+</div>
+
+
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/dhb017.jpg|frame|border|center|Fig. 3.2: Maven install]]
+
+
+
+Maven has a standard definition for the [http://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html lifecycle] of artifacts that includes several build phases (also known as "build targets"), such as "generate-sources", "compile", "package", "install" and "deploy", to name a few. These phases have a natural order in the lifecycle of artifacts (one needs to compile the sources and create the artifact's package before the artifact can be installed in the local repository or deployed to a shared repository), and invoking a specific target on a project automatically triggers all "previous" targets in the lifecycle as well. Consequently, invoking the "install"-target on a Maven project implies that Maven will ensure that (1) there is a compiled version of all source files that is newer than the original source file (completing the "compile" phase), (2) there is a packaged version of the compiled files that is newer than all of the individual files (completing the "package" phase), and (3) that there is a copy of the package in the local repository that is newer than the file resulted from the previous step (completing the "install" phase). This process also includes resolving all dependencies of the project and some other intermediate steps that we did not mention here. Thanks to this mechanism, a developer can install artifacts to his local repository by simply issuing the "install" command for the corresponding project.
+
+
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/dhb018.jpg|frame|border|center|Fig. 3.3: Build success]]
+
+
+
+In the Eclipse console window, you should see the line "BUILD SUCCESS", such as in figure 3.3 (if you do not have a console window, select "Window" from the top menu bar, then "Show View" and finally "Console"). This means that the project has successfully been built, now lives in your local repository and is ready for being referenced as dependency by another project.
+
+== Running the Lighting Example ==
+
+In this section, we will show you how to run the Lighting Example application from within Eclipse.
+
+
+<div style="background:#FFC5C5; border:1px solid #FF5050;">
+
+:Note that this section is mainly for those readers who are using Eclipse Galileo (3.5.2). If you have chosen to use Eclipse Indigo instead, please refer to the Tool Guide on how to comfortably run the Lighting Example (and generally all universAAL-based applications) by using the appropriate tools.
+
+</div>
+
+
+In the previous section, you have "Maven-installed" both the Middleware component and the Lighting Example application to your local repository, which means they are now ready for being executed. Thanks to the Pax Runner plugin, the execution of these projects can also be done from within Eclipse. 
+
+<div style="background:#F9F9F9; border:1px solid #AAAAAA;">
+
+*Step 3.7: In the "Package Explorer", expand the "smp.pom" node and then the "launches" sub-node. Right click the "lighting.launch" item, select "Run As" from the context menu and finally pick "lighting" from the list (see figure 3.4).
+
+</div>
+
+
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/dhb019.jpg|frame|border|center|Fig. 3.4: Running the application]]
+
+
+
+The Pax Runner plugin now starts the Felix OSGi platform and automatically launches all bundles that make up the Middleware component. Wait a moment, until the debugging messages in the console stop coming in. 
+
+<div style="background:#F9F9F9; border:1px solid #AAAAAA;">
+
+*Step 3.8: Left click the Eclipse console window and hit the enter key on your keyboard until the prompt "<tt>-></tt>" appears. 
+
+</div>
+
+You have just turned the Eclipse console into an admin console for Apache Felix. Issuing the "help" command (without quotation marks) will show you a list of available commands. Let's try viewing the currently installed bundles, which is done with the "ps" command.
+
+<div style="background:#F9F9F9; border:1px solid #AAAAAA;">
+
+*Step 3.9: In the Eclipse console window, enter the "ps" command (without quotation marks) and confirm it with the enter key on your keyboard (see figure 3.5).
+
+</div>
+
+
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/dhb020.jpg|frame|border|center|Fig. 3.5: Installed bundles]]
+
+
+
+The admin console will show you a table with around 22 entries (more or less). Each one of these represents a single installed OSGi bundle. We should take a moment for reviewing this table, as you will likely encounter it on a regular basis.
+
+The table has four columns, "ID", "State", "Level" and "Name". Starting with the obvious, the "Name" entry specifies the name of the respective bundle (no surprises there). Analogously, the ID entry is just a running number with no further meaning to it, except for offering a shortcut for referencing bundles (instead of using their whole name). In particular, the "ID" does not specify any sort of order between the bundles, although there indeed is an ordering, namely the execution time of the bundles. Felix can automatically decide about the execution order of bundles using the info specified in the bundles' manifest files by a dependency analysis based on the imported and exported java packages by bundles. However, this can be influenced manually by using "run levels": according to the specification, the OSGi runtime should try to enter a run level n after it has reached and completed the run level n-1; To complete a run level, all bundles that have been assigned to that level in the run configuration must have reached the expected state, which is most of the times the state "active" (see also the next paragraph). The column "Level" in the output of "ps" reflects this association of run levels with bundles in the current run configuration. Further below, after a short intro to the bundles, you will see that with this configuration, the universAAL middleware will be up and running as soon as the OSGI framework completes the run level 4, and that the ontologies are loaded at run level 5, and so on. There is a single line of text right above the table that tells you, which level of execution has been reached at the time of the output (such as "START LEVEL 8"). 
+
+The one column that we have not talked about yet is the "State" of the bundle. At any given time, every OSGi bundle in a run configuration is in one of the six possible states, which are UNINSTALLED, INSTALLED, RESOLVED, STARTING, ACTIVE and STOPPING. Of higher interest to us are the states INSTALLED and ACTIVE, and all bundles that are listed in your table should be in one of these two. The state ACTIVE means that the bundle is currently running, while INSTALLED indicates that the bundle is installed, but not yet resolved (either because the bundle has unresolved dependencies or the framework has not started to interpret the bundle's manifest yet). Consequently, the bundle cannot be ACTIVE either (the bundle cannot run until its dependencies are resolved). In Figure 3.8, the bundles 4 and 12 are just installed because in the run configuration we have specified not to start them automatically.
+
+Before continuing, we should also have a quick look at the function of each bundle. Four of them (bundles with the IDs 0, 1, 21, and 22) make up the OSGi platform and its shell accessible in the console and we just need to know that they are up and running. Four other (bundles with IDs 9, 10, 13, and 20) are optional parts of the OSGi platform providing configuration and logging services, two of which define the interfaces and the other two provide the corresponding implementations. They have been added to this run configuration because the universAAL middleware makes use of them.
+
+On top of this runtime environment, the universAAL middleware is running that is made up from the bundles with the IDs 5, 6, 7, 8, 11, and 14 (however, bundle 7 was not really needed in this centralized example where everything is planned to run on one single Java virtual machine).
+
+Five bundles are so-called "wrapped bundles", denoted by the prefix "wrap" that have been appended to their names (on the screenshot, the bundles with IDs ranging from 15 to 19). These bundles are non-OSGI Java archive files (.jar files) that have originally not been configured for running on an OSGi platform, but later put through a process that transformed them into "semi OSGi bundles", so that they are now executable by the OSGi runtime. There may be a variety of reasons why a Java archive needs to be wrapped instead of simply compiling the according sources as true OSGi bundle in the first place. In our case, these files are being provided by third party developers, so the sources are beyond reach for us. Nevertheless, as the physical world ontology (bundle 2) requires their functionality, they have to be included to the project. Bundle 2, in turn, is used by the lighting ontology (bundle 3) that provides an understanding of the lighting domain shared by the actual example components.
+
+The Lighting example application is actually made from three bundles: "The Ligting Ontology" bundle (yes, it's actually misspelled), the "Lighting Server" bundle and the "Lighting Client" bundle. We can ignore the Ontology bundle for now, as we will get back to this topic in detail in the fifth chapter, but you probably have noticed by now that "Lighting Client" and "Lighting Server" are the only two bundles whose states are not yet elevated to ACTIVE, but instead only set to INSTALLED. As stated above, that is because we wanted you to start them manually. Let's start them now and see what happens.
+
+<div style="background:#F9F9F9; border:1px solid #AAAAAA;">
+
+*Step 3.10: Left click the console and hit the enter key on your keyboard until the prompt "<tt>-></tt>" appears, then start the Lighting Server bundle with the command "start x" (without the quotation marks), with x being the ID of the corresponding bundle in your bundle table (such as "start 12" in our case, see figure 3.6).
+
+</div>
+
+
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/dhb021.jpg|frame|border|center|Fig. 3.6: Starting the server]]
+
+
+
+A few logging output lines should appear in the console, among these a "Sodapop message" (denoted by the <sodapop:Message> and </sodapop:Message> tags). This signals that the server is now up and running, so we can start the client.
+
+<div style="background:#F9F9F9; border:1px solid #AAAAAA;">
+
+*Step 3.11: Start the client using the corresponding bundle ID from the table (see the previous step for instructions).
+
+</div>
+
+Once both the server and the client are running, a simple Java GUI should appear (see figure 3.7) by which you can control four virtual light sources. 
+
+
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/dhb022.jpg|frame|border|center|Fig. 3.7: Java control GUI]]
+
+
+
+To do this, select one of the addresses from the lower table and turn the light source on with a click on the - surprise - "ON" button. Afterwards, switch it off again by clicking the "OFF" button. You can also set the intensity of the light source by entering a value between 0 and 100 (both included) in the text box labeled "Percent" and by clicking the "Scale" button afterwards. Each time you interact with one of the virtual light sources, make sure to check the Eclipse console, as it displays the messages that are being forwarded between client and server (also see figure 3.8). 
+
+
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/dhb023.jpg|frame|border|center|Fig. 3.8: Message interchange]]
+
+
+
+<div style="background:#F9F9F9; border:1px solid #AAAAAA;">
+
+*Step 3.12: To stop the execution of the OSGi platform, either click on the "Terminate" button in the upper right of the console (see figure 3.9) or execute the "shutdown" comment in the console.
+
+</div>
+
+
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/dhb024.jpg|frame|border|center|Fig. 3.9: The "Terminate" button]]
+
+
+
+So far, only a predefined run configuration was used that was already configured with all bundles needed to execute the lighting sample. You can, of course, modify this configuration or create new configurations using a different set of bundles by calling ''Run - Run configurations...'' in eclipse menu. A window opens as shown in figure 3.10 that holds a list of all bundles and the following four options:
+* The ''checkbox'' at the start of each row indicates if this bundle is considered at all. This can be useful to experiment with different implementations of the same component to simply switch between these realizations without entering all information, like the URL of the file. If the box is not checked, the bundle (and the other options of this bundle) is ignored.
+* ''Start'': indicates whether this bundle should be started. If set to "no", the bundle will be installed but not activated. The start level is ignored.
+* ''Level'': the start level defines the order in which the bundles are started. This is necessary to enable proper startup of bundles that depend on other bundles, i.e. to start all required universAAL middleware artifacts before starting components of the upper layers.
+* ''Update'': indicates whether this bundle should be re-installed from Maven repository into the local running directory before starting the OSGi framework. Updating can take some time, so the process of starting the program can be accelerated by skipping the update. However, when testing changes in a certain bundle, you must take care that that bundle is updated each time that you start in new test run it.
+
+
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/dhb025.jpg|frame|border|center|Fig. 3.10: Run configuration]]
+
+
+
+== Getting fancy: the Lighting example on two JVMs ==
+
+The universAAL platform is not supposed to run on a single PC, but rather on multiple devices such as smartphones and set-top boxes, which could be distributed in, for example, a user's apartment. Within the universAAL project, both a device's hardware and the firmware running on this particular piece of hardware are referred to as being an individual "node" within this specific platform installation. The heterogeneity of the different nodes is handled by the Java Virtual Machines (abbr. JVMs) which are running on these nodes, as the JVMs hide all underlying technologies and thus establish a uniform execution layer. Put differently, a single JVM resembles a single node within the platform's network, and running an application in multiple JVMs simulates its execution on a set of distributed devices.
+
+In this section, you will learn how to execute the Lighting example by using two Java Virtual Machines, which basically means running the server component in one JVM, and the client component in another one. As these components will try to communicate with each other using UPnP protocols, you may have to open the according ports on your Windows firewall first (see step 3.13). Otherwise, server and client will not be able to exchange messages and the application will fail to start (see figure 3.11). 
+
+
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/dhb026.jpg|frame|border|center|Fig. 3.11: Communication failure]]
+
+
+
+The first step towards configuring your firewall would be getting to the wizard which allows you to add port exceptions. Alas, the way to do this is very different for Windows 7 and the older Windows versions, so for once we will provide you with instructions for these as well. 
+
+<div style="background:#F9F9F9; border:1px solid #AAAAAA;">
+
+*Step 3.13a - Windows XP: Click on "Start" in the lower left of your screen, then go to the "Control Panel" (may be hidden in the "Settings" category). Now select the "Security Center" and finally "Windows Firewall". In the wizard, select the "Exceptions" tab and check the box next to the label "UPnP Framework". This should automatically open the ports TCP 2689 and UDP 1900 for incoming messages. You can verify this by clicking the "Edit..." button while the "UPnP Framework" is selected.
+
+*Step 3.13b - Windows Vista: Opening the UPnP ports on the firewall is quite a bit easier for Windows Vista and Windows 7 users - if they know, where they have to look for it. Microsoft decided to rename the UPnP feature to "network discovery", so turning on the later implies opening the UPnP ports of old (TCP 2689 and UDP 1900). Since "network discovery" is disabled by default, we will have to switch it on by hand. On a system running Windows Vista, go to "Start" (in the lower left), right click on "Network" and select "Properties" from the context menu. The "Network and Sharing Center" wizard appears. Expand the "Sharing and Discovery" group and then activate "Turn on network discovery". Afterwards, click the "Apply" button.
+
+*Step 3.13c - Windows 7: Read the Windows Vista paragraph. The same applies for Windows 7: to open the UPnP ports, one needs to manually activate "network discovery". To do this on Windows 7, click the Windows symbol in the lower left of your screen and open the "Control Panel". Next, select the "Network and Internet" group and then the "Network and Sharing Center" (topmost item). From the left panel, select "Change advanced sharing settings". For your current profile (may be "Home or Work", "Public" or "Domain"), activate "Network discovery" by checking the box next to the "Turn on network discovery" label. Do not forget to click the "Save changes" button before you close the wizard.
+
+</div>
+
+When your firewall is configured for allowing UPnP (or "network discovery", for that matter), you are ready for running the Lighting example in two JVMs. 
+
+<div style="background:#F9F9F9; border:1px solid #AAAAAA;">
+
+*Step 3.14: Start Eclipse with the workspace you already used in the previous sections of this chapter (should be ''c:\universAAL\workspaces\001'').
+
+*Step 3.15: In the "Package Explorer", expand the "smp.pom" node, then the "launches" subnode and right click the "lightingServer.launch" item. From the context menu, select "Run As" and then "lightingServer".
+
+</div>
+
+Wait a moment until Pax Runner has started the bundles. 
+
+<div style="background:#F9F9F9; border:1px solid #AAAAAA;">
+
+*Step 3.16: Left click the console window and press the enter key on your keyboard until the prompt "<tt>-></tt>" appears. Then issue the command "ps" (without quotation marks) to get a list of the installed bundles. Find the single bundle whose state is only "installed" (this is the "Lighting Server" component) and start it with the command "start x" (without quotation marks), whereby x is the ID of this particular bundle (such as in "start 12"). 
+
+</div>
+
+Again, wait a moment until the server component is running (which will be indicated by a Sodapop message displayed in the console window).
+
+<div style="background:#F9F9F9; border:1px solid #AAAAAA;">
+
+*Step 3.17: Once the server is running, start the client. This is done analogously to starting the server, just that this time you will need to right click the "lightingClient.launch" item (we trust that you can find your way from there). 
+
+</div>
+
+When both server and client are up and running, you should be presented the graphical user interface with which you are already familiar. Note that you can switch between the two open consoles with the "Display Selected Console" button (see figure 3.12).
+
+
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/dhb027.jpg|frame|border|center|Fig. 3.12: Display console button]]
+
+
+
+Now that you know how to run the platform, you are probably itching to start coding yourself. The next chapter is a first step toward this, as it shows you how to create application stubs. Once you have one of these ready, we can start with filling in the blanks.
+
+== Chapters ==
+
+* [[Developer Handbook 0|Start Page]]
+'''''Part One - Understanding the Basics'''''
+* [[Developer Handbook 1|Chapter 1 - Platform Architecture Overview]]
+* [[Developer Handbook 2|Chapter 2 - Development Environment Setup]]
+* [[Developer Handbook 3|Chapter 3 - Running the Platform]] 
+* [[Developer Handbook 4|Chapter 4 - Starting a New Project]] 
+* [[Developer Handbook 5|Chapter 5 - Introduction to Ontologies]]
+* [[Developer Handbook 6|Chapter 6 - Server Programming]]
+* [[Developer Handbook 7|Chapter 7 - Client Programming]] 
+* [[Developer Handbook 8|Chapter 8 - UI Bus Programming]]
+'''''Part Two - Working with Platform Components'''''
+* [[Developer Handbook 9|Chapter 9 - Advanced Ontologies]]
+* [[Developer Handbook 10|Chapter 10 - Implementing UI Handlers]]
+* [[Developer Handbook 11|Chapter 11 - The Situation Reasoner]]
+'''''Part Three - Advanced Topics'''''
+* [[Developer Handbook 12|Chapter 12 - Configuration Parameters]]
+* [[Developer Handbook 13|Chapter 13 - Platform Development]]

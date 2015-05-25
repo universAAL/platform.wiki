@@ -1,0 +1,232 @@
+<span style="font-size: small">[[Developer Handbook 11|<< prev]] </span> <span style="font-size: medium"> || [[Developer Handbook 0|0]] | [[Developer Handbook 1|1]] [[Developer Handbook 2|2]] [[Developer Handbook 3|3]] [[Developer Handbook 4|4]] [[Developer Handbook 5|5]] [[Developer Handbook 6|6]] [[Developer Handbook 7|7]] [[Developer Handbook 8|8]] |  [[Developer Handbook 9|9]] [[Developer Handbook 10|10]] [[Developer Handbook 11|11]] | ['''12'''] [[Developer Handbook 13|13]] || </span> <span style="font-size: small"> [[Developer Handbook 13|next >>]] </span>
+
+
+
+<font size="6">Configuration Parameters</font>
+
+
+
+== Introduction ==
+
+A short introduction to the config parameters in uAAL and their functionality 
+
+== List of Configuration Parameters for the universAAL Platform ==
+
+This chapter will contain a list for all the config parameters that are present in uAAL.
+In general, the configuration parameters can be found in the .lauch files of the project. Each expert group has its own list of configuration parameters. In the following there is the list of the parameters with a summary with respect to each of the expert groups in universAAL.
+
+* '''Context group'''
+The configuration parameters from Context EG are listed per artifact, in the form 
+
+KEY = Default Value [explanation]:
+
+-Context history Entrepot (ctxt.che)
+
+___From config file .../ctxt.che/CHe.properties___
+
+DB.URL = jdbc:mysql://localhost:3306/universaal_history [DB where the CHe history is stored]
+
+DB.USER = uaal_ctxt_che
+
+DB.PWD = uaal_ctxt_che
+
+DB.TYPE = MySQL
+
+MODEL.NAME = universAAL_Context_History [RDF model – this is Jena-specific]
+
+PMD.StorageFile = PMD-Events.txt [Name of file where mobile events were stored – for synchronization]
+
+PMD.BorderFlag = <!--CEv--> [Flag to separate parsed events within the mobile events file]
+
+RECYCLE.KEEP_MSEC = 15552000000 [Amount of time after which events can be removed]
+
+RECYCLE.PERIOD_MSEC = 5184000000 [Perform removal of older events every this time]
+
+RECYCLE.HOUR = 22 [Perform the removal at this hour – because it is a heavy operation]
+ 
+-Situation Reasoner (ctxt.gen.reasoner)
+
+___From config file .../ctxt.che/CHe.properties___[Reads the same config file than CHe – this will change]
+
+DB.URL = jdbc:mysql://localhost:3306/universaal_history
+
+DB.USER = uaal_ctxt_sr
+
+DB.PWD = uaal_ctxt_sr
+
+MODEL.NAME = universAAL_Context_History
+
+___From JVM arguments___
+
+org.universAAL.ctxt.sr.server_port [Port of MySQL where CHe DB is – has no default]
+ 
+-AAL Space Mgmt Tools (ctxt.space.conf)
+
+___From JVM arguments___
+
+org.persona.platform.jena_db.url = jdbc:mysql://localhost:3306/persona_aal_space [DB where the CHe history is stored – default will change]
+
+org.persona.platform.ui.dm.db_user = space_conf
+
+org.persona.platform.ui.dm.db_passwd = space_conf
+
+org.persona.platform.jena_db.model_name = PERSONA_AAL_Space [RDF model – this is Jena-specific, default will change]
+
+As you can see there are two ways for putting configuration parameters: via a config file or via JVM arguments.
+
+* '''UIM group'''
+
+-Dialog Manager (ui.dm)
+
+___From config file .../ui.dm/messages.properties___
+
+OutputPublisher.exit=Exit
+
+OutputPublisher.abortAll=Abort All
+
+OutputPublisher.switchTo=Switch to
+
+OutputPublisher.deleteAll=Delete All
+
+OutputPublisher.forcedCancellation=Forced Cancellation
+
+OutputPublisher.personaMainMenu=PERSONA Main Menu
+
+OutputPublisher.pendingMessages=Pending Messages
+
+OutputPublisher.pendingDialogs=Pending Dialogs
+
+OutputPublisher.sorryAborted=Sorry, the application aborted the dialog: 
+
+OutputPublisher.noPendingMessages=There are no pending messages\!
+
+OutputPublisher.mainMenu=Main Menu
+
+OutputPublisher.date=Date
+
+OutputPublisher.subject=Subject
+
+OutputPublisher.ok=OK
+
+OutputPublisher.search=Search
+
+
+___From config file .../ui.dm/main_menu_saied_en___
+
+/Agenda|http://www.anco.gr|http://ontology.universAAL.org/PersonalAgenda.owl#CalendarUIService
+
+/Cooking||
+
+/Shopping||
+
+/Profile Editor|http://www.spirit.gr|http://ontology.persona.upm.es/Profile.owl#ProfilingService
+
+-Dialog Manager Mobile(ui.dm.mobile)
+
+same as for ui.dm only in folder ui.dm.mobile
+
+
+-GUI handler (ui.handler.gui)
+
+___From config file .../ui.handler.gui/formsPrototypeProperties.properties___
+
+General.GuiMessages=\\guiMessages_en_US.properties
+
+NAToday.mainPanel.Level1.columns=3
+
+NAToday.mainPanel.Level2.columns=1
+
+NAToday.mainPanel.Level2.fontSize=35
+
+PERSONAMain.mainMenu.Level1.fontSize=15
+
+General.submitFontSize=25
+
+General.submitFontColor=11AA7F
+
+General.fontColor=000000
+
+ProfileMain.mainPanel.Level3.VAlign=LEFT
+
+ProfileMain.mainPanel.Level3.HAlign=TOP
+
+NAdvisor.mainPanel.Level1.columns=1
+
+NAdvisor.mainPanel.Level2.columns=3
+
+NAToday.mainPanel.Level2.editFontColor=333333
+
+HMMessages.mainPanel.Level3.columns=1
+
+HMMessages.mainPanel.Level1.columns=1
+
+HMMessages.mainPanel.Level3.wrapSubmitText=no
+
+HMMessages.wrapSubmitIncreaseWidth=40
+
+HMMessages.groupLabelFontSize=30
+
+HMMessages.groupLabelFontStyle=Bold
+
+HMMessages.groupLabelFontColor=DDDDDD
+
+HMMessages.wrapSubmitIncreaseHeight=20
+
+HMMessageDetails.mainPanel.Level3.columns=1
+
+HMMessageDetails.stretchSelectToMax=yes
+
+HMMessageDetails.editFontSizeReadOnly=30
+
+HMMessageDetails.mainPanel.Level1.wrapSubmitText=no
+
+HMPillMatchingForm.mainPanel.Level1.wrapSubmitText=no
+
+HMMessageDetails.labelFontSize=24
+
+HealthManager.mainPanel.Level1.submitFontColor=000000
+
+HealthManager.mainPanel.Level1.submitFontSize=40
+
+HealthManager.mainPanel.Level1.submitFontStyle=Bold
+
+
+___From config file .../ui.handler.gui/formsPrototypeProperties.properties___
+
+General=General
+
+PERSONAMainMenu=PERSONAMain
+
+Profile-StaticParametersEditor(c)=ProfileMain
+
+NutritionalAdviserTodayMenu=NAToday
+
+NutritionalAdvisor=NAdvisor
+
+HealthManagerMessages=HMMessages
+
+HealthManagerMessageDetails=HMMessageDetails
+
+HealthManagerMatchRFIDtagswithpills=HMPillMatchingForm
+
+HealthManager=HealthManager
+
+== Chapters ==
+
+* [[Developer Handbook 0|Start Page]]
+'''''Part One - Understanding the Basics'''''
+* [[Developer Handbook 1|Chapter 1 - Platform Architecture Overview]]
+* [[Developer Handbook 2|Chapter 2 - Development Environment Setup]]
+* [[Developer Handbook 3|Chapter 3 - Running the Platform]] 
+* [[Developer Handbook 4|Chapter 4 - Starting a New Project]] 
+* [[Developer Handbook 5|Chapter 5 - Introduction to Ontologies]]
+* [[Developer Handbook 6|Chapter 6 - Server Programming]]
+* [[Developer Handbook 7|Chapter 7 - Client Programming]] 
+* [[Developer Handbook 8|Chapter 8 - UI Bus Programming]]
+'''''Part Two - Working with Platform Components'''''
+* [[Developer Handbook 9|Chapter 9 - Advanced Ontologies]]
+* [[Developer Handbook 10|Chapter 10 - Implementing UI Handlers]]
+* [[Developer Handbook 11|Chapter 11 - The Situation Reasoner]]
+'''''Part Three - Advanced Topics'''''
+* [[Developer Handbook 12|Chapter 12 - Configuration Parameters]]
+* [[Developer Handbook 13|Chapter 13 - Platform Development]]

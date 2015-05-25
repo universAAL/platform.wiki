@@ -1,0 +1,5 @@
+Basic information about SVN Clients and the structure of the universAAL SVN (including the distribution over the several avaialble projects and according SVN)
+
+<br>
+<hr>
+[[Reference Documentation | Home ]] | Recommended next page to read [[RD Maven | >>> Learn basics about the usage of Maven in universAAL ]]

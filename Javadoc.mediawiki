@@ -1,0 +1,91 @@
+==Why?==
+Javadoc is probably the most resourceful tool for developers when using universAAL (in and outside universAAL), Since release 1.1.0 Javadoc is attached to all artifacts, and Eclipse will automatically download it (along with the source code). In practical terms Javadoc will be displayed whenever any universAAL class or method is used. As developer of universAAL, Javadoc is a very important part of the coding to pay attention to if you really want developers to enjoy using your software.
+
+Javadoc is compiled nightly as part of the [http://depot.universaal.org/hudson/ Hudson server] routine. This compilation also generates class diagrams (as long as the artifact's pom inherits from org.universAAL:uAAL.pom, or any of its offspring). For all projects configured in Hudson; all Javadoc is published, and accessible in the Hudson server.
+
+Since release 1.1.0, all releases have their Javadoc published in developer's depot website (see [http://depot.universaal.org/Resources/maven-site/1.1.0/apidocs/index.html Javadoc for 1.1.0 release], [http://depot.universaal.org/Resources/maven-site/1.2.0/apidocs/index.html Javadoc for 1.2.0 release]). As any universAAL publication Javadoc must meet the documentation quality standards, so make sure Javadoc is as readable, understandable and useful as our dear developers deserve!
+
+==How?==
+Javadoc is any comment in the form of
+ /**
+  *
+  */
+(pay attention to the extra asterisk) in front of any class, attribute or method.
+
+This comment will be processed specially by Javadoc, like a documentation compiler and will enable you to:
+* use [http://www.oracle.com/technetwork/java/javase/documentation/index-137868.html#tag special tags], and links to other javadoc and the code it self.
+* use any [http://www.w3schools.com/html/html_primary.asp HTML tags] you wish, as the output is always an HTML page.
+* use other "doclet" tags to improve even more the appeal of the documentation generated.
+
+In order to master the art of Javadoc-umentation be sure to read [http://www.oracle.com/technetwork/java/javase/documentation/index-137868.html Javadoc conventions]. But most importantly remember to be as concise as you can, trying to put your self in the skin of anyone who doesn't know your code at all (this might very well be your self in the, maybe not so far, future)!
+
+===Attaching resources to Javadoc===
+As any good-lucking web page, javadoc will need images<!-- pics or GTFO! -->, since "an image is worth a thousand words" these might help you explain better your code. The Maven plugin used to generate javadoc will enable you to add any resource, not just images, but any file useful for developers (even java files). 
+
+Be sure to read carefully [http://maven.apache.org/plugins/maven-javadoc-plugin/examples/javadoc-resources.html how to attach resources to javadoc].
+
+The recommended way to attach files (not just images, but example .java files too; in fact any type of file useful to explain and/or use your code) is to create a "doc-files" folder in your package . Then reference it in the Javadoc comments of any of the classes in that package either with:
+ <img src="doc-files/MyImage.png"/>
+or 
+ <a href="doc-files/MyFile.java"> Link to MyFile </a>
+
+of course being html tags, these can be completed with as many attributes as you wish.
+
+Files saved in src/main/java/<pacakge_Hiearchy> will be included in the executable jar. This means that if you have a lot of files or images (hopefully you do), the final executable is going to be very big. The solution is to recreate the package hierarchy under src/main/javadoc, and move your doc-files folders in this hierarchy. The files will still be accessible and displayed in javadoc but they will not be included in the final executable.
+
+===Improving the class diagram===
+If you have already visited the Javadoc of any universAAL project, you will have found that a very rudimentary class path is generated. Usually only <extensions> and <implementations> of classes and interfaces are represented.
+
+To generate this graph UMLGraph javadoc docklet is used. This docklet allows, through special javadoc tags, tweak the class diagram. 
+
+Be sure to read [http://www.umlgraph.org/doc/index.html how to use UMLGraph] to create awesome class diagrams (the class diagram examples come in specially handy to see the power of this docklet).
+====Very quick guide====
+Extension lines are automatically generated so for most uAAL class diagrams the missing lines are the associations. These associations can be navigable (with an arrow at the end), and bidirectional.
+
+By writing the following inside the class' javadoc you'll get an association (bidirectional, just a line)
+ @assoc <beginning> <middle> <end> <TargetClass>
+
+By writing the following inside the class' javadoc you'll get an navigational association (unidirectional, with an arrow to the target class)
+ @navassoc <beginning> <middle> <end> <TargetClass>
+
+where:
+* <beginning> is the text that will appear next to the origin class. This text is usually the cardinality eg: "0..1", "*", "1..*" ... If there should be no text then use either - (minus sign) or "".
+* <middle> is the text that will appear in the middle of the line, usually this is the name of the association eg: "manages". If there should be no text then use either - (minus sign) or "".
+* <end> is the text that will appear next to the target class. This text is usually the cardinality eg: "0..1", "*", "1..*" ... If there should be no text then use either - (minus sign) or "".
+* <TargetClass> is the class that should be associated to the origin class.
+
+Examples:
+ @navassoc - manages - User
+ @assoc "0..1" - "*" MyClass
+====Testing it locally====
+#You must have installed [http://www.graphviz.org/ Graphviz] in your machine.
+#Make sure your project inherits form uAAL.pom (where the javadoc configuration is).
+#Then run under the root directory of your project (where the pom.xml is)
+ mvn install javadoc:javadoc
+The javadoc output is accessible under ''target/apidocs/index.html''
+
+===Adding overview, and package explanations===
+Usually Javadoc will only let you explain classes or lower level details, like attributes or methods, and if you try to explain a global behaviour (higher level deatils) you will struggle to fit your explenation in this javadoc. This is why Javadoc will enable you to also give deatils on the whole artifact or on a specific package.
+
+Read [http://www.oracle.com/technetwork/java/javase/documentation/index-137868.html#packagecomments this section of the Javadoc Manual] for details. There are two paths in which to store these files, directly unther the ''src/main/java'' package (as package.html or package-info.java files), or as explained in section about attaching files.
+
+===Guidelines===
+Musts:
+* Complete summary and description for ALL java classes.
+* Complete summary and description for at least public attributes and methods, trying not to just state the obvious.
+** remember to explain all of the parameters using @param tag, specially the state the method expects these inputs to be in. 
+** remember to explain the detail of your return using the @return tag, specially explaining the cases when the returned value takes a null value. 
+* Use as much as possible javadoc tags such as <code>@see</code> or <code>{@link}</code>, and HTML tags such as <code><a></code> for useful external links.
+
+Other useful recommendations:
+* Provide usage and example code within the javadoc (not as normal comment) with <code><code></code> tag. This way it will be easier to locate and copy useful code, as it will be available in the javadoc web page.
+* Provide Package Comments to give overview of the package and artifact.
+* Provide images where applicable.
+* Improve the generated Class diagram by providing hints to the UMLGraph docklet.
+
+==When?==
+ALWAYS.
+
+Make sure when coding to also write, and update, Javadoc! Outdated documentation is worse than no documentation at all, so make sure the documentation is always in sync with your code. Whether it is new code or a patch the best way is to write documentation while coding it.
+
+To encourage Javadoc-umentation eclipse has a short cut: <code>shift+alt+j</code> (this combination should be worn out at the end of universAAL project).

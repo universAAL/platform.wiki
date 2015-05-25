@@ -1,0 +1,11 @@
+uStore Publishing Client tool is intended for universAAL application developers. It allows the uploading of an application from AAL Studio to uStore through the implemented wizard.
+
+The video-tutorial below will guide you through the process of using the tool.
+
+----
+<BR>
+{{#ev:local|uStore_client_v2.flv|750}}
+
+<br>
+<hr>
+[[RD Available Tools#Available videos | Videos Overview ]] | Appropriate [[RD Conformance Tools | textual description]] | Recommended next page to read [[RD AAL Studio uStore video | >>> How to use uStore]]

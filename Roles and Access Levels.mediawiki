@@ -1,0 +1,99 @@
+In addition to the [[Software Project Management Rules|Software Project Management Rules]], you need to harmonize the roles available in your forge project (click "Edit Roles" under the "Admin Options" that you will find on the right side when you first go to the "Admin" page of your project). Please make sure that you have exactly the following roles with the provided access rights defined there:
+
+===Role: Admin===
+
+<pre>
+    Permission Name         Permission Value
+    ----------------------------    ----------------
+    Project Admin           Project Admin
+    Mediawiki           Admin
+    Project-wide Forum Admin    Forum Admin
+    Forum -> Open Discussion Forum Admin
+    Forum -> Help            Forum Admin
+    Project-wide Tracker Admin  Tracker Admin
+    Tracker -> Bugs          Tracker Admin
+    Tracker -> Feature Requests  Tracker Admin
+    Tracker -> Patches       Tracker Admin
+    Tracker -> Support       Tracker Admin
+    Tracker -> To-Do     Tracker Admin
+    Project-Wide Doc Admin      Doc Admin
+    Project-Wide File Release   Admin
+    SCM - Source Code Repository    Write
+</pre>
+
+===Role: Developer===
+: All people contributing to the development in the forge project
+
+<pre>
+    Permission Name         Permission Value
+    ----------------------------    ----------------
+    Project Admin           None
+    Mediawiki           Write
+    Project-wide Forum Admin    None
+    Forum -> Open Discussion Post
+    Forum -> Help            Post
+    Project-wide Tracker Admin  None
+    Tracker -> Bugs          Assignee/Admin
+    Tracker -> Feature Requests  Assignee/Admin
+    Tracker -> Patches       Assignee/Admin
+    Tracker -> Support       Assignee/Admin
+    Tracker -> To-Do     Assignee/Admin
+    Project-Wide Doc Admin      None
+    Project-Wide File Release   None
+    SCM - Source Code Repository    Write
+</pre>
+
+===Role: User===
+: Anybody who is not contributing to the development in the forge project but is using parts of the provided software for work being done outside the related forge project; the characteristic of users is that we must help them use the forge project's software successfully
+
+<pre>
+    Permission Name         Permission Value
+    ----------------------------    ----------------
+    Project Admin           None
+    Mediawiki           Read
+    Project-wide Forum Admin    None
+    Forum -> Open Discussion Post
+    Forum -> Help            Post
+    Project-wide Tracker Admin  None
+    Tracker -> Bugs          Read/Add
+    Tracker -> Feature Requests  Read/Add
+    Tracker -> Patches       No access
+    Tracker -> Support       Read/Add
+    Tracker -> To-Do     No access
+    Project-Wide Doc Admin      None
+    Project-Wide File Release   None
+    SCM - Source Code Repository    Read
+</pre>
+
+===The special role: Observer===
+: This role does not need to be defined by you; it exists by default. The whole world is by default an Observer. In case of registered users who do not have none of the above roles explicitly, are also classified by GForge as observers. Observers have read access to all public areas of your forge project. Use the link <u>Edit Observer Permissions</u> on the right side of the admin page of your project to make sure that observers have access to your project at a pure informative level by the following settings (deviations are only acceptable if you have special reasons approved by the project board not to do so):
+
+<pre>
+                    General 
+    Project area            Access   Comments
+    ----------------------------    -------  ----------------------------------------------------------------
+    Project-wide access     Public   mainly project home page
+    Forum -> Open Discussion Public   pretty much common practice that forums can be read publicly
+    Forum -> Help            Public   ditto
+    Tracker -> Bugs          Private  initial setting; we might decide to change this
+    Tracker -> Feature Requests  Private  ditto
+    Tracker -> Patches       Private  ditto
+    Tracker -> Support       Private  ditto
+    Tracker -> To-Do     Private  ditto
+    Doc Folder -> Referenced Doc Public   just to have one public folder
+    Doc Folder -> incoming       Private  ... and one private folder
+    Package Privileges      Public   OK to know about our release schedules
+    SCM Privileges          Private  source code..., so let's at least have a list of people using it
+</pre>
+
+===Proposed Procedure===
+
+To apply the above rules, please proceed the following way in the given order after clicking "Edit Roles" under the "Admin Options":
+# For each of the first three roles that you already have in your forge project, check and (if needed) correct their access rights according to the above configuration.
+# If you are missing some of these roles please add them to your project with the given configuration (see also the note below).
+# For each pre-existing role that does not appear in the above harmonized list, first go to "Admin" &rarr; "Manage Members and Roles" and make sure that no user is associated with those roles and then go back to "Admin" &rarr; "Edit Roles" and remove the role.
+
+'''Note:''' In case of not-removable roles, you have to rename them to one of the roles from the harmonized list of roles.
+
+To change the default role from "Observer" to any other role, people must send a request. If the requester already has an eRoom account, we simply accept the request without any further discussion. In all other cases, for upgrading the role from "Observer" to "User" it should be enough if the requester provides some info about the context of his/her work. Any other change needs approval by at least 3 universAAL WP leaders. An example email to be sent to a non-universAAL observer, when s/he requests to become a user:
+: In order to become a user of this project with read access to the sources, the associated wiki pages, and tracker items, you are requested to provide some additional info about the context of your work: e.g. who you are and which usage you plan.

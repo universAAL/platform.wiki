@@ -1,0 +1,109 @@
+== Overview about the Runtime Tools ==
+<!--what will happen when we have android?-->
+Now our application is ready for first runtime test. In terms of our basic concepts this means to start a OSGi-Runtime and include all the needed bundles from the middleware and our project. To hide this complexity as much as possible there is the uAAL Pax Runner Tool. It can create the needed run-configuration to let us run our developed applications. In following we will describe how to use this tool and start our lighting example including server and client (at one PC). We recommend to have previously read out the [[RD OSGi | chapter about OSGi]].Detailed information about the uAAL Pax Runner can be found at the [http://forge.universaal.org/wiki/uaaltools:Uaal_pax_runner developer page].
+
+The middleware uses a symmetric encryption to secure the exchange of messages over the communication buses. We need to place the needed symmetric key at the right place in the workspace, so that the middleware can find it at runtime. Also some addidional configuration files are required. If not already available we first create a folder named "rundir" in ''<workspacepath>''. This is also available in the [http://a1gforge.igd.fraunhofer.de/svn/middleware/rundir SVN of the middleware project] and if you want you can export it into <workspacepath>. However this contains also also some files we do not need in this example. For convenience you can simply download the rundir folder from [http://depot.universaal.org/Resources/rundir.zip our depot] and place it in your ''<workspacepath>'' path.<br/>
+
+Also make sure that all three projects are build up by using the [[RD Build Support | build-tool]].
+
+<b>Note: the example names used in the examples below are inspired by the Lighting example or other examples. To avoid any conflicts with the existing ontologies and examples, please select your own unique identifiers for group id and/or artefact id when creating new ontologies and services.</b>
+
+== Usage of uAAL Pax Runner ==
+
+The uAAL Pax Runner is capable to create OSGi run-configurations and automatically add all required bundles and dependencies. 
+To create a new configuration from scratch, use the appropriate quick-button or select "AAL Studio --> Run universAAL application" from the Eclipse main-menu. A dialog will appear and ask for the config file name and location. Enter 'Lighting' as name and the client project as location.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/New_aal_config.png|frame|border|center|New uAAL run config dialog]]
+
+Now change to the 'uAAL Runner' tab in the newly appeard window and mark both client and server project while holding the Ctrl-key. Click on '>' to add both project to the run configuration.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/UAAL_Pax_Configuration_Creation.png|frame|border|center|Adding workspace projects to run configuration]]
+
+The tool should should recognize the required middleware version and ask if it is correct. 
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/UAAL_config_Middleware_version.png|frame|border|center|Automatic selection of universAAL version]]
+
+Click 'Yes' here. Now both client and server projects together with all required dependencies are added to the run configuration. Eventually you have to wait a moment until the process took place. The only thing to do now is to make shure that the lighting client is started after the server by increasing the client start level. Therefor double-click on the 'Level' column of the client project, type in a higher number and press enter.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/UAAL_config_level_selection.png|frame|border|center|Client project start level selection]]
+
+Finally click first 'Apply' to save the changes and then 'Run' on bottom right of the dialog.
+
+The client and server projects will start now and you can continue with [[RD Runtime Support#Starting_the_example | the section after the next one]].
+
+=== Starting the example ===
+So please first select "Apply" and then "Run" from the buttons at the bottom of the dialogue. Later you can restart the application by using "Run --> Run History --> smp.lighting.server" from the Eclipse main-menu. For now you should see a lot of text appearing at the Eclipse-Console and a small GUI like the following one should be created:
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/GUIClient.png|frame|border|center|GUI of the Lighting-Client]]
+
+If you got this including the four list entries for the four virtual lamps we support at our server, everything has been done well so far! To learn a little bit more about the Felix-Runtime you can click at the Eclipse-Console, type "ps" and execute this command. What you should see is this:
+<code>
+  START LEVEL 8
+    ID   State         Level  Name
+ [   0] [Active     ] [    0] System Bundle (1.4.0)
+ [   1] [Active     ] [    3] Apache Felix Bundle Repository (1.4.2)
+ [   2] [Active     ] [    7] Lighting Client (1.0.0.SNAPSHOT)
+ [   3] [Active     ] [    6] Lighting Server (1.0.0.SNAPSHOT)
+ [   4] [Active     ] [    5] Lighting (0.1.0.SNAPSHOT)
+ [   5] [Active     ] [    5] universAAL Ontology Physical World (1.3.2.SNAPSHOT)
+ [   6] [Active     ] [    5] universAAL Middleware BusMember Tracker (OSGi) (1.3.2.SNAPSHOT)
+ [   7] [Active     ] [    4] universAAL Middleware Manager AALSpace (OSGi) (1.3.2.SNAPSHOT)
+ [   8] [Active     ] [    4] universAAL Middleware Bus Model (OSGi) (1.3.2.SNAPSHOT)
+ [   9] [Active     ] [    4] universAAL Middleware Manager Deploy (OSGi) (1.3.2.SNAPSHOT)
+ [  10] [Active     ] [    4] universAAL Middleware Service Bus (OSGi) (1.3.2.SNAPSHOT)
+ [  11] [Active     ] [    4] universAAL Middleware RDF Turtle serializer (OSGi) (1.3.2.SNAPSHOT)
+ [  12] [Active     ] [    4] universAAL Middleware Context Bus (OSGi) (1.3.2.SNAPSHOT)
+ [  13] [Active     ] [    4] universAAL Middleware User Interaction Bus (OSGi) (1.3.2.SNAPSHOT)
+ [  14] [Active     ] [    3] OPS4J Pax Logging - API (1.6.2)
+ [  15] [Active     ] [    3] universAAL Middleware Connector Communication JGroups (OSGi) (1.3.2.SNAPSHOT)
+ [  16] [Active     ] [    3] OPS4J Pax ConfMan - Properties Loader (0.2.2)
+ [  17] [Active     ] [    3] JGroups (3.3.0.Alpha1)
+ [  18] [Active     ] [    3] universAAL Middleware Module Communication (OSGi) (1.3.2.SNAPSHOT)
+ [  19] [Active     ] [    3] universAAL Middleware Data Representation (OSGi) (1.3.2.SNAPSHOT)
+ [  20] [Active     ] [    3] universAAL Middleware OSGi Container (1.3.2.SNAPSHOT)
+ [  21] [Active     ] [    3] universAAL Middleware Broker Control (OSGi) (1.3.2.SNAPSHOT)
+ [  22] [Active     ] [    3] jslp-osgi (1.0.2.RC5)
+ [  23] [Active     ] [    3] universAAL Middleware Module AALSpace (OSGi) (1.3.2.SNAPSHOT)
+ [  24] [Active     ] [    3] Apache Felix File Install (3.1.10)
+ [  25] [Active     ] [    3] OSGi R4 Compendium Bundle (4.1.0)
+ [  26] [Active     ] [    3] universAAL Middleware Connector Discovery SLP (OSGi) (1.3.2.SNAPSHOT)
+ [  27] [Active     ] [    2] Apache Felix Configuration Admin Service (1.2.4)
+ [  28] [Active     ] [    2] wrap_mvn_jp.go.ipa_jgcl_1.0 (0)
+ [  29] [Active     ] [    2] universAAL Middleware Module API (OSGi) (1.3.2.SNAPSHOT)
+ [  30] [Active     ] [    2] wrap_mvn_java3d_vecmath_1.3.1 (0)
+ [  31] [Active     ] [    2] universAAL Middleware Broker API (OSGi) (1.3.2.SNAPSHOT)
+ [  32] [Active     ] [    2] wrap_mvn_javax.xml.bind_jaxb-api_2.1 (0)
+ [  33] [Active     ] [    2] wrap_mvn_javax.activation_activation_1.1 (0)
+ [  34] [Active     ] [    2] wrap_mvn_org.json_json_20090211 (0)
+ [  35] [Active     ] [    2] wrap_mvn_javax.xml.stream_stax-api_1.0-2 (0)
+ [  36] [Active     ] [    2] universAAL Middleware Interfaces (OSGi) (1.3.2.SNAPSHOT)
+ [  37] [Active     ] [    2] universAAL Middleware XSD Schemas (1.3.2.SNAPSHOT)
+ [  38] [Active     ] [    2] Apache Felix Log Service (1.0.1)
+ [  39] [Active     ] [    2] universAAL Middleware Container Interfaces (OSGi) (1.3.2.SNAPSHOT)
+ [  40] [Active     ] [    2] wrap_mvn_org.bouncycastle_jce.jdk13_144 (0)
+ [  41] [Active     ] [    2] wrap_mvn_java3d_j3d-core_1.3.1 (0)
+ [  42] [Active     ] [    2] universAAL Middleware Connector API (OSGi) (1.3.2.SNAPSHOT)
+ [  43] [Active     ] [    2] universAAL Middleware Manager API (OSGi) (1.3.2.SNAPSHOT)
+ [  44] [Active     ] [    1] Apache Felix Shell Service (1.0.2)
+ [  45] [Active     ] [    1] Apache Felix Shell TUI (1.0.2)
+</code>
+
+A list of all bundles currently included into the runtime. The first column shows us the ID of the bundle that can be used to e.g. start and stop it (use command "help" for all available other commands). The second column indicates the status of the bundle. All bundles should be "Active". If there is one just "installed" or "resolved" you can try to start it by using "start <id>". If there has been errors during start-up they will now show again. A helpful hint is the fact that you can debug the bundles as every other application in Eclipse. So in case of trouble you can set e.g. a break-point in the start-method of an Activator.
+
+=== The running example ===
+
+If you want you can a little bit play around with the created GUI. Just select a lamp in the list and switch it on by using the appropriate button. In the Eclipse-Console the shared messages on the service-bus will be displayed. If you are familiar with RDF and Turtle-Serializer you can see details here or get information about errors. [http://forge.universaal.org/wiki/uaaltools:Others#The_Log_Monitor Later] we will also show a good possibility to display this messages in a more handsome way. For now we are going to proceed with our Guide and continue with the next tool.
+
+<br>
+
+=== Video Introduction for the run-tool ===
+
+The following video give you a visual introduction to the usage of the uAAL pax runner tool:
+<center>{{#ev:local|uaal_pax_runner_v2.flv|750}}</center>
+<br><br>
+The following video give you a visual introduction to the usage of the pax runner tool:
+<center>{{#ev:local|pax_runner_v2.flv|750}}</center>
+
+<br>
+<hr>
+Previous page [[RD Conformance Tools | <<< Conformance Tools]] | [[Reference Documentation | Home ]] | Recommended next page to read [[RD uStore | >>> Usage of the uStore to distribute and sell applications ]] <!--[[RD Deployment Tools | >>> How to deploy your application ]] -->

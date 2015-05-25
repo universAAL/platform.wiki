@@ -1,0 +1,218 @@
+page editor: [http://forge.universaal.org/gf/user/timdutz Tim Dutz], [http://forge.universaal.org/gf/user/carsten Carsten Stockloew] | last revision: 2013-06-05 | based on platform version: [[RD Release History |2.0.0]]
+<hr>
+<br>
+<br>
+[[https://raw.githubusercontent.com/wiki/universAAL/support/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Core Tutorials II - The Context Bus</font>
+<br>
+<br>
+<br>
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=black; align=left; valign=top;"
+! align="left" bgcolor="#EEEEEE" colspan="2" | Audience
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | &nbsp;
+| Interested Reader (is still learning, what the universAAL platform is and how it works)
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | x
+| universAAL Beginner (is planning to write a first universAAL-based application)
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | x
+| universAAL Intermediate (has written a couple of simple applications using the platform's middleware) 
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | &nbsp;
+| universAAL Expert (has written sophisticated applications using various platform components)
+|-
+|}
+<br>
+__TOC__
+== Introduction ==
+You have already learned a little something about universAAL's Middleware and the three communication buses of the platform. This chapter is dedicated to one of them, the so-called Context Bus. The Context Bus is responsible for transferring contextual information between all running applications. "Contextual information" is information about the state of the assistive system and its environment (i.e., what the system's user is currently doing). Because of its straightforward "fire and forget" philosophy, the Context Bus is the easiest of the three buses to work with and that's also why it's being introduced first.  
+<br>
+<br>
+== A Matter of Context ==
+Remember when we talked about the two reasons why we use ontologies in the [[RD Understanding Ontologies |previous chapter]]? One of the reasons is that we need ontologies for the purpose of sharing knowledge between multiple programs, especially in a distributed system. By referring to the same ontological model, two or more applications can ensure that a statement such as "it's 27 degrees in the living room right now" is being interpreted in the exact same way. The information, or "knowledge", that is contained in such a statement is mapped to a model and this serves to eliminate potential uncertainties (such as "which room is the living room?").
+<br>
+<br>
+We call information about the state of system's environment "contextual information" and the communication channel that this information is distributed by is the Context Bus (hence its name). Contextual information is any kind of information that helps the assistive system to recognize a situation in which it is supposed to act. Examples for contextual information include the temperature in the living room, the volume of the radio in the kitchen, which song the radio is playing, or where the user is currently at. It can even be as particular as how often the user has inhaled within the last minute or how many seconds have passed since the balcony door has been opened. As a rule of thumb, the more contextual information available to the system, the better, because it helps it to "understand", what's happening around it. If you are currently wondering, whether every information qualifies as contextual information: no, it doesn't. Contextual information is information that has a meaning attached to it, something that makes "sense" from someone's perspective. In this regard, the system that tries to precisely capture the state of its environment has no use for data it cannot interpret or link to the current situation (such as raw sensor output or streaming data).    
+<br>
+<br>
+There are basically three ways of how to determine contextual information: by way of gauges, controllers and reasoners. The most common is to use sensors such as ones for measuring temperature or brightness or for detecting movement or pressure - we call these "gauges". Applications that are capable of talking to these sensors (or, more specifically, the device drivers by which these sensors are connected to a computer) will receive the measured values and can forward these informations to the Context Bus, which in turn makes them available to the whole system. These applications are called Context Providers and you will learn from this chapter, how they are implemented. Besides receiving contextual information from sensors, an assistive system also keeps track about the environmental aspects that itself has control over, such as whether the radio in the kitchen is switched on. That's the second way of how contextual information is made available - by way of "controllers". The third way is through the aggregation of multiple pieces of low-level contextual information to a more sophisticated one. This is done by special applications called "uplifters" or "reasoners". As an example, imagine a reasoner application that queries the Context Bus for all information related to the bedroom. If this application receives the three independent contextual information pieces "lights in bedroom are off", "the bed is occupied" and "no movement in the bedroom for the last 15 minutes", it might deduce from their combination that the user is probably asleep and could publish the contextual information "user asleep" back onto the Context Bus, maybe attaching a probability value to it, such as in "user asleep with a probability of 75%".  
+<br>
+<br>
+All of these pieces of contextual informations are automatically timestamped, as most of them will only have a limited validity. Within systems based on the universAAL platform, all contextual information is gathered at a central database called the "Context History Entrepot" (or CHE, for short). Applications can query the CHE for contextual information, such as what the temperature values were that the temperature sensor in the living room had reported during the last 24 hours. This functionality is especially of interest to reasoner applications that combine contextual information in order to derive new information, but it may also come in handy for some other kinds of applications.
+<br>
+<br>
+
+== How the Context Bus works ==
+As mentioned in the [[RD Overview |introductory chapter]], the Context Bus is an "event-based" communication channel, meaning that messages shared between applications via the Context Bus do not require the receiver to send a reply. The sender does not even care if there are any receivers at all. It just passes the information it intends to share to the Context Bus and proceeds with its execution. This "laissez-faire attitude" may seem surprising at first, but its perfectly suited for distributed systems in which the sender can never be sure, whether or not the receiver of its messages is actually available at runtime. Thus, the sending application, the Context Provider, simply leaves it to a broker, the Context Bus, to distribute the information to all those applications that might be interested. These applications are called Context Subscribers, and they register themselves to the Context Bus for the various types of contextual information that they would like to receive (such as "all information that is related to the living room"). As pointed out before, a typical Context Provider is an application that connects to a sensor (such as a movement sensor), and which sends the measured values of this sensor to the Context Bus in periodic intervals. Examples for the receiving type of applications, the Context Subscribers, include the context database CHE (which subscribes for all contextual information that comes along the Context Bus), and reasoner applications that wait for specific pieces of contextual information in order to derive new information from it. Context Subscribers can also be used to trigger actions upon the occurrence of specific events, and you will learn how to do that within this chapter.
+<br>
+<br>
+In order to make contextual information processable by the Context Bus, in needs to have a special format. Context Providers send contextual information as so-called "Context Events" to the Context Bus and the bus forwards these Context Events to all those Context Subscribers that have registered themselves for this specific type of Context Events at the bus. To be more specific, Context Subscribers use so-called "Context Event Patterns" for specifying, what types of Context Events they are interested in. Analogously, Context Providers use the same kind of Context Event Patterns to specify the Context Events that they intend to publish. When a Context Provider sends a Context Event to the Context Bus, the bus checks all registered Context Event Patterns to determine, whether one or multiple Context Subscribers need to receive this specific Context Event. If a Context Event Pattern matches the Context Event, the Context Bus forwards a copy of it to the corresponding Context Subscriber application by calling its handleContextEvent()-method. In any case, even if no other application is interested in this specific Context Event, a copy of it is send to the Context History Entrepot and can be retrieved from there at a later point of time. This ensures that no contextual information is ever lost, even though there may have been no use for it at the time of its declaration.
+<br>
+<br>
+The following list details the communication flow between three exemplary applications that send and receive messages to and from the Context Bus (see also Figure 1), two Context Subscribers (receiving applications) and one Context Publisher (a sending application). In the next two sections you will learn, how each of these steps is implemented.
+<br>
+* The two Context Subscriber applications S1 and S2 (as well as CHE) register Context Event Patterns at the Context Bus. These specify to the bus, which Context Events the two applications would like to receive (1).
+* The Context Publisher application P1 registers a Context Event Pattern at the Context Bus in which it specifies, what type of Context Event messages it intends to publish (1).
+* The Context Publisher application P1 sends a Context Event message to the Context Bus, using its publish()-method (2).
+* The Context Bus receives the Context Event from Context Publisher P1 and checks its details against all Context Event Patterns that are currently registered. It finds that the Context Event Pattern registered by Context Subscriber S1 does not match the details of the Context Event sent by Context Publisher P1 - but that the Context Event Pattern that has been registered by Context Subscriber S2 does (3).
+* As a reaction to the positive match, the Context Bus sends one copy of the Context Event to Context Subscriber S2 by calling its handleContextEvent()-method (and another copy to the Context History Entrepot) (4).
+* Context Subscriber S2 has received the Context Event that was sent by Context Publisher P1 and can now use this information in its further computations.
+<br>
+[[https://raw.githubusercontent.com/wiki/universAAL/support/RD_ContextBusMatchmaking.png|center|thumb|600px|Figure 1: Context bus matchmaking]]
+<br>
+<br>
+
+== Context Publishers and Context Events ==
+You already know that Context Publishers are applications that send a special type of message, the so-called Context Events, to the Context Bus. The bus takes it from there and distributes the messages to all applications that need to receive it. We will now show you how to implement a Context Publisher that observes the status of a (virtual) lamp and publishes this information to the Context Bus. Note that the general procedure is the same for all Context Publishers, however, and that it's probably a good idea to try implementing your own Context Publisher once you have worked through this section (for example, a Context Publisher that periodically sends the current time to the Context Bus). Let's start with a simple stub. This stub is going to be pretty much the same for all of you custom Context Publisher classes (besides its name, the URI in line 1.06/1.07, and the type definition in line 1.08). You can actually create those stubs automatically by using the corresponding [[RD AAL Studio |AAL studio tools]].
+<br>
+<pre>
+1.01: public class LampStatePublisher {
+1.02:
+1.03:    private ContextPublisher myContextPublisher;
+1.04:
+1.05:    protected LampStatePublisher(ModuleContext context) {   
+1.06:       ContextProvider myContextProvider = new ContextProvider(
+1.07:          "http://ontology.universAAL.org/LightingServer.owl#LightingContextProvider");
+1.08:       myContextProvider.setType(ContextProviderType.controller);
+1.09:       myContextProvider.setProvidedEvents(new ContextEventPattern[]{});
+1.10:       myContextPublisher = new DefaultContextPublisher(context, myContextProvider);
+1.11:    }
+1.12: }
+</pre>
+<br>
+Note that the constructor (lines 1.05 to 1.11) takes an instance of the class ModuleContext (org.universAAL.middleware.container.ModuleContext) as its parameter. This is required by the runtime environment and we will usually just pass it on, so don't worry too much about it. The first line of the constructor (line 1.06) is used for creating a new object of the type ContextProvider (package org.universAAL.middleware.context.owl.ContextProvider). Context Providers are a reference to the actual supplier of the information that this specific Context Publisher is going to send to the Context Bus. Because Context Providers are defined to be resources (in the sense that they can be uniquely identified as described in the [[RD Understanding Ontologies |previous chapter]]), they need to have an URI. We pass this URI as a String to the constructor of the Context Provider (in this case it's "http://ontology.universAAL.org/LightingServer.owl#LightingContextProvider"). Note that the URI needs to be unique for each resource you (and anyone else around the world) define(s), as explained in the previous chapter.
+<br>
+<br>
+There are three types of Context Providers, and we have already listed them. First, there are the Controllers. These are aware of the operational state of a device that is connected to the system and they publish this state to the Context Bus. For instance, one such Controller might observe, whether the TV is being switched on or off and when a change of state occurs, it sends an appropriate Context Event to the bus. The second type of Context Providers are the so-called Gauges, that's basically just another name for a sensor. Gauges determine values by measuring them. The third type of Context Providers are Reasoners, applications that combine multiple pieces of contextual information with the intention of inferring new information from these. 
+<br>
+<br>
+At the second line of the constructor (line 1.08), we state that this specific Context Provider is a Controller (because it will observe the status of a lamp). At the third line (line 1.09), we state the Context Event Pattern for this Context Publisher that says, what kind of Context Events this Context Publisher is going to send. Because we haven't yet learned how to define Context Events, we have passed an empty Context Event Pattern as a parameter. We will get back to this line once we learned how Context Event Patterns work in the next section. On the final line of the constructor (line 1.10), we create a new object of the type DefaultContextPublisher (package org.universAAL.middleware.context.DefaultContextPublisher) and forward to it both our ModuleContext object, and our ContextProvider object. You may be wondering, why we created an object of the type DefaultContextPublisher, and not rather a "normal" ContextPublisher object (package org.universAAL.middleware.context.ContextPublisher). The DefaultContextPublisher class is simply a convenience class that implements an additional method (the communicationChannelBroken()-method which is called when our Context Publisher application loses connection to the bus). Now that we have our Context Publisher stub, it's time to provide the means for sending messages (Context Events) to the Context Bus. We do this by adding another method to the class (lines 2.01 to 2.06).
+<br>
+<pre>
+2.01: public void publishContextEvent() {
+2.02:    LightSource ls = new LightSource("http://ontology.universAAL.org/LightingServer.owl#lamp1");
+2.03:    ls.setBrightness(0);
+2.04:    ContextEvent myContextEvent = new ContextEvent(ls, LightSource.PROP_BRIGHTNESS);
+2.05:    myContextPublisher.publish(myContextEvent);
+2.06: }
+</pre>
+<br>
+Note that we create an object of the type LightSource (from the package org.universaal.ontology.lightingontology.owl.LightSource) in the first line of the publishContextEvent()-method (line 2.02). In the [[RD Understanding Ontologies |previous chapter]], you have learned about ontologies and the RDF format. The structure of Context Events is heavily based on the latter, meaning that, just as RDF-statements, each Context Event has a subject, a predicate, and an object. And just as with RDF-statements, the subject of a Context Event needs to be a "resource". Practically this means that all subjects need to be derived from the superclass ManagedIndividual (from the package org.universAAL.middleware.owl.ManagedIndividual), which in turn is derived from the class Resource (from the package org.universAAL.middleware.rdf.Resource). This is also the case for the class LightSource, which derives from the superclass Device (package org.universAAL.ontology.phThing.Device), which derives from PhysicalThing (package org.universAAL.ontology.phThing.PhysicalThing), which derives from ManagedIndividual, thus ultimately making LightSource a "resource". But why create a LightSource object in the first place?
+<br>
+<br>
+Remember that we are writing a Context Publisher that notifies the rest of the system about the state of a specific lamp. It does this by sending Context Events to the Context Bus. Context Events are triples of information pieces, and the first part of the triple is always the "subject" of the message - the entity that the contextual information is about. Lamps are light sources, so picking the type "LightSource" for our ContextEvents' subjects seems close enough. Conveniently, someone else has already created this specific ontological class for us and indeed, you will often find that the ontological classes you need are already available. If none of the available ontological classes seem to fit as subject, however, you will have to create your own ontological class (or, more specifically, a class that's derived from the ontological top class "ManagedIndividual", which in turn inherits from the "Resouce" class). Again, check the [[RD Understanding Ontologies |previous chapter]] for instructions on how to do that.
+<br>
+<br>
+Because LightSources are resources, they need an URI and that's what why we pass a qualified String to the LightSource constructor in line 2.02. In the next line, we use one of the setter methods that come with the LightSource class to set the brightness value of this specific LightSource object to zero, meaning that it's off. Realize that we do not send a control signal to the actual lamp here - we just initialize our LightSource object with an appropriate value (probably because we know that the lamp will be turned off when we start this application). In line 2.04, we finally create the actual Context Event, ready to be published to the Context Bus. Its constructor takes two parameters. First, an object of the type Resource, which is going to be the Context Event's subject. In our case, this is the LightSource object we created in line 2.02. The second parameter of the constructor is a String. This specifies the predicate of the Context Event. As we want to notify the system about the lamp's state, publishing its brightness value is a good way for doing so (as the lamp is obviously on if its brightness value is bigger than zero). But why pass only a subject and a predicate to the constructor? Where's the Context Event's object?
+<br>
+<br>   
+Take a moment to reconsider subjects. They are the instances of ontological classes. You probably remember from reading through the previous chapter, that ontology classes usually have properties, whose values are either instances of ontological classes themselves, or data values. For the class LightSource, we have decided to add the properties "ambientCoverage" and "hasType", which both have the instances of other ontology classes as values (Location and LightType, respectively), and the property "brightness", whose value is an integer. Thus, through specifying the subject and the predicate of a Context Event, we automatically get its object, too: the object is the value of the subject's selected property. In our case, because we set the brightness value of our LightSource object to zero (using the corresponding setter method), we already know that the object is an Integer with the value 0. And accordingly, the Context Event that we created in line 2.04 is the triple (lamp1, brightness, 0). This can be seen as a new fact about the current state of the system. Figure 2 shows how this fact is mapped to a Context Event: each event (on the left) has the three elements subject, predicate, and object that constitute the three parts of the RDF triple (on the right).
+<br>
+<br>
+[[https://raw.githubusercontent.com/wiki/universAAL/support/RD_ContextEvent.png|center|thumb|600px|Figure 2: A context event representing the fact that 'lamp1' was turned off.]]
+<br>
+<br>
+Once the Context Event is created, publishing it to the Context Bus is child's play: simply call the publish()-method (already implemented by the class ContextPublisher) and pass it the Context Event (line 2.05).
+<br>
+<br>
+You may have realized by now that we have simplified the code a bit for demonstration purposes. Normally, the creation of the Context Event (especially of its subject) is not happening within the Context Publisher object, but elsewhere. In our case, for instance, the application that controls the lamp (the one that is capable of turning the lamp on and off) would first create a LightSource object inside its constructor and then set the brightness value of the lamp accordingly when a change of state occurs. This so-called Service Callee application would send a reference to the Light Source object to our Context Publisher application, so that it can publish the values of the Light Source object as Context Events to the Context Bus. Once we have learned how to implement a Service Callee application in the [[RD Using Services |next chapter]], we will make use of the following Context Publisher to send the brightness values of a lamp to the Context Bus.
+<br>
+<pre>
+3.20: public void publishContextEvent(LightSource ls) {
+3.21:    ContextEvent ce = new ContextEvent(ls, LightSource.PROP_BRIGHTNESS);
+3.22:    myContextPublisher.publish(ce);
+3.23: }
+</pre>
+<br>
+Keep in mind that we are not completely done with the Context Publisher yet. We need a Context Event Pattern to define, what type of Context Events our publisher application is going to send (line 1.09). We will get back to this once we have learned how to write Context Event Patterns in the next section.
+<br>
+<br>
+
+== Context Subscribers and Restrictions ==
+Context Subscribers are the counterparts of Context Publishers. They register so-called Context Event Patters at the Context Bus in which they specify, what types of Context Events they are interested in. The Context Bus matches all Context Events it receives against the registered Context Event Patterns and forwards copies of the Context Events to those Context Subscribers, that have registered themselves for this type of Context Event. The following code snippet shows a stub for a Context Subscriber class. Simple enough, all Context Subscribers must inherit from the class ContextSubscriber (package org.universAAL.middleware.context).
+<br>
+<pre>
+4.01: public class LampStateSubscriber extends ContextSubscriber {
+4.02:   
+4.03:    protected LampStateSubscriber(ModuleContext context) {
+4.04:       super(context, getPermanentSubscriptions());      
+4.05:    }
+4.06:  
+4.07:    private static ContextEventPattern[] getPermanentSubscriptions() {
+4.08:       // TODO
+4.09:    }
+4.10:  
+4.11:    public void handleContextEvent(ContextEvent event) {
+4.12:       // TODO
+4.13:    }
+4.14:
+4.15:    public void communicationChannelBroken() {
+4.16:       // empty    
+4.17:    }
+4.18: }
+</pre>
+<br>
+In addition to the constructor (lines 4.03 to 4.05), the stub has three methods: getPermanentSubscriptions() (lines 4.07 to 4.09), handleContextEvent() (lines 4.11 to 4.13) and communicationChannelBroken() (lines 4.15 to 4.17). The communicationChannelBroken()-method gets called when our Context Subscriber object loses its connection to the Context Bus. We will leave it blank here, but you may obviously want to consider adding some error handling code for your own applications. The constructor method takes a single argument of the type ModuleContext (again, just passing it on). All the constructor does is to call the constructor of its parent class (ContextSubscriber) and to forward to it the Context Event Patterns as defined within our getPermanentSubscriptions()-method. This frees us from the hassle of having to register the Context Event Patterns ourselves at the Context Bus - we just need to define them. There is one other method that we must implement, and that's the handleContextEvent()-method. This method gets called when a Context Event comes along the Context Bus that matches our subscription. In this case, the Context Bus forwards a copy of the respective Context Event as an argument to this method, and it's up to us, what to do with it.  
+<br>
+<br> 
+How to specify what types of Context Events we would like to receive from the Context Bus? We do this by constructing Context Event Patterns within the getPermanentSubscription()-method using so-called "restrictions", that's yet another term originating from the RDF/OWL-world. In a nutshell, these are used to reduce larger set of elements to smaller ones, as every element that fails to meet the restriction is being sorted out. If we apply no restrictions at all, our Context Subscriber class will receive each and every Context Event that comes along the Context Bus. Although this may actually be intended for some applications (most prominently the Context History Entrepot), for the majority of Context Subscriber applications we will only be interested in very specific Context Events - for instance, as in this case, all Context Events that have to do with light sources. We will thus want to "restrict" the set of all available Context Events to those few, that we really need to receive.
+<br>
+<pre>
+5.01: private static ContextEventPattern[] getPermanentSubscriptions() {
+5.02:    ContextEventPattern cep = new ContextEventPattern();
+5.03:    cep.addRestriction(MergedRestriction.getAllValuesRestriction(
+5.04:       ContextEvent.PROP_RDF_SUBJECT, LightSource.MY_URI));
+5.05:    return new ContextEventPattern[] {cep};
+5.06: }
+</pre>
+<br>
+The code for the getPermanentSubscription()-method is as follows: in line 5.02, we create a new ContextEventPattern object. In line 5.03, we add an actual restriction to the Context Event Pattern. Remember that we want to restrict the set of all available Context Events to those few, that we would like to receive. As Context Events are triples that consists of a subject, a predicate, and an object, we can apply restrictions to any of these three (including to none, or to all of them). In this case, however, we only restrict the subjects of the Context Events. This specific restriction ensures that we will receive all those Context Events (and only those), whose subject is an object of the type "LighSource", meaning that we will only receive contextual information that has something to do with light sources, such as lamps. In addition to this subject restriction, we could, for example, also add a restriction stating that the predicate of the Context Events needs to be "LightSource.PROP_BRIGHTNESS", thus narrowing down the set of Context Events that we are interested in even further. In line 5.05, we finally create a new array of Context Event Patterns, add to it the one we created, and return the whole array as the method's return value.
+<br>
+<br>
+After having defined the subset of Context Events that we would like to receive, it is time to decide what to do with those. The handleContextEvent()-method gets called by the Context Bus when it finds that a Context Event meets our subscription, forwarding us a copy of it. In our example, we simply print the values of the Context Event to the screen (line 6.02). Naturally, you probably want to do something more meaningful here when you write your own applications. For instance, upon the receival of a specific Context Event (such as "movement in the living room") you could request the execution of a service from another application, using the Service Bus (such as "activate floor lights in the living room"). You will learn how to do that in the [[RD Using Services|next chapter]].
+<br>
+<pre>
+6.01: public void handleContextEvent(ContextEvent event) {
+6.02:    System.out.println("Received a Context Event with subject " + event.getSubjectURI()
+6.03:       + " and the predicate " + event.getRDFPredicate());
+6.04: }
+</pre>
+<br>
+Before we can conclude this chapter, we need to finish our Context Publisher application - we still need to define a Context Event Pattern for it.
+<br>
+<br>
+
+== Context Event Patterns for Context Publishers ==
+You already know that Context Publishers need to specify the Context Events that they intend to send to the Context Bus by using Context Event Patterns. The concept is pretty much the same as it is for Context Subscribers, with the one difference that the specification made by Context Publishers should be broader. As an example, a Context Publisher that publishes the brightness values of a lamp to the Context Bus would just say that its Context Events are related to "LightSource". On the other hand, Context Subscribers will usually ask more specifically for a certain type of Context Events, such as for all Context Events that are related to "LightSource", whose property "PROP_SOURCE_BRIGHTNESS" is "0". In the code below, we have added a Context Event Pattern for our Context Publisher application (lines 7.08 to 7.10). Don't forget to set the Context Event Pattern for your Context Publisher (line 7.12). 
+<br>
+<pre>
+7.01: public class LampStatePublisher {
+7.02: 
+7.03:    private ContextPublisher myContextPublisher;
+7.04: 
+7.05:    protected LampStatePublisher(ModuleContext context) {   
+7.06:       ContextProvider myContextProvider = new ContextProvider(
+7.07:          "http://ontology.universAAL.org/LightingServer.owl#LightingContextProvider");
+7.08:       ContextEventPattern myContextEventPattern = new ContextEventPattern();
+7.09:       myContextEventPattern.addRestriction(MergedRestriction.getAllValuesRestriction(
+7.10:          ContextEvent.PROP_RDF_SUBJECT, LightSource.MY_URI));
+7.11:       myContextProvider.setType(ContextProviderType.controller);
+7.12:       myContextProvider.setProvidedEvents(myContextEventPattern);
+7.13:       myContextPublisher = new DefaultContextPublisher(context, myContextProvider);
+7.14:    }
+7.15: 
+7.16:    public void publishContextEvent(LightSource myLightSource) {
+7.17:       ContextEvent myContextEvent = new ContextEvent(myLightSource, LightSource.PROP_BRIGHTNESS);
+7.18:       myContextPublisher.publish(myContextEvent);
+7.19:    }
+7.20: }
+</pre>
+<br>
+'''Note:''' for understanding the theoretical basis of the design decisions, please refer to [http://forge.universaal.org/gf/project/uaal_context/docman/?action=DocmanFileEdit&id=11 this paper], especially the following sections are still very much valid for getting the big picture related to context management in universAAL, although the paper was written during the preceding project PERSONA:
+* High-level requirements: four bullets in the very end of section [http://forge.universaal.org/gf/download/docmanfileversion/14/525/CASF1.pdf 2 Related Work]
+* Section [http://forge.universaal.org/gf/download/docmanfileversion/15/526/CASF2.pdf 3.2 Basic Concepts]
+* Section [http://forge.universaal.org/gf/download/docmanfileversion/16/527/CASF3.pdf 3.3 The Role of the Middleware]
+* Section [http://forge.universaal.org/gf/download/docmanfileversion/17/528/CASF4.pdf 3.5 Special Components]
+<br>
+<hr>
+[[Reference Documentation |Home]] | [[RD Understanding Ontologies |Back]] | [[#top|Up]] | [[RD Using Services |Next]]

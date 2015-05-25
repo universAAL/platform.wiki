@@ -1,0 +1,154 @@
+page editor: [http://forge.universaal.org/gf/user/zowda/ Zaher Owda], [http://forge.universaal.org/gf/user/abu.sadat Rubaiyat Sadat] | last revision: 2013-04-30 | based on platform version: [[RD Release History |0.2.1-SNAPSHOT]]
+<hr>
+<br>
+<br>
+[[https://raw.githubusercontent.com/wiki/universAAL/support/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Extend universAAL using Time Triggered Ethernet(TTE)</font>
+<br>
+<br>
+<br>
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=black; align=left; valign=top;"
+! align="left" bgcolor="#EEEEEE" colspan="2" | Audience
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | &nbsp;
+| Interested Reader (is still learning, what the universAAL platform is)
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | &nbsp;
+| universAAL Beginner (is planning to write a first universAAL-based application)
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | &nbsp;
+| universAAL Intermediate (has written a couple of simple applications using the platform's middleware) 
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | x
+| universAAL Expert (has written sophisticated applications using various platform components)
+|-
+|}
+<br>
+__TOC__
+
+== Introduction ==
+
+Each uAAL environment (e.g. home, hospital, supermarket, etc...) contains normally a large variety of embedded devices (several sensors, actuators, media devices and software components) and these devices need to communicate with each other to achieve a specific AAL service. Therefore several scenarios can be generated from cooperation of different devices to get finally a special of AAL services.
+
+The delivered AAL services differ in the degree of impact on the user life, i.e. some of these services like these that deals with user’s health, and emergency systems in house, are safety-critical and should be delivered with a special type of safe technology in order to achieve its targets with high reliability, consequently the different devices that cooperate to deliver like these services should support real-time communication and fault-tolerance mechanism to provide a reliable service. Real-time communication means that it is not enough for the network artifact to accept the correct response in value domain but also the response should be correct in time domain. Other ALL services, like multimedia application which has no serious consequences, need also real time communication to verify the usefulness.
+
+According to the mentioned facts above , when dealing with AAL environments, this mean dealing with different scenarios with different technical requirements regarding real-time communication. Consequently, different communication networks, protocols, and services could be used to cover all of these requirements. Here, TTEthernet comes to reduce the gab and combine the networks with different criticality into one network. Time-triggered services inspired by Time-Triggered Protocol <ref> The time-triggered architecture. Kopetz, H., and Bauer, G. s.l. : IEEE Special Issue on Modeling and Design of Embedded., 2003. </ref> with Ethernet flavor and standard IEEE 802.3 Ethernet protocol are combined in one Ethernet network. Time-triggered services provide temporal firewall, i.e. no message will be transmitted or received at wrong time, and thus, this issue will facilitate the use of fault tolerance techniques to add more reliability to the services.
+
+TTE-batch has already been implemented within uAAL middleware layer. The rest of this report is assigned to describe the technical requirements and the practical steps in order to make this batch run again.
+
+== Execution guide ==
+
+Several preparation steps are required to make the network artifacts within an AAL environment able to exchange messages within TTE communication protocol. These requirements may be classified according to its functions into two groups. The first group of requirements are concerning with preparing the artifacts to use TTE communication protocol, while the 2nd requirements group is related to the configuration steps that are required to make the new added TTE-Patch serve a certain AAL service.
+
+=== Preparing the nodes for TTE communication protocol ===
+
+A cluster model has been used as shown in Figure 1 to verify the using of TTE. Figure 1 shows that two hardware elements are required:
+* TTE-switch: for our case, TTE Switch 100 Mbit/s 8port has been used. This switch is provided by TTTech and is responsible for arranging the TTE traffics within the cluster.
+* Communication node: For our model, ebox639-836-fl has been used as a network artefact
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/ClusterModel.png|500px|center]]
+
+Each node within the cluster should have two Ethernet channels. To prepare these nodes for using TTE as a communication protocol, several elements has to be included:
+* Real time operating system.
+* TTE-protocol layer which is provided by TTTech.
+Linux operating system with real time version of kernel (kernel 2.6.24-24-rt) has been installed on each node.
+
+==== Creating of kernel module ====
+
+Three main parts constitute TTE-protocol layer:
+* Timer driver
+* NIC driver
+* TTE core
+
+All of these three parts cooperate between each other to achieve the TTE schedule within each node. The TTE core and its drivers are provided by TTTech as a static library. Two types of NIC drivers are provided; realtek_r8169 & attansic_ar8132, therefore it is important to consider this point before selecting the artifact in order to avoid the incompatibility between the NIC and used driver. 
+
+The main scenario behind this model is enabling each node to send one TT message and broadcast it to all other nodes. So that, in general each node send one TT message and receive 4 other TT messages from the other nodes i.e. each node would create 4 listener channels. However, to serve this scenario each node has to be configured separately to do its job within the mentioned scenario. TTTech provide multiple tools in order to facilitate the configuration and setup processes, at the end each developer should has a licensed version of these tools to make his own application or scenario. However, an implementation of TTE-switch by using standard Ethernet router has already been done by <ref> Elshuber, Martin. Evaluation of the Suitability of COTS Ethernet Routers for Distributed Real-Time Systems. 2011.</ref>, and this open the way toward an open source solution for TTE protocol.
+
+TTEthernet core together with the hardware drivers, an application-specific configuration and optionally a set of application tasks, will corporate and compile to form a single kernel module (.ko file). The resulted module provide suitable interface to the user-space application by using the network devices and provide another interface for tasks which are made under kernel by using TTEthernet API.
+
+The new kernel module will be responsible for implementing the synchronization algorithm and scheduling of message transmission among the nodes according to the specified topology and the configuration files that are included in the kernel module.
+
+==== Editing of network interface file ====
+
+As mentioned above, each node within the cluster has two NICs eth0 and eth1. One of them (e.g. eth1 ) could be left to the upnp protocol,  while the other interface eth0 has been dedicated to TTE protocol. To do that, the physical interface eth0 should be replaced by logical interfaces which are for node1 tt101 and bg0.  tt101 is responsible for transmitting the TT messages from node1and broadcast them into the network while bg0 is specified to exchange best effort messages within TTE network. The code bellow shows how the network interface file is configured for node1:
+
+ auto lo
+ Iface lo inet loopback
+   
+ auto eth1
+ iface eth1 inet static
+                 address 10.0.0.101
+                 netmask 255.255.255.0
+ iface tt101 inet static
+                 address 192.168.3.101
+                 netmask 255.255.255.0
+ iface bg0 inet static
+                 address 192.168.1.121
+                 netmask 255.255.255.0
+
+==== Inserting the new kernel module ====
+
+A shell script file (TTE-Patch cod/run.sh) has been created in order to activate the new configuration for the network interface and to insert the new kernel module. To execute this file successfully, the user should refer to exact directory of the new kernel module. run.sh file should be executed on each node separately so that each node can synchronize to the global synchronization time.
+
+=== Running TTE-patch within uAAL middleware ===
+
+TTE-Patch has been designed to work with  upnp connector in such a way that all discovery related functions will be left to send through UPnP connector, while the message exchanging among the SodaPop instances will be done through TTEthernet service.
+ 
+In order to have a holistic view of how TTE-patch can implement its work, a class diagram for all TTE-Patch classes and their relationship to other classes in UPnP connector package, has been created. The class diagram shows the relationship among these classes in rational sequence to describe the main three functions of this development work:
+* Exchanging coupled IDs.
+* Transmitting TT-messages.
+* Receiving TT-messages.
+
+The Activator class of UPnP-Connector begins the process by invoking sendIdMsg() method from TTEMsgHandling class which forward the message to TTEthernet network by invoking the native method. From other side TTEMsgFetching class invokes its native method to receive three types of messages, two of them carry ID information which are forwarded to the TTEMsgHandling to save the message there and to reply the ID request in case of “nul” mode. The third type of messages which represent a uAAL message is forwarded to TTEMsgAction class where an updated image of the local instance resident there. By using the local instance the message can now be forwarded to SodaPop. For more information about how TTE-Patch is implemented, see <ref> http://forge.universaal.org/wiki/middleware:Reliability_Building_Block</ref>
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/TTClass.png|600px|center]]
+
+Because of their close relationship to UPnP protocol, the processes of exchanging coupled ID and the transmission of the TT-Messages have been implemented under the package of UPnP connector. However only two new classes have been added:
+ *org\universAAL\middleware\acl\upnp\importer\TTEMsgHandling.java
+ *org\universAAL\middleware\acl\upnp\exporter\Actions\TTEMsgAction.java
+
+While several classes related to the UPnP connector have been modified
+ * org\universAAL\middleware\acl\upnp\Activator.java
+ * org\universAAL\middleware\acl\upnp\importer\SodaPopProxy.java
+ * org\universAAL\middleware\acl\upnp\exporter\actions\JoinBusAction.java
+ * org\universAAL\middleware\acl\upnp\exporter\actions\LeaveBusAction.java
+ * org\universAAL\middleware\acl\upnp\exporter\actions\JoinPeerBusesAction.java
+
+An uAAL project has been created by using the TTE tools and uAAL platform. The project has been called as a TTEListener. A separate bundle may be dedicated for the TTE listening package. This bundle should be run by the PUX RUNNER just before the running of UPnP bundle. The Listening package consists mainly of three classes as follow
+ * TTEListener\org\universaal\ttelistener\Activator.java
+ * TTEListener\org\universaal\ttelistener\TTEMsgListening.java
+ * TTEListener\org\universaal\ttelistener\TTEMsgFetching.java
+
+The above classes can be imported directly by uAAL platform with eclipse. Now, to reuse TTE-Patch classes in another application, several processes should be modified in order to meet the new application requirements. The following sections explain the main modification steps that should be considered by developing a new application.
+
+==== Setting coupled ID ====
+
+According to the network configuration, each node should have a static VLID. VLID is then combined with the local instance ID to constitute a unique coupled ID for the related node. Therefor the VLID should be altered by changing the code line in TTEMsgHandling class, as follow:
+ TTEMsgHandling.MyId= "tt103" + "|" + Id + "||"; // setting the local coupled ID
+
+==== Creating JNI Libraries ====
+
+The main processes of transmitting and receiving messages within TTE-Patch have been achieved by using JNI. Where two dynamic libraries have been created the first one libTTEsender.so which is rooted from TTEsender.c native class, its function is to take the TT messages from the java classes, reform and send them upon TTE network, while the second one, which is called libJniListener.so, contains two native classes one for opening a listening channel for each node in the network, receive its TT-messages and arrange the messages of different nodes in a FIFO queue.  The 2nd native class is responsible for fetching the messages from the queue frequently and injects them to the middleware. 
+
+The native classes should be modified according to the network configuration for each node. However modifying the native class means new compilation and consequently new dynamic library. Therefore, the following steps clarify how to re-compile TTEsender.c to generate a modified version of libTTEsender.so dynamic library:
+
+* open the terminal window, and take the directory where the package of your java class that calls the native library libTTEsender.so is existed, for our case TTEMsgHandling() class:
+ cd middleware\trunk\acl.upnp\target\classes 
+
+* execute the following line:
+ javah –jni org.universAAL.middleware.acl.upnp.importer.TTEMsgHandling
+ By executing the above line, header file of java class named as, org_universAAL_middleware_acl_upnp.importer_TTEMsgHandling.h is created.
+
+* Make the required modification for TTEsender.c and save the modified copy at the same directory
+
+* Compilation by executing the following command.
+
+ sudo gcc –shared –fpic –o libTTEsender.so –I /usr/lib/jvm/java-6-sun-1.6.0.24/include/ -I/usr/lib/jvm/java-6-sun-1.6.0.24/include/linux –I tte_pl/example/common comm.c TTEsender.c
+
+In this way libTTEsender.so will be generated. In the same manner JniListener.c could be compiled to generate libJniListener.so.
+
+== References ==
+<references/>
+
+<br>
+<hr>
+[[Reference Documentation |Home]] | [[RD Fault Injection |Back]] | [[#top|Up]] | [[RD Diagnostic Framework Customization |Next]]

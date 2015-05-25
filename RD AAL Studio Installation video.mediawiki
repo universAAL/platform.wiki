@@ -1,0 +1,15 @@
+The AAL Studio provides an integrated development environment based on Eclipse for building applications and components using the universAAL execution platform. The AAL Studio tools created by universAAL are implemented as Eclipse plug-ins. The functionality of the AAL Studio is provided by the individual tools that are installed within it, including wizards for creating projects, build tools for simplifying building and launching of applications, and modeling and transformation tools for making the development more efficient. 
+
+The main prerequisites for the AAL Studio are:
+* Java SDK v1.6. For Windows and Linux the SDK must be installed as the first step, while for Mac it is pre-installed with the OS.
+* Eclipse 3.7 (Indigo) SR1. While any of the 3.7 SR1 versions should work, the Modeling Tools version is recommended because it has several required plugins pre-installed.
+
+The video-tutorial below will guide you through the process of installing the tools.
+
+
+
+{{#ev:local|installation_v2.flv|750}}
+
+<br>
+<hr>
+[[RD Available Tools#Available videos | Videos Overview ]] | Appropriate detailed [[RD AAL Studio Installation | textual description]] | Recommended next video to see [[RD AAL Studio Dashboard video | >>> How to use the Dashboard]]

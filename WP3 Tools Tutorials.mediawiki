@@ -1,0 +1,57 @@
+== Guide for the WP3 tutorials ==
+
+The general meaning of the word tutorial includes a lot of different methods to transfer special knowledge to a more or less known audience. A common definition for computer programs could be <br /><br />
+'''"A instruction manual that explains step by step the usage of a computer program"''' <br /><br />
+How to write a special tutorial strongly depends from on the content you want to teach and the experience of the audience. For example beginners and more advanced users have different needs. Additional it is hard to define what is an "advanced" user. Maybe someone have deeper general knowledge about AAL-Systems, but never used Java-Development with Eclipse before and the other way round. So if we write tutorials for the tools from WP3 in many cases one document as a tutorial will not be enough. In our understanding a tutorial is a collection of documents, each designed to satisfy different needs of users. At this point we want to give a overview what kind of documents are essential for every tool and what is recommend to give an optimal support. To every kind of document we will give as exact instructions as reasonable and let every developer the freedom to account special needs of the appropriate tool. <br />
+
+
+== A good tutorial ==
+
+There some general rules that should receive attention during every kind of tutorials. The main goal is to convince new users from the advantages of UniversAAL in general and every single tool in the special case. So it is most important '''to Make potential users rather curious and not discourage'''! So ask yourself the following questions during writing a tutorial: 
+
+* Is it aware of its goals and audience?
+* Does it present the main topic as well as important related information (or rather relegate to them)?
+* Does it give short overviews as well as special knowledge?
+* Could I break it down into different documents for different user-groups?
+* Contains the tutorial examples of use for every relevant part?
+* Is it concise and do not tell stories?
+
+How to design a tutorial is within the freedom of every developer. A tutorial could be based on a video, include only text and pictures (most common), use interactive content or explain code examples (see at [http://a1gforge.igd.fraunhofer.de/mediawiki/index.php?title=support:Possible_methods_for_tutorials Possible methods for tutorials]).
+
+
+== Already existing positive examples ==
+
+The ideas of this page are based on many examples from already existing tools in the web. We want to accentuate two pages which offer a very good support through different tutorials.
+# [http://help.eclipse.org/galileo/index.jsp The Eclipse documentation]
+# [http://www.omnetpp.org/documentation/ The OMNet documentation]
+The Eclipse-Documentation centralize many tutorials from many tools at one central place. To each tool different documents available, some about background knowledge as well as API-Documentations and Links to further pages. The only missing point is a more strictly general structure for the tutorials of all tools. Because of this we refer to the OMNet-Documentation. This is about only one tool, but there are many different tutorials available, which give the opportunity to gain a quick overview as well as deeper knowledge about the content and specifications of the tool. We will approve a combination of the tree-based and open structure of the Eclipse-Documentation on one side and the basic documents of the OMNet-Documentation.
+
+
+== The general structure ==
+
+What we got is a general structure for all tutorials for every tool like shown in the following:
+
+* Tutorials
+:* General information (this document)
+:* How to use the tutorials
+:* Tool 1
+::* [http://a1gforge.igd.fraunhofer.de/mediawiki/index.php?title=support:Features_and_benefits_of_the_tool Features and benefits of the tool] (*)
+::* [http://a1gforge.igd.fraunhofer.de/mediawiki/index.php?title=support:Tools_installation_guide Installation guide] (*)
+::* [http://a1gforge.igd.fraunhofer.de/mediawiki/index.php?title=support:10-minute_introduction 10-minute introduction]
+::* [http://a1gforge.igd.fraunhofer.de/mediawiki/index.php?title=support:Short_code_and/or_usage_example Short code and/or usage example] (*)
+::* [http://a1gforge.igd.fraunhofer.de/mediawiki/index.php?title=support:Detailed_tutorials Detailed tutorials]
+:::* ...
+::* [http://a1gforge.igd.fraunhofer.de/mediawiki/index.php?title=support:Full_documentation Full documentation]
+:::* ...
+:* Tool 2
+::* Features and benefits of the tool
+::* 10-minute introduction
+::* ...
+
+The tutorials marked with an (*) should be written for every tool, the other one only if they are necessary and there will be enough time.<br />
+'''Features and benefits of the tool''' should give an overview over the tool. To this belong general background like helpful AAL-knowledge and technical informations like connections to related software.<br />
+'''Installation guide''' should give a full description how to install the tool, so that it will be fully usable for the following tutorials and examples.<br/> 
+The '''10-minute introduction''' should give the most important informations in an first overview. Primary the need of beginners should be recognized in this tutorial to give the best first look that is possible to everyone.<br />
+'''Short code and/or usage example''' will contain the most important part for developers. In opposite to the "10-minute introduction" general aspects and instructions should not be a part of this tutorial. The focus only remains at the usage and it should be at short as possible, but contains at minimum all necessary informations for an "Hello world" example.<br />
+'''Detailed tutorials''' is only optional as well as '''Full documentation'''. These points give the freedom to add as much additional information we would like to give. "Detailed tutorials" should be used to teach more detailed content, to break the tutorials down into smaller parts or prepare them for different user-groups. "Full documentation" should mainly contain technical informations like links to API-specifications from WP2. <br/>
+More details are given on the pages linked in the structure above.

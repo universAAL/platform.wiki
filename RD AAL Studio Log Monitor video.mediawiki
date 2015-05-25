@@ -1,0 +1,11 @@
+The purpose of the Log Monitor tool is to make it possible for the developer of AAL applications to monitor important events when debugging or running an application. In particular, it will make it possible to view the messages that are exchanged on the busses of the middleware.
+
+The video-tutorial below will guide you through the process of using the tool.
+
+----
+<BR>
+{{#ev:local|log_monitor_v2.flv|750}}
+
+<br>
+<hr>
+[[RD Available Tools#Available videos | Videos Overview ]] | Appropriate [[RD Conformance Tools | textual description]] | Recommended next page to read [[RD AAL Studio Application Packager video | >>> How to use Application Packager]]

@@ -1,0 +1,60 @@
+== Overview about the Project and Item Wizard ==
+First we need to create the two projects for server and client. Here the ''Project Wizard'' make you live much easier. It creates a new project skelton that is the best base to develop a new universAAL bundle. This includes the recommended structure for the source-folders as well as the needed files for a Maven-Build to create a valid OSGi bundle. 
+
+It is also possible to add new classes to an existing project by using the ''Class Wizard''. In out project we won't need additional classes so we will describe the ''Project Wizard'' only. 
+
+Information about the current development of both tools and up-to-date versions you can get from the [http://forge.universaal.org/wiki/uaaltools:Project_and_Item_Wizards developer page].
+
+<b>Note: the example names used in the examples below are inspired by the Lighting example or other examples. To avoid any conflicts with the existing ontologies and examples, please select your own unique identifiers for group id and/or artefact id when creating new ontologies and services.</b>
+<!-- in order to prepare for MW 1.2 I would avoid mentioning OSGi-->
+
+== Usage of the Project and Item Wizard ==
+
+=== Create new projects ===
+Now we are going to create the server-project of the [[RD AAL Studio | lighting example]] by using "AAL Studio -> Create a new application project" from the menu or "File -> New Project -> AAL Studio -> universAAL project". For sure you can also start it by using the Dashboard (Project Definition --> Create). You should see a dialog like given in the following figure at the left:
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/Create server project.png|300px|frame|border|center|Create server project]]
+
+Used values:<br/>
+'''Group ID: '''org.universAAL.tools.samples<br/>
+'''Artifact ID: '''smp.lighting.server<br/>
+'''Version: '''1.0.0-SNAPSHOT<br/>
+'''Name: '''Lighting Server<br/>
+'''Description: '''A server to control light-sources<br/>
+'''Activator Package: '''org.universAAL.tools.samples.lighting.server<br/><br/>
+
+In the figure we already filled out all fields according the server of the lighting-example. The shown fields are currently suited to the needs of Maven. The Group-Id denotes some loosely kind of coupling between several projects (you can get more information from the [http://maven.apache.org/pom.html#Maven_Coordinates Maven Help-Page]). The Artifact-Id unique identifies this project. In general you can write here what ever you want, but best practice is to use an URI based approach like given in this example. Version of the project is also a mandatory field, here also the proposed value fits to the actual best practice. In the figure above, “Create server project” at the right you see the following dialog (after clicking "next"), again with already filled out fields. According to the server from the lighting example we want to provide a service (done with a Service Callee) and publish context-events about the status of the light-sources (done with Context Publisher). ''Activator Package'' is the path to the class that will contain the start-method of the bundle (that is comparable to the main-method in standard Java). Also important is the ''Middleware compliance''. We are going to use the newest version 2.0.0 here. 
+
+To publish Context-Events or call services there are default classes available and you do not necessarily derive your own implementations. In most cases the default classes will satisfy your needs. More information about that you can get [[RD Fill Out The Example | later in the tutorial]].
+But now we will concentrate on our example, where we finish the wizard (by using the "Finish" button) and the server-project will be created. The client-project can now be created straightforward. To make things easier you can see all filled out fields like for the server in the following figure:
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/Create client project.png|300px|frame|border|center|Create client project]]
+
+Used values:<br/>
+'''Group ID: '''org.universAAL.tools.samples<br/>
+'''Artifact ID: '''smp.lighting.client<br/>
+'''Version: '''1.0.0-SNAPSHOT<br/>
+'''Name: '''Lighting Client<br/>
+'''Description: '''A client to control light-sources<br/>
+'''Activator Package: '''org.universAAL.tools.samples.lighting.client<br/><br/>
+
+The main differences when creating the client are the changed Artifact-ID and choice of other Prebuilt-classes (right). Because here we want to receive context-events and call for services, we are going to create a service-caller and a context-subscriber. If both projects are created properly they should have a structure like shown in the following figure:
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/Overview about the created projects.png|frame|border|center|Overview about the created projects]]
+
+This is already very similar to the one provided in the original lighting example, except of that we are going to create extra classes for context publishing and service caller. This is not mandatory because there are standard implementations available ( DefaultContextPublisher and DefaultServiceCaller), but we will use it here anyway to clarify the concept. The project structure also fits the best practice (source and resource folders for code and testing) and needs of Maven (the pom.xml file). Like you can see within the server there is already created an additional class SCalleeProvidedService that must be used for extension of the service-ontology.
+
+=== Video Introductions for creating universAAL projects and items ===
+
+The video-tutorial below will guide you through the process of using Project and Item Wizard. This is shown only as an example.
+
+<center>{{#ev:local|project_item_wizard_v2.flv|750}}</center>
+
+<br>
+
+== Conclusion ==
+Now we have two empty project as a base for further work. We will fill them in a later step. Before we will leave them and concentrate at a more complex tool that we will be used to create the needed ontology for the example. This means to create a third project that give us a base for the other one. But this is a part of the next chapter.
+
+<br>
+<hr>
+Previous page [[RD UAAL Workbench | <<< The uAAL Workbench ]] | [[Reference Documentation | Home ]] | Recommended next page to read [[RD Transformations | >>> Create ontologies using UML ]]

@@ -1,0 +1,160 @@
+== Introduction ==
+This page describes how to run the universAAL platform by using a pre-configured OSGi execution environment. Please consider the following links:
+
+* Learn more about the universAAL middleware (architecture of the middleware, building blocks and some useful implementation details: [http://forge.universaal.org/wiki/middleware:Main_Page]
+* How to start using the universAAL platform: [http://depot.universaal.org/]
+
+==Prerequisites==
+The universAAL platform requires:
+* Java 1.6, please configure also the JAVA_HOME environment variable
+ export JAVA_HOME=<PATH TO YOUR JAVA command, ie. usr/java/jdk1.5.0_07/bin/java>
+
+* OSGi execution environment. We recommend to run the universAAL platform with Apache Karaf and develop by means of our AAL Studio (Eclipse-based IDE well integrated with Felix) [http://forge.universaal.org/wiki/support:RD_Development_Environment]
+
+== Creating a universAAL release ==
+
+Steps to check a release on a Unix box are as follows.
+
+
+=== Starting up Karaf ===
+
+
+  $ svn export http://forge.universaal.org/svn/support/trunk/karaf.distros/karaf4uAAL2.2.9-Linux support-release
+This will download our pre-configured universAAL distro based on Apache Karaf
+  $ export KARAF_DEBUG=off
+This will switch off the Karaf debug configuration, if you want to debug Karaf at runtime please do not type the previous command
+  $ cd support-release
+  $ bin/karaf clean
+The above launches the Karaf shell and shows a text-mode universAAL logo and some messages. 
+
+Now, wait until support-release/data/log/karaf.log stops growing (about one minute).
+Then, at the karaf prompt, issue
+
+  $karaf@uAAL>features:install uAAL-SingleNode.Development
+This is for installing the main universAAL features ([http://karaf.apache.org/manual/latest-2.3.x/users-guide/provisioning.html])
+
+Again, wait about a minute until various log files under support-release/data/log/ stop growing.
+When that happens, you should have seen a graphical box popping up which asks for Username and Password.
+
+In the Karaf shell you should see this:
+
+  ~/uaal/run/support-release$ ./bin/karaf clean
+                                                    ':oxxd:                     
+                                               .,cdkOkxdxkO,                    
+                                           .;oxdc;'.      c.                    
+                                        'cdo;.                                  
+                                     'cc;.                                      
+                                  .::'                                          
+                               .''.                                             
+                           .::ol                     'dxd.          ;xxxxxd.    
+                        .l0K0NMMx                 .:0WMMMX'        ;WMMMMM:     
+   'xkkl     :o      'oxo:kWMMMMM0.           .:oo;dMMMMMMWl      ;WMMMMMo      
+  ,NMMK.    oN'   ;dxl.    dMMMMMMX;       .ckx;    ,KMMMMMMx    .NMMMMMo       
+  0MMW'   .xK'.:kWKc;;;;;,  cWMMMMMMo   'o0XOc;;;;;. .0MMMMMMX'  ,MMMMMWl;;;;;;'
+  ,oddolllc' ;oxxxxxxxxxxc   .dxxxxxx::kxcldddddxxd.   ldxxxxdo   'lddxxxxxxxxd,
+                                 .,cdo;.                                        
+                     l.   ..';coxd:'                                            
+                    .kOOkOOkdl;.                                                
+                     'odoc,.                                                    
+  
+    universAAL Runtime Platform
+  
+  Hit '<tab>' for a list of available commands
+  and '[cmd] --help' for help on a specific command.
+  Hit '<ctrl-d>' or 'osgi:shutdown' to shutdown Karaf.
+  
+  karaf@uAAL>features:install uAAL-SingleNode.Development
+  
+  -------------------------------------------------------------------
+  GMS: address=3ca419ea-ec9f-4664-b82f-4290803459c1, cluster=mw.modules.aalspace.osgi8888, physical address=146.48.81.102:50343
+  -------------------------------------------------------------------
+  
+  -------------------------------------------------------------------
+  GMS: address=3ca419ea-ec9f-4664-b82f-4290803459c1, cluster=mw.bus.ui.osgi8888, physical address=146.48.81.102:49194
+  -------------------------------------------------------------------
+  
+  -------------------------------------------------------------------
+  GMS: address=3ca419ea-ec9f-4664-b82f-4290803459c1, cluster=mw.brokers.control.osgi8888, physical address=146.48.81.102:38452
+  -------------------------------------------------------------------
+  
+  -------------------------------------------------------------------
+  GMS: address=3ca419ea-ec9f-4664-b82f-4290803459c1, cluster=mw.bus.context.osgi8888, physical address=146.48.81.102:47131
+  -------------------------------------------------------------------
+  
+  -------------------------------------------------------------------
+  GMS: address=3ca419ea-ec9f-4664-b82f-4290803459c1, cluster=mw.bus.service.osgi8888, physical address=146.48.81.102:56639
+  -------------------------------------------------------------------
+  karaf@uAAL>
+
+So far so good. You have successfully installed the core universAAL features in particular your Karaf distro did the following steps:
+* downloading all the OSGi bundles needed by the uAAL-SingleNode.Development features 
+* discovering already existing AAL Spaces matching with the default AAL Space configuration. The default configuration file is placed here:
+ support-release/etc/Home.space
+* creating a new AAL Space and creating the required IPv4-based communication channels.
+
+You can double-check that the universAAL feature is correctly installed by issuing the following command on the karaf console
+ karaf@uAAL>features:list
+ ...
+ [installed  ] [3.2.0          ] uAAL-SingleNode.Development              <description of the feature...>
+ ...
+
+== Testing the uAAL-UI.DM and uAAL-Security features ==
+
+Write anything in the login dialog that has appeared, both in the Username and Password fields, then click the Login button.
+If a search box and an Exit button appear, the test is successful.
+
+Press Exit to get rid of the window and background.
+
+== Testing the uAAL-MW feature ==
+
+ karaf@uAAL>universaal:peers
+  Found: 1 Peers
+  ----------------------------------------
+  * Peer ID: 903cc554-87fc-4220-8ca0-b286fc0d00a0 - Peer Role: COORDINATOR
+
+If the output above appears (note the asterisk before "Peer ID": it is important) the test is successful.
+
+== Checking that the features are installed ==
+
+Middleware (responsible Stefano Lenzi):
+
+ karaf@uAAL>features:list -i | grep runtime
+ [installed  ] [3.2.0 ] uAAL-MW                  universAAL-3.2.0                   The universAAL runtime based on the Middleware 2.0
+
+Context (responsible Álvaro Fides Valero):
+
+ karaf@uAAL>features:list -i | grep Entrepot
+ [installed  ] [3.2.0 ] uAAL-ctxt.CHe            universAAL-Context                 The Context History Entrepot.
+
+Ontologies (responsible Álvaro Fides Valero):
+
+ karaf@uAAL>features:list -i | grep 'Profile Ont'
+ [installed  ] [3.2.0 ] uAAL-Ont.Profile         universAAL-Ontologies              The Profile Ontology
+
+Remote interoperability (responsible Álvaro Fides Valero):
+
+ karaf@uAAL>features:list -i | grep uAAL-RI.Service
+ [installed  ] [3.2.0 ] uAAL-RI.Service.Gateway  universAAL-RemoteInteroperability  AALSpace to\from web services.
+
+User interface (responsible Alejandro Medrano)
+
+ karaf@uAAL>features:list -i | grep UI.DM
+ [installed  ] [3.2.0 ] uAAL-UI.DM               universAAL-UI                      The UI Dialog Manager
+
+In the line output by each of the above commands watch out for
+* the "[installed]" label at the beginning
+* the version tag, which must correspond to the intended release version.
+
+== Checking version of bundles ==
+
+ karaf@uAAL>osgi:list | grep 'universAAL '
+ [  51] [Active     ] [            ] [   50] universAAL Thirdparty jslp library (OSGi) (3.2.0)
+ [  56] [Active     ] [            ] [   50] universAAL Middleware XSD Schemas (3.2.0)
+ [  57] [Active     ] [            ] [   50] universAAL Middleware Container Interfaces (OSGi) (3.2.0)
+ [  58] [Active     ] [            ] [   50] universAAL Middleware Interfaces (OSGi) (3.2.0)
+ ...
+
+Version numbers in parenthesis at the end of each row should all be the same.
+
+== Testing R-API (TO DO) ==
+http://forge.universaal.org/wiki/rinterop:Remote_API

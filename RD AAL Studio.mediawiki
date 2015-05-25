@@ -1,0 +1,24 @@
+== The AAL Studio ==
+
+The AAL Studio basically consists of a set of tools available as Plug-Ins for the Eclipse IDE. They help developers to create, write, test and deploy applications using the universAAL Platform. Information how to install this tool you can get from here:
+
+[[RD AAL Studio Installation | AAL Studio installation page]]
+
+The following list contains an overview about the tools included within the AAL Studio:
+
+* [[RD UAAL Workbench | AAL Suite Workbench]]: The workbench help you to understand and take benefit of the universAAL application lifecycle
+** [[RD Project and Item Wizard | Project and Item Wizard]]: The Project and Item Wizard support you in creating universAAL programming elements like projects and classes
+** [[RD Transformations | Transformations]]: The transformation tools are used to generate UML or OWL based files to universAAL Java-code and the other way around 
+** [[RD Build Support | Build support]]: This tools helps you to build an universAAL application
+<!--*** [[RD Fill Out The Example | Write universAAL code]] Not all work can be done by the tools and the needed code for the example we are writing here -->
+<!--** [[RD Developer Depot Client Support | Developer Depot Client]]: This tool focuses on accessing and using resources from the Developer Depot Server -->
+** [[RD Configuration | Configuration]]: This tools supports you in defining variables that need to be configured by users of the application
+** [[RD Conformance Tools | Conformance]]: The Conformance-Tools support you in writing valid and robust universAAL applications
+** [[RD Runtime Support | Runtime support]]: There is also a tool to correctly execute universAAl applications
+** [[RD Deployment Tools | Deployment]]: Finally, after program and testing your application you can deploy it at the universAAL app-servers
+
+You can follow the link below to continue your tour through the universAAL Reference Documentation.
+
+<br>
+<hr>
+Previous page [[RD Available Tools | <<< Available Tools]] | [[Reference Documentation | Home ]] | Recommended next page to read [[RD AAL Studio Installation | >>> How to install the AAL Studio ]]

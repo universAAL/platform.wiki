@@ -1,0 +1,11 @@
+uStore is the one-stop-shop for universAAL services of all kinds: software, hardware and human resources. Service providers and developers can offer their services on uStore. The one-stop-shop for universAAL, uStore, is an eCommerce platform that is customized to the unique requirements and use cases of universAAL.
+
+The video-tutorial below will guide you through the process of using the tool.
+
+----
+<BR>
+{{#ev:local|ustore_v2.flv|750}}
+
+<br>
+<hr>
+[[RD Available Tools#Available videos | Videos Overview ]] | Appropriate [[RD uStore | textual description]] | Recommended next page to read [[RD AAL Studio uAAL Pax Runner Tool video | >>> How to run the project using the uAAL Pax Runner Tool]]

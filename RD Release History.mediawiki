@@ -1,0 +1,477 @@
+{{TOClimit|2}}
+
+<!--
+*Here a developer can get newest information about changes in the middleware and new versions.
+*Also the different versions are listed and primary changes are highlighted.
+*Tipps for changing between version are at least linked here
+-->
+<!--
+=== Middleware ===
+=== Security ===
+=== LDDI ===
+=== Context & Ontologies ===
+=== Service ===
+=== UI ===
+=== Remote Interoperability ===
+=== Misc ===
+Misc contains everything else: support, ontologies...
+-->
+
+This page contains a short list of changes for each release of the runtime platform. More Detailed information about how to transfer your working code from one release to the next can be found in the [[Transfer|Transfer Instructions]].
+
+The available information is categorized in the different expert groups and may be marked with either
+* ''Bug Fix'': fix of a bug; followed by an ID if it was reported in the tracker system
+* ''New Feature'': a new feature; followed by an ID if it was requested in the tracker system (''Feature Request'' or ''To-Do'')
+
+== Release 3.3.0 ==
+=== Middleware ===
+* New Feature: added methods for human-readable names for bus members
+* Bug fix: handle the case when one ServiceResponse in a MultiServiceResponse has output null
+
+=== Security ===
+=== LDDI ===
+*Bug fix: Fixed unresolved properties in ZigBee exporter
+=== Context & Ontologies ===
+*New Feature: CHE will by default ignore Keep-alive context events, but added config option to allow its storage anyway.
+*New Feature: Ontology ont.sysinfo added property "alive" to SystemInfo so it can be used as Keep alive signal.
+*New Feature: Ontology ont.healthmeasurement added Blood Oxygen Saturation, Blood Pressure and Heart Rate Sensors, that make correct use of ont.device and health.measurement ontologies (the old devices in this ont didn't, but are still kept for legacy)
+*Bug Fix: Ontology ont.sysinfo fixed superclasses
+*Bug Fix: Ontology ont.healthmeasurement fixed to use PROP SERIALIZATION FULL and made it more permissive in isWellFormed (just needs value property)
+*Bug Fix: proper initialization of URIs for individuals of RoomFunction in phWorld ontology
+
+=== Service ===
+=== UI ===
+=== Remote Interoperability ===
+*New Feature: Introduced Keep-Alive projects
+*New Feature: R-API now adds version field in registrations. WARNING: This changes the DB schema, earlier deployed versions must either purge their old schemas or just add a field "version" as VARCHAR (25) to the "registers" table.
+*New Feature: Multitenant GW with security definitions.
+*Bug Fix: R-API now prevents duplication of registered callees and subscribers in its database
+*Bug Fix: R-API fixed a bug that had all CALL SERVICE from R-API to GCM endpoints be always set to "dry" mode (sent to GCM servers but not to devices). Now properly controlled by the "dry mode" config option, which already worked in SEND EVENT.
+
+=== Misc ===
+Android MW App:
+*New Feature: Request security PIN for accessing settings, to avoid non-technician users modifying them. PIN is "uAAL" = 8225.
+*New Feature: Moved the "start" and "stop" from the overflow menu options to the settings activity.
+*New Feature: Added "restart" and "settings" Intents so that other apps can start/stop and configure the MW.
+*New Feature: Right now there is a bug in the MW that fails when stopping. Until solved, the app will kill itself if this happens, effectively stopping the MW.
+*New Feature: Now if there is any change in the settings screen, the MW is restarted so it uses the updated values.
+*New Feature: Problematic events or requests (unparseable) are not sent to Remote nodes to prevent failures.
+*New Feature: When using R-API, if the default user ID (tenant) has not been changed, R-API will not be called. This prevents multiple tenants accessing the R API with the same ID.
+*Bug Fix: Fixed bug with R-API that made only 1 wrong remote tenant be invoked. For this was added a modified branch of mw.data.representation that allows changing objects URIs, and proxies now append tenant ID to their uAAL semantic data.
+*Bug Fix: If there were problems with enabling GCM, a Toast would be shown, but this caused errors. The Toast is temporarily removed.
+*Bug Fix: Several fixes in metadata variable substitution. Now ignores failed substitutions, leaving up to the apps checking if all expected values are there.
+*Bug Fix: Fixed a bug in SCallers when the metadata defined request outputs <value> with { } variable substitution when there was more than one  output
+*Bug Fix #449: Updated to use the fixed version of aalspace manager branch (previous one missed a merge update). WARNING: Without this fix the Android MW cannot communicate with PC instances running 3.2.0 through WiFi (but yes with previous versions).
+*Bug Fix: Changes to GCM API Key of the server were not applied to the R-API (also, default was treated as int, not string).
+*Bug Fix: Android 5.0 can no longer call implicit service intents - only broadcasts. Attempting the first caused exception, which is now caught and tries with broadcast.
+*Bug Fix: Android 5.0 caused a bug because of its new WiFi connection system, that requires a new security permission. The WiFi state machine of the app has been reworked.
+*Bug Fix: There was a bug in the Wifi state machine that was rarely encountered, but the new state machine removed it.
+
+== Release 3.2.0 (10.2014) ==
+=== Middleware ===
+* Bug Fix #430 Bus Model Thread does not stop when closing
+* Bug Fix #393 Service Responses with multiple outputs may fail with >1 instances
+* Bug Fix #155 A problem with a message serialization
+
+=== Security ===
+=== LDDI ===
+=== Context & Ontologies ===
+*Bug Fix #409: proper getRoomFunctionByOrder in phWorld ontology
+
+=== Service ===
+* New Feature: AAL Space Orchestrator based on Javascript
+
+=== UI ===
+=== Remote Interoperability ===
+*New Feature #395 #396 Remote API: As described in http://forge.universaal.org/wiki/rinterop:Remote_API
+*Bug Fix: RI GW Communicator no longer imports Bus Tracker Activator
+*New Feature Multi-tenancy support as described in http://forge.universaal.org/wiki/rinterop:AAL_Space_Gateway#ASG-ASG_with_Multi-tenant_feature
+
+=== Misc ===
+Android MW App:
+*New Feature: Adds Remote API as a new option for remote connection to either home or cloud, and connectivity configuration options
+*New Feature: Default configuration files are generated in the SDCard instead of having to be there in advance
+*New Feature: Android Apps implementing Callees can now use Android Broadcast Receivers, not only Android Services, to receive calls
+*Bug Fix: Fixed a bug where a subscriber proxy would map the variables of the metadata looking at <input> tags when it should be <output>
+*Bug Fix: Fixed a potential bug while scanning when there are many installed packages
+*Bug Fix: Fixed bug that causes MiddlewareService to restart when shutting down.
+*Bug Fix: Fixed an error when ontology folder did not exist
+Support:
+*Bug Fix: #436 uaal-manifest-maven-plugin fails to load default configuration under linux
+
+== Release 3.1.0 (06.2014) ==
+=== Middleware ===
+* New Feature #389: Update of AALSpace Manager in Abstract Bus
+* Bug Fix #400 Cannot restart (or sometimes start) buses because of ontology lock
+
+=== Security ===
+=== LDDI ===
+=== Context & Ontologies ===
+=== Service ===
+=== UI ===
+=== Remote Interoperability ===
+=== Misc ===
+
+
+== Release 3.0.0 (20.01.2014) ==
+Browse the [http://depot.universaal.org/Resources/maven-site/3.0.0/ project reports] and [http://depot.universaal.org/Resources/maven-site/3.0.0/apidocs/index.html API documentation].
+
+=== Middleware ===
+* removed Explicit dependency to org.apache.felix, changed to more generic one: org.osgi
+* Bug Fix #280 Incorrect deserialization of Integer
+* New Feature #269 Remove shared Object and notify SharedObjectListeners, along with corresponding unit tests
+* Done #348 Don´t use ServiceBusImpl in ServiceCaller
+* New Feature #311 Jslp-osgi: split osgi from core
+* Done #374 Do not use ModuleContext.getID(), at least as part of communication
+* New bundle mw.bus.junit for junit tests with the buses
+* Special junit test case to create a functional manifest
+* New Feature for bus model: new classes Permission and AccessControl for functional manifests
+* New Feature for container: access to the manifest
+* New Feature for bus model: loading functional manifest from bundle manifest and store it in AccessControl
+* New Feature for context bus: matching ContextEventPattern with ContextEventPattern
+* New Feature #383 Add (un)registered Ontology Listener to make CHe react to new ontologies being loaded
+* Done #350 isOfType method for Resources
+* Several bug fixes in (de-)serializer:
+** Bug Fix in serialization: allow de-serialization of MergedRestriction (in Factory and by implementing the setProperty()-method)
+** Bug Fix in serialization: only allow valid objects in AllValuesFromRestriction
+** Bug Fix in serialization: always return the ~specialized~ Resource
+** Bug Fix #139 [1.1.0] mw.data.representation: TurtleParser->deserialize(): Turtle-Serializer: Failed to parse
+** Bug Fix #378 Serializer seems to have issues with ciclycal properties
+* Bug Fix #304 An unknown exception occured while registering ReasoningOntology
+* Done #212 Type filters in outputs seem not to have effect
+* Done #281 Add a meaningful strategy for multiple calls with no aggregating filters
+* Done #206 Unregister ontologies
+
+=== Security ===
+* New Feature for buses: check permissions
+** #62 mw.bus.context: Security - permissions
+** #201 Security-related enhancements in Communication BB (Functional Manifest)
+* authorizator is deprecated
+* new security ontology defining credentials (only user-password defined as subtype)
+* new authentication services
+** authentication.profile will check the credentials in the security profile, stored in the profiling server
+** authentication.dummy SHOULD ONLY BE USED IN CONTROLLED ENVIRONMENT FOR TESTING PURPOSES. since it always authenticates the user regardless of the password given
+** authentication.userPassword.client is a new helper library to call the authentication services above.
+
+=== LDDI ===
+* Bug Fix #169: Added support for KNX datapoint type 5.* to knx.library and knx.exporter by using DimmerSensor from device.ontology
+* Bug Fix #170: Karaf watches the config files in etc folder. When the filename of the ETS export file is changed in lddi.knx.devicemanager.cfg (to be more precise: when the cfg file is stored to disk), Karaf loads the changed config file, Configuration Manager updates knx.devicemanager bundle, the old configuration (virtual knx devices) is removed, the new ETS file is loaded, knx devices are registered in OSGi and bound to available drivers (from knx.exporter) again.
+* New Feature: Until now knx.networkdriver connected to KNX Sensor network by a UDP Multicast channel (224.0.23.12:3671). Now, a direct tunneling connection option is added. You can choose between UDP Multicast or direct tunneling connection (to be configured in lddi.knx.networkdriver.cfg). Attention: Some KNX/IP gateways allow just 1 tunneling connection. So, it may happen that you cannot connect uAAL and ETS in parallel to your gateway.
+
+=== Context & Ontologies ===
+* new security ontology (see security), ont.profile.userid is deprecated.
+* Bug Fix #293 When restarting MW2.0 Ontologies don't synchronize correctly
+
+=== Service ===
+=== UI ===
+* '''NEW API''' Abort dialog will now callback with the user's input up to that moment. 
+* New Improved UI Bus Strategy (fixes Bugs #192 and #294).
+* '''NEW API EXTENSION''': Using ont.recommendations Form designers can now add hits for the handlers to render cleaner interfaces;but handlers may not implement all of the recommendations.
+* Feature Request #119 feedback when no service is found.
+* Bug fix #380 SubdialogTriggers did not work in Repeats. 
+* Bug fix #373 DM did not synchronize upon initialization.
+* added feature: internationalization with variable substitution.
+* added internationalization of message buttons (new properties in messages.properties for ui.dm).
+* added search FormControl by URI in Form and Group, helper method for Handlers.
+* ToDo #362 Add text/html support to handler.gui.swing.
+* New feature: Swing handler reloads properties values defined at renderer.properties file each time this file changes.
+* ToDo done #229 ui.dm: Replace MySQL with CHE
+* ToDo done #102 additional L&F package for newGui Handler
+* Bug Fix #245 Repeated SubdialogTrigger submission Id not resolved correctly
+* Bug Fix #295 Concurrent Modification when removing Matching handler parameters
+* ToDo done #105 Design of handler-wide, system-wide preferences subprofile
+* New improved UIStrategy - UIHandler now determined based on several parameters (addressed user, modality, alternative modality, user location, user impairments, dialog privacy, dialog language, dialog form, last used UIHandler)
+* New ui.dm user location adapter and skeletons for additional ones
+
+=== Remote Interoperability ===
+* servicegateway adapted to new authentication services.
+
+=== Misc ===
+* Support #296 How to get the list of users and their details
+* separating unit tests from integration tests by having two execution phases for surefire
+* moving goal 'bundle' of maving-bundle-plugin to its default phase (packaging) (-> Integration tests need to change its filename to *IT)
+* New Feature: uaal-manifest-maven-plugin that converts functional manifest from xml-format to manifest-format
+* added uaal-manifest-maven-plugin to super pom so that it is automatically executed for every bundle
+* Done #319 Creating new dsstro with 2.0.1-SNAPSHOT
+
+== Release 2.0.0 (27.06.2013) ==
+Browse the [http://depot.universaal.org/Resources/maven-site/2.0.0/ project reports] and [http://depot.universaal.org/Resources/maven-site/2.0.0/apidocs/index.html API documentation].
+
+=== Middleware ===
+* New Feature #211 Open/closed collection in RDF
+* Bug Fix #263 uAAL 1.3.0 - the ontology classes from org.universAAL.middleware.ui.owl are not added
+* Bug Fix #221 TurtleParser.finalizeAndGetRoot returns random result again, for specific URI
+* ToDo done #198 Separation of bundles
+* ToDo done #199 Upgrade Communication BB to the new ACL
+* ToDo done #200 Bus & messaging cleanup
+* Bug Fix #253 Error while trying to lauch 1.2.1-SNAPSHOT mw after release
+* Bug Fix #241 deepCopy enters infinite loop when dealing with cyclic references
+* New Feature: GraphIterator, to iterate over all Resources or all Triples of an RDF graph
+* Bug Fix #283 Illegal character Literal
+* Done #219: Charset Sensibility
+* Bug Fix #34 Error parsing events with values "NaN": Expected ':', found ' '
+* Bug Fix #299 Manage encoding and escaping of JSON messages with Gson (Google json library),
+* Bug Fix #203 Adding encryption mechanisms to the handshaking phase in peering.
+* New Feature: Deploy Unit.
+* Bug Fix #288 Provide methods for quering attributes of the remote Peers.
+* Done #112 Setting multiple values in properties
+* Bug Fix #146 Fulll Ontologies are not properly serialized
+
+=== Security ===
+=== LDDI ===
+* [http://forge.universaal.org/wiki/lddi:KNX_Exporter lddi.knx.exporter] - New component which connects to a KNX/IP gateway and loads a certains KNX configuration. Incoming sensor events are forwarded directly to uAAL Context Bus using the new device ontology [http://forge.universaal.org/wiki/ontologies:Devices (ont.device)].
+* New simulator component for activityhub sensor events smp.activityhub.simulator. Creates a configured set of Activityhub Sensors and sends randomly sensor events to uAAL context bus using ont.activityhub
+* Tracker #106: LDDI Connects the localization system HW into the platform (UC15): KNX Sensor network is integrated both, with and without ISO 11073 abstraction
+* Tracker #161: Unified ontology for all devices: The new ont.devices Ontology was designed and developed considering other (older) device ontologies and standards as ISO 11073-10471
+* Tracker #162: Provision of services and context events of KNX sensors on uAAL buses: Components are in place which provide all sensor events from KNX networks to uAAL context bus, either with or without ISO 11073 abstraction. Services to control KNX actuators were not developed since this was not required by uAAL services until now
+
+=== Context & Ontologies ===
+* Bug Fix: fixed bugs in various ontologies, i.e. missing method getClassURI(), and UTF 8 encoding.
+* New ontology: "device" which deprecates and replaces some old ontologies.
+* New ontology: "languages" for internationalization.
+* Physical world ontology no longer uses 3d library: a couple of geometric methods are now deprecated and throw exception when invoked.
+* Reasoner ontology fixed naming conventions.
+* Relocated source code of some ontologies to WP4 svn.
+* Profile ontology concepts now don´t use closed collections by deafult for multi-values - this is for storage fixes.
+* Bug fix: maintenance fixes for context managers.
+* Profiling server now returns Service_specific_error when empty results are found in CHE - no longer returns null.
+* RECYCLE.DEBUG property of CHE now set to false by default: CHE will not wipe out store when closed unless set to true.
+* Bug Fix #230 Helper methods in PhWorld ontologies may not work
+
+=== Service ===
+=== UI ===
+* New Feature #252 new ui preferences based on standards (with support for 182 languages!)
+<!--* Bug Fix #268 Resource server only reads from 8080 port-->
+* Integrated UI Preferences profile in ui.dm (connected with Profiling Server), editor is also available in DM.
+* logout functionality
+* General Improvements on ui.dm, like
+** persistence support for dialogs and messages.
+** added help messages to all dialogs generated within the DM,
+** configureless running, thanks to search algorithm for internationalization files (stored in resources) and load all services feature (useful for testing).
+** Bug Fix #243 UIBus seems not to be able to resume suspended dialogs
+* New Feature #287 Wav player for ui.handler.gui.swing
+* Bug Fix #277 (and #284) ui.handler.gui.swing froze under certain conditions (DM wasn't able to resume dialogs).
+* General improvements on ui.handler.gui.swing, like
+** new models (for SimpleOutput, Select, Select1 and Repeat), 
+** searching models capability, 
+** Alerting when input is missing.
+* General improvements on BluesteelLAF, like 
+** empathized pull-up button, 
+** using checkboxes and radiobuttons for Select and select1, using tabbed panel when ioGroup is made up of more than 4 groups (and only groups). 
+** offering embedded feature help with internationalized messages,
+** integrated with UIPreferences profile.
+* Done #181 Codification management
+* Done #182 Application kickers (main menu buttons) defined in user/aalSpace sub profile
+* ToDo Done #193 adding new items to main menu
+* Done #188 Logout
+
+=== Remote Interoperability ===
+* Done #236 import/export services, context event, ui requests
+
+=== Misc ===
+* Fixed bugs in uAALDirectivesPlugin
+* Added Karaf Features & RunConfigs
+
+== Release 1.3.0 (04.02.2013) ==
+Browse the [http://depot.universaal.org/Resources/maven-site/1.3.0/ project reports] and [http://depot.universaal.org/Resources/maven-site/1.3.0/apidocs/index.html API documentation].
+
+=== Middleware ===
+* Bug Fix #141  addTypeFilter method of ServiceRequests does not work
+* Bug Fix #137  Set maxCardinality to use NonNegativeIntegers
+* Bug Fix #48  TurtleParser.finalizeAndGetRoot returns random result
+* Bug Fix #146  Full Ontologies are not properly serialized
+* New Feature: Testing ontology and ontology classes during registration
+* New Feature: Makes a bundle ruined when there are multiple uAALModuleActivators inside it
+* New Feature: Adds invocation of uAALModuleActivator stop method, when bundle is stopped
+* Bug Fix #187  Notifications of add and removal of shared objects
+* Bug Fix #189  Unregistration of shared objects
+* Bug Fix #190  Management of multiple listeners for shared objects
+* New Feature #213: support for base64Binary
+* New Feature: Integration of middleware with AAL Space Gateway
+
+=== Security ===
+* New Feature: Encryption modules for CHE
+=== LDDI ===
+* Continua Devices
+** New hw exporter and ontology for Continua certified Blood Pressure device and Weighing Scale. Tracker #174, #238, #239
+** Ontology for ISO11073 Blood Pressure and Weighing Scale Specifications
+
+* KNX
+** Added new KNX datapoint types. Now Type 1-5 available. Tracker #169
+** Adapted KNX-Importer to ETS data schema 1.1
+** Implemented Gogo-shell commands to send knx messages to KNX-Bus. Tracker #171
+** Added funcionality to request the status of a device
+
+=== Context & Ontologies ===
+* New Feature: Releasing the Cardinality Reasoning (+ Encryption modules for CHE)
+* Bug Fix #16  Class not found in ont.av
+* Bug fix #176 Service ADD SUBPROFILE TO PROFILE does not work in prof.server
+* Bug fix #214 Valid statement removed after sending context events
+* New ontologies: aalfficiencyscores, iso11073, readenergy
+* New component: Situation Reasoner
+
+=== Service ===
+* New component: AAL Space Orchestrator
+
+=== UI ===
+* Bug Fix #135 SubdialogTrigger not working
+* Bug Fix #118 Pending Messages/dialogs Button have no effect
+* Bug Fix #148 Problems rendering groups & tables with swing renderer
+* Bug Fix #153 No screen after messages
+* Bug Fix #250 Main menu access missing in web handler
+* New Implementation of the DM
+** Multiuser Functionality
+** New configurable system menus (with Icons)
+** Improved Main Menu management (searchable, option for icons, installation update)
+* Swing GUI handler Improvements
+** New Look and Feel Packages
+*** Classic
+*** BlueSteel
+** Overlaying support for LAF
+** Multiple instances on the same node
+
+=== Remote Interoperability ===
+* New Feature: First version of Internet Gateway (access to external web services)
+* New Feature: First version of AAL Space Gateway (basic communication on middleware buses)
+
+=== Misc ===
+* New Feature #179: artifacts starting management feature of the uaal-maven-plugin (@nostart and @<startlevel>)
+* New Feature: dependencies marked as "optional" are omitted by the uaal-maven-plugin
+* Bug Fix: when JarInputStream.getManifest() returned null (unexpectedly according to the API), the uaal-maven-plugin was crashing
+
+== Release 1.2.0 (18.07.2012) ==
+
+=== Middleware ===
+* Bug Fix #131  TurtleParser fails to deserialize ServiceCall
+* Bug Fix #133  ServiceRealization is missing from ServiceBusOntology
+* Bug Fix #138  Serialization + Deserialization does not work for messages in the Lighting Example/Plain Java
+* New Feature #49 Deserialize multiple root resources and return the one with a given URI
+* New Feature: container.osgi extender to automatically start modules (call ModuleActivator); needed for merging .osgi and .core ontologies
+
+=== Security ===
+* New Feature: unmodifiable versions for Resource and Resource List (should be used for logging)
+
+=== LDDI ===
+* New feature (in package lddi.hw.exporter.activityhub): Exposes ActivityHub devices according to ISO 11073-10471 to uAAL service and context buses. Implements OSGi drivers for ActivityHub devices.
+* New feature (in package lddi.iso11073.library): Java class library for ISO/IEEE 11073-10471 standard according to OSGi device/driver model. Provides mapping from Home Automation specifications (e.g. KNX) to ISO/IEEE 11073-10471 standard. Tracker #163
+* New feature (in package lddi.knx.devicemanager): Imports KNX device configuration from XML files (exported by ETS4). OSGI device services are registered in the framework for all KNX devices. Location information from ETS4 is also imported. Tracker #164
+* New feature (in package lddi.knx.dpt1refinementdriver.iso11073): KNX Refinement driver for Datapoint Type 1.* to ISO 11073-10471 device according to OSGi device/driver model. Tracker #165
+* New feature (in package lddi.knx.library): KNX Datapoint Type Library. Encoding and Decoding of KNX telegrams. Provides interfaces for other artifacts dealing with KNX. Tracker #166
+* New feature (in package lddi.knx.networkdriver): Connects to a UPD Multicast Channel on the local IP network where KNX bus messages can be sent and received to/from an KNX/IP Gateway. Tracker #167
+* New feature (in package smp.activityhub.client): Client app with GUI for testing. Listening on the uAAL context bus for events based on the activity hub ontology (ISO 11073-10471) and invoking services related to activity hub sensors on the service bus. Tracker #168
+
+=== Context & Ontologies ===
+* Unified ontology structure, see [http://forge.universaal.org/wiki/ontologies:Guidelines Guidelines for ontologies]
+* Measurement Ontology: New version.
+* Unit Ontology: New version.
+* Context bus: Refactory for Android: ID Generation if the system property has value then take it from there without time generation.
+* CHE: Separated ontology into different artifact. Can be configured for automatic creation of OWL files of registered ontologies and preload them into store.
+* Profiling Server: Uses new extended serializer. Fixed services. Enhanced "getUsers" service. Added more "multi-level" services.
+* CHE Ont: Separated ontology for CHE services.
+* Profile Ont: Includes Personal Info Subprof with VCard, extended AALSpace & AALService profiles and their subprofiles.
+
+=== Service ===
+* New Feature: AAPI - Annotated API for simplification of interactions with service bus
+
+=== UI ===
+* Bug fixes on ui.handler.gui.swing
+** #142 Show images using MediaObject
+** #129 TextArea class does not display corresponding Label
+* old ui.handler.gui deprecated
+
+=== Remote Interoperability ===
+=== Misc ===
+* New maven settings available: support\trunk\resources\maven-repo-settings\settings.xml. It contains the new repository (thirdparty snapshots) which is needed for LDDI.
+* Feature samples: adapting lighting client to separated middleware and onts
+* Feature uaal-maven-plugin: adding proper generation of composites in separated middleware
+* Feature itests: adding setter method for ignoring version mismatch
+* Bug uaal-maven-plugin: using proper remote repositories when resolving artifacts from final execution list
+* Feature itests: supporting integration testing in separated middleware
+* Feature samples: organizing and simplifying all launch configurations
+* Feature samples: creation of cmd line pax runners for lighting example
+* Feature itests: allowing for specification of dependencies only for testing (uAAL-Test-Runtime profile)
+* Feature uaal-maven-plugin: generation of artifact.deps composite containing only dependencies of given artifact
+* Feature samples: simplification of maven dependencies with the use of composites
+* Bug itests: solving interference with cobertura
+* Bug itests: decoupling itests rundir to a separate aritfact (was needed by Hudson)
+* Feature samples: adapting samples to the merged ontologies
+* Feature samples: simplification of cmd line pax runners for lighting example with the use of composites
+* Bug samples: catching exception about screen not available (was needed by Hudson)
+* Feature general: added composite generation and integration testing feature to all SVN repositories of WP2
+
+== Release 1.1.0 (27.03.2012) ==
+
+=== Middleware ===
+* Bug Fix #20   exception during shutdown
+* Feature Request #22   New method to make easier getStandardPropertyURIs() method of ontolgy concept
+* Feature Request #39   UnManagedIndividuals Resources cannot be deserialized
+* New Feature: During deserialization, allow specialization also for RDF classes, not only OWL classes.
+* New Feature: Restrictions restructured for OWL conformance
+
+=== Security ===
+=== LDDI ===
+no release
+
+=== Context & Ontologies ===
+*Context Bus: Register as publisher with specific events to publish.
+*CHE: Remove old context information. Synchronize transferred data into stationary.
+*CHE Mobile: No longer uses XStream.
+*Jena Converter: Kept for legacy. Equal to 1.0.0.
+*Profiling Server: Query & Modify User Parameters. Get user-specific parameters. Set user-specific parameters.
+*Profile Ont: New version.
+*Fixed Bugs: #1
+
+=== Service ===
+=== UI ===
+=== Remote Interoperability ===
+=== Misc ===
+* Feature itests: creation of itests - framework for integration testing in uAAL
+* Feature itests: adding default runtime directory to itests
+* Bug itests: fixing MvnUrlHandler failing when none profiles in settings.xml
+* Feature uaal-maven-plugin: creation of mojo for artifact.composite generation
+* Feature uaal-maven-plugin: creation of mojo for artifact-test.composite generation
+* Bug uaal-maven-plugin: fixing wrong order of root's dependencies in Maven 2
+* Feature uaal-maven-plugin: adding resolution of runtime artifacts to local repo
+* Bug uaal-maven-plugin: fixing problem on Hudson related to modification of remoteRepositories list
+* Bug uaal-maven-plugin: fixing resolution of artifact which was currently built
+* Feature itests: adding usage of artifact-test.composite
+* Bug uaal-maven-plugin: fixing resolution of snapshot artifact to timestamp version (was causing conflict)
+* Feature itests: adding logging of bundles which are supposed to be installed
+* Bug uaal-maven-plugin: disabling dep nodes which runtime scope was improperly handled (children were not added to its parent node)
+* Feature itests: adding dynamic import manifest of tested bundle - allows using classes not directly imported
+* Feature uaal-maven-plugin: finishing recursion thread if artifact is optional
+* Feature uaal-maven-plugin: adding meaningful printout of parent tree in case of Exception
+* Feature uaal-maven-plugin: in maven 2, handling properly the case when dependency contains exclusion
+* Feature uaal-maven-plugin: adding support for generating composites in parent POMs
+* Feature samples: simplification of lighting launch configurations with a use of composites
+* Feature general: added composite generation and integration testing feature to middleware and ontologies
+
+== Release 1.0.0 (10.01.2012) ==
+
+=== Middleware ===
+* New Feature: Ontological information of a class separated from the actual functionality
+* New Feature: Definition of ontologies
+* New Feature: Ontology Management
+
+=== Security ===
+* New Feature: Only the component that created an ontology should have the permission to make modifications to it. 
+
+=== LDDI ===
+no release
+
+=== Context & Ontologies ===
+*Context Bus: Model & implementation for: Events, Patterns, Publishers, Subscribers, ContextProvider, ContextProviderType. Publish & receive event Register/Unregister as subscriber. Register/Unregister as publisher. Publish/Receive event.
+*CHE: Store context event. Retrieve event matching some criteria.  Query/Modify context Execute SPARQL query. Execute SPARUL command. Model: Context history services for short-term storage provision.
+*CHE Mobile: Store context event. Synchronize transferred data into stationary.
+*Jena Converter: The module for converting the middleware implementation of RDF+OWL to Jena implementation and vice versa. NOTE: This artifact is discontinued and should not be used in new developments.
+*Fixed bugs: #5,6,7,8,9,10,11,23,24
+
+=== Service ===
+=== UI ===
+=== Remote Interoperability ===
+=== Misc ===
+
+
+<br>
+<hr>
+[[Reference Documentation | Home ]] | Recommended next page to read [[RD Helpful Knowledge Overview | >>> Basic knowledge to use universAAL ]]

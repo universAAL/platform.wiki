@@ -1,0 +1,106 @@
+<span style="font-size: small">[[Developer Handbook 12|<< prev]] </span> <span style="font-size: medium"> || [[Developer Handbook 0|0]] | [[Developer Handbook 1|1]] [[Developer Handbook 2|2]] [[Developer Handbook 3|3]] [[Developer Handbook 4|4]] [[Developer Handbook 5|5]] [[Developer Handbook 6|6]] [[Developer Handbook 7|7]] [[Developer Handbook 8|8]] | [[Developer Handbook 9|9]] [[Developer Handbook 10|10]] [[Developer Handbook 11|11]] | [[Developer Handbook 12|12]] ['''13'''] || </span> <span style="font-size: small"> </span> <span style="font-size: small"> next >> </span>
+
+
+<font size="6">Platform Development</font>
+
+
+
+== Introduction ==
+
+This chapter is dedicated to readers who are interested in proceeding beyond mere application development and would like to contribute to the further development of the universAAL platform itself. 
+
+== How to join the platform developer community ==
+
+First of all, thank you for your interest in joining universAAL's growing community of platform developers. We appreciate your interest in our project and we warmly welcome every new developer who decides to take up the baton. The implementation of the universAAL platform is open source (available under [http://www.apache.org/licenses/LICENSE-2.0 Apache License 2.0]) and everyone is free to use, copy, modify and redistribute the platform sources (within the limits of the license). Furthermore, all of the project's  design decisions are openly discussed in transparent processes and we would like to invite you to participate in these discussions.
+
+The universAAL platform developers are mostly organized in so-called Expert Groups*. Each Expert Group has its own particular interest, e.g., there is an Expert Group dedicated to the maintenance and further development of the platform components involved in user interaction. A part of an Expert Group's responsibilities includes the composition of technical reports, which are available at the Expert Groups' respective Wikis. 
+
+Users interested in joining the platform developer community are advised to first get acquainted with the various Expert Groups in order to narrow down their choices. The best way to do this is probably to study the Wikis to get an idea of what exactly each Expert Group does. Once you have decided for a selection of Expert Groups that you would like to join, simply file a join request through the respective project pages (you may already have joined the Middleware Expert Group if you have worked through the Developer Handbook). The first thing you should do after your application has been accepted is to introduce yourself to the community with a short post to the forums.
+
+
+<div style="background:#FFC5C5; border:1px solid #FF5050;">
+
+:Make sure that you have acquired sufficient background knowledge in the respective Expert Group's subject area before you participate in their discussions. As a minimum requirement, all platform developers must read the document titled "D1.3: The universAAL Reference Architecture" (see the [[Developer Handbook 0|start page's]] "Important Links" section). 
+
+</div>
+
+
+(*Some special interest sub-projects exist that do not relate to specific Expert Groups. Examples for this are the porting projects of which one currently works on converting the Middleware component to a native Android application.)
+
+== Expert Group list ==
+
+This is a list of the universAAL project's Expert Groups (list is in alphabetical order). You are free to join as many Expert Groups as you please.
+
+*'''Context''' 
+:The Context Expert Group supervises a broad set of the platform's building blocks. As its name implies, its interest mainly lies in those platform components that gather, process and store contextual information. 
+:*[http://forge.universaal.org/gf/project/uaal_context The Context Expert Group's project page]
+:*[http://forge.universaal.org/wiki/uaal_context:Main_Page The Context Expert Group's Wiki]
+:*[http://forge.universaal.org/gf/project/uaal_context/forum The Context Expert Group's forums]
+
+*'''Local Device Discovery and Integration'''
+:The Local Device Discovery and Integration Expert Group (abbr. LDDI) is dedicated to binding hardware nodes which are not universAAL-aware (= devices that do not run the Middleware component) but which are networking-enabled using specific standards, such as KNX, Athena, ZigBee, IEEE 11073, etc.
+:*[http://forge.universaal.org/gf/project/lddi/ LDDI's project page]
+:*[http://forge.universaal.org/wiki/lddi:Main_Page LDDI's Wiki]
+:*[http://forge.universaal.org/gf/project/lddi/forum/ LDDI's forums]
+
+*'''Middleware'''
+:Maintains and develops the main communication system of the universAAL platform, the Middleware component. The Middleware Expert Group's interest include, among others, the mechanisms of node discovery and peering, message broker mechanisms, as well as the data representation model on which all communication is based.   
+:*[http://forge.universaal.org/gf/project/middleware/ The Middleware Expert Group's project page]
+:*[http://forge.universaal.org/wiki/middleware:Main_Page The Middleware Expert Group's Wiki]
+:*[http://forge.universaal.org/gf/project/middleware/forum/ The Middleware Expert Group's forums]
+
+*'''Ontologies'''
+:Not really an Expert Group, but more of a central concentration point for all ontological artifacts used within the universAAL project. Supervised by the Context Expert Group.
+:*[http://forge.universaal.org/gf/project/ontologies/ The Ontologies Project's project page]
+:*[http://forge.universaal.org/wiki/ontologies:Main_Page The Ontologies Project's Wiki]
+:*[http://forge.universaal.org/gf/project/ontologies/forum/ The Ontologies Project's forums]
+
+*'''Remote Interoperability'''
+:The Remote Interoperability Expert Group's (abbr. RIEG) interests lie in the communication between an AAL-system and its local users on one, and the "outside world" on the other side.  
+:*[http://forge.universaal.org/gf/project/rinterop/ RIEG's project page]
+:*[http://forge.universaal.org/wiki/rinterop:Main_Page RIEG's Wiki]
+:*[http://forge.universaal.org/gf/project/rinterop/forum/ RIEG's forums]
+
+*'''Security'''
+:The Security Expert Group's task is the identification and elimination of vulnerabilities of the system whose exploitation might otherwise endanger the system's intended functionality and/or the end-user's privacy.
+:*[http://forge.universaal.org/gf/project/uaalsecurity/ The Security Expert Group's project page]
+:*[http://forge.universaal.org/wiki/uaalsecurity:Main_Page The Security Expert Group's Wiki]
+:*[http://forge.universaal.org/gf/project/uaalsecurity/forum/ The Security Expert Group's forums]
+
+*'''Service Infrastructure'''
+:As its name implies, the Service Infrastructure Expert Group's (abbr. SIEG) governs the service infrastructure of the universAAL platform. Among other things, this includes the Service Bus and the Service Orchestrator component.
+:*[http://forge.universaal.org/gf/project/service/ SIEG's project page]
+:*[http://forge.universaal.org/wiki/service:Main_Page SIEG's Wiki]
+:*[http://forge.universaal.org/gf/project/service/forum/ SIEG's forums]
+
+*'''Tools'''
+:This group of developers works on creating and advancing the various tools that simplify the life of application developers. Additionally, the Tools Group provides tools for end-users (which allow them to easily configure their AAL system) and also maintains the uStore.
+:*[http://forge.universaal.org/gf/project/uaaltools// The Tool Group's project page]
+:*[http://forge.universaal.org/wiki/uaaltools:Main_Page The Tool Group's Wiki]
+:*[http://forge.universaal.org/gf/project/uaaltools/forum/ The Tool Group's forums]
+
+*'''User Interaction Management'''
+:The User Interaction Management Expert Group (abbr. UIM) is focused on the development of the platform's user interaction framework. 
+:*[http://forge.universaal.org/gf/project/uaal_ui/ UIM's project page]
+:*[http://forge.universaal.org/wiki/uaal_ui:Main_Page UIM's Wiki]
+:*[http://forge.universaal.org/gf/project/uaal_ui/forum/ UIM's forums]
+
+== Chapters ==
+
+* [[Developer Handbook 0|Start Page]]
+'''''Part One - Understanding the Basics'''''
+* [[Developer Handbook 1|Chapter 1 - Platform Architecture Overview]]
+* [[Developer Handbook 2|Chapter 2 - Development Environment Setup]]
+* [[Developer Handbook 3|Chapter 3 - Running the Platform]] 
+* [[Developer Handbook 4|Chapter 4 - Starting a New Project]] 
+* [[Developer Handbook 5|Chapter 5 - Introduction to Ontologies]]
+* [[Developer Handbook 6|Chapter 6 - Server Programming]]
+* [[Developer Handbook 7|Chapter 7 - Client Programming]] 
+* [[Developer Handbook 8|Chapter 8 - UI Bus Programming]]
+'''''Part Two - Working with Platform Components'''''
+* [[Developer Handbook 9|Chapter 9 - Advanced Ontologies]]
+* [[Developer Handbook 10|Chapter 10 - Implementing UI Handlers]]
+* [[Developer Handbook 11|Chapter 11 - The Situation Reasoner]]
+'''''Part Three - Advanced Topics'''''
+* [[Developer Handbook 12|Chapter 12 - Configuration Parameters]]
+* [[Developer Handbook 13|Chapter 13 - Platform Development]]

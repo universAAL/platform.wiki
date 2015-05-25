@@ -1,0 +1,9 @@
+Overview about RDF and OWL:
+*What are ontologies
+*What is RDF
+*What is OWL
+*How does universAAL benefit from this
+
+<br>
+<hr>
+[[Reference Documentation | Home ]] | Recommended next page to read [[RD Lifecycle Overview | >>> Learn about the universAAL application lifecycle ]]

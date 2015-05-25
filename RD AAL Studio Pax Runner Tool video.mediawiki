@@ -1,0 +1,11 @@
+The Pax Runner plugin extension is used for running and debugging uAAL applications that have been developed within Eclipse with AAL Studio. It extends the original Pax Runner plugin, in order to provide a more user friendly interface, a better support for the latest version of Eclipse and OSGi runtimes.
+
+The video-tutorial below will guide you through the process of using the tool.
+
+----
+<BR>
+{{#ev:local|pax_runner_v2.flv|750}}
+
+<br>
+<hr>
+[[RD Available Tools#Available videos | Videos Overview ]] | Appropriate detailed [[RD Runtime Support | textual description]] | Recommended next page to read [[RD uCC video | >>> How to install and use uCC]]

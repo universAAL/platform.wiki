@@ -1,0 +1,12 @@
+The Coding Assistant tool provides the available universAAL ontology (OWL) files that developer can use. The tool connects to Ontology Repository in order to retrieve the ontology files and store them locally. The tool uses the OWL files of the ontologies as input in order to provide a view that will contain a tree represenation of the ontologies. For each OWL file the plugin depicts (through an Eclipse View) a tree representation of the classes and the properties that have been defined inside OWL file.
+This tool is responsible for presentation of universAAL OWL file and facilitates the implementation of more or less static reoccurring patterns like URIs. The developer can drag a property or class from the Eclipse view and drop it inside Java editor. Thus, the URI that corresponds to the property or class will be dropped inside code area.
+
+The video-tutorial below will guide you through the process of using the tool.
+
+----
+<BR>
+{{#ev:local|coding_assistant_v2.flv|750}}
+
+<br>
+<hr>
+[[RD Available Tools#Available videos | Videos Overview ]] | Appropriate [[RD Build Support | textual description]] | Recommended next video to see [[RD AAL Studio Configuration Editor Tool video | >>> How to use the Configuration Editor Tool]]

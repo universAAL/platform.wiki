@@ -1,0 +1,11 @@
+The Configuration Editor supports the developer by creating configuration information for the integration of new AAL application into the AAL environment. The tool helps the developer to extract self-defined configuration comments from his source code. The idea is that all AAL application values which configure the software to make it runnable in the AAL environment are marked in the source code. This gives the possibility to generate a configuration file that can be used during the installation with the univerAAL Control Center. It can read the defined values from the configuration file and set properties for them.
+
+The video-tutorial below will guide you through the process of using the tool.
+
+----
+<BR>
+{{#ev:local|configuration_editor_v2.flv|750}}
+
+<br>
+<hr>
+[[RD Available Tools#Available videos | Videos Overview ]] | Appropriate [[RD Configuration | textual description]] | [[RD AAL Studio Conformance Tool video | >>> How to use the Conformance Tool]]

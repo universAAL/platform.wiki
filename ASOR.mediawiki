@@ -1,0 +1,99 @@
+==Introduction==
+The AAL Space Orchestrator (ASOR) is based on the idea of providing support for Service Composition using an appropriate “scripting” language with a workflow engine for executing composite services defined in those languages. However, ASOR should work on the basis of a novel scripting language that allows to utilize the whole functionality available in AAL spaces, including interaction with human users and context-aware activation. Scripting Domain Specific languages facilitate programmers productivity and are especially effective for small tasks, such composing several services, with simple control and data flow.
+
+Currently, ASOR allows to execute Javascript with (almost) the same API that is used for Java applications. The scripts can be added, changed, and removed ''at runtime'' - this provides a simple method not only for the execution in a target environment, but also to inject arbitrary service requests or context events for testing and development purposes.
+
+Since: 3.2.0
+
+==Starting ASOR==
+ASOR consists of a single bundle with an additional bundle defining the ontology.
+
+In Karaf, execute the following shell commands:
+ install mvn:org.universAAL.ontology/ont.asor
+ install mvn:org.universAAL.service/srvc.asor
+
+In Pax/Eclipse, add the following to your run config:
+ mvn:org.universAAL.ontology/ont.asor
+ mvn:org.universAAL.service/srvc.asor
+
+You may need to add a concrete version number add the end, e.g. "/3.2.0".
+
+ASOR must be started after the middleware, first the ontology (ont.asor) and then ASOR itself (srvc.asor).
+
+==Starting scripts==
+ASOR is watching a special folder that can be used for hot deployment.
+
+Karaf: karaf.distro\etc\srvc.asor
+
+Pax/Eclipse: rundir\confadmin\srvc.asor
+
+All files that are in this folder when ASOR is started, are executed (please note, that the scripts are started in an arbitrary order). Additionally, you can add, remove, or change files at runtime.
+
+==Programming scripts==
+The API is nearly the same as for Java, but the syntax is a bit different. For example, a property path is defined in Java as String array (e.g.: ''new String[] { Lighting.PROP_CONTROLS }'') and in Javascript as array (e.g. ''[Lighting.PROP_CONTROLS]'').
+
+The classes that need to be used must be imported explicitely with the command importClass or importPackage. The following classes are automatically imported:
+* general: MergedRestriction
+* service bus: ServiceRequest, ServiceCall, ServiceResponse, CallStatus, ProcessOutput
+* context bus: ContextEvent, ContextEventPattern
+
+There are two pre-defined objects: ''ctxt'' and ''service'' for the respective bus. Callbacks from these buses are realized as methods in Javascript: you have to define a method and register this method name as callback. Additionally, the pre-defined objects have methods to call a service and to publish an event.
+
+The next sections demonstrate the usage of the context bus. The service bus works equivalently.
+
+===Sending context events===
+The following example publishes an event, saying that the brightness of ''lamp1'' has changed to ''100''.
+
+ importPackage(java.util);
+ importClass(org.universAAL.ontology.lighting.LightSource);
+ importClass(java.lang.Integer);
+ 
+ var NAMESPACE = "http://ontology.igd.fhg.de/ASORLightingServer.owl#";
+ var LAMP = NAMESPACE + "lamp";
+ 
+ // publish context event
+ ctxt.publish(new LightSource(LAMP+"1"), LightSource.PROP_SOURCE_BRIGHTNESS, Integer.valueOf(100));
+
+It first imports some classes and defines some namespaces for URIs (in this example, we could also define the URI directly when calling the constructor of LightSource, without defining NAMESPACE and LAMP). Then, the ''ctxt'' object is used to publish the new fact.
+
+Please note, that we have used ''Integer.valueOf(100)'' instead of ''100'' directly because Javascript would interpret this as a double value and then there could be a problem with the matchmaking.
+
+===Receiving context events===
+The following example registers a callback method with a context event pattern. The method is called whenever the registered event is available on the context bus.
+
+ importPackage(java.util);
+ importClass(org.universAAL.ontology.lighting.LightSource);
+ 
+ function handleEvent(event) {
+    // do something
+ }
+ 
+ var cep = new ContextEventPattern();
+ cep.addRestriction(MergedRestriction.getAllValuesRestriction(ContextEvent.PROP_RDF_SUBJECT, LightSource.MY_URI));
+ ctxt.register("handleEvent", cep);
+
+When calling ''register'' of the ''ctxt'' object, the name of the callback method needs to be provided. That way, you can have different callbacks for different context subscribers and service callees in the same script.
+
+==Examples==
+There are some short examples for the different bus members at:
+SVN\support\trunk\tutorials\asor
+
+A port of the lighting sample is available at:
+SVN\support\trunk\samples\lighting\asor-scripts
+
+==Integration with the service bus==
+There is also a preliminary ontology available that can be used to interact with ASOR via the service bus. There are services defined to
+* get all supported scripting engines
+* get all scripts
+* add a new script
+* remove an existing script
+
+As there is a possibility to modify scripts directly in the folder, the ontology and the integration with the service bus are only preliminary and subject to change in the near future.
+
+==Known issues and limitations==
+* Due to a bug in Felix, you should use at least Apache Felix 2.0.3.
+* Only Javascript is supported yet, although the framework can be extended with other [https://www.jcp.org/en/jsr/detail?id=223 JSR-223] languages, like Python or Groovy.
+* Security needs to be considered. Future versions may sandbox the scripts.
+* UI Bus is not integrated.
+* Types must be given explicitely:  e.g. ''Integer.valueOf(100)''.
+* Ontology and service bus integration is preliminary.

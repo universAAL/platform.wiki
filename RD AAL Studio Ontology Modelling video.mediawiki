@@ -1,0 +1,22 @@
+This AAL Studio tool is intended to be used by developers of services and platform components that need to create or extend an own ontology. The goal of the tool is to simplify the development of ontologies, by generating most of the required Java code based on a more high-level description. 
+
+The process of creating a new ontology for use in universAAL follows three basic steps:
+* Create an ontology project using a wizard (see | Ontology Wizard for details about the wizard)
+* Design a model of the ontology in UML
+* Generate the Java representation of the ontology and Maven POM files from the model
+
+The wizard will create a project with the necessary packages and files. The two main model files are:
+* <ontologyName>.uml: the model itself, stored as XMI
+* <ontologyName>.di: the diagram view of the .uml file
+
+The video-tutorial below will guide you through the process of using the tool.
+
+<b>Note: the example names used in the examples below are inspired by the Lighting example or other examples. To avoid any conflicts with the existing ontologies and examples, please select your own unique identifiers for group id and/or artefact id when creating new ontologies and services.</b>
+
+
+<BR>
+{{#ev:local|ontology_modelling_v2.flv|750}}
+
+<br>
+<hr>
+[[RD Available Tools#Available videos | Videos Overview ]] | Appropriate [[RD Transformations | textual description]] | Recommended next video to see [[RD AAL Studio Service Modelling DSL Tool video | How to use the Service Modelling DSL Tool]]

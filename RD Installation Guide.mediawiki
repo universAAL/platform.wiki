@@ -1,0 +1,312 @@
+page editor: [http://forge.universaal.org/gf/user/michele/ Michele Girolami] | last revision: 2013-04-10 | based on platform version: [[RD Release History |2.0.0]]
+<hr>
+<br>
+<br>
+[[https://raw.githubusercontent.com/wiki/universAAL/support/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Installing and running in Karaf</font>
+<br>
+<br>
+<br>
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=black; align=left; valign=top;"
+! align="left" bgcolor="#EEEEEE" colspan="2" | Audience
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | &nbsp;
+| Interested Reader (is still learning, what the universAAL platform is)
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | x
+| universAAL Beginner (is planning to write a first universAAL-based application)
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | x
+| universAAL Intermediate (has written a couple of simple applications using the platform's middleware) 
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | x
+| universAAL Expert (has written sophisticated applications using various platform components)
+|-
+|}
+<br>
+
+== Introduction ==
+
+Please visit: [http://forge.universaal.org/wiki/support:RD_Instructions_Release]
+
+
+== OBSOLETE==
+
+This page explains some steps in order to configure a regular '''Apache Karaf''' distribution in order to run the universAAL middleware. Please note that this wiki page is explictly addressed to people interested in the universAAL middleware. Please consider also the following Wiki pages:
+
+* How to run and where to find the universAAL distribution (run the middleware, UI and other components with a pre-configure Karaf distribution): [http://forge.universaal.org/wiki/support:RD_Instructions_Release]
+* Learn more about the universAAL middleware (architecture of the middleware, building blocks and some useful implementation details: [http://forge.universaal.org/wiki/middleware:Main_Page]
+* Start using the universAAL platform: [http://depot.universaal.org/]
+
+== The universAAL Middleware (or MW2.0) ==
+
+The universAAL middleware (see figure below) is a set of software arifacts that provides some core features to the universAAL platform.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/MW2_concrete.png|500px]]
+
+The middleware provides:
+* Communication capabilities: AAL-aware nodes can send/receive messages across the network
+* Discovery capabilities: AAL-aware nodes can discover other nodes.
+* AAL-Space architecture: every AAL-aware node must join an AAL Space. An AAL-space is a set of AAL-aware nodes sharing some configurations, such configurations allow a node to interact with other nodes deployed in the same network. You can find here [http://forge.universaal.org/wiki/middleware:Design_Decisions_from_Consolidation]  more information about the AAL Space idea. 
+
+The architecture of the MW2.0 is modular, we distinguish among connectors, modules, broker and managers. Read this for more information about the architecture of the MW [http://forge.universaal.org/wiki/middleware:Design_Decisions_from_Consolidation].
+
+
+
+
+=== Run the MW2.0 ===
+This section explains how to start with a brand new Apache Karaf distribution and configure it in order to run the MW. If you are not interested in configuring Apache karaf you can use our pre-configured Karaf distribution: [http://forge.universaal.org/wiki/support:RD_Instructions_Release].
+
+=== Prerequisites ===
+
+The universAAL MW requires:
+* Java SE Development Kit 1.5.x or greater (http://www.oracle.com/technetwork/java/javase/).
+* OSGi execution environment, we recommend to run the universAAL MW with Apache Karaf (ie. 2.2.9) [http://karaf.apache.org/]. The universAAL MW runs also with a regular Felix environment, please visit this link [http://forge.universaal.org/wiki/RD Hello World].
+* Some platform-specific configurations (Linux or Windows) 
+
+
+
+The universAAL Middleware has been implemented with Apache karaf [http://karaf.apache.org/ ]as the target OSGi runtime. Karaf is a branch of Apache Felix [http://felix.apache.org/] plus some extra features.
+You don't need to learn much about Apache Karaf, we have created pre-configured Karaf 2.2.9 installation with all the necessary in order to run MW2.0. The rest of this section describes how to proceed.
+
+Installation steps:
+
+'''Download the Apache Karaf distro'''
+* Browse the SVN folder [http://forge.universaal.org/svn/support/trunk/karaf.distros] and download the distribuituion for Linux (karaf4uAAL2.2.9-Linux.tar.gz) or Windows (karaf4uAAL2.2.9-WIN.zip).
+
+* Uncompress the archive and have a look at the Apache karaf structure (see next figure)
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/Karaf osgi.png|500px]]
+
+
+'''Run Apache Karaf'''
+* If you are using Linux export this variable
+ export JAVA_OPTS='-Djava.net.preferIPv4Stack=true -Dnet.slp.port=5555'
+
+* Move to <KARAF_HOME>/bin and run from the terminal
+ bin/karaf.bat or bin/karaf.sh
+
+You should now see the Karaf Console customized for the universAAL project (see Figure below)
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/Karaf_console2.png|500px]]
+ 
+
+'''Check the installation'''
+* Before running the MW2.0 you should check if everything is ok.
+
+* List the Karaf ''features'' you can install on the fly. From the Karaf console type:
+ features:list | grep uAAL
+
+And you get the list of the universAAL components that you can install on the fly (see figure below).
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/UAAL-feat.png|500px]]
+
+As you can see this Karaf distro already contains the universAAL MW2.0, the LDDI framework and the UI framework. Such items are called ''features'' in Karaf. A feature is an application that you can install in karaf. We have created a feature for the MW2.0, for the LDDI and for the UI framework.
+
+'''Installing the MW2.0'''
+*Now you can install and run the MW2.0 feature. From the Karaf console type:
+ karaf@root> features:install uAAL-MW  
+
+At this point all the OSGi bundles that are configured in the MW2.0 feature are downloaded from the universAAL nexus repository '''OR''' fetched from you .m2 local directory. After few seconds you should see the creation of the AAL Space. See below:
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/Run-MW.png|500px]]
+
+'''Browse the AAL Space'''
+* You can now browse the AAL Space by typing 
+ 
+ karaf@uAAL>universaal:spaces
+
+The output should be the list of AAL Spaces that the MW has discovered:
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/Spaces.png|500px]]
+
+The character '*' item menas that you join to this AAL Space 
+
+* You can list the Peers that join to the same AAL Space by typing
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/Peers.png|500px]]
+
+=== Run MW2.0 without network ===
+
+You can run MW2.0 without the network. In this is the case MW2.0 will use your loopback interface for the network activity.
+
+* First of all you '''must''' have all the bundles installed locally (in your .m2 directory). Remember that without Internet Karaf  cannot download any missing dependency. in order to install the MW2.0 locally read this wiki page [http://forge.universaal.org/wiki/middleware:MW2.0_Building_Block#MW2.0_Code]
+
+* You need to add a special property before starting Karaf:
+On Linux export this variable from the console:
+ export JAVA_OPTS='-Djava.net.preferIPv4Stack=true -Dnet.slp.port=5555 -Dnet.slp.intefaces=127.0.0.1'
+
+On windows append this property at the end of the <KARAF_HOME>/etc/sytstem.properies configuration file
+ -Dnet.slp.intefaces=127.0.0.1
+
+* Run MW2.0 as previously
+  karaf@root> features:install uAAL-MW 
+
+=== Run multiple MW2.0 instances on Karaf ===
+
+You can run more MW2.0 instances locally. This section describes
+* how to configure the karaf instances
+* how to run multiple MW2.0 instances
+
+
+'''Configure the karaf instances'''
+
+* Move to your KARAF_HOME directory and copy and paste the karaf dir by reaming it. Example:
+ karaf4uAAL2.2.9-Linux/ ''the first instance''
+ karaf4uAAL2.2.9-LinuxY/ ''the second instance''
+
+
+* Move to the second instance and edit the file located in <KARAF_HOME>/etc/org.apache.karaf.management.cfg
+
+ rmiRegistryPort=1099 change to rmiRegistryPort=1200
+ rmiServerPort=44444 change to rmiServerPort=44449
+
+* Change the MW2.0 role of the second instance from COORDINATOR (default) to PEER. This allows you to have 1 coordinator (the first instance) and 1 peer (the second instance). In order to do this, open the file etc/mw.managers.aalspacemanager.core.cfg and edit
+ peerRole=COORDINATOR change in peerRole=PEER
+
+'''Run multiple MW2.0 instances'''
+
+* If you are using Linux export this variable from the terminal you are using for run the Karaf instances
+ export JAVA_OPTS='-Djava.net.preferIPv4Stack=true -Dnet.slp.port=5555'
+
+* Run the first instance as described in section '''Run the MW2.0'''
+
+* Move to karaf4uAAL2.2.9-LinuxY/bin and run from the terminal
+ bin/karaf.bar or bin/karaf.sh
+
+* Now you can install and run the ''second'' MW2.0 feature. From the Karaf console type:
+ karaf@root> features:install uAAL-MW  
+
+At this point you should see the creation of the channels:
+
+karaf@root> features:install uAAL-MW
+
+ -------------------------------------------------------------------
+ GMS: address=3d0d1d96-c6f9-4808-814d-462527dcd127, cluster=mw.modules.aalspacemodule.osgi, physical address=X.X.X.X:46566
+ -------------------------------------------------------------------
+ -------------------------------------------------------------------
+ GMS: address=3d0d1d96-c6f9-4808-814d-462527dcd127, cluster=mw.brokers.control.osgi, physical address=X.X.X.X:53846
+ -------------------------------------------------------------------
+ -------------------------------------------------------------------
+ GMS: address=3d0d1d96-c6f9-4808-814d-462527dcd127, cluster=mw.bus.context.osgi, physical address=X.X.X.X:36318
+ -------------------------------------------------------------------
+ -------------------------------------------------------------------
+ GMS: address=3d0d1d96-c6f9-4808-814d-462527dcd127, cluster=mw.bus.service.osgi, physical address=X.X.X.X:45171
+ -------------------------------------------------------------------
+
+You can type the following universAAL OSGi commands.
+* List the AAL spaces:
+ karaf@root> universaal:spaces
+ Found: 1 AAL Spaces
+ ----------------------------------------
+ * myHome3 - Super Domestic Home - 8888 - 3d0d1d96-c6f9-4808-814d-462527dcd127 - mw.modules.aalspacemodule.osgi - http://aaloa.isti.cnr.it/udp.xml
+In this case there exists just one AALSpace called : Super Domestic Home
+ 
+* List the remote or local peers that join to the same AALSpace
+ karaf@root> universaal:peers
+
+ karaf@root> universaal:peers 
+ Found: 2 Peers
+ ----------------------------------------
+ * Peer ID: 3d0d1d96-c6f9-4808-814d-462527dcd127 - Peer Role: COORDINATOR
+ Peer ID: dee05f72-864a-4236-9644-4123d6dc0fc6 - Peer Role: PEER
+
+In this case there are 2 peers:  COORDINATOR and PEER. The star * refers to the instance you are using.
+ 
+=== Understand how to create a run configuration ===
+This section describes:
+* How to prepare your own feature
+* How to run it
+
+
+'''How to prepare your own feature'''
+
+The Karaf distribution that you have installed is pre-configured with 3 universAAL features:
+
+* From the Karaf console type:
+ features:list | grep uAAL
+
+And you get the list of the universAAL components that you can install on the fly (see figure below).
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/UAAL-feat.png|500px]]
+
+If you need to create you own feature you can follow these steps:
+
+* Read the quick guide: [http://karaf.apache.org/manual/latest-2.3.x/users-guide/provisioning.html]
+
+* Prepare you own Karaf feature. Look inside the features that we have already prepared. They are placed in [http://forge.universaal.org/svn/support/trunk/samples/karaf].
+
+'''Dependency among features'''
+
+One important aspect of the feature is that you can specify some dependencies among them. For example:
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/Deps-feat.png|500px]]
+
+This means that the uAAL-LDDI and the uAAL-UI features depends of the uAAL-MW. If the UI or LDDI cannot find the MW installed, they cannot run. This is a logical and easy way to build your own feature: ''if your feature depends on some available features you can add such constraint''.
+
+In order to see how to add a constrain, look inside the uAAL-UI feature [http://forge.universaal.org/svn/support/trunk/samples/karaf/ui.karaf.feature/src/features/ui.xml] : 
+
+ ...
+ <features name="universAAL-1.3.2-S" xmlns="http://karaf.apache.org/xmlns/features/v1.0.0">
+ <feature name="uAAL-UI" description="The UI FW based on the Middleware 2.0" version="1.3.2-SNAPSHOT" resolver='(obr)'>
+ '''<feature>uAAL-MW</feature>'''  --> This is the dependency from the MW feature
+ ...
+
+'''How to run it'''
+
+* You can add and run you feature by using the Karaf commands. The following command adds your feature to the list of available features:
+ karaf@uAAL>features:addurl <URL> [ex: maven, http or ftp URL]
+
+* You can run it by using the following command:
+ karaf@uAAL>features:install <NAME OF THE FEATURE>
+
+=== Run MW2.0 with Apache Felix ===
+
+We have created a run configuration for Apache Felix based on maven pax plugin.
+'''NOTE''':  Some MW2.0 features are only available with Apache Karaf. For example:
+* Karaf Deploy Connector
+* Customized commands for universAAL
+
+* Download the Felix runner [http://forge.universaal.org/svn/support/trunk/samples/smp.mw.runner] and edit these configuration file:
+
+ pax.configuration  -> configure the SLP port with XXX (>1024 if you are not admin)
+ configurations/services  -> you find the configuration files for MW2.0.
+ runner/etc -> you find the Home.space default file
+ runner/felix/system.properties ->  you find the properties to pass to felix. Specify net.slp.port=XXX (>1024 if you are not admin) and configure bundles.configuration.location to the your configurations folder.
+
+* After that you can open a terminal, move to universAAL-support/trunk/samples/smp.mw.runner and type:
+ mvn install
+ mvn pax:run
+
+The Felix OSGi environment will be created and the MW2.0 will be installed on Felix. If you have configured the Felix instance as COORDINATOR than you will see the creation of the channels ad described previously.
+
+=== Run MW2.0 with security enabled===
+
+The MW2.0 can run with encrypted messages. In this case you'll need to declare and set two properties in ${karaf.home}/etc/system.properties:
+ universaal.security.enabled=true
+ bouncycastle.key=${karaf.home}/etc
+
+and copying in ${karaf.home}/etc both for COORDINATOR and PEERs the same keyfile (e.g. sodapop.key).
+
+=== Troubleshooting===
+
+* If you are using Linux make sure you don't export net.slp.port in your shell configuration file (e.g. .bashrc). '''This cause inability to change the slp port from within system.property config file.'''
+
+
+* In Linux make sure your host file (/etc/hosts) does not contain an invalid entry for your domain name (e.g. yourdomain pointing to 127.0.1.1 loopback address). '''This causes communication issues.'''
+This is a working one:
+
+ 127.0.0.1            localhost
+ your_external_ip_address yourdomain
+
+This is a not working one:
+
+ 127.0.0.1            localhost
+ 127.0.1.1            yourdomain
+
+
+<br>
+<hr>
+
+
+
+[[Reference Documentation |Home]] | [[RD Container |Back]] | [[#top|Up]] | [[External Runners |Next]]

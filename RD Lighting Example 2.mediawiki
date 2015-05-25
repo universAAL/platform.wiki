@@ -1,0 +1,80 @@
+__NOTOC__
+page editor: [http://forge.universaal.org/gf/user/timdutz Tim Dutz], [http://forge.universaal.org/gf/user/carsten Carsten Stockloew] | last revision: 2013-08-16 | based on platform version: [[RD Release History |2.0.0]]
+<hr>
+<br>
+<br>
+[[https://raw.githubusercontent.com/wiki/universAAL/support/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">The Lighting Example (Part 2)</font>
+<br>
+<br>
+<br>
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=black; align=left; valign=top;"
+! align="left" bgcolor="#EEEEEE" colspan="2" | Audience
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | &nbsp;
+| Interested Reader (is still learning, what the universAAL platform is)
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | x
+| universAAL Beginner (is planning to write a first universAAL-based application)
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | &nbsp;
+| universAAL Intermediate (has written a couple of simple applications using the platform's middleware) 
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | &nbsp;
+| universAAL Expert (has written sophisticated applications using various platform components)
+|-
+|}
+<br>
+== Introduction ==
+The purpose of this chapter is to show you how to execute universAAL's Lighting Example. You should already be familiar with the concept of the Lighting Example from reading through the chapter on the [[RD Lighting Example 1 |first part]] of that example. Now, we will put your knowledge of how to compile and run universAAL-based applications - as acquired in the [[RD Hello World |previous chapter]] - to good use and actually make the Lighting Example run on your PC.
+<br>
+<br>
+
+== Importing the sources ==
+The first thing we need to do is to import the sources of the Lighting Example into Eclipse so that we can build the application and then run it. The chapter on [[RD First Steps |First Steps]] has shown you how to get access to the universAAL project's source code repositories, most notably the Support project, which you should have downloaded to your PC. Start Eclipse with a new, fresh workspace. We suggest to use ''c:\universAAL\workspaces\lighting'' as workspace path. Once Eclipse is running, right click into the Package Explorer on the left side. From the appearing context menu, select "Import...", then expand the "Maven" category and select "Existing Maven Projects" (see figure 1).
+<br>
+<br>
+[[https://raw.githubusercontent.com/wiki/universAAL/support/RD_026.png|frame|border|center|Figure 1: Importing Maven projects]]
+<br>
+<br>
+Use the "Browse" button in the upper right of the window that has appeared to browse to the directory to where you have downloaded the Support repository (should be ''c:\universAAL\svn\support''). From there, go to ''trunk'' and then to ''samples''. This is where the sources of all of the exemplary applications are located, among them the Lighting Example. Note that the browsing process may take a while, but finally you should see a list of items very similar to the one displayed in figure 2. 
+<br>
+<br>
+[[https://raw.githubusercontent.com/wiki/universAAL/support/RD_027.png|frame|border|center|Figure 2: List of sample applications]]
+<br>
+<br>
+We only need two of the shown samples (''smp.lighting.server.osgi'' and ''smp.lighting.client.osgi'') and the ''samples.pom'' (which contains some run configurations), but you can also keep all projects selected. Click the "Finish"-button and wait for Eclipse to import all sample projects (which, again, will probably take a while).
+<br>
+<br>
+Please note, that these steps will import the current development version in trunk and there may be errors in the latest version. If you encounter any problems, you can also use the last tag in SVN, e.g. ''c:\universAAL\svn\support\tags\2.0.0''.
+<br>
+<br>
+== Compile & run ==
+Once the importing process is completed, you will see a list of projects in the Package Explorer. These projects are all exemplary applications currently available and one of them is the Lighting Example. What we need to do now is to build the applications and then to execute the correct Run Configuration in order to run the Lighting Example. But don't worry, you do not have to build each and every single project as listed in the Package Explorer by hand, we only need two of them for the Lighting Example: "smp.lighting.server.osgi" and "smp.lighting.client.osgi". Compile these two projects as described in the previous chapter by selecting a project and either clicking on the hammer symbol in the upper toolbar (which will display a message box saying "Building of application xxx succeeded") or right-clicking the project and selecting ''Run As -> 8 Maven Install'' (which will print a line saying "BUILD SUCCESS" in the console).
+<!--<br>
+<br>
+[[https://raw.githubusercontent.com/wiki/universAAL/support/RD_028.png|frame|border|center|Figure 3: Maven Install]]
+<br>
+<br>-->
+
+Again, we have to copy the configuration files; just copy the folder ''support\trunk\rundir'' to your workspace directory, i.e. as ''c:\universAAL\workspaces\lighting\rundir''.
+
+Now it's time to actually run the Lighting Example. Open the Run Configurations manager (select the entry "Run" from the top menu and then go for "Run Configurations..."). You will see a fairly large list of available Run Configurations on the left side of the window. Select the Run Configuration named "Example-Lighting-LATEST_Complete" (see figure 3). When opening it you might see a dialog named "Resolve composites"; select "No". The dialog comes from the "uAAL Runner"-tab which mainly targets release versions and simplifies its usage. As the version in trunk is the latest development version, there can be problems when using it. Instead, we use the "Pax Runner"-tab where you can manually create the list of all bundles to start in the OSGi container. In this case, the list contains a so-called ''composite'' (the entry for ''smp.lighting.server.osgi''). Composites are automatically generated for each universAAL project during the build and basically comprise a list of the bundle itself as well as all the dependencies. Together with the appropriate client the run configuration is complete with all the dependencies. The additional entry for ''tools.log_mon'' can be removed, if necessary; it starts a a tool called "Log Monitor" which listens to log messages and provides further information.
+
+The entries in the Run Configuration do not specify a version number for the bundles. Therefore, the latest version is taken. If you want to start a specific version, like 2.0.0, you have to specify the version number after the bundle name, i.e.:
+ scan-composite:mvn:org.universAAL.samples/smp.lighting.server.osgi/2.0.0/composite
+ mvn:org.universAAL.samples/smp.lighting.client.osgi/2.0.0
+ mvn:org.universAAL.tools/tools.log_mon/2.0.0
+<br>
+<br>
+[[https://raw.githubusercontent.com/wiki/universAAL/support/RunConfig_Lighting.png|frame|border|center|Figure 3: Run Configuration of the lighting example]]
+<br>
+<br>
+Finally click the "Run"-button in the lower right of the Run Configurations manager and wait for the Lighting Example to start. Once it is up and running, you should see a few windows that look like the ones in figure 4. Go ahead and try for yourself and keep an eye on the OSGi console (or the log monitor, if started) while you do, as it displays the messages processed by the platform whenever you are initiating requests to switch the virtual lights on and/or off.
+
+Please note, that the server in this case is not capable of dimming, therefore the requests to scale the brightness only work for values of 0 and 100 (given as percent). The Log Monitor provides a tab called "Service Matchmaking" which listens to trace log messages from the service bus to analyze to which service profiles a service request matches. If a service profile does not match the request, it displays ''why'' it does not match. More on service matchmaking can be found in the [[RD Using Services|Service Bus chapter]].
+<br>
+<br>
+[[https://raw.githubusercontent.com/wiki/universAAL/support/Screenshot_LightingSample.png|frame|border|center|Figure 4: Screenshot of the lighting example]]
+<br>
+<hr>
+[[Reference Documentation |Home]] | [[RD Hello World |Back]] | [[#top|Up]] | [[RD Understanding Ontologies |Next]]

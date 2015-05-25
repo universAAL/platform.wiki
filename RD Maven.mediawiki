@@ -1,0 +1,10 @@
+Give a basic overview about Maven
+*What is a repository
+*What is an artifact 
+*How to install new elements
+*What is a nexus-server and how deploy to it
+*...
+
+<br>
+<hr>
+[[Reference Documentation | Home ]] | Recommended next page to read [[RD OSGi | >>> Learn basics about the usage of OSGi in universAAL ]]

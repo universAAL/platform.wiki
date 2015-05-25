@@ -1,0 +1,22 @@
+==Instructions to disable local testing phase during any Maven goal==
+It is not recommended to disable local testing, but if you wish to save some minutes out of your building time here is how.
+
+There are two options:
+* run maven with "-Dmaven.test.skip=true" option. Perfect when you need just once to skip the testing. 
+ <code>
+ mvn -Dmaven.test.skip=true install
+ </code>
+* To disable all local testing, add the following to your .m2/settings.xml:
+ <code>
+ <settings ...>
+    <profiles>
+        ...
+        <profile>
+            ...
+            <properties>
+                <maven.test.skip>true</maven.test.skip>
+            </properties>
+        </profile>
+    </profiles>
+ </settings>
+ </code>

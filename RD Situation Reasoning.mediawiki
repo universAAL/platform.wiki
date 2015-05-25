@@ -1,0 +1,5 @@
+This part of the Reference Documentation still need to be written. But you can get information about the current state of the possibilities for dynamic reasoning from [http://forge.universaal.org/wiki/uaal_context:Situation_Reasoner_Sesame this] page.
+
+<br>
+<hr>
+[[Reference Documentation | Home ]] | Recommended next page to read [[RD Service Orchestration | >>> Advanced topics: Service Orchestration ]]

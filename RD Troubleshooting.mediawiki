@@ -1,0 +1,47 @@
+<hr>
+<br>
+<br>
+[[https://raw.githubusercontent.com/wiki/universAAL/support/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Troubleshooting</font>
+<br>
+<br>
+<br>
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=black; align=left; valign=top;"
+! align="left" bgcolor="#EEEEEE" colspan="2" | Audience
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | x
+| Interested Reader (is still learning, what the universAAL platform is)
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | x
+| universAAL Beginner (is planing to write a first universAAL-based application)
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | x
+| universAAL Intermediate (has written a couple of simple applications using the platform's middleware) 
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | x
+| universAAL Expert (has written sophisticated applications using various platform components)
+|-
+|}
+<br>
+Most of the problems that you may run into can be solved by following the famous sentence: "Have you tried turning it off an on again?". However, for some concrete issues you may find help here.
+
+This page is relatively new and will be extended over time.
+
+== External Tools: running ==
+Issues that occur when trying to start the universAAL platform.
+
+=== felix.main could not be downloaded ===
+''Symptoms:'' When starting universAAL with the Felix container (e.g. starting a run configuration in Eclipse), I get the message "org.ops4j.pax.runner.platform.PlatformException: [link:classpath:runner-links/org.apache.felix.main-2.0.1.link] could not be downloaded".<br>
+[[https://raw.githubusercontent.com/wiki/universAAL/support/Problem_felix.main-2.0.1.link_could_not_be_downloaded.png|center]]
+
+''Workaround:'' just start again. Normally, it works at the second time. 
+
+=== Extremely long start up ===
+''Symptoms:'' When starting universAAL (e.g. in Eclipse) it takes more than a minute (up to 20 minutes and more) until the container finally shows up, e.g. until the Felix container welcomes me with the the typical "Welcome to Felix" message. In the console, there may be references to "scm.ops4j.org".
+
+''Reason:'' The server "scm.ops4j.org" is down and it is still referenced in some external Maven pom file as a repository for bundles. For every bundle in your run configuration, it is tried to download the latest version from this repository and waits until a timeout occurs.
+
+''Workaround:'' Manually disable the server by adding the line<br>
+<pre>
+127.0.0.1 scm.ops4j.org
+</pre>
+to your hosts-file under C:\Windows\System32\drivers\etc\hosts <br>

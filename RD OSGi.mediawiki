@@ -1,0 +1,9 @@
+Overview about OSGi:
+*What is OSGi
+*What is special about Felix
+*What are general abilities
+*How do we use it in universAAL
+
+<br>
+<hr>
+[[Reference Documentation | Home ]] | Recommended next page to read [[RD OWL RDF | >>> Learn basics about the usage of RDF and OWL in universAAL ]]

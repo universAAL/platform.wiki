@@ -1,0 +1,333 @@
+= Advanced Topics =
+This section provides more detailed information about how to configure the universALL middleware.
+
+== Configuration Files ==
+
+The [http://universaal.aaloa.org/| universAAL releases] has been prepared by modifying the Karaf 2.2.9 with some extra configuration files. This section describes the configuration files we added for the purpose of universAAL.
+
+=== universAAL MW configuration files ===
+The universAAL middleware relies on the following configuration files (universaal-3.2.0-on-karaf is home directory of the universAAL release) :
+
+* Communication connector, it allows nodes to exchange messages over the network. The default communication connector is based on jGroups:
+ universaal-3.2.0-on-karaf/etc/mw.connectors.communication.jgroups.core.cfg
+
+* Discovery connector, it allows node to discover and announce an AAL Space, the default discovery connector is based on SLP protocol:
+ universaal-3.2.0-on-karaf/etc/mw.connectors.discovery.slp.core.cfg
+
+* AAL Space manager, it controls and manages the creation or join/leave to/from an AAL Space
+ universaal-3.2.0-on-karaf/etc/mw.managers.aalspace.core.cfg
+
+Note the following properties:
+# '''aalSpaceConfigurationPath=etc/''' default location for all the configurations 
+# '''peerRole=COORDINATOR''' role played by this instance, it can be '''PEER''' or '''COORDINATOR'''
+
+* Deploy manager, it controls the installation and un-installation of AAL application in the MW (it is controlled by the uCC component)
+ universaal-3.2.0-on-karaf/etc/mw.managers.deploy.core.cfg
+
+* AAL Space module
+ universaal-3.2.0-on-karaf/etc/mw.modules.aalspace.core.cfg
+
+Moreover, the etc folder contains some directory containing some configuration file. In particular
+* Static ID of the peer
+ universaal-3.2.0-on-karaf/etc/mw.managers.aalspace.osgi/peer.ids
+
+Remove such file if you want the node to force creating a new random ID
+* Configuration for the multi-tenant feature of the universAAL middleware
+ universaal-3.2.0-on-karaf/etc/ri.gateway.multitenant
+
+
+=== Apache Karaf configuration files ===
+
+The universAAL release has been created by also modifying some default Karaf configuration files:
+
+* We added some URLs containing the universAAL features we want to ship in every universAAL release
+ universaal-3.2.0-on-karaf/etc/org.ops4j.pax.url.mvn.cfg
+
+Note the list of URLs:
+ org.ops4j.pax.url.mvn.repositories= \
+ http://repo1.maven.org/maven2, \
+ http://repository.apache.org/content/groups/snapshots-group@snapshots@noreleases, \
+ http://svn.apache.org/repos/asf/servicemix/m2-repo, \
+ http://repository.springsource.com/maven/bundles/release, \
+ http://repository.springsource.com/maven/bundles/external, \
+ '''http://depot.universaal.org/maven-repo/releases, \
+ http://depot.universaal.org/maven-repo/snapshots@snapshots, \
+ http://depot.universaal.org/maven-repo/thirdparty'''
+
+Karaf, at start up, reads such URLs and download the name of the features available to be installed. Indeed if you type 
+ $ karaf@uAAL>features:list
+
+You will see a huge list of features
+
+* We added some default properties for Karaf
+ universaal-3.2.0-on-karaf/etc/system.properties
+
+In particular we added
+* the default SLP port used to announce and to discover AAL Spaces
+ net.slp.port=5555
+* the default timeout for SLP
+ net.slp.multicastTimeouts=500,750
+* the default configuration for jGroups based on IPv4
+ java.net.preferIPv4Stack=true
+* the default location of the bundle configurations
+ bundles.configuration.location=etc/
+
+Optionally, it is possible to add the following properties in order to cipher the reception and send of messages among nodes:
+ universaal.security.enabled=true
+ bouncycastle.key=support-release/etc
+
+and copying in universaal-3.2.0-on-karaf/etc of every node you want to run the same keyfile (e.g. sodapop.key).
+
+Moreover we modified the Karaf script file located in:
+ universaal-3.2.0-on-karaf/bin/karaf.sh [LINUX]
+ universaal-3.2.0-on-karaf/bin/karaf.bat [WIN]
+
+We added some properties to the script files, in particular:
+ OPTS="-Dkaraf.startLocalConsole=true -Dkaraf.startRemoteShell=true -Djava.net.preferIPv4Stack=true"
+
+We noticed that by removing the previous line ('''-Djava.net.preferIPv4Stack=true''') the universAAL middleware is not correctly started under Unix systems, we recommend to NOT modify the Karaf start up script. 
+If you find some troubles starting the universAAL mw under Unix, try exporting the following environmental variable before stating the universAAL MW: 
+ $ export JAVA_OPTS='-Djava.net.preferIPv4Stack=true -Dnet.slp.port=5555'
+
+=== Run univeraAAL middleware without network ===
+
+You can run the universAAL middleware without the network. In this is the case you will use your loopback network interface.
+
+* First of all you '''must''' have all the bundles installed locally (in your .m2 directory). Remember that without Internet, Karaf cannot download any bundle at runtime. You need at lease to install with Maven the following universAAL projects
+# [http://forge.universaal.org/gf/project/middleware/scmsvn/?action=browse&path=%2Ftrunk%2F| univerAAL middleware]
+# [http://forge.universaal.org/gf/project/support/scmsvn/?action=browse&path=%2Ftrunk%2F| univerAAL support]
+
+Usually you need to move to the pom directory,
+ universAAL-middleware/trunk/pom
+
+and type
+ mvn install [optionally if tests fail, '''mvn -DskipTests install''']
+
+* You need to add a special property before starting Karaf:
+On Linux export this variable from the console:
+ export JAVA_OPTS='-Djava.net.preferIPv4Stack=true -Dnet.slp.port=5555 -Dnet.slp.intefaces=127.0.0.1'
+
+On Windows append thhe following property at the end of the configuration file:
+ universaal-3.2.0-on-karaf/etc/system.properties
+ -Dnet.slp.intefaces=127.0.0.1
+
+* Run the [http://forge.universaal.org/wiki/support:Karaf-runner| universAAL release]
+
+
+=== Run multiple Karaf instances with the universAAL middleware on the same node ===
+
+This subsection provides some more detailed with respect to the  [http://forge.universaal.org/wiki/support:Karaf-runner#Running_the_Lighting_example_on_2_Karaf_instances| basic tutorial]
+
+You can run more universAAL instances locally. This section describes:
+* Configure and Run 2 universAAL instances from Karaf
+* Configure and Run 2 universAAL instances from Felix@Eclipse
+
+
+'''Configure and Run 2 Karaf instances'''
+
+* Move to your first Karaf installation and copy and paste the universAAL distro, then  reaming it accordingly. For example:
+ karaf4uAAL2.2.9-Linux/ ''the first instance''
+ karaf4uAAL2.2.9-LinuxY/ ''the second instance''
+
+
+* Move to the second instance (karaf4uAAL2.2.9-LinuxY) and edit the following configuration file: 
+ karaf4uAAL2.2.9-LinuxY/etc/org.apache.karaf.management.cfg
+In particular edit:
+ rmiRegistryPort=1099 change to rmiRegistryPort=1111
+ rmiServerPort=44444 change to rmiServerPort=44441
+
+* Edit the role of the karaf4uAAL2.2.9-LinuxY instance, in particular edit the configuration file :
+ karaf4uAAL2.2.9-LinuxY/etc/mw.managers.aalspace.core.cfg
+and change:
+  peerRole=COORDINATOR to  peerRole=PEER
+
+In this way the karaf4uAAL2.2.9-LinuxY  instance is a  PEER and the first instance is a COORDINATOR. Moreover please note that:
+
+* If you are using Linux, please export this variable from the terminal you are using for run the Karaf instances
+ export JAVA_OPTS='-Djava.net.preferIPv4Stack=true -Dnet.slp.port=5555'
+
+* Run the first instance as described previousl '''Run the MW'''
+
+* Move to karaf4uAAL2.2.9-LinuxY/bin and run from the terminal
+ bin/karaf.bar or bin/karaf.sh
+
+* Now you can install and run the ''second'' MW feature. From the Karaf console type:
+ karaf@root> features:install uAAL-MW  
+
+At this point you should see the creation of the channels:
+
+karaf@root> features:install uAAL-MW
+
+ -------------------------------------------------------------------
+ GMS: address=3d0d1d96-c6f9-4808-814d-462527dcd127, cluster=mw.modules.aalspacemodule.osgi, physical address=X.X.X.X:46566
+ -------------------------------------------------------------------
+ -------------------------------------------------------------------
+ GMS: address=3d0d1d96-c6f9-4808-814d-462527dcd127, cluster=mw.brokers.control.osgi, physical address=X.X.X.X:53846
+ -------------------------------------------------------------------
+ -------------------------------------------------------------------
+ GMS: address=3d0d1d96-c6f9-4808-814d-462527dcd127, cluster=mw.bus.context.osgi, physical address=X.X.X.X:36318
+ -------------------------------------------------------------------
+ -------------------------------------------------------------------
+ GMS: address=3d0d1d96-c6f9-4808-814d-462527dcd127, cluster=mw.bus.service.osgi, physical address=X.X.X.X:45171
+ -------------------------------------------------------------------
+
+You can type the following universAAL OSGi commands.
+* List the AAL spaces:
+ karaf@root> universaal:spaces
+ Found: 1 AAL Spaces
+ ----------------------------------------
+ * myHome3 - Super Domestic Home - 8888 - 3d0d1d96-c6f9-4808-814d-462527dcd127 - mw.modules.aalspacemodule.osgi - http://aaloa.isti.cnr.it/udp.xml
+In this case there exists just one AALSpace called : Super Domestic Home
+ 
+* List the remote or local peers that join to the same AALSpace
+ karaf@root> universaal:peers
+
+ karaf@root> universaal:peers 
+ Found: 2 Peers
+ ----------------------------------------
+ * Peer ID: 3d0d1d96-c6f9-4808-814d-462527dcd127 - Peer Role: COORDINATOR
+ Peer ID: dee05f72-864a-4236-9644-4123d6dc0fc6 - Peer Role: PEER
+
+In this case there are 2 peers:  COORDINATOR and PEER. The star * refers to the instance you are using.
+
+'''Configure and Run 2 universAAL instances from Felix@Eclipse'''
+
+universAAL can be run also from Eclipse by means of the universAAL Plugin as reported in Figure 1.
+[[https://raw.githubusercontent.com/wiki/universAAL/support/Plugin.png|600px|Figure 1: universAAL plugin]] 
+
+If you want to run 2 universAAL instances from Eclipse you must create two different configuration folders for each of the universAAL instances. 
+As you know (if not, please read: [http://forge.universaal.org/wiki/support:RD_Lighting_Example_2]) every time you run universAAL from inside Eclipse, universAAL reads all the needed configuration files from the '''rundir''' folder inside you Eclipse workspace. For example:
+ ${workspace_loc}/rundir/smp.lighting 
+Since you want to run 2 instances, every universAAL instance must use one '''rundir''' folder with its own configuration files. The next configuration files are modified by every universAAL instance:
+* mw.managers.aalspace.osgi/peer.ids: this file stores the last ID for the universAAL instance, if such file is duplicated in every universAAL instance, all the instances will share erroneously the same ID
+* services/mw.managers.aalspace.core.properties: this file configure the universAAL instance in order to act as COORDINATOR or PEER. You may want to run one instance as COORDINATOR and another one as PEER
+
+The next figure shows how to configure the run configuration plugin:
+[[https://raw.githubusercontent.com/wiki/universAAL/support/Plugin2.png|800px|Figure 2: Configure 2 instances]] 
+
+Please modify
+* VM arguments: change the propery
+ -Dbundles.configuration.location=${workspace_loc}/rundir2/confadmin
+in order to point to '''rundir''' folder different from the first instance
+* Working directory path: change the path to e.g.  
+  ${workspace_loc}/rundir/smp.lighting
+
+=== Isolating multiple universAAL instances ===
+For creating several instance of universAAL that DO NOT SHARE the same environment you need only to modify the file Home.space by changing the '''spaceId''' tag.
+
+Nevertheless, the current communication protocol will send data to all the AALSpace that are on the same network, so for isolating each AALSpace even at communication level (thus reducing the protocol overhead for discarding unneeded messages) you have to set either the property
+ jgroups.udp.mcast_port -> Identifies the destination port for multicast packet
+or
+ jgroups.udp.mcast_addr -> Identifies the destination addres for multicast packet
+to a custom value. 
+
+'''IMPORTANT''': All the nodes that belong to the same AALSpace MUST share the same value of both the properties jgroups.udp.mcast_port and jgroups.udp.mcast_addr.
+For example, on Linux you can start karaf with the following command:
+ JAVA_OPTS="-Djgroups.udp.mcast_port=4521" bin/karaf
+
+
+=== Discovery Connectors ===
+The discovery connector is responsible for:
+* announcing new AALSpace
+* queryng for an existing AALSpace
+* be notified about the existence of a new AALSpace
+
+The universAAL platform currently provides 3 AALSpace discovery connectors:
+* SLP discovery connector: default one.
+* Fake discovery connector: it simulates the discovery process by using the Home.space configuration file.
+* jGroups discovery connector: it implements the discovery phase of the AALSpace by means of the jGroups protocol.
+
+''' Configure Fake Discovery Connector (TO BE RELEASED)'''
+The Fake discovery connectors allows peers to join to the AALSpace configured statically in the Home.space configuration file.
+In order to use it it's required to:
+* Know in advance if ID of the AALSpace coordinator: you can look at the file
+ /etc/mw.managers.aalspace.osgi/peer.ids 
+placed in the Coordinator folder.
+* Add the following element to the Home.space configuration file of every Peer (in the Home.space file of the coordinator you are free to add or not the following spaceCoordinator element):
+  </space-descriptor>
+  ...
+      <spaceCoordinator>'''COORDINATOR-ID'''</spaceCoordinator>
+  </space-descriptor>
+* Add the Fake Discovery Connector to your OSGi environment: Felix@Eclipse or Karaf
+
+''' Configure jGroups Discovery Connector (TO BE RELEASED)'''
+In order to use the jGroups Discovery Connector you need to:
+* Add the following channel to the Home.space configuration file:
+
+ <discoveryChannel>
+  <channel-descriptor>
+      <aalChannel:channelName>mw.discovery.channel</aalChannel:channelName>
+      <aalChannel:channelURL>http://aaloa.isti.cnr.it/udp.xml</aalChannel:channelURL>
+      <aalChannel:channelValue><![  
+ <!--
+  Default stack using IP multicasting. It is similar to the "udp"
+  stack in stacks.xml, but doesn't use streaming state transfer and flushing
+  author: Bela Ban
+ -->
+ <config xmlns="urn:org:jgroups"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="urn:org:jgroups http://www.jgroups.org/schema/JGroups-3.0.xsd">
+    <UDP
+         mcast_port="${jgroups.udp.mcast_port:15588}"
+         tos="8"
+         ucast_recv_buf_size="20M"
+         ucast_send_buf_size="640K"
+         mcast_recv_buf_size="25M"
+         mcast_send_buf_size="640K"
+         loopback="true"
+         discard_incompatible_packets="true"
+         max_bundle_size="64K"
+         max_bundle_timeout="30"
+         ip_ttl="${jgroups.udp.ip_ttl:8}"
+         enable_bundling="true"
+         enable_diagnostics="false"
+         thread_naming_pattern="cl"
+         timer_type="new"
+         timer.min_threads="4"
+         timer.max_threads="10"
+         timer.keep_alive_time="3000"
+         timer.queue_max_size="500"
+         thread_pool.enabled="true"
+         thread_pool.min_threads="2"
+         thread_pool.max_threads="8"
+         thread_pool.keep_alive_time="5000"
+         thread_pool.queue_enabled="true"
+         thread_pool.queue_max_size="10000"
+         thread_pool.rejection_policy="discard"
+         oob_thread_pool.enabled="true"
+         oob_thread_pool.min_threads="1"
+         oob_thread_pool.max_threads="8"
+         oob_thread_pool.keep_alive_time="5000"
+         oob_thread_pool.queue_enabled="false"
+         oob_thread_pool.queue_max_size="100"
+         oob_thread_pool.rejection_policy="Run"/>
+    <PING timeout="2000"
+            num_initial_members="3"/>
+    <MERGE2 max_interval="30000"
+            min_interval="10000"/>
+    <FD_SOCK/>
+    <FD_ALL/>
+    <VERIFY_SUSPECT timeout="1500"  />
+    <BARRIER />
+    <pbcast.NAKACK exponential_backoff="300"
+                   xmit_stagger_timeout="200"
+                   use_mcast_xmit="false"
+                   discard_delivered_msgs="true"/>
+    <UNICAST />
+    <pbcast.STABLE stability_delay="1000" desired_avg_gossip="50000"
+                   max_bytes="4M"/>
+    <pbcast.GMS print_local_addr="true" join_timeout="3000"
+                view_bundling="true"/>
+    <UFC max_credits="2M"
+         min_threshold="0.4"/>
+    <MFC max_credits="2M"
+         min_threshold="0.4"/>
+    <FRAG2 frag_size="60K"  />
+    <pbcast.STATE_TRANSFER />
+    <pbcast.FLUSH />
+ </config>
+      ]]></aalChannel:channelValue>
+    </channel-descriptor>
+      </discoveryChannel>
+
+* Add the jGroups Discovery Connector to your OSGi environment: Felix@Eclipse or Karaf

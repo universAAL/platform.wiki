@@ -1,0 +1,214 @@
+<span style="font-size: small">[[Developer Handbook 5|<< prev]] </span> <span style="font-size: medium"> || [[Developer Handbook 0|0]] | [[Developer Handbook 1|1]] [[Developer Handbook 2|2]] [[Developer Handbook 3|3]] [[Developer Handbook 4|4]] [[Developer Handbook 5|5]] ['''6'''] [[Developer Handbook 7|7]] [[Developer Handbook 8|8]] | [[Developer Handbook 9|9]] [[Developer Handbook 10|10]] [[Developer Handbook 11|11]] | [[Developer Handbook 12|12]] [[Developer Handbook 13|13]] || </span> <span style="font-size: small"> [[Developer Handbook 7|next >>]] </span>
+
+
+
+<font size="6">Server Programming</font>
+
+
+
+=== An overview about the Server project ===
+
+The ''smp.lighting.server'' consists of two packages only and is currently available within the support-project at ''trunk/samples/lighting''. Here the package ''org.universAAL.samples.lighting.server'' contains universAAL related classes and the package ''org.universAAL.samples.lighting.server.unit_impl'' provides two "pure-java" files. So lets start with the last one, which more or less represents the local model of the controlled lights. '''LampStateListener''' provides an interface that allows to get informed after the state of a specific lamp has been changed. This will be used later on to fire context events after the state of a lamp has been changed by a service-call. '''MyLighting''' consists of an internal class that is the logical representation of a simple lamp, and four of these lamps will be instantiated during construction. Basic methods are implemented to change the state of all lamps or get their values. In methods ''turnOff'' and ''turnOn'' the variable ''lampStateChanged'' is used to inform the listener about the change of the state of a lamp. The '''MyLighting''' class is the basic access-point if we want to realize more then an abstract service. Here, all lamps are completely virtual. If we want e.g. to control real lamps by a KNX system, instead of simply set the boolean value for a lamp to true/false, we could put here appropriate calls to the devices.
+In ''org.universAAL.samples.lighting.server'' we find at first the '''Activator''' class, that only implements a minimal version of the '''BundleActivator''' from ''Felix OSGi framework''. All that has to be done here is to create an instance of '''LightingProvider'''. The '''LightingProvider''' represents the base class of this example, because the services to control the lamps are offered here. The base of '''LightingProvider''' is the class '''ServiceCallee''', which will be used to offer services. Finally the '''ProvidedLightingService''' is based on the service class '''Lighting''' which is an ontological class and a subclass of the more general concept '''Service''' (defined in the ontology of the service bus). '''Lighting''' is defined in the lighting ontology which was described in the previous ([[Developer Handbook 5|chapter 5]]). The subclass '''ProvidedLightingService''' defines all required extensions to the ontology from the lighting sample project.
+
+In the next sections of this chapter we will have a more detailed look at the implementation and show how to provide services and fire context-events. The next chapter will describe the client part which uses the server to call services and to receive context events.
+
+== Representation of services in universAAL ==
+
+Since universAAL is an open system based on a Service-Oriented Architecture the definition of services is also one of the main purposes. An overview about the related classes is given in Fig. 6.2. The most important classes are '''Service''' and the according '''ServiceProfile'''. The service itself can be seen as a container class for '''ServiceProfile'''s. Every profile defines same meta information (like name and description) as well as several additional components like the needed in- and outputs. The profile is later on used to identify what service matches as best a specific request (in case of ambiguousness). There are some additional ontologies for the domain of AAL that are already provided by universAAL. In detail we have here: locations, furniture, av (audio and video), medication, measurement, profiles, weather and some special purposes like lighting, blinds, windows and power-sockets. So why do we use all these stuff? One of the basic ideas of universAAL is it to keep classical interfaces as small as possible and overcome the direct dependency implied by them. To contact a service you do not need to know if it is available or use some strict interfaces. All you need are two nodes that share the same ontology and that are able to communicate.
+
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/UAALService.png|600px|thumb|center|Fig. 6.2: The universAAL Service model]]
+
+
+=== Creating the service profiles ===
+
+To offer and call a service is the most basic thing in universAAL. A service call can be seen like a normal function call, where we have a special method to perform with well defined needed inputs and provided outputs. In universAAL, the header of this function is the ''profile'' of the appropriate service. Within the profile we define everything needed to call the service and to get feedback from it. At this point, we use the classes from the ontology as introduced in [[Developer Handbook 5|chapter 5]] and in particular the class '''Lighting''' that is based on '''Service'''. In '''ProvidedLightingService''' we extend '''Lighting''' to create our own and application specific service. In the code snippet below, we are going to show some important parts of this example class (where "..." denotes skipped parts):
+
+ 1.1 : public class ProvidedLightingService extends Lighting {
+ 1.2 :    public static final String LIGHTING_SERVER_NAMESPACE
+ 1.3 :          = "http://ontology.igd.fhg.de/LightingServer.owl#";
+ 1.4 :    public static final String MY_URI = LIGHTING_SERVER_NAMESPACE + "LightingService";
+ 1.5 : 
+ 1.6 :    static final String SERVICE_GET_CONTROLLED_LAMPS = LIGHTING_SERVER_NAMESPACE
+ 1.7 :          + "getControlledLamps";
+ 1.8 :    static final String SERVICE_GET_LAMP_INFO = LIGHTING_SERVER_NAMESPACE + "getLampInfo";
+ 1.9 :    static final String SERVICE_TURN_OFF = LIGHTING_SERVER_NAMESPACE + "turnOff";
+ 1.10:    static final String SERVICE_TURN_ON = LIGHTING_SERVER_NAMESPACE + "turnOn";
+ 1.11: 
+ 1.12:    static final String INPUT_LAMP_URI = LIGHTING_SERVER_NAMESPACE + "lampURI";
+ 1.13: 
+ 1.14:    static final String OUTPUT_CONTROLLED_LAMPS = LIGHTING_SERVER_NAMESPACE + "controlledLamps";
+ 1.15:    static final String OUTPUT_LAMP_BRIGHTNESS = LIGHTING_SERVER_NAMESPACE + "brightness";
+ 1.16:    static final String OUTPUT_LAMP_LOCATION = LIGHTING_SERVER_NAMESPACE + "location";
+ 1.17: 
+ 1.18:    static final ServiceProfile[] profiles = new ServiceProfile[4];
+ 1.19:    
+ 1.20:    static {
+ 1.21:       OntologyManagement.getInstance().register(
+ 1.22:             new SimpleOntology(MY_URI, Lighting.MY_URI,
+ 1.23:                   new ResourceFactoryImpl() {
+ 1.24:                      @Override
+ 1.25:                      public Resource createInstance(String classURI,
+ 1.26:                            String instanceURI, int factoryIndex) {
+ 1.27:                         return new ProvidedLightingService(instanceURI);
+ 1.28:                      }
+ 1.29:                   }));
+ 1.30: ...
+ 1.31:       String[] ppControls = new String[] { Lighting.PROP_CONTROLS };
+ 1.32:       String[] ppBrightness = new String[] { Lighting.PROP_CONTROLS,
+ 1.33:             LightSource.PROP_SOURCE_BRIGHTNESS };
+ 1.34: 
+ 1.35:       ProvidedLightingService getControlledLamps = new ProvidedLightingService(
+ 1.36:             SERVICE_GET_CONTROLLED_LAMPS);
+ 1.37:       getControlledLamps.addOutput(OUTPUT_CONTROLLED_LAMPS, LightSource.MY_URI, 0, 0, ppControls);
+ 1.38:       profiles[0] = getControlledLamps.myProfile;
+ 1.39: 
+ 1.40:       ProvidedLightingService getLampInfo = new ProvidedLightingService(SERVICE_GET_LAMP_INFO);
+ 1.41:       getLampInfo.addFilteringInput(INPUT_LAMP_URI, LightSource.MY_URI, 1, 1, ppControls);
+ 1.42:       getLampInfo.addOutput(OUTPUT_LAMP_BRIGHTNESS, TypeMapper
+ 1.43:             .getDatatypeURI(Integer.class), 1, 1, ppBrightness);
+ 1.44:       getLampInfo.addOutput(OUTPUT_LAMP_LOCATION, Location.MY_URI, 1, 1,
+ 1.45:             new String[] { Lighting.PROP_CONTROLS,
+ 1.46:                   PhysicalThing.PROP_PHYSICAL_LOCATION });
+ 1.47:       profiles[1] = getLampInfo.myProfile;
+ 1.48: ...
+ 1.49:       ProvidedLightingService turnOn = new ProvidedLightingService(SERVICE_TURN_ON);
+ 1.50:       turnOn.addFilteringInput(INPUT_LAMP_URI, LightSource.MY_URI, 1, 1, ppControls);
+ 1.51:       turnOn.myProfile.addChangeEffect(ppBrightness, new Integer(100));
+ 1.52:       profiles[3] = turnOn.myProfile;
+ 1.53:    }
+ 1.54: ...
+ 1.55: }
+
+
+From line 1.2 to 1.16 we define several URI's. From 1.6 to 1.10 we define the names of the service functions that will be offered. In 1.6, we have the name to get all controlled lamps, in 1.8 the name to get information about a specific lamp and in 1.9 and 1.10 the names to control specific lamps. So, we will provide four services in this lighting server example. In 1.12 we give a name to access inputs from service calls and in 1.14 to 1.16 the names to put/get the outputs from the service-response.
+
+In the static part of the class (starting at line 1.20) we create the profiles of the services we offer. The profiles are stored in a static instance variable (line 1.18) and will be later on used to register the offered services at the service bus (see next section). But before we create the profiles we first have to register the class of the ontology at the ontology management (lines 1.21 to 1.29). For this, we use the class '''SimpleOntology''', a simple helper class for ontologies that contain only ''one'' ontological class. Thus, only a minimal set of information is needed here: our own URI (''MY_URI''), the URI of the super class (Lighting.MY_URI), and a factory to create new instances of our class. This is all we need for this simple example; for more complex projects please refer to [[Developer Handbook 9|chapter 9]] on how to create new ontologies.
+
+In lines 1.31 to 1.33 we define two helper variables for property paths (hence, the prefix 'pp') that are used more than once below. Property paths that are used only once are given directly, e.g. in lines 1.45 to 1.46. Finally, in lines 1.35 to 1.52 we are going to define the needed service profiles. First is the one to get the lamps controlled by this service. Therefore we create a '''ProvidedLightingService''' by passing the URI of the current profile in line 1.35. In line 1.37 we define the output of the profile. What we say here is that we have an output called ''OUTPUT_CONTROLLED_LAMPS'' (parameter #1) that delivers an indefinite number (parameters #3 & #4) of '''LightSource''' (parameter #2) objects that are controlled by this class of services (parameter #5). In the next lines at 1.40 to 1.47 we define the next profile to get information about a lamp. In opposite to the profile before we also need to have the URI of the lamp as input. The definition of this is done in line 1.41. ''addFilteringInput'' indicates that we are going to use this input to restrict the process results. Here we must have exactly one (parameters #3 & #4) '''LightSource''' (parameter #2) object, that is used to select the controlled light bulb (parameter #5) to be considered in the scope of the process results. The definition of the outputs is straight forward to the way before, except that we limit the output to be exactly one value. In line 1.49 to 1.51 we can see the definition of another kind of profile. The input is again a URI from a lamp, but this time we do not want to have an output, but change an existing value. Therefore we are going to use ''addChangeEffect''. As parameters we are using the properties path, here ''LightSource.PROP_SOURCE_BRIGHTNESS'' from the controlled light sources (''Lighting.PROP_CONTROLS''), and the new value for the changed value. The exact lamp we want to control is already given by ''addFilteringInput''.
+
+=== Providing services on the bus ===
+
+After we have defined the required profiles we need to offer them on the service bus, so that they can be called by other nodes (and also the one that provides the service). Therefore we need to create a new class that has '''ServiceCallee''' as base. Again we are going to show a shortened version of the code in the lines below:
+
+<pre>
+2.0 : public class LightingProvider extends ServiceCallee implements LampStateListener {
+2.1 :    static final String LAMP_URI_PREFIX = ProvidedLightingService.LIGHTING_SERVER_NAMESPACE
+2.2 :       + "controlledLamp";
+2.3 :    static final String LOCATION_URI_PREFIX = "urn:aal_space:myHome#";
+2.4 :    private static final ServiceResponse invalidInput
+2.5 :       = new ServiceResponse(CallStatus.serviceSpecificFailure);
+2.6 :    
+2.7 :    static {
+2.8 :       invalidInput.addOutput(new ProcessOutput(ServiceResponse.PROP_SERVICE_SPECIFIC_ERROR,
+2.9 :          "Invalid input!"));
+2.10:    }
+2.11:    private MyLighting theServer;
+2.12: 
+2.13:    LightingProvider(BundleContext context) {
+2.14:       super(context, ProvidedLightingService.profiles);
+2.15: ...      
+2.16:       theServer = new MyLighting();
+2.17:       theServer.addListener(this);
+2.18:    }
+2.19: ...
+2.20:    private ServiceResponse getControlledLamps() {
+2.21:       ServiceResponse sr = new ServiceResponse(CallStatus.succeeded);
+2.22:       int[] lamps = theServer.getLampIDs();
+2.23:       ArrayList al = new ArrayList(lamps.length);
+2.24:       for (int i=0; i<lamps.length; i++)
+2.25:          al.add(new LightSource(LAMP_URI_PREFIX + lamps[i]));
+2.26:       sr.addOutput(new ProcessOutput(ProvidedLightingService.OUTPUT_CONTROLLED_LAMPS, al));
+2.27:       return sr;
+2.28:    }
+2.29: ...
+2.30:    public ServiceResponse handleCall(ServiceCall call) {
+2.31: ...
+2.32:       String operation = call.getProcessURI();
+2.33: ...
+2.34:       if (operation.startsWith(ProvidedLightingService.SERVICE_GET_CONTROLLED_LAMPS))
+2.35:          return getControlledLamps();
+2.36:       
+2.37:       Object input = call.getInputValue(ProvidedLightingService.INPUT_LAMP_URI);
+2.38:       if (input == null)
+2.39:          return null;
+2.40:       
+2.41:       if (operation.startsWith(ProvidedLightingService.SERVICE_GET_LAMP_INFO))
+2.42:          return getLampInfo(input.toString());
+2.43: ...
+2.44:       if (operation.startsWith(ProvidedLightingService.SERVICE_TURN_ON))
+2.45:          return turnOn(input.toString());
+2.46:       
+2.47:       return null;
+2.48:    }
+2.49: ...
+2.50:    private ServiceResponse turnOn(String lampURI) {
+2.51: ...
+2.52:       theServer.turnOn(Integer.parseInt(lampURI.substring(LAMP_URI_PREFIX.length())));
+2.53:       return new ServiceResponse(CallStatus.succeeded);
+2.54: ...
+2.55:    }
+2.56: }
+</pre>
+
+After defining some required URIs, in lines 2.4 and 2.8 we create and configure a simple instance of '''ServiceResponse''', that is used to indicate an erroneous input field. Whenever the '''LightingProvider''' is called with an invalid input (e.g. when it is called to retrieve information of a specific lamp, but the lamp URI is unknown), this response is given instead of the valid response.
+
+The constructor in line 2.14 passes the created profiles to the base class. All that is needed to register the profiles and make them available is now done by the middleware. In 2.16/17 we create the model of the server and set the class as an observer to this.
+
+Now we jump to line 2.30 and the ''handleCall'' method. This method has to be implemented by every subclass of '''ServiceCallee'''. It is responsible to handle every incoming call on the service bus, that has been passed to the service. Here a very basic thing is the process-URI that you can get from the call like shown in line 2.32. The URI is one of the URI's defined in lines 1.7 to 1.14. We simply need to check if the URI fits to one of our services and create an appropriate call. In lines 2.37 to 2.39 we check for all service profiles where it is needed, if we have an URI of a lamp as input in the call.
+
+So let's have a look at the creation of the different responses. We are going to start in line 2.20 with ''getControlledLamps''. In line 2.21 we create a '''ServiceResponse''' object with the predefined variable ''CallStatus.succeeded'' as parameter. Because we are only simulating the lights here, instead of controlling it in the physical world, we can assume that this call will always succeed. In lines 2.22 to 2.25 we create the array that contains all available light sources at the server model (four in this example). For every lamp in the model we create an ontology device '''LightSource''' with its own URI (''LAMP_URI_PREFIX'' in combination with the lamps ID). The build up array can now be stored as output within the response as shown in line 2.26. Therefore, we can simply create a '''ProcessOutput''' object and pass the URI of the output as well as the array. The creation of the outputs from ''getLampInfo'' are very straight forward to the one already shown.
+
+A little bit different and much easier is the handling of a ''turnOn'' call as in lines 2.50 to 2.55. Because we have no output here except of the '''CallStatus''', it is simply enough to return a standard ''succeed'' and do whatever is needed for the local system before (here: set internal status of brightness of the appropriate simulated lamp to ''on'').
+
+=== Publishing context events ===
+
+Context events are a different topic compared to service profiles, but in this example we are going to use them within the same class. Here, we want to publish a context event every time the status of a lamp changes. As long as we only have one client this is not needed, because the client gets feedback by checking the status of the appropriate service response. But in case of many clients connected to the server we are now able to inform all of them and keep them up-to-date. Therefore, we are going to use some parts of the '''LightingProvider''' that we have skipped before. These parts are shown below:
+
+<pre>
+3.0 : private ContextPublisher cp;
+3.1 :
+3.2 :    LightingProvider(BundleContext context) {
+3.3 : ...
+3.4 :       ContextProvider info =  new ContextProvider(
+3.5 :          ProvidedLightingService.LIGHTING_SERVER_NAMESPACE + "LightingContextProvider");
+3.6 :       info.setType(ContextProviderType.controller);
+3.7 :       cp = new DefaultContextPublisher(context, info);
+3.8 : ...
+3.9 :    }
+3.10: ...
+3.11:    public void lampStateChanged(int lampID, String loc, boolean isOn) {
+3.12:       LightSource ls = new LightSource(LightingProvider.LAMP_URI_PREFIX + lampID);
+3.13:       ls.setSourceLocation(new Room(LightingProvider.LOCATION_URI_PREFIX + loc));
+3.14:       ls.setBrightness(isOn? 100 : 0);
+3.15:       cp.publish(new ContextEvent(ls, LightSource.PROP_SOURCE_BRIGHTNESS));
+3.16:    }
+3.17: ...
+</pre>
+
+All we need to be able to publish context events is to create an instance of '''ContextPublisher''' as done in line 3.7. As parameters we need the current Bundle Context as well as an instance of '''ContextProvider''' which we create in lines 3.4 to 3.6. This instance also gets its own URI, which is passed to the constructor. Additionally, we set the type of the provider to ''ContextProviderType.controller'' in line 3.6. Other feasible types are ''gauge'' and ''reasoner''. Now we are able to post context events in the method ''lampStateChanged'' (line 3.11) that will be called by the model after an appropriate service call has happened. In lines 3.12 to 3.14 we are going to create a '''LightSource''' object that fits to the new state of the lamp by passing the URI of the lamp and add the correct location (the room) as well as the current level of brightness. The most interesting part here is in line 3.15, where we create and publish the context event. Every Instance of '''ContextEvent''' needs to get passed a subject (here the created light source) and a predicate (the property that has changed) of a valid RDF-Triple where the values are given by the properties of the given subject. Now the event is published and will be distributed by the middleware.
+
+== Summary of this chapter ==
+
+Now we are able to create service profiles by extending the ontology and offer them to the service bus by subclassing '''ServiceCallee'''. We also have seen how to create and publish context events to keep all clients connected to the server up-to-date. In the next chapter we will see how we can use all this, make service calls and receive context events. 
+
+== Chapters ==
+
+* [[Developer Handbook 0|Start Page]]
+'''''Part One - Understanding the Basics'''''
+* [[Developer Handbook 1|Chapter 1 - Platform Architecture Overview]]
+* [[Developer Handbook 2|Chapter 2 - Development Environment Setup]]
+* [[Developer Handbook 3|Chapter 3 - Running the Platform]] 
+* [[Developer Handbook 4|Chapter 4 - Starting a New Project]] 
+* [[Developer Handbook 5|Chapter 5 - Introduction to Ontologies]]
+* [[Developer Handbook 6|Chapter 6 - Server Programming]]
+* [[Developer Handbook 7|Chapter 7 - Client Programming]] 
+* [[Developer Handbook 8|Chapter 8 - UI Bus Programming]]
+'''''Part Two - Working with Platform Components'''''
+* [[Developer Handbook 9|Chapter 9 - Advanced Ontologies]]
+* [[Developer Handbook 10|Chapter 10 - Implementing UI Handlers]]
+* [[Developer Handbook 11|Chapter 11 - The Situation Reasoner]]
+'''''Part Three - Advanced Topics'''''
+* [[Developer Handbook 12|Chapter 12 - Configuration Parameters]]
+* [[Developer Handbook 13|Chapter 13 - Platform Development]]

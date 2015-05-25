@@ -1,0 +1,15 @@
+This AAL Studio tool simplifies tasks of the developer and make information more readily available for inclusion in the development work compared to acquiring the same resources directly from the Developer Depot Server by other means.
+
+The video-tutorial below will guide you through the process of using Developer Depot Client and Application Description Editor.
+  
+----
+
+{{#ev:local|developer_depot_client_v2.flv|750}}
+
+<br>
+
+{{#ev:local|application_description_editor_v2.flv|750}}
+
+<br>
+<hr>
+[[RD Available Tools#Available videos | Videos Overview ]] | Appropriate detailed [[RD UAAL Workbench | textual description]] | Recommended next video to see [[RD AAL Studio Ontology Project Wizard video | >>> How to use the Ontology Project Wizard]]

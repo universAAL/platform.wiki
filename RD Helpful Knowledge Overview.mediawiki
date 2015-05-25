@@ -1,0 +1,5 @@
+Currently a user need to have a much of background knowledge to use the middleware and understand the platform. Here we want to address this problem, give an introduction to every aspect and provide help where to find more information.
+
+<br>
+<hr>
+[[Reference Documentation | Home ]] | Recommended next page to read [[RD Subversion | >>> Learn basics about the usage of SVN in universAAL ]]

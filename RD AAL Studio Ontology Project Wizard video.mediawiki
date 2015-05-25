@@ -1,0 +1,15 @@
+The Ontology Project Wizard focuses on developing an ontology, by setting up a valid Eclipse project containing a UML model with the correct structure and template content typically used for ontologies in universAAL.
+
+You can provide the name and package / name-space information for the ontology, and uses these values to set up both the initial content of the UML model and the Maven project file.
+
+The video-tutorial below will guide you through the process of using the tool.
+
+<b>Note: the example names used in the examples below are inspired by the Lighting example or other examples. To avoid any conflicts with the existing ontologies and examples, please select your own unique identifiers for group id and/or artefact id when creating new ontologies and services.</b>
+
+
+<BR>
+{{#ev:local|ontology_project_wizard_v2.flv|750}}
+
+<br>
+<hr>
+[[RD Available Tools#Available videos | Videos Overview ]] | Appropriate detailed [[RD Transformations | textual description]] | Recommended next video to see [[RD AAL Studio Ontology Modelling video | >>> How to use the Ontology Modelling Tool]]

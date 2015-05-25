@@ -1,0 +1,145 @@
+Launch configuration in universAAL are very cumbersome when maintained manually. Uaal-maven-plugin was created as an answer to this problem. It is a maven plug-in which was developed in the scope of D2.3 to simplify generation of launch configurations in OSGi Technology Platform. It uses a mechanism of composites  which can be used to aggregate multiple OSGi bundles into single entity which can be started in the OSGi container. Plug-in uses information about dependencies contained in the POM and resolves them recursively to create a complete list of runtime OSGi dependencies which are needed in runtime by given artifact. For each bundle in which uaal-maven-plugin is configured the following composite files are produced during regular maven life-cycle (to trigger files generation it’s enough to reach compile phase – using mvn compile command):
+* artifact.deps – contains all recursive runtime artifact’s dependencies collected from regular POM dependency tags and also dependency tags specified in uAAL-Runtime profile of POM. 
+* artifact.composite – contains all artifacts present in artifact.deps plus the actual artifact for which composites are generated
+* artifact-test.composite – contains all recursive runtime artifact’s dependencies collected from regular POM dependency tags, dependency tags specified in uAAL-Runtime and uAAL-Test-Runtime profiles of POM. It is used in itests integration tests (http://forge.universaal.org/wiki/support:Integration_Tests)
+
+In all three files, artifacts are ordered in a way that all dependencies of given artifact are placed before this artifact.
+
+Thanks to uaal-maven-plugin developer does not need to maintain separate launch configurations and update them as soon as some versions of artifacts are changing. Such approach, which was used in the beginning of the project turned out to be very error prone and time consuming.
+
+Uaal-maven-plugin is currently already adapted to the Code separation (cf. D2.3-D Section 4.3.3). Thanks to that, even when it is used in artifact located in osgi middleware branch and this artifact (as it is supposed to) has dependency on its core counterpart ... and this counterpart has dependencies to other core artifacts, generated composites composites still contain artifacts only from osgi branch and they sorted in proper order.
+
+Usage of uaal-maven-plugin is greatly simplified thanks to introduction of The One POM (later referred to as The One), which is one common parent POM for parent POMs of all code repositories in universAAL. The One has proper configuration of uaal-maven-plugin so if it needs to be used at some POM in the project, simply adding the following snippet to the POM is perfectly enough.
+
+<pre>
+<build>
+  <plugins>
+    <plugin>
+      <groupId>org.universAAL.support</groupId>
+      <artifactId>uaal-maven-plugin</artifactId>
+    </plugin>
+    <plugin>
+      <groupId>org.codehaus.mojo</groupId>
+      <artifactId>build-helper-maven-plugin</artifactId>
+    </plugin>
+  </plugins>
+</build>
+</pre>
+
+The most convenient approach is to put this snippet in the parent POM of given code repository. Thanks to that, uaal-maven-plugin is automatically activated in all maven artifacts which are children of such parent POM. To make things even easier, currently uaal-maven-plugin is configured in all code repositories of WP2 related to OSGi platform. Thanks to that, composites are generated for all of these WP2 artifacts.
+
+It is worth to note that presented snippet contains activation of not only uaal-maven-plugin but also build-helper-maven-plugin (it is just yet another, ready to use, plugin available in public maven repositories). This plugin attaches two generated composite files: artifact.composite and artifact.deps to the maven artifact. The implication of this is that these two files are: installed in the local maven repository during maven install phase; deployed to the remote repository (Nexus in universAAL) during maven deploy phase. Thanks to that, when using Pax Runner these files are accessible under the following maven urls:
+* artifact.composite – mvn:groupId/artifactId/version/composite
+* artifact.deps – mvn:groupId/artifactId/version/deps
+
+Of course version specification can be omitted in both cases (urls look as follows then: mvn:groupId/artifactId//composite). In such situation, Pax Runner will resolve such urls to the newest version of composites available in local and remote repositories. Composites accessible through described urls were used to simplify Lighting Example (presented in Developer Handbook) launch configurations which are currently available here: http://forge.universaal.org/svn/support/trunk/samples/samples.pom/launches/ .
+
+Uaal-maven-plugin allows developer to specify uAAL runtime dependencies in two separate profiles of a POM file: uAAL-Runtime and uAAL-Test-Runtime. Snippet of sample runtime dependencies specification (from smp.lighting.client.osgi artifact) is presented below.
+
+<pre>
+<profiles>
+  <profile>
+    <id>uAAL-Test-Runtime</id>
+    <dependencies>
+      <dependency>
+        <groupId>org.universAAL.samples</groupId>
+        <artifactId>smp.lighting.server</artifactId>
+      </dependency>
+    </dependencies>
+  </profile>
+</profiles>   
+</pre>
+
+This snippet instructs uaal-maven-plugin that in order to run smp.lighting.client.osgi, smp.lighting.server.osgi bundle and all its transitive dependencies ( in Maven there are direct dependencies (directly specified in the POM file) and transitive dependencies, which are recursive dependencies of direct dependencies. On this wikipage while referring to transitive dependencies all dependencies of given artifact are addressed (both direct and the recursive ones) ) need to be started. Please remember that dependencies specified in uAAL-Test-Runtime profile are placed only in artifact-test.composite (which file is used only during testing by the itests component – see http://forge.universaal.org/wiki/support:Integration_Tests), while dependencies from uAAL-Runtime profile are placed in all composites: artifact-test.composite, artifact.composite, artifact.deps.
+
+In order to have more control on the way which uaal-maven-plugin resolves dependencies, developer can use scope and exclusions dependency tags. Uaal-maven-plugin treats these tags in the following way:
+* In regular maven dependencies only the ones with compile and runtime scopes are processed. Dependencies with other scopes e.g. test, system, provided are ignored.
+* In uAAL-Runtime and uAAL-Test-Runtime profiles, only dependencies with compile, runtime and provided scopes are processed. Compile and runtime scopes are processed normally (in a recursive manner), while provided scope indicates that given artifact should not be processed recursively - simply only this artifact should be put to the resulting composite.
+* In both regular maven dependencies and uAAL profiles, when given dependency has an exclusions tag, artifacts included there are simply excluded from the recursive processing. It is useful when only part of artifacts dependencies should not be considered at runtime (when all of them should not be considered, then it’s simpler to just use provided scope). Please be aware that using exclusions in regular maven dependencies influences the final set of artifacts available on the classpath during build time.
+
+All in all, the uAAL profiles and the rules listed above allow developer to carefully control final set of artifacts placed in all generated composites.
+
+To answer needs of some uAAL components, uaal-maven-plugin has been equipped with a feature of managing start policies  of bundles in testing environments. Developers are able to configure the plugin, so that parameters related to these policies are added to the artifacts generated in composite files. A sample snippet of such configuration is presented below.
+
+<pre>
+<plugin>
+  <groupId>org.universAAL.support</groupId>
+  <artifactId>uaal-maven-plugin</artifactId>
+  <configuration>
+    <startArtifacts>
+      <artifact>
+        <groupId>org.universAAL.lddi</groupId>
+        <artifactId>lddi.knx.devicemanager</artifactId>
+        <nostart>true</nostart>
+        <startlevel>6</startlevel>
+      </artifact>
+    </startArtifacts>
+  </configuration>
+</plugin>
+</pre>
+
+This snippet, while inserted into a POM file of an artifact for which modified composite files should be generated, will instruct uaal-maven-plugin to add @nostart and @6 to provision specification of the lddi.knx.devicemanager artifact in composite files. These parameters are interpreted by Pax-Runner in the following manner:
+
+* if @nostart is appended to the provision specification, Pax-Runner will not start this artifact (by default, it starts all specified artefacts);
+* if @<start-level> is appended to the provision specification, Pax-Runner will set appropriate start level to this artifact.
+
+Please note that these two parameters can be used independently: for a given artefact only one of them as well as both can be used. It should also be noted, that this feature does not have any impact on tests carried out by the integration test framework. In itests, all bundles located in artifact-test.composite are always started.
+
+
+== FAQ ==
+
+=== How to disable uaal-maven-plugin ===
+
+Q: When uaal-maven-plugin is enabled in some parent pom of given artifact A then how can I disable it only for artifact A.
+
+A: You have to put the following snippet in artifact's A pom file:
+<pre>
+<build>
+    <plugins>
+        <plugin>
+            <groupId>org.universAAL.support</groupId>
+            <artifactId>uaal-maven-plugin</artifactId>
+            <executions>
+                <execution>
+                    <id>CompositeMojo</id>
+                    <phase>none</phase>
+                </execution>
+                <execution>
+                    <id>TestMojo</id>
+                    <phase>none</phase>
+                </execution>
+            </executions>             
+        </plugin>
+        <plugin>
+            <groupId>org.codehaus.mojo</groupId>
+            <artifactId>build-helper-maven-plugin</artifactId>
+            <executions>
+                <execution>
+                    <id>attach-composite</id>
+                    <phase>none</phase>
+                    <configuration>
+                        <artifacts>                               
+                        </artifacts>
+                    </configuration>
+                </execution>
+            </executions>
+        </plugin>
+    </plugins>
+</build>
+</pre>
+
+=== Is depedency type '''bundle''' supported ===
+
+Q: Can uaal-maven-plugin handle a maven dependency of type '''bundle'''?
+
+A: No currently it is not supported. If You are enabling uaal-maven-plugin for artifact A which depends on some other artifacts for which uaal-maven-plugin was not configured, then both artifact A and all its direct and transitive dependencies cannot have a single dependency of '''bundle''' type. Simply the '''bundle''' type has to be removed from all dependencies. They will be then simply regular '''jar''' dependencies which is what uaal-maven-plugin expects. If the '''bundle''' type is left at some dependency then an error with a message similar to the following one will occur:
+<pre>
+java.lang.IllegalStateException: versionsByArtifactId already contains artifact GROUP_ID:ARTIFACT_ID
+with the following version null and now version GROUP_ID:ARTIFACT_ID:VERSION is supposed to be added
+</pre>
+
+=== Is having a parent POM related somehow to execution of uaal-maven-plugin ===
+
+Q: Is the following situation possible: Artifact A depends on artifact B; A has a parent POM which enables uaal-maven-plugin; B does not have any parent POM and uaal-maven-plugin is not configured.
+
+A: Yes, this is perfectly possible. However you have to remember to "mvn install" artifact B before you run maven in artifact A. Then, when running maven on artifact A, uaal-maven-plugin will look up artifact B from local maven repo and process recursively its dependencies.

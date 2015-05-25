@@ -1,0 +1,11 @@
+Application Packager tool helps developers to create a .uapp file. This file contains the application(s) the developer wants to upload to the uStore, making it available for purchasing and downloading.
+
+The video-tutorial below will guide you through the process of using the tool.
+
+----
+<BR>
+{{#ev:local|application_packager_v2.flv|750}}
+
+<br>
+<hr>
+[[RD Available Tools#Available videos | Videos Overview ]] | Appropriate [[RD Application Packager | textual description]] | Recommended next page to read [[RD AAL Studio uStore Publishing Client video | >>> How to use uStore Publishing Client]]

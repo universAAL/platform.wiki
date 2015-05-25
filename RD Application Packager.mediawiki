@@ -1,0 +1,74 @@
+== Overview about the Application Packager == 
+Before we can publish our application to the uStore, we have to package it into a single .uapp file. This file contains the application) the developer wants to upload to the uStore, making it available for purchasing and downloading. To create the .uapp we will use the MPA Packager which provides a graphical wizard to enter all the required information.
+
+More information about the MPA packager can be found on the [http://forge.universaal.org/wiki/uaaltools:MPA_packager developer pages].
+
+== Packager wizard ==
+Start the tool by either clicking ''Package'' in the Dashboard or ''Package application'' in the AAL Studio menu.
+
+==== Resource selection ====
+You will be asked to select the projects to package into a singe application.
+Select all three projects and press OK.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/Resource_Selection.png]]
+
+==== Path selection ====
+Enter a path where the .uapp file should be created.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/Path_selection.png]]
+
+==== Application details ====
+Next enter some details about our example application as shown below.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/App_details.png]]
+
+==== Contacts ====
+On the next page you can enter some contacts details to provide support for users and other developers.
+Make sure you enter at least your e-mail address.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/Contact_details.png]]
+
+==== SLA and licenses ====
+Here you can attach a service level agreement and a licence file. We don't need any of them for now ans just skip the page.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/Sla_license.png]]
+
+==== Application capabilities ====
+Now you can enter some capabilities of the application.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/Applicapion_caps.png]]
+
+==== Application requirements ====
+Since our application does not have any special needs, just skip this page.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/App_requirements.png]]
+
+==== Application management ====
+Here you can enter some details about specific protocols for obtaining assistance on the project parts. Make sure that it looks similar to the ones below.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/App_management.png]]
+
+==== Application Part ====
+Now you have to enter some information about the run container and environment separately for each application part.
+Please fill in the data for each part as given shown below or just accept the pages which are not listed here.
+
+For the server project, enter the ''serverConfiguration.xml'' configuration file we have created before.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/Server_config.png]]
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/App_part.png]]
+
+==== Ready ====
+Finally you will get a confirmation about creation and packaging of our application. You should also be able to find the .uapp file at the location specified before.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/App_packager_ready.png]]
+
+<br>
+
+=== Video introduction to the usage of the tool ===
+
+An overview about the usage of the application packager tool is given in the video below:
+<center>{{#ev:local|application_packager_v2.flv|750}}</center>
+<br>
+<hr>
+Previous page [[RD Deployment Tools | >>> How to publish and deploy our application]] | [[Reference Documentation | Home ]] | Recommended next page to read [[RD uCC | >>> How to locally install applications by using the uCC ]]

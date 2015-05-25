@@ -1,0 +1,166 @@
+page editor: [http://forge.universaal.org/gf/user/zowda/ Zaher Owda], [http://forge.universaal.org/gf/user/abu.sadat Rubaiyat Sadat] | last revision: 2013-05-06 | based on platform version: [[RD Release History |1.3.0]]
+<hr>
+<br>
+<br>
+[[https://raw.githubusercontent.com/wiki/universAAL/support/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Diagnostic Framework Customization</font>
+<br>
+<br>
+<br>
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=black; align=left; valign=top;"
+! align="left" bgcolor="#EEEEEE" colspan="2" | Audience
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | &nbsp;
+| Interested Reader (is still learning, what the universAAL platform is)
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | &nbsp;
+| universAAL Beginner (is planning to write a first universAAL-based application)
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | &nbsp;
+| universAAL Intermediate (has written a couple of simple applications using the platform's middleware) 
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | x
+| universAAL Expert (has written sophisticated applications using various platform components)
+|-
+|}
+<br>
+__TOC__
+
+==Introduction==
+In highly distributed system as in AAL environment, where a large number of hardware and software are contributed to serve a certain scenario, the probability of fault occurrence will be significant. Some of the provided services are critical and need to be served with relatively high reliability and availability i.e. the corporate components should provide at least a degraded level of this service even with fault existence. To tolerate the faults in such systems, three interrelated phases should be followed:
+* Fault detection.
+* Fault diagnosis.
+* Fault masking and recover.
+The first phase is responsible for detecting anomalies within a system, a pre-knowledge about the correct system behaviour is required, such that any deviation from the normal behaviour either in time or value domain can be caught easily by the error detection mechanism. Then, the detected anomalies would be analysed and diagnosed by a certain diagnosis technique. After diagnosing the faults, a certain action should be taken either by recovering the faults online or offline or by blocking the fault and preventing them from elaborating to another healthy unit.       
+Because of its importance in fault tolerance operation, an Error detection framework has been created, the framework is based on classifying the exchanged messages within the network of the distributed system according to its specifications in time and value. 
+
+
+== Error detection unit (EDU)==
+===EDU features===
+EDU comes to enhance the reliability of the universal platform by discovering the faults of the exchanged messages in different domains. The discovered faults can then be forwarded to the diagnostic unit to take the suitable action. Several fault detection methods has been implemented in order to cover a wide range of faults. These methods may be classified as follow:
+* Detecting the faults in time domain for both of the periodic and sporadic messages. These methods have the ability to detect the temporary and the permanent faults in time domain
+* Detecting methods in semantic domain, several check process has been implemented (range check, 1st derivative). These methods have the ability to detect the temporary and the design faults n semantic domain.
+In addition to the general purposes fault detection methods, EDU has been built in an extendable way to accept any other application specific check process. 
+
+===Look into messages for error detection===
+The principle of Error detection by using message classification is introduced for the first by Jones Kopetz in Dependable System of Systems conceptual model (DSoS). The conceptual model of DSoS classifies the messages as shown in Table 1. Before sending a message from one node to another one within the same network, code protective bits should be added to the message (e.g. CRC bits), and then the output assertion on the sending node should verify the message. The message is classified as checked if it passed the output assertion. To be permitted the message has to pass the input assertion check of the destination node. The syntactic check should be done on the message by checking the codes bits to make sure that the message is still valid and has not been truncated. After that, the message should be checked against its receiving time and semantic to see whether the message is timely and correct therefore can be used further, otherwise the message will not be used.
+{| class="uaal_config" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" | Attribute
+! align="left" bgcolor="#DDDDDD" | Explanation
+! align="left" bgcolor="#DDDDDD" | Antonym
+|-
+| valid
+| A message is valid if it contains a correct CRC.
+| invalid
+|-
+| checked
+| A message is checked if it passes the output assertion.
+| not checked
+|-
+| permitted
+| A message is permitted with respect to a receiver if it passes the input assertion of that receiver.
+| not permitted
+|-
+| timely
+| A message is timely if it is in agreement with the temporal specification
+| untimely
+|-
+| correct 
+| A message is correct if it is in agreement with the temporal and the value specification.
+| incorrect
+|-
+| insidious 
+| A message is insidious if it is permitted but incorrect
+| not insidious
+|-
+|}
+
+
+
+
+===Model of Error detection unit===
+Figure 1 depicts a simple network, which consist of several universAAL aware communication nodes. EDU has been realized in each universAAL node as a separate software component by occupying the location between middleware and the application layer. EDU is not application specific, but it uses some functions from the underlying operating system to ensure its predictable behaviour. However, EDU should be configured by the application developer to meet the specification of his application.
+[[https://raw.githubusercontent.com/wiki/universAAL/support/EDU_conceptual_diagram.jpg|700px|middle]]
+
+===How to write your own EDU===
+Before getting into the practical elements of the EDU and how these elements have been implemented, several design aspects might be clarified at first. One of the most important feature in EDU, is its ability to detect the errors in time domain, the error detection mechanism in time domain should be accurate enough to handle the timing errors in high resolution. Thus a high resolution time stamping and timer mechanisms need to be used. To cope with this issue, specific timing functions have been utilized from the OS (Linux OS in our case). Although this procedure might made the EDU a non-portable code, equivalent timing functions of other OS can be found and replace that of Linux.
+Because of that and to make the code more flexible, the main core of the EDU has been implemented in C Language and provided with native methods to make the interface to the middleware which is already implemented with java.
+
+To achieve the message classification inside the EDU, a pre-knowledge about the message specifications both in time and in value domain are required. These specifications should be delivered by the application developer at the design time and before the using of EDU. An XML configuration file has been created to make it easier for the developer to give the specification of its message. To manipulate the specification of the message, a parser function has been created for parsing the information from the XML file and providing them to the main data structure of the EDU. 
+
+So, now, we are going to create an XML configuration file where the pre-knowledge about an error would be. Before starting each uAAL component that intends to subscribe to the EDU, each one should update the xml file with its message configuration.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/Inside-EDU.jpg|700px|middle]]
+
+As the EDU has been implemented with all the necessary interfaces and parsing elements, the only thing that is needed is to provide this XML configuration file inside EDU. To configure the XML file, the uAAL developer should give a unique ID to its message, then configure each process he want to add according to the data structure of the required check process. The data structure of some standard check process (like periodic, sporadic, range, and first derivative check processes) has been implemented, so that the developer can use it directly. The most important thing about this is that EDU can be configured dynamically without the need to recompile the source code. So update an XML file that defines the knowledge on errors, sit back and relax!
+
+Let's go through an example as the following figure.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/Example-XML-config.jpg|700px|middle]]
+
+Let's assume, we want to detect errors for periodic messages. If a periodic message, which has a fixed period over time, doesn't comply with its configuration (i.e. period), EDU will detect an error and publish the error event as context event in the context bus. So, to detect periodic messages errors, we have to update the XML in a simple way as in the Figure. We have provided the message a unique ID, put 'periodic' in the <message_process> tag, and then, in the next level of tags, provide period, phase and a threshold window value in the respective XML tags. EDU has been designed in an extendable form in such a way that whenever, the developer wants to add his own check process to detect any type of faults, then he can do it easily in EDU by adding values for the XML tags (see below). The rest the developer doesn't have to take care of as the rest of the processes are done automatically.
+ <message_process process= “unKnown“ >
+              <param 1>???</param 1>
+              <param 2>???</param 2>
+                      .
+                      .
+              <param n>???</param n> 
+          </message_process>
+
+So, as of now, we have made our own EDU and whenever it detects an error, it creates an indication by constructing a context event and publishing it in Context bus. Now it is the Reasoner (in our case, it is the Reliability Reasoner) that will look into those Error indicating context events, will make reasoning based on the rules inside the reasoner and publish the reasoning results, again, as a context event. So let's move to the Diagnostic unit now!
+
+== Diagnostic rule management inside reliability reasoner ==
+
+The main ideas behind the diagnosis framework and the rule management (with platform rules for diagnosis) are described in Middleware and Context wikipages. See Middleware ([http://forge.universaal.org/wiki/middleware:Reliability_Building_Block#universAAL_Diagnosis_Framework]) and Context ([http://forge.universaal.org/wiki/uaal_context:RulesAndProviders#Reliability_Reasoner])wiki for details. So we are not going into the same discussion here again. We assume that we already know the flow of diagnosis for the whole diagnosis framework. Now we intend to write our own rule for diagnosis looking into the context messages that it is getting from EDU. So we are talking about the non-grayed area of the following figure.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/Diagnosis-framework-edu-shaded.jpg|700px|middle]]
+
+The Reliability Reasoner has two main units: ReliabilityReasonerSubscriber() and ReliabilityReasonerPublisher(). As the diagnosis framework is already implemented with the necessary interfaces and connections to EDU (also with Context bus), the developer has to do nothing with it. The Reliability Reasoner is only looking into the context messages published by EDU and a context message, generally for universAAL, provides lots of information, such as timestamp, location of the message component etc. The Reasoner is attached as a 'gauge' to EDU as follows.
+
+ private static ContextEventPattern[] getPermanentSubscriptions() {
+     ContextEventPattern cep = new ContextEventPattern();
+     cep.addRestriction(MergedRestriction.getAllValuesRestriction(
+         ContextEvent.PROP_RDF_SUBJECT, Fault.MY_URI));
+ 
+    MergedRestriction r = 
+        MergedRestriction.getFixedValueRestriction(
+            ContextProvider.PROP_CONTEXT_PROVIDER_TYPE,
+            ContextProviderType.gauge).appendTo(
+            MergedRestriction.getAllValuesRestriction(
+                ContextEvent.PROP_CONTEXT_PROVIDER,
+                ContextProvider.MY_URI),
+            new String[] { ContextEvent.PROP_CONTEXT_PROVIDER,
+                ContextProvider.PROP_CONTEXT_PROVIDER_TYPE });
+    cep.addRestriction((MergedRestriction) r);
+    
+    return new ContextEventPattern[]{cep};
+     }
+
+So the only thing that a developer has to look for and update is the handleContextEvent() function of the Subscriber. Let's assume, we have a rule (of course for diagnosis!) that states that if a Fault Containment Region (FCR) shows a [http://forge.universaal.org/wiki/ontologies:Dependability# LateTimingFault] for consecutive 100 times, we will create a context event stating that this particular FCR is faulty and publish this to the context bus. Then it is the responsibility of the recovery action module (which can be another uAAL component) that will take the action. So a developer requires to put his own rule in the handleContextEvent() function as follows.
+<pre style="white-space: pre-wrap; 
+white-space: -moz-pre-wrap; 
+white-space: -pre-wrap; 
+white-space: -o-pre-wrap; 
+word-wrap: break-word;">
+ if (eventType== "http://ontology.universAAL.org/Dependability#LateTimingFault" && eventLocation == "http://ontology.universAAL.org/Dependability#FCR")
+     {
+         String queryString =
+             "CONSTRUCT { <urn:org.universAAL.middleware.context.rdf:ContextEvent#_:0000000000000000:00>  <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  <http://ontology.universAAL.org/Context.owl#ContextEvent> "+
+         "<http://www.w3.org/1999/02/22-rdf-syntax-ns#subject> <http://ontology.universAAL.org/Dependability#FCR> "+
+         "<http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate> <http://ontology.universAAL.org/Dependability#LateTimingFault>"+
+         "<http://www.w3.org/1999/02/22-rdf-syntax-ns#object> \"100\"^^<http://www.w3.org/2001/XMLSchema#int> .}"+
+         "WHERE          {"+
+         "<http://ontology.universAAL.org/Dependability#FCR> <http://ontology.universAAL.org/Dependability#LateTimingFault> ?a ."+
+         "FILTER (?a > 100)"+
+          "} \n";
+         
+            
+         ReliabilityReasonerActivator.scaller.executeQuery(queryString);
+     }
+</pre>
+There are already many high level rules already implemented inside this function. So even it is really easier for a developer to directly use it or she/he can change the threshold value (in this example, the threshold value is 100) and it is done!
+
+So in short, add your rules inside the handleContextEvent() according to your need and the rest is there!
+
+<br>
+<hr>
+[[Reference Documentation |Home]] | [[RD Time Triggered Ethernet |Back]] | [[#top|Up]] | [[RD Redundancy Management |Next]]

@@ -1,0 +1,14 @@
+== How to create a server project ==
+
+This AAL Studio tool makes it easy to create new universAAL-compliant projects by providing a skeleton project with all the files you need and initial content to make the project work in universAAL.
+
+The tool provides wizards for creating universAAL resources in the Eclipse workspace. The Project wizard would generate a blank new universAAL  project in the workspace, ready to develop universAAL applications or components upon it. 
+
+The video-tutorial below will guide you through the process of creating a new server project that it will be universAAL compliant.  
+----
+
+{{#ev:local|create_project_item_wizard_1.flv|750}}
+
+<br>
+<hr>
+[[RD Available Tools#Available videos | Videos Overview ]] | Appropriate detailed [[RD Project and Item Wizard | textual description]] | Recommended next page to read [[support:RD_AAL_Studio_Project_and_Item_Wizard_(part_II)_video | >>> How to create a project (part II)]]

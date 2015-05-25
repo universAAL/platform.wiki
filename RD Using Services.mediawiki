@@ -1,0 +1,405 @@
+page editor: [http://forge.universaal.org/gf/user/timdutz Tim Dutz], [http://forge.universaal.org/gf/user/alexandermarinc Alexander Marinc] | last revision: 2013-06-03 | based on platform version: [[RD Release History |2.0.0]]
+<hr>
+<br>
+<br>
+<!--<div style="background:#FFC5C5; border:1px solid #FF5050;">
+<br>
+:DISCLAIMER: Please note that this chapter is a draft. We are working on improving it and will remove this disclaimer once the text has been finalized. Thank you for your patience. 
+<br>
+</div>
+<br>
+<br>-->
+[[https://raw.githubusercontent.com/wiki/universAAL/support/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Core Tutorials III - The Service Bus</font>
+<br>
+<br>
+<br>
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=black; align=left; valign=top;"
+! align="left" bgcolor="#EEEEEE" colspan="2" | Audience
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | &nbsp;
+| Interested Reader (is still learning, what the universAAL platform is and how it works)
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | x
+| universAAL Beginner (is planning to write a first universAAL-based application)
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | x
+| universAAL Intermediate (has written a couple of simple applications using the platform's middleware) 
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | &nbsp;
+| universAAL Expert (has written sophisticated applications using various platform components)
+|-
+|}
+<br>
+__TOC__
+== Introduction ==
+In the [[RD Managing Context Information |previous chapter]], we have investigated the first of the three communication channels of the universAAL platform, the Context Bus. The Context Bus is responsible for transferring "contextual information" between running applications, which basically means that the Context Bus is used for sharing knowledge within an universAAL-based system. This chapter is dedicated to another one of the Middleware buses, the Service Bus. The Service Bus passes so-called "Service Requests" from one application to another, in which the requesting application specifies a functionality that it would like another application to perform, unbeknownst of whether such a service is actually available at the time of its request. In this regard, the Service Bus is used for sharing functionality among a distributed system's nodes. Because the requester of a service usually needs to know, whether the requested service has been performed or not, the Service Bus is a call-based communication channel, which makes it a bit more complicated to work with than the event-based, "fire and forget"-natured Context Bus.
+<br>
+<br>
+== So, that's what you call service? ==
+Before we begin to talk about applications that request or offer services (Service Callers and Service Callees, respectively), we should probably try to find a mutual understanding of the term "service" first. Alas, the term is a bit hard to grasp, though. In the following, when we use the term "service" (note the small s), we will mean a process in which somebody is performing something for somebody else. When we refer to a "Service" (with a leading capital S), however, we will refer to specific ontology class (from the package org.universAAL.middleware.service.owl), which is going to be the root class of all the custom services that we will define for our applications. In other words: whenever we write a service class in universAAL, it will inherit from this superclass (directly or indirectly).
+<br>
+<br>
+This already implies that we will rely on ontologies not just for the sharing of knowledge, but also for the specification of functionalities. More specifically: we will use an ontological model to be able to unambiguously define, what an application can do for other applications - and what it can't do. The approach has various benefits and there's a specific one that we want to highlight at this point (but we will get back to the others in a bit). Think of a TV and think of the services that such a device could have to offer. First of all, a TV can be turned on and off. It also has a volume control (which means that its volume can be turned up, down, and off) and a TV is (most likely) capable of showing various TV channels (which means you can switch channels). So far, so obvious. Imagine that our TV is located in the bedroom of an apartment and that an application sends a request over the Service Bus, asking that positively all light sources in the bedroom must be switched off (possibly because the user stated that she suffers from a migraine attack). Because our ontological models specifies, that the TV has a backlit screen (the ontology class "TV" has a property that refers to another ontology class, "BacklitScreen"), and because this backlit screen qualifies as a light source (it inherits from the ontology class "LightSource"), the Service Bus determines that besides the lamps, the TV also generates brightness - and that it needs to be turned off, too, if the user wants positively no light sources at all. This built-in reasoning ability of the Service Bus is one of the benefits that come with using an ontological model to describe a device's capabilties, rather than relying on classical syntactic interfaces.       
+<br>
+<br>
+
+== How the Service Bus works ==
+Just as with the Context Bus, there are two types of applications that communicate with the Service Bus. The so-called "Service Callees" are those applications that are willing to provide services to other applications. On the other hand, there are the "Service Callers" applications that would like one or more applications to perform a service on their behalf. To this end, they send an appropriate "Service Request" to the Service Bus in which they define the functionality they require. The Service Bus then checks the available "Service Profiles" that the Service Callees have registered in order to find all those among them, that are capable of performing the requested service. If the Service Bus finds one or more candidates, it forwards copies of the Service Request to them. Normally, the Service Bus then waits for all of the Service Callees to perform the requested service and to send an appropriate reply back to the bus. Once all replies have been returned, the Service Bus sends the lot of them back to the Service Caller.
+<br>
+<br> 
+In a way, the Service Bus works similar to a broker on a stock exchange. There are those who want to buy, the Service Callers, and there are those that want to sell, the Service Callees. Because the market situation is too complex for an individual buyer or seller to find all possible trading partners and to efficiently determine the best option, they turn to a broker, who gathers all buying and selling proposals. The broker then decides for the best way how to match buying and selling proposals such that the highest possible amount of them can be settled. This is exactly, what the Service Bus does: it arranges "deals" between buyers, the Service Callers, and sellers, the Service Callees.       
+<br>
+<br>
+The following list shows the individual steps of the communication process (see also Figure 1). The two Service Callee applications E1 and E2 offer services and the Service Caller application R1 requests the performance of a service by sending an appropriate Service Request to the Service Bus. 
+<br>
+* The two Service Callees E1 and E2 register Service Profiles at the Service Bus. They use these to specify to the bus, which services they intend to offer (1).
+* The Service Caller application R1 sends a Service Request to the Service Bus in which it states, what kind of service it requires another application to perform (2).
+* The Service Bus checks the Service Request from Service Caller R1 against all Service Profiles that have been registered by Service Callees. It finds that both Service Callee E1 and E2 are capable of performing the requested service (3) and thus forwards copies of the Service Request send by Service Caller R1 to both of them. At this stage it is no longer a "request" as some real services have been found and will be explicitely called. Hence, the object they receive is not an instance of the class ServiceRequest, but of the class ServiceCall (4).
+* Service Callee E1 quickly performs the requested service and sends an appropriate Service Response back to the Service Bus (5).
+* Service Callee E2 fails to perform the requested service within the available timeframe (possibly because the application terminated) (marked by a red cross).
+* The Service Bus aggregates the service responses from all services it has called, in this case only from Service Callee E1 (6).
+* The Service Bus sends the aggregated Service Response back to Service Caller R1 and also notifies it that another Service Callee failed to respond to the request in time (7).
+<br>
+[[https://raw.githubusercontent.com/wiki/universAAL/support/RD_ServiceBusMatchmaking.png|center|thumb|500px|Figure 1: Service bus matchmaking]]
+<br>
+<br>
+
+== Service Callees and Service Profiles ==
+Service Callees are applications that offer services to other applications. They do this by registering appropriate Service Profiles at the Service Bus. These Service Profiles define, what services a specific Service Callee is capable of performing. All Service Callees must inherit (directly or indirectly) from the parent class ServiceCallee (package org.universAAL.middleware.service). Let's start with a simple Service Callee stub. By changing the name, you can reuse this stub for all of your custom Service Callee applications.
+<br>
+<pre>
+public class SCallee extends ServiceCallee {
+
+  protected SCallee(ModuleContext context, ServiceProfile[] myServices) {
+    super(context, myServices);
+  }
+
+  protected SCallee(ModuleContext context) {
+    super(context, SCalleeProvidedServices.profiles);
+  }
+
+  public void communicationChannelBroken() {
+    // empty
+  }
+
+  public ServiceResponse handleCall(ServiceCall call) { 
+    return null;
+  }
+}
+</pre>
+<br>
+Pretty straightforward code, thus far. Our class inherits from ServiceCallee, has two constructors and two mandatory methods. You have already encountered one of them, that's the communicationChannelBroken()-method. It has the same functionality as it has in for the Context Subscriber classes (check the [[RD Managing Context Information |previous chapter]]), meaning that it gets called automatically when our class loses connection to the bus. We will leave it blank again, but you definitely want to put some error handling here for your own applications (which, for example, could try to reestablish the connection or just log the error). The second mandatory method is handleCall(). This method gets called by the Service Bus when a Service Request matches the Service Profile that our Service Callee registered at the bus. In other words: this is where we need to trigger the execution of the service that we offered. We will get back to this method in a bit.
+<br>
+<br>
+Note that both constructors do nothing but to simply call the constructor of the parent class, handing it both a ModuleContext object (just passing it on) and an array of the type ServiceProfiles (package org.universAAL.middleware.service.owls.profile). The two-arg constructor gets this ServiceProfile array as its second argument while the one-arg constructor, retrieves it from the static method of another class, in the case of our example called "SCalleeProvidedServices". Using such a helper class for the definition of our Service Profiles allows us to classes small. Note that this is not a must, though. If you prefer, you can define the Service Profiles for your Service Callee application in the same class and this is perfectly fine. Let's take a look at the stub for our helper class.
+<br>
+<pre>
+public class SCalleeProvidedService {
+
+   public static ServiceProfile[] profiles = new ServiceProfile[3];
+   private static Hashtable serverLevelRestrictions = new Hashtable();
+
+}
+</pre>
+<br>
+We define and instantiate a Hashtable (you will see why, in a minute) and a static array of the type ServiceProfile, which we can access from our main Callee class. You have probably already guessed that the number of elements in the array needs to match the number of services that our Service Callee class is going to offer. In our case, it's going to be three of them, so that's why we created an array with three slots. Sticking to our lamp example from chapters [[RD Understanding Ontologies |one]] and [[RD Managing Context Information |two]], we want to implement a Service Callee that controls a light source, maybe a lamp in the living room. We will go with a simple lamp here, one that can only be turned on and off, so that's already two services we would want to offer to other applications (namely, to turn the lamp that our application controls on or off). We should also add the means for other applications to determine, what types of devices our Service Callee application is controlling, or, put differently, ''what'' can be turned on and off using the two services we intend to offer. We will thus add a third service, which sends the corresponding list of device types back to the Service Bus (which in turn forwards this list to the requesting application). 
+<br>
+<br>
+The next thing we need to do is to define an URI for the namespace of the Callee and give the Callee itself an URI. Therefore we are going to add the following two attributes to the class:
+<br>
+<pre>
+public static final String LIGHTING_CALLEE_NAMESPACE
+   = "http://ontology.universAAL.org/LightingCallee.owl#";
+public static final String MY_URI
+   = LIGHTING_CALLEE_NAMESPACE + "LightingService";
+</pre>
+<br>
+As long as the namespace is a valid URI prefix there are no further restrictions to it. Note that the attribute ''MY_URI'' is mandatory and must be included in every class that is based on a class from the universAAL middleware. Therefore our next step is to extend here the service-class ''Lighting'' of the [http://forge.universaal.org/wiki/ontologies:Lighting Lighting Ontology]. This means to change the class definition as follows:
+<br>
+<pre>
+public class SCalleeProvidedService extends Lighting {
+   // ... 
+}
+</pre>
+<br>
+Next we need three additional URIs, one for service we plan to provide. So we will add the following attributes to the class SCalleeProvidedService:
+<br>
+<pre>
+
+// a service for determining the device type
+static final String SERVICE_GET_CONTROLLED_LAMPS
+   = LIGHTING_SERVER_NAMESPACE + "getControlledLamps";
+
+// a service for switching the lamp off
+static final String SERVICE_TURN_OFF
+   = LIGHTING_SERVER_NAMESPACE + "turnOff";
+
+// a service for switching the lamp on
+static final String SERVICE_TURN_ON
+   = LIGHTING_SERVER_NAMESPACE + "turnOn";
+</pre>
+<br>
+There are no restrictions for these names except that the Strings should start with the previously defined namespace (LIGHTING_SERVER_NAMESPACE). For every function like ''turnOff'' we will later create an appropriate Service Profile (respective its own instance of a service-based class). This profile is a well defined description what a service can handle and what outputs we can expect. In this simple example, we only want to provide to switch on/off the lamps or get the lamps controlled by the server. But for the profiles to switch on/off the lamps we will later need an input that indicated which lamp we want to change and we need an output for the controlled lamps. Also for this in-/outputs we need to define URIs and therefore new attributes:
+<br>
+<pre>
+static final String INPUT_LAMP_URI = LIGHTING_SERVER_NAMESPACE + "lampURI";
+static final String OUTPUT_CONTROLLED_LAMPS = LIGHTING_SERVER_NAMESPACE + "controlledLamps";
+</pre>
+<br>
+A last preparation before we are going to define the provided functionality is to implement a basic constructor for our derived service-class:
+<br>
+<pre>
+private SCalleeProvidedService(String uri) {
+   super(uri);
+}
+</pre>
+<br>
+The constructor should be private, because we will create the services for switching the lamps on/off in the class itself and need it nowhere else. Now we are going to implement step by step the static part of the class. First we start the static block somewhere in the class (best after the static attributes)
+<br>
+<pre>
+static {
+</pre>
+<br>
+Now we are going to register the SCalleeProvidedService to the universAAL middleware:
+<br>
+<pre>
+OntologyManagement.getInstance().register(myModuleContext,
+   new SimpleOntology(MY_URI, Lighting.MY_URI,
+      new ResourceFactory() {
+         @Override
+         public Resource createInstance(String classURI,
+            String instanceURI, int factoryIndex) {
+            return new SCalleeProvidedService(instanceURI);
+            }
+       }));
+</pre>
+<br>
+Every class that is a part of an ontology managed by universAAL needs to be registered to the ontology management. In the ont.lighting ontology project, according classes have been created automatically. But since SCalleeProvidedService is a new sibling of the ontology class Lighting, we need to register it also. For the simple case like here that we have only one new class to register we can take use of the ''SimpleOntology''. All we need here ist to pass the URI of the class to be registered (SCalleeProvidedService.MY_URI), the URI of its super-class and a new instance of ''ResourceFactory''. Here we have simply to return an instance of SCalleeProvidedService with the given ''instanceURI''. All this needs to be done to allow (de-)serialization of classes that are a part of the ontology (transform them to text and back to classes). Check the [[RD Understanding Ontologies | ontologies chapter]] for more information. As a next step we define two variables that will simplify the following code:
+<br>
+<pre>
+String[] ppControls = new String[] { Lighting.PROP_LIGHT_SOURCE};
+String[] ppBrightness = new String[] { Lighting.PROP_LIGHT_SOURCE, LightSource.PROP_BRIGHTNESS};  
+</pre>
+<br>
+The "pp" at the beginning of the local variables is an abbreviation for ''Property-Path''. If we are later going to access properties (reading, changing, ...) a Property-Path denotes the path in the RDF-Graph. So ''ppControls'' indicates the path to the controlled lamps from the server. ''ppBrightness'' indicates the property ''PROP_BRIGHTNESS'' from the controlled lamps. If ppBrithness would be a object-property we could continue this list. Next we want to do is to define ''Restrictions''. A Restriction are a well known concept of OWL and they are the basic possibility to associate properties (that are currently nothing more then a alphanumeric value) with a concrete description (like the type). First thing we want to do is to copy the restriction given to the derived property ''Lighting.PROP_LIGHT_SOURCE''. If you have a look at the [[RD Transformations | example in the Transformation chapter]], this property has been automatically created by the transformation tool as an interpretation of the association from ''Lighting'' to ''LightSource''. Copy the restriction is quite easy:
+<br>
+<pre>
+addRestriction(
+    MergedRestriction) Lighting
+      .getClassRestrictionsOnProperty(Lighting.MY_URI, Lighting.PROP_LIGHT_SOURCE).copy(), 
+      ppControls,                  // Property-Path of the Restriction (since we are at root
+                                   // it is equal to the property)
+      serverLevelRestrictions      // HashMap to add the restriction
+);
+</pre>
+<br>
+''addRestriction'' is a method provided by the class Service. The first parameter is the restriction we want to add. ''getClassRestrictionsOnProperty'' is a part of every class in the ontology. It returns the restriction given to the passed property. Since we want to access the controlled lamps we adapt here the restrictions for this. Second parameter is the Property-Path and the last one a static HashMap where the restrictions are saved. Next Restriction is about the brightness of the lamps. We want to ensure that this is an Integer value that is either zero or 100 (no dimming). Therefore we are going to add the following:
+<br>
+<pre>
+addRestriction(
+   MergedRestriction.getAllValuesRestrictionWithCardinality(
+      LightSource.PROP_BRIGHTNESS,                                         // URI of the property
+      new Enumeration(new Integer[] { new Integer(0), new Integer(100) }), // Type
+      1,                                                                   // min. cardinality
+      1                                                                    // max. cardinality
+    ),
+    ppBrightness,
+    serverLevelRestrictions
+);
+</pre>
+<br>
+For this restriction there are some static methods provided by the class ''MergedRestriction''. Here we are using ''getAllValuesRestrictionWithCardinality'' to indicate that the property ''LightSource.PROP_BRIGHTNESS'' is a single value (which is defined by setting both its minimum and its maximum cardinality to 1) that have to be an integer value which is either 0 or 100. The Property-Path is here ''ppBrightness'' that indicated that we set the given property from a controlled light source. The used ''Enumeration'' class is a part of the middleware and you need to add ''import org.universAAL.middleware.owl.Enumeration''. Now we can define our needed three services:
+<br>
+<pre>
+SCalleeProvidedService getControlledLamps = new SCalleeProvidedService(SERVICE_GET_CONTROLLED_LAMPS);
+getControlledLamps.addOutput(OUTPUT_CONTROLLED_LAMPS, LightSource.MY_URI, 0, 0, ppControls);
+profiles[0] = getControlledLamps.myProfile;
+
+SCalleeProvidedService turnOff = new SCalleeProvidedService(SERVICE_TURN_OFF);
+turnOff.addFilteringInput(INPUT_LAMP_URI, LightSource.MY_URI, 1, 1, ppControls);
+turnOff.myProfile.addChangeEffect(ppBrightness, new Integer(0));
+profiles[1] = turnOff.myProfile;
+
+SCalleeProvidedService turnOn = new SCalleeProvidedService(SERVICE_TURN_ON);
+turnOn.addFilteringInput(INPUT_LAMP_URI, LightSource.MY_URI, 1, 1, ppControls);
+turnOn.myProfile.addChangeEffect(ppBrightness, new Integer(100));
+profiles[2] = turnOn.myProfile;
+</pre>
+<br>
+First we are going to create the service to get the controlled lamps. Therefore we create a new instance of ''SCalleeProvidedService'' by passing the URI we want to use for the service (SERVICE_GET_CONTROLLED_LAMPS). The only thing this service have is an output which we define by using ''addOutput'' from the class ''Service''. Here we need to first pass the URI of the output (first parameter). With parameter three and four (max./min. cardinality) we say that the service delivers an indefinite number of LightSource (second parameter) objects that are controlled by this class of services (fifth parameter). Both following definitions are quite similar, but have different values (on=100, off=0) to be set for the source brightness. First we create for both a new instance of ''SCalleeProvidedService'' by passing the URI of the service we want to create (SERVICE_TURN_ON or SERVICE_TURN_OFF). Next is to indicate that we need an input for this service. This can be done by using ''addFilteringInput''. Here this adds a filter to the path ''ppControls'' which let only passes one device that is of type ''LightSource''. Finally we use the provided method ''addChangeEffect'' (''myProfile'' is a public attribute of type ''ServiceProfile'' and is part of the base class ''Service'') to indicate the property we are want to change and the value to set (could be also done by an appropriate additional input).
+<br>
+<br>
+Maybe you ask yourself at this point "Why do I need to have this profiles defined in this way?". Here we have one main feature using the semantic middleware universAAL. Later, when services are requested, we do not need to give the concrete Name of a profile (and therefore a special function to perform). To a request we will only add the inputs we want to give and the outputs we expect and the middleware use the profile (from e.g. all available services based on ''Lighting'') that best fits to our needs. This allows us to decouple caller and callee completely. Last thing to do is to save the profile in the array ''profiles'' and if not already done please add also the missing closing bracket "}" of the static-block. Now that we have created our Service Profiles, it's time to return to our original Callee class, SCallee. Here's the code stub again. 
+<br>
+<pre>
+public class SCallee extends ServiceCallee {
+
+  protected SCallee(ModuleContext context, ServiceProfile[] myServices) {
+    super(context, myServices);
+  }
+
+  protected SCallee(ModuleContext context) {
+    super(context, SCalleeProvidedServices.profiles);
+  }
+
+  public void communicationChannelBroken() {
+    // empty
+  }
+
+  public ServiceResponse handleCall(ServiceCall call) { 
+    return null;
+  }
+
+}
+</pre>
+<br>
+You can see that our class is based on "ServiceCallee", which provides the basis for all Service Callee classes. Sticking with best practices, we should define an URI prefix for the lamps that our Callee controls:
+<br>
+<pre>
+static final String LAMP_URI_PREFIX = SCalleeProvidedService.LIGHTING_SERVER_NAMESPACE + "controlledLamp";
+</pre>
+<br>
+We also want to create a list that holds these.
+<br>
+<pre>
+private ArrayList controlledLamps = new ArrayList(); // will be filled in the constructor  
+</pre>
+<br>
+''ArrayList'' is the standard implementation from ''java.util''. To every service call, one of three possible responses is returned. The first case is that the call succeeds - the corresponding response message contains the result values as delivered by the Callee. The second case is a mismatch - if none of the registered Service Callees is capable of providing the requested functionality, then the Service Bus sends an appropriate failure notification to the Caller. The third case is that a matching Callee has been found, but errors have occurred during the handling of the call (e.g., wrong or missing input). We need to respond with an error message:
+<br>
+<pre>
+private static final ServiceResponse invalidInput
+   = new ServiceResponse(CallStatus.serviceSpecificFailure);
+static {
+   invalidInput.addOutput(
+      new ProcessOutput(ServiceResponse.PROP_SERVICE_SPECIFIC_ERROR, "Invalid input!"));
+} 
+</pre>
+<br>
+''ServiceResponse'' is a class provided by the middleware, just like ''CallStatus''. In the static part we add an output to the result including a short message ("Invalid input") by using the function ''addOutput'' provided by ''ServiceResponse''. This needs to have a ''org.universAAL.middleware.service.owls.process.ProcessOutput'' as input. We will see this again later, so here it is enough to see that we handle a standard value (''ServiceResponse.PROP_SERVICE_SPECIFIC_ERROR'') and a message ("Invalid input!"). Note that while there currently is only one type of error (namely ServiceResponse.PROP_SERVICE_SPECIFIC_ERROR), you can add a custom message as String value which may later help to identify the problem. Let's now fill in the one-arg constructor (you can delete the two-args constructor if you like, as we will not use it).
+<br>
+<pre>
+protected SCallee(ModuleContext context) {
+   super(context, SCalleeProvidedService.profiles);
+   
+   for (int i=0; i<4; i++) {
+       LightSource light = new LightSource(LAMP_URI_PREFIX + i);
+       light.setBrightness(0);
+       controlledLamps.add(light);
+   }
+}       
+</pre>
+<br>
+The normal case is that we are going to use the profiles we have previously defined in SCalleeProvidedService and pass them to the parent class' constructor. As a second step for our constructor, we create our lamps (''org.universaal.ontology.lighting.LightSource'') like created in our ontology (''ont.lighting'' ontology project) and add them to the list of ''controlledLamps''. Every lamp URI is a combination of the LAMP_URI_PREFIX and its index in the array and is switch off at the beginning (brightness is set to zero). Now we come to the "core" of every Service Callee - its handleCall()-method:
+<br>
+<pre>
+public ServiceResponse handleCall(ServiceCall call) {
+   String operation = call.getProcessURI();
+ 
+   if (operation.startsWith(SCalleeProvidedService.SERVICE_GET_CONTROLLED_LAMPS))
+      return getControlledLamps();
+ 
+   Object input = call.getInputValue(SCalleeProvidedService.INPUT_LAMP_URI);
+ 
+   if (operation.startsWith(SCalleeProvidedService.SERVICE_TURN_OFF))
+      return setLampBrightness(input.toString(), 0);
+ 
+   if (operation.startsWith(SCalleeProvidedService.SERVICE_TURN_ON))
+      return setLampBrightness(input.toString(), 100);
+ 
+   return null;
+}    
+</pre>
+<br>
+To ''handleCall'' every valid Service Request at the Service Bus that matches one of our Service Profiles is forwarded. Here we use the defined URIs of the services to determine the needed request. With ''call.getProcessURI()'' we get the URI of the profile that had best fit to the original request passed from the Service Bus (if there were any similarities) to the local node. First the class ''ServiceCall'' provides the function ''getProcessURI'', which is at least in the prefix similar to the Service-URIs. Therefore we simply have to show if it corresponds to our defined profiles and create/return an appropriate request (the individual methods are handled below). For SERVICE_GET_CONTROLLED_LAMPS we do not have any input, but for the other both services. To get the input we can use ''getInputValue'' and passing the URI of the input we want to have. Now lets have a look on how we are going to create a Service Response in the ''getControlledLamps'' method:
+<br>
+<pre>
+private ServiceResponse getControlledLamps() {
+   ServiceResponse sr = new ServiceResponse(CallStatus.succeeded);
+   sr.addOutput(new ProcessOutput(SCalleeProvidedService.OUTPUT_CONTROLLED_LAMPS, controlledLamps));
+   return sr;
+}   
+</pre>
+<br>
+As you can see, we are first creating a ''ServiceResponse'' object with status "succeeded". To add the output we simply create a ''ProcessOutput'' where we passing the URI of the output and the list of controlled lamps (make sure that it's really a list and not an array). The handling of the lamp switch request is also quite simple:
+<br>
+<pre>
+private ServiceResponse setLampBrightness(String lampURI, int value) {
+   try {
+      int lampIndex = Integer.parseInt(lampURI.substring(LAMP_URI_PREFIX.length()));
+       LightSource light = (LightSource)controlledLamps.get(lampIndex);
+       // add methods to control real-lights here
+       light.setBrightness(value);
+       return new ServiceResponse(CallStatus.succeeded);
+     } catch (Exception e) {
+        return invalidInput;
+       }
+}    
+</pre>
+<br>
+First we are parsing the index of the lamp from the passed URI and then change the value of the appropriate lamp. If you want to connect real light sources (e.g., via Konnex) here is the place to add calls to native libs or whatever. In case the last letter of the URI is not a number we return the previous defined error-response ''invalidInput''. Finally we return a ''CallStatus.succeeded'' standard Service Response (since we have no output here).
+<br>
+<br>
+
+== Service Callers and Service Requests ==
+Now that we have our Service Callee up and running, it's time to implement an application that actually requests the services that our Callee has to offer, a Service Caller. The Service Caller does this by sending a Service Request to the Service Bus in which it specifies, what the services are that it would like Service Callees to perform on its behalf. For our exemplary application, we want a Service Caller that requests a specific light source to change its brightness value. You can connect this Service Caller application to a simple Java Swing GUI and thus trigger the corresponding change requests by simple button clicks. The following code provides an example for such a Service Caller class. 
+<br>
+<pre>
+public class LightingServiceCaller {
+
+   private static ServiceCaller caller;   
+   private static final String LIGHTING_CONSUMER_NAMESPACE
+      = "http://ontology.universAAL.org/LightingConsumer.owl#";   
+   private static final String OUTPUT_LIST_OF_LAMPS
+      = LIGHTING_CONSUMER_NAMESPACE + "controlledLamps";
+   
+   protected LightingServiceCaller(ModuleContext context) {
+      caller = new DefaultServiceCaller(context);
+   }
+   
+   public ServiceRequest getAllLampsRequest() {
+      ServiceRequest getAllLamps = new ServiceRequest(new Lighting(), null);
+      getAllLamps.addRequiredOutput(OUTPUT_LIST_OF_LAMPS, new String[] { Lighting.PROP_LIGHT_SOURCE });
+      return getAllLamps;
+   }
+   
+   public String[] getControlledLamps() {
+      ServiceResponse sr = caller.call(getAllLampsRequest());
+
+      if (sr.getCallStatus() == CallStatus.succeeded){
+         List<LightSource> lampList = sr.getOutput(OUTPUT_LIST_OF_LAMPS, true);
+         String[] lamps = new String[lampList.size()];
+         for (int i=0; i<lamps.length; i++)
+            lamps[i] = ((LightSource)lampList.get(i)).getURI();
+         return lamps;
+      }
+
+      return null;
+   }
+   
+   private ServiceRequest getLampValueRequest(String lampURI, int value) {
+      ServiceRequest request = new ServiceRequest( new Lighting(), null);
+      request.addValueFilter(new String[] { Lighting.PROP_LIGHT_SOURCE }, new LightSource(lampURI));   
+      request.addChangeEffect(
+         new String[] {Lighting.PROP_LIGHT_SOURCE, LightSource.PROP_BRIGHTNESS},
+         new Integer(value)
+      );
+      return request;
+   }
+    
+   public boolean switchLamp(String lampURI, boolean on){
+      ServiceResponse sr = caller.call(getLampValueRequest(lampURI, on ? 100 : 0));   
+      return sr.getCallStatus() == CallStatus.succeeded;
+   }
+}
+</pre>
+<br>
+Note that within the constructor, we are instantiating an object of the type DefaultServiceCaller (package org.universAAL.middleware.service), rather than an object of the type ServiceCaller (package org.universAAL.middleware.service). DefaultServiceCaller is a convenience class that somewhat simplifies the handling of Service Callers and that should be sufficient for most requirements.  
+The method getAllLampsRequest() creates a Service Request that asks for all the available light sources in the system. We must pass two arguments to the constructor. First, a Service object, that's an object which is the instance of class that inherits directly or indirectly from the Service ontology class. This specifies to the Service Bus the type of services that our Service Request is about (in this case it's about "Lighting" services). The second parameter specifies the exact user that is involved in the Service Request. You should leave this parameter unspecified for now (just put "null"), because it serves no purpose in the current version of the platform (the addition of corresponding functionality is scheduled for one of the upcoming releases). In the next line, we add the "Required Output" of this Service Request. This is to indicate that we expect to get an output OUTPUT_LIST_OF_LAMPS from the path Lighting.PROP_LIGHT_SOURCE. Note that OUTPUT_LIST_OF_LAMPS do not have to be similar with the output-property in the Service Callee. This is only to identify the output later in the request like is done in the following method as done in the getControlledLamps()-method.
+<br>
+<br>
+Here we use getAllLampsRequest to create a request that we pass to the call method of the Service Caller (created in the constructor). As feedback we get back a ServiceResponse object. From where we got the result we do not know (without further steps) and all this is completely up to the system. If the call-status of the request is not CallStatus.succeeded it has been failed and we have to return null. Otherwise we have a look at the requested output by passing the URI of the output to the method getOutput from ServiceResponse. Like we defined in the server this is a list with LightSources. We iterate the list, extract the URI's and return the result. One additional Service Request is needed to control the different lamps after we received them. This is done with the getLampValueRequest()-method and the switchLamp()-method. Let's first have a look at switchLamp. Here we again pass a ServiceRequest object to the call-method of ServiceCaller and return if the operation has been a success or not. A little bit more complicated is getLampValueRequest. The creation of the ServiceRequest object is similar to the one in getAllLampsRequest. But then we have no output put need to define an input value. First we use addValueFilter to filter the affected elements of the request to be a part of Lighting.PROP_LIGHT_SOURCE and a light-source with lampURI. Then we add the change-effect with addChangeEffect and pass the path to the property to change and the value to set the light source to.
+<br>
+<br>
+<hr>
+[[Reference Documentation |Home]] | [[RD Managing Context Information |Back]] | [[#top|Up]] | [[RD Handling User Interaction |Next]]

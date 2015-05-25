@@ -1,0 +1,257 @@
+<span style="font-size: small">[[Developer Handbook 10|<< prev]] </span> <span style="font-size: medium"> || [[Developer Handbook 0|0]] | [[Developer Handbook 1|1]] [[Developer Handbook 2|2]] [[Developer Handbook 3|3]] [[Developer Handbook 4|4]] [[Developer Handbook 5|5]] [[Developer Handbook 6|6]] [[Developer Handbook 7|7]] [[Developer Handbook 8|8]] | [[Developer Handbook 9|9]] [[Developer Handbook 10|10]] ['''11'''] | [[Developer Handbook 12|12]] [[Developer Handbook 13|13]] || </span> <span style="font-size: small"> [[Developer Handbook 12|next >>]] </span>
+
+
+
+<font size="6">The Situation Reasoner</font>
+
+
+
+== Introduction ==
+
+This chapter treats the Situation Reasoner, the universAAL platform's general purpose reasoner component.
+
+== An overview ==
+
+The Situation Reasoner has strong ties to two other components of the platform, namely the Context History Entrepôt (abbr. CHE) and the Service Orchestrator. In combination, these three components facilitate the reactiveness of the system, whereby it is the purpose of the Situation Reasoner to infer specific facts from the available contextual information, i.e., the context events that have been gathered by the Context History Entrepôt. In other words, the Situation Reasoner promotes low-level context events to higher-level ones with the intention of recognizing the occurrence of "situations" that require the system to act. The corresponding reaction is then usually coordinated by the Service Orchestrator component through calling the appropriate service callee applications in a reasonable order. 
+
+In order to achieve its job of inferring situations from standard context events, the Situation Reasoner utilizes the logical power of the RDF query language SPARQL. The "situation queries" (sometimes also called "reasoner rules") are written in SPARQL and stored in a database. The queries can then be indexed by the context events that trigger the corresponding evaluation. Besides talking to the Context Bus, the Situation Reasoner has also registered two services with the Service Bus. The first one is for accepting new situation queries (which are then added to the query table stored in the database), the second one is for removing a query from the database (by dropping the corresponding entry).
+
+As an application developer, your usual way of working with the Situation Reasoner component would be writing applications that add new reasoner rules to the database, thus either teaching the system new situations or helping it to recognize known situations in new ways. A prerequisite for writing rules is an understanding of SPARQL. As SPARQL is a RDF query language, however, we will first introduce you to RDF (you can skip the next section if you have already worked through chapter nine).
+
+== Introduction to RDF == 
+
+This chapter contains a brief introduction to the RDF query language to build the proper ground for the writing of the Situation Reasoner rules. The terminology of Resource Description Framework is considered to be the most relevant standard for data representation and exchange on the Semantic Web. Furthermore, the basic construction of the information structure model for RDF is also discussed.
+
+RDF is a framework for representing information about resources, in World Wide Web, in a graph form. Its purpose is not just the representation of metadata about Web resources, but also be used to represent information about things that can be identified on the Web, even when they cannot be directly retrieved on the Web. These information need to be processed by applications, rather than being only displayed to people. By using the common frame work of the RDF, these applications exchange the information without loss of meaning. RDF provides a simple way to make statements about Web resources. RDF uses a particular terminology for talking about the various parts of statements (subject, predicate, object).
+
+Imagine trying to state that someone named John Smith created a particular Web page
+* http://www.example.org/index.html has a creator whose value is John Smith
+
+The web page is the subject. The part that identifies the property or characteristic of the subject that the statement specifies (creator) is the predicate, and the part that identifies the value of that property (John Smith) is the object.
+
+To make these kinds of statements suitable for processing by machines, each part of the statement (subject, predicate and object) should be identified by a certain identifier, such that, no confusion occur between two look-identical identifiers. In our example, the subject (the web page that created by John Smith ) uses a certain type of identifier called Uniform Resource Location (URL), which is provided by the web. It is also important to identify many things which are not like web pages i.e. do not have network location URLs.
+
+Anyway the web supports a more general identifiers than URLs, which is called Uniform Resource Identifier (URI). In fact, a URI can be created to refer to anything that needs to be referred to in a statement.
+To identify all parts of the statement, RDF uses URL as its mechanism.  In fact, RDF  uses URL References rather than URL alone.
+
+
+By specifying identifier for each part of the statement, our example become as follows:
+# a subject http://www.example.org/index.html
+# a predicate http://purl.org/dc/elements/1.1/creator
+# and an object http://www.example.org/staffid/85740
+in this way, not only the subject has its identifier but the predicate and the object.
+For representing the statement in a graph, RDF provide a graph structure, in which the subject and the object are represented by nodes and the predicate by an arc, as shown in the following figure:
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/Rdf1.png]]
+
+
+In addition to be an URI identifier, the object could be literals i.e. a constant value. In this case the object will be represented by a box rather than ellipse. If we for instance add new statements
+http://www.example.org/index.html has a creation-date whose value is August 16, 1999 
+http://www.example.org/index.html has a language whose value is English 
+in RDF graph, the graph shown below could be used (using suitable URIrefs to name the properties "creation-date" and "language"):
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/Rdf2.png]]
+
+Several syntaxes could be used to represent the RDF statements in a machine–processable way, like XML and TURTLE.
+
+So, a RDF node consists of:
+* Resources (URIs) <http://www.rpi.edu/>
+* Literals (Strings)
+* Blank Nodes
+RDF statements are triples consisting of a subject, a predicate and an object:
+        (URI | Blank) (URI) (URI | Blank | Literal)
+
+By dealing with the RDF data base, we need a way for accessing the information that reflect the flexibility of RDF information structure model. Many query languages for RDF are available like RQL, SeRQL, TRIPLE, SPARQL, SquishQL etc.  All of them query the RDF information model directly.
+
+An example of such a query could be the following one:
+"find me the name of the person whose email address is johan@uni-siegen.de, and also find me the title and identifier of anything that she has created"
+
+select ?name, ?title, ?identifier 
+where 
+(dc::title ?paper ?title)
+(dc::creator ?paper ?creator)
+(dc::identifier ?paper ?uri)
+(foaf::name ?creator ?name) 
+(foaf::mbox ?creator mailto:johan@uni-siegen.de) 
+using dc for http://purl.org/dc/elements/1.1/
+foaf for http://xmlns.com/foaf/0.1/
+
+
+In contrast to the query languages for the rational model like (i.e. SQL, OQL), which have to know the structure of tables before you can make the query, the RDF query language describe only the information we want to match, regardless of the way in which these information is stored.
+
+== Introduction to SPARQL ==
+
+(Parts of this section are taken from http://cgi.di.uoa.gr/~pms509/2009-2010/lectures/SPARQL%20-%20lecture%201.pdf)
+
+To write Situation Reasoner rules using RDF, we need a simple query language for writing rules. 
+There have been many proposals for RDF and RDFS query languages:
+
+*RDQL (http://www.w3.org/Submission/2004/SUBM-RDQL-20040109/) 
+*ICS-FORTH RQL (http://139.91.183.30:9090/RDF/RQL/) and SeRQL(http://www.openrdf.org/doc/sesame/users/ch06.html) 
+*SPARQL (http://www.w3.org/TR/rdf-sparql-query/) 
+
+We have used SPARQL in universAAL as an RDF query language. In this chapter we are going to present a brief introduction to SPARQL together with examples of writing situation reasoned rules.
+
+SPARQL stands for “SPARQL Protocol and RDF Query Language”. This is a query language similar to SQL, but it is basically used for graphs. In addition to the language, W3C has also defined:
+*The '''SPARQL Protocol''' for RDF specification: defines the remote protocol for issuing SPARQL queries and receiving the results.
+*The '''SPARQL Query Results''' XML Format specification: defines an XML document format for representing the results of SPARQL queries.
+
+There are many SPARQL tools available. From the programming language point of view, there are many implementations in languages like Python, Perl, C etc. In Java, Jena’s SPARQL implementation is called ARQ.
+
+SPARQL is based on '''matching graph patterns against RDF graphs'''. Now the question is what a graph pattern is. To define graph patterns, we must first define triple patterns.
+
+A '''triple pattern''' is like an RDF triple, but with the option of a variable in place of RDF terms (i.e., IRIs, literals or blank nodes) in the subject, predicate or object positions. 
+Example:
+
+<http://example.org/book/book1> <http://purl.org/dc/elements/1.1/title> ?title. 
+Here "?title" is a '''variable'''.
+Now we discuss about SPARQL graph patterns and we can distinguish the following graph patterns in SPARQL.
+
+*'''Group''' graph patterns. These are the more general cases of graph pattern. They are built of:
+**'''Basic''' graph patterns
+**'''Filter''' conditions
+**'''Optional''' Graph Patterns
+**'''Alternative''' Graph Patterns
+*Patterns on '''named graphs'''
+
+A basic graph pattern (BGP) is a set of triple patterns written as a sequence of triple patterns (separated by a period if necessary). A BGP should be understood as the conjunction of its triple patterns. As an example:
+?x foaf:name?name. ?x foaf:mbox?mbox
+
+A group graph pattern is a set of graph patterns delimited with braces {}.
+
+Simple examples:
+{ ?x foaf:name?name. ?x foaf:mbox?mbox}
+{ ?x foaf:name?name. ?x foaf:mbox?mbox. } 
+{ { ?x foaf:name?name. }
+{ ?x foaf:mbox?mbox. } } 
+
+The above group graph patterns are equivalent. In general when a group graph pattern consists only of triple patterns or only of BGPs, these patterns are interpreted conjunctively, and the group graph pattern is equivalent to the corresponding set of triple patterns.
+
+{} is the empty group graph pattern. Group graph patterns are the most general kind of graph patterns; they can involve other constructs to be defined. These constructs are introduced by certain keywords. Another important thing is that there is no keyword for conjunction (e.g., AND) in SPARQL. Conjunctive triple patterns or BGPs are simply juxtaposed and then enclosed in {  and  } to form a group graph pattern.
+
+The query forms in SPARQL are as follows.
+*The SELECT query form returns variable bindings.
+*The CONSTRUCT query form returns an RDF graph specified by a graph template.
+*The ASK query form can be used to test whether or not a graph pattern has a solution. No information is returned about the possible query solutions, just whether or not a solution exists. 
+*There is also a DESCRIBE query form which is not important and SPARQL does not prescribe any semantics for it.
+
+Only CONSTRUCT is used by us. We construct statements.  In a situation reasoner rule, there must be one resource that is not used as the object of another context event generator rule.  But to begin with simple SQL like in the example, we will present an example of a SELECT query so that the operation of SPARQL becomes clear.
+
+'''Example:''' a simple SPARQL query
+
+'''*Data:'''
+<http://example.org/book/book1> <http://purl.org/dc/elements/1.1/title> "SPARQL Tutorial". 
+
+'''*Query:'''
+SELECT ?title
+WHERE { <http://example.org/book/book1> 
+<http://purl.org/dc/elements/1.1/title>
+?title. }
+
+'''•Result:'''
+
+<table class=MsoNormalTable border=1 cellspacing=0 cellpadding=0 align=center
+ width=120 style='width:120.7pt;border-collapse:collapse;border:none;
+ margin-left:4.8pt;margin-right:4.8pt;color:#000000'>
+ 
+ <tr style='border:0px solid #000; height:27.55pt'>
+  <td width=83 valign=top style='width:61.9pt;border:solid windowtext 1.0pt;
+ padding:0cm 2.85pt 0cm 2.85pt;height:27.55pt'>
+  <p class=Tablehead align=center style='text-align:center'> <b>title</b> </p>
+  </td>
+   </tr>
+ <tr style='border:0px solid #000; height:27.55pt'>
+  <td width=83 valign=top style='width:61.9pt;border:solid windowtext 1.0pt;
+ padding:0cm 2.85pt 0cm 2.85pt;height:27.55pt'>
+  <p class=Tablehead align=center style='text-align:center'> <b>“SPARQL Tutorial”</b> </p>
+  </td>
+   </tr>
+</table>
+
+In case of matching RDF literals we have to be careful in writing queries with RDF literals. '''As an example''',
+*Data:
+@prefix dt: <http://example.org/datatype#> . 
+@prefix ns: <http://example.org/ns#> . 
+@prefix : <http://example.org/ns#> . 
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+:x ns:p"cat"@en . 
+:y ns:p"42"^^xsd:integer . 
+:z ns:p"abc"^^dt:specialDatatype .
+
+*Query
+The queries SELECT ?v WHERE { ?v ?p "cat" }and SELECT ?v WHERE { ?v ?p "cat"@en} provide different results. Only the second query finds a matching and returns the following result.
+
+*Result:
+<table class=MsoNormalTable border=1 cellspacing=0 cellpadding=0 align=center
+ width=120 style='width:120.7pt;border-collapse:collapse;border:none;
+ margin-left:4.8pt;margin-right:4.8pt;color:#000000'>
+ 
+ <tr style='border:0px solid #000; height:27.55pt'>
+  <td width=83 valign=top style='width:61.9pt;border:solid windowtext 1.0pt;
+ padding:0cm 2.85pt 0cm 2.85pt;height:27.55pt'>
+  <p class=Tablehead align=center style='text-align:center'> <b>V</b> </p>
+  </td>
+   </tr>
+ <tr style='border:0px solid #000; height:27.55pt'>
+  <td width=83 valign=top style='width:61.9pt;border:solid windowtext 1.0pt;
+ padding:0cm 2.85pt 0cm 2.85pt;height:27.55pt'>
+  <p class=Tablehead align=center style='text-align:center'> <b><http://example.org/ns#x></b> </p>
+  </td>
+   </tr>
+</table>
+
+Now we have laid the foundation of writing SPARQL queries . Now we will present an example of the CONSTRUCT query which is the only query form used to write situation reasoner rules for context events.
+
+'''Example of CONSTRUCT:'''
+
+*Data:
+@prefix org: <http://example.com/ns#> .
+_:a org:employeeName"Alice" . 
+_:a org:employeeId12345 . 
+_:b org:employeeName"Bob" . 
+_:b org:employeeId67890 . 
+
+*Query:
+PREFIX foaf: <http://xmlns.com/foaf/0.1/> 
+PREFIX org: <http://example.com/ns#> 
+CONSTRUCT { ?x foaf:name?name} 
+WHERE { ?x org:employeeName?name}
+
+*The result now is a graph:
+@prefix foaf: <http://xmlns.com/foaf/0.1/>
+_:c foaf:name"Alice" . 
+_:d foaf:name"Bob" .
+
+We can now see that answers to a SPARQL query can be formalized as sets of mappings, i.e., partial functions from the set of variables to the set of RDF terms (URIs, literals and blank nodes).
+
+Now we would like to incorporate this SPARQL query concepts with the concepts of context event generation in our situation reasoner. As mentioned earlier, we will use only the CONSTRUCT query forms for our situation reasoned as we will only CONSTRUCT context events. There should be a resource for which context events would be generated. And if you describe this resource with several predicates, for each of the predicates, there will be new distinct context events generated. To start with a naïve example, let us assume the following.
+
+“Saied” has_name=Saied, has_location= Home
+
+Where “Saied” is actually the URI of “Saied”.  This simple example consists of one subject, “Saied” and two predicates, has_name and has_location. This will construct two context events related to two predicates. The first context event describes that the URI of “Saied” has changed the name to Saied. The second context event describes that the URI of “Saied” has changed the location to Home. So for each predicate, a distinct context event will be constructed. You must also give the type of the “Saied”, e.g. “Saied” type=user. But the type will not create any separate context event. All the queries are formulated by standard CONSTRUCT clause of SPARQL because we construct new things. And the rules construct new facts. And these facts are nothing but RDF statements as defined earlier. But the most important restriction for writing the rule is there must be one distinct resource that is not used as the third part (object) of any other statement. As for example, if resource1 predicate1 resource2 is an RDF statement, you cannot use resource1 as the object of any other statement. This is the most important restriction that you have to keep in mind.
+
+So the RDF statement with triplet Subject midPart Object begins with the URI of the subject of the context event and ends with the URI of the object of the event. A single subject can have many different objects that leads to different contextevent related to the subject. As for example,
+“Saied” has_location “Home” creates a context event describing that the URI of “Saied” has changed the location to “Home”. On the other hand, “Home” can describe another resource with its own URI and can have another context event like “Home” has_city “Darmstadt”. If you provide different information on one subject, i.e. one resource like “Saied”, they will create several different context events. The information on one resource can be pretty much complete or incomplete and that totally depends on the decision of developer. So it does not matter how much information that is available about “Saied”'s location, this statement will generate one context event and as “Saied” is not used as an object of any other statement. This context event is then published to the context bus.
+Now to evaluate such a query, a new context event is made using the way of modelling found in PERSONA. Theres is a stored procedure in the database that looks for 3-gain mechanism of the database. When the set of facts is changed, the 3-gain mechanism of MySQL will call the stored procedure. This stored procedure checks whether this change of facts might affect other facts in the database. If yes, then this changed rule is sent via normal socket using C library (a plugin for MySQL) to the situation reasoner. Then the situation reasoner has the texts of this rule, i.e. the SPARQL query, uses JENA to evaluate it and see whether the queries are constructed. Then they are published as context event in the context bus. This is how the Situation reasoner works. So the only the restriction for SPARQL is not to use a subject resource of one statement as the object of the other statement. If we visualize this scenario with a simple graph, this subject resource will always have ''outgoing edges'' and '''no''' ''incoming edges''. 
+
+So as a whole, based on some ontology or modelling, the rules for the situation reasoner can be constructed using the SPARQL query using the clause CONSTRUCT. The only restriction is that resulting graph will have one node that has only outgoing edges and no incoming edges. Based on some facts the situation reasoner will generate new facts based on the rules.
+
+== Chapters ==
+
+* [[Developer Handbook 0|Start Page]]
+'''''Part One - Understanding the Basics'''''
+* [[Developer Handbook 1|Chapter 1 - Platform Architecture Overview]]
+* [[Developer Handbook 2|Chapter 2 - Development Environment Setup]]
+* [[Developer Handbook 3|Chapter 3 - Running the Platform]] 
+* [[Developer Handbook 4|Chapter 4 - Starting a New Project]] 
+* [[Developer Handbook 5|Chapter 5 - Introduction to Ontologies]]
+* [[Developer Handbook 6|Chapter 6 - Server Programming]]
+* [[Developer Handbook 7|Chapter 7 - Client Programming]] 
+* [[Developer Handbook 8|Chapter 8 - UI Bus Programming]]
+'''''Part Two - Working with Platform Components'''''
+* [[Developer Handbook 9|Chapter 9 - Advanced Ontologies]]
+* [[Developer Handbook 10|Chapter 10 - Implementing UI Handlers]]
+* [[Developer Handbook 11|Chapter 11 - The Situation Reasoner]]
+'''''Part Three - Advanced Topics'''''
+* [[Developer Handbook 12|Chapter 12 - Configuration Parameters]]
+* [[Developer Handbook 13|Chapter 13 - Platform Development]]

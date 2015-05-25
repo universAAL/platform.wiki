@@ -1,0 +1,585 @@
+page editor: [http://forge.universaal.org/gf/user/carsten Carsten Stockloew], [http://forge.universaal.org/gf/user/timdutz Tim Dutz], [http://forge.universaal.org/gf/user/amedrano Alejandro Medrano] | latest revision: 2013-06-05 | based on platform version: [[RD Release History |2.0.0]]
+<hr>
+<br>
+<br>
+<!--<div style="background:#FFC5C5; border:1px solid #FF5050;">
+<br>
+:DISCLAIMER: Please note that this chapter is a draft. We are working on improving it and will remove this disclaimer once the text has been finalized. Thank you for your patience. 
+<br>
+</div>
+<br>
+<br>-->
+[[https://raw.githubusercontent.com/wiki/universAAL/support/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Core Tutorials IV - The User Interaction Bus</font>
+<br>
+<br>
+<br>
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=black; align=left; valign=top;"
+! align="left" bgcolor="#EEEEEE" colspan="2" | Audience
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | &nbsp;
+| Interested Reader (is still learning, what the universAAL platform is and how it works)
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | x
+| universAAL Beginner (is planning to write a first universAAL-based application)
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | x
+| universAAL Intermediate (has written a couple of simple applications using the platform's middleware) 
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | &nbsp;
+| universAAL Expert (has written sophisticated applications using various platform components)
+|-
+|}
+<br>
+__TOC__
+== Introduction ==
+One of the main aspects of user acceptance of a system is the interaction with it. The User Interaction framework (UI framework) supports the developer of AAL services and applications by providing methods for explicit interaction with the user, taking into account various adaptation parameters - like the user's location, impairments, and preferences - as well as the open and distributed nature of AAL spaces. This section introduces the basic concepts of the UI framework, the components that are required to create and handle a user interface, and a client for the lighting example that extends the client of the previous sections to use the UI framework instead of handling the user interface directly. The Lighting UI Client can be found in the "Support project" SVN repository at support\trunk\samples\lighting\uiclient.
+<br>
+<br>
+== Components and concepts ==
+Providing a general framework for user interaction fulfilling all the requirements for interaction in an AAL space holds many challenges. The user interface must be available on different types of devices (e.g., display, loudspeaker) and devices with different characteristics (e.g., small and big display). To prevent the application developer to address all these devices individually, a separation of Application Layer and Presentation Layer (see Figure 1) was introduced. This way, the application only provides an abstract representation of the user interface (using the universAAL dialog package) and let the UI framework decide on the proper way of presentation. The presentation itself is realized by a so-called UI-Handler which can, for example, be a GUI with Java Swing, or a speech UI-Handler with speech output using loudspeakers and speech input using microphones. The screenshots below are intentionally taken from different versions of the GUI Handler to show how the same information can be presented in different ways. This chapter first covers basic information about the UI framework and then mentions the creation of UI handlers.
+<br>
+<br>
+[[https://raw.githubusercontent.com/wiki/universAAL/support/UI_framework.png|frame|border|center|Figure 1: The UI framework]]
+<br>
+<br>
+The main components of the UI framework are:
+* ''UI-Handler'': the UI-Handler is responsible of presenting the dialog to the user and capturing the users input. It gets the dialog from and puts the result to the UI bus.
+* ''UI Bus'': a middleware bus that works similar to the Service bus; the application sends the dialog, that is to be presented, to the UI Bus which performs a brokerage to find the best way to present the dialog. When the dialog is finished, the result is send to the UI Bus so that it can be retrieved by the application.
+* ''Dialog Manager'': the Dialog Manager has mainly two tasks: (1) when a dialog is sent by an application the UI Bus, it adds adaptation parameters (e.g. the user's location and impairments) and (2) it provides a global menu to search for and invoke services of the system.
+<br>
+To account for the open and distributed nature of AAL space, the UI framework creates a bus in the middleware which is responsible for input and output (see Figure 2). The basic workflow is as follows:
+* the application creates an abstract representation of the user interface (UIRequest)
+* the application sends the request to the UI Bus (1)
+* the Dialog Manager adds adaptation parameters, like impairments of the user (2)
+* the UI Bus performs a brokerage to find the UI-Handler that is best suited to process the dialog (3)
+* the UI-Handler presents the dialog and captures input from the user 
+* when the dialog is finished, the UI-Handler sends the result to the UI Bus (4)
+* the application receives the result through the UI Bus (UIResponse) (5)
+<br>
+<br>
+[[https://raw.githubusercontent.com/wiki/universAAL/support/UI_brokerage.png|frame|border|center|Figure 2: Brokerage of UI Bus]]
+<br>
+<br>
+There is no direct connection between the UI-Handler and the application. Dialogs are processed asynchronously and can even be delayed a long time if the user is not answering directly. The type of interaction like the output device and the modalities that are used for interacting with the user is controlled by the framework itself and cannot be affected by the application. Please note, that this concept of separating the Application Layer from the Presentation Layer is not new. The realization in universAAL can be compared with websites from the Internet. A server is creating the UI in an abstract form (HTML pages) and sends them to the user via well-defined protocols (HTTP). A browser is responsible for presenting the HTML pages according to the device that is used (e.g. with a big display like a desktop PC, or a small display like a mobile phone) and the impairments of the user (e.g. as GUI or as speech). Input in an HTML form can be transmitted back to the server.
+<br>
+<br>
+== Modeling the UI: Dialog description with the dialog package ==
+The UI is modeled in an abstract form that is inspired by [http://www.w3.org/MarkUp/Forms/ XForms] and is independent from device, modality, and layout. The main class is Form and denotes one dialog or message that can be send to the UI Bus. A Form includes form controls like buttons and edit boxes. There are currently four dialog types, as shown in Figure 3, that vary in the forms purpose and different combinations of the following groups of form controls:
+* ''UI Controls'': the main group for all input and output controls like edit boxes, labels. Also, buttons that trigger a subdialog should be added here.
+* ''Submits'': buttons that finish the dialog. The dialog is then closed and the result is sent over the UI Bus to the application.
+* ''Standard Buttons'': this group can be used by a global dialog management system to offer system-wide functionality beyond the application logic.
+<br>
+The four dialog types are:
+* ''System Menu'': the main menu provided by the Dialog Manager. Applications are not allowed to provide a system menu.
+* ''Standard Dialog'': a normal dialog to be shown when the application wants to wait for input from the user.
+* ''Message'': a dialog to be shown when the application does not need to wait for input from the user. However, it is ensured that this message is shown.
+* ''Subdialog'': can be used for hierarchies of running dialogs. When the subdialog finishes, the parent dialog is shown again.
+<br>
+The following picture shows examples of the different dialog types. Although this implies a certain pre-defined layout, the actual presentation is the responsibility of the respective UI-Handler and can be different in every GUI UI-Handler (and, of course, different for UI-Handlers that do not use a graphical UI). Nevertheless, the Java Swing GUI Handler of universAAL is using exactly this layout.
+<br>
+<br>
+[[https://raw.githubusercontent.com/wiki/universAAL/support/Quickstart_DialogTypes.png|frame|border|center|Figure 3: Dialog types]]
+<br>
+<br>
+A new form can be created by one of the following static methods:
+  Form.newSystemMenu (String formTitle);
+  Form.newMessage    (String formTitle, String message);
+  Form.newSubdialog  (String formTitle, String parentDialogURI);
+  Form.newDialog     (String formTitle, Resource dataRoot);
+  Form.newDialog     (String formTitle, String dataRootType);
+<br>
+Like all information that is sent to the buses, the dialog package is modeled in RDF and consists of subclasses of org.universAAL.middleware.rdf.Resource (which is defined in the module mw.data.representation). The dialog specific classes (the dialog package) can be found in mw.bus.ui in the package org.universAAL.middleware.ui.rdf. The main class Form is also depicted in Figure 4 in the bottom left. The form controls are not described in detail in this tutorial; more information can be found in javadoc for the respective classes.
+<br>
+<br>
+[[https://raw.githubusercontent.com/wiki/universAAL/support/Quickstart_DialogPackage.jpg|thumb|center|800px|Figure 4: The dialog package]]
+<br>
+<br>
+As a concrete example, the Lighting UI Client is described in the following. This client shows all available lamps and allows to turn on or off or to scale the brightness of a specific lamp. Only one input is gathered at a time, when the user makes his choice, the dialog disappears and has to be called again for further input. The target lamp can be selected in a Combobox. For this lamp, either a button "on" or "off" can be pressed, or a scale value can be entered and acknowledged with the appropriate button. The dialog can also be finished without any change by pressing "Exit". As can be seen in the screenshot (Figure 5), a standard dialog is used.
+<br>
+<br>
+[[https://raw.githubusercontent.com/wiki/universAAL/support/Screenshot Lighting UIClient Sample.png|thumb|center|border|800px|Figure 5: Screenshot of Lighting UI Client]]
+<br>
+<br>
+The following code snippet shows how this UI is created. It is taken from the class UIProvider which is a subclass of UICaller. The first few lines define URIs of the individual form controls, i.e., for the four submit buttons, the scale value, and the index of the selected lamp. Lines 1.10 to 1.20 define two Property Paths. A Property Path is basically a list of RDF predicates to follow in a RDF graph to find a certain resource. The input gathered from the user is stored in an RDF graph and the property path is used to identify the place in this graph where the data of a certain form control is stored. For dialogs with a bigger amount of form controls and consisting of multiple nested groups it is possible to create a clearly arranged RDF graph for user input but for this small example with only two input possibilities the data is stored directly and the property paths contain only one element. The mechanism for retrieving the data is described in the section about implementation of the Lighting UI Client example.
+<br>
+<br>
+The method initMainDialog creates a standard dialog and adds submit buttons and form controls. Line 1.23 queries all Lamps and the following lines 1.24 to 1.34 create a select control that is filled with the URIs of the devices. For all form controls, the first parameter is the containing parent group. If this group is the dialog itself, the group is retrieved by calling one of the methods Form.getIOControls(), Form.getSubmits(), or Form.getStandardButtons(). As we are using a standard dialog, the submit buttons are added to the submit group and the other controls (Select1 and InputField) are added to the IOControls group. All form controls also have a label (the second parameter of the label constructor is in this example always null, it denotes an optional icon URL). The restrictions defined for the select control are described in the chapter on ontologies. Basically, there are two restrictions to (1) let the result of the selection be between 0 and the number of devices, and (2) only one device can be selected.
+<br>
+<pre>
+1.01:   private Device[] devices = null;
+1.02:   static final String MY_UI_NAMESPACE = SharedResources.CLIENT_LIGHTING_UI_NAMESPACE+"UIProvider#";
+1.03:   static final String SUBMISSION_ON            = MY_UI_NAMESPACE+"on";
+1.04:   static final String SUBMISSION_OFF           = MY_UI_NAMESPACE+"off";
+1.05:   static final String SUBMISSION_SCALE         = MY_UI_NAMESPACE+"scale";
+1.06:   static final String SUBMISSION_EXIT          = MY_UI_NAMESPACE+"exit";
+1.07:   static final String USER_INPUT_SELECTED_LAMP = MY_UI_NAMESPACE+"selectedLamp";
+1.08:
+1.09:
+1.10:   static final PropertyPath PROP_PATH_SCALE_VALUE =
+1.11:      new PropertyPath(null, false,
+1.12:         new String[] {
+1.13:            USER_INPUT_SELECTED_LAMP, LightSource.PROP_SOURCE_BRIGHTNESS
+1.14:         });
+1.15:   static final PropertyPath PROP_PATH_SELECTED_LAMP =
+1.16:      new PropertyPath(null, false,
+1.17:         new String[] {
+1.18:            USER_INPUT_SELECTED_LAMP
+1.19:         });
+1.20:
+1.21:   private Form initMainDialog() {
+1.22:      Form f = Form.newDialog("Sample Lighting UI: Lamp Controller", new Resource());
+1.23:      devices = LightingConsumer.getControlledLamps();
+1.24:      Select1 select = new Select1(f.getIOControls(),
+1.25:            new Label("Lamps", null),
+1.26:            PROP_PATH_SELECTED_LAMP,
+1.27:            MergedRestriction.getAllValuesRestrictionWithCardinality(
+1.28:               USER_INPUT_SELECTED_LAMP,
+1.29:               LightSource.MY_URI,
+1.30:               1,
+1.31:               1),
+1.32:            devices[0]
+1.33:            );
+1.34:      select.generateChoices(devices);
+1.35:
+1.36:      InputField in = new InputField(f.getIOControls(), new Label(
+1.37:         "Scale Value", null), PROP_PATH_SCALE_VALUE, null, null);
+1.38:      in.setAlertString("Expected: a number between 0 and 100!");
+1.39:
+1.40:      new Submit(f.getSubmits(), new Label("On", null), SUBMISSION_ON).addMandatoryInput(select);
+1.41:      new Submit(f.getSubmits(), new Label("Off", null), SUBMISSION_OFF).addMandatoryInput(select);
+1.42:      
+1.43:      Submit s = new Submit(f.getSubmits(), new Label("Scale", null), SUBMISSION_SCALE);
+1.44:      s.addMandatoryInput(select);
+1.45:      s.addMandatoryInput(in);
+1.46:
+1.47:      new Submit(f.getSubmits(), new Label("Exit", null), SUBMISSION_EXIT);
+1.48:      return f;
+1.49:   }
+</pre>
+<br>
+== Implementation: the Lighting UI Client example ==
+In addition to the classes of the non-UI client described in the previous chapters, the UI Client removes the class LightClient (which realizes the Java Swing GUI directly) and adds two new classes:
+* '''UIProvider''': creates the dialog, sends it on the UI Bus, receives input from the UI Bus, and performs the appropriate action (turn on/off or dim a lamp).
+* '''ServiceProvider''': provides a service in the system to be called by the main dialog of the Dialog Manager. It will be described in the next section.
+<br>
+The UIProvider is a subclass of UICaller which is part of the UI Bus. It mainly consists of the lines shown above (1.01 to 1.47) to define URIs of the form controls and to create the dialog. Additionally, the following code is part of the UIProvider and needed to present the dialog to the user:
+<br>
+<pre>
+2.01:   String getDeviceURI(int index) {
+2.02:      if (index < devices.length)
+2.03:         return devices[index].getURI();
+2.04:      return null;
+2.05:   }
+2.06:
+2.07:   void startMainDialog() {
+2.08:      if (mainDialog == null)
+2.09:         mainDialog = initMainDialog();
+2.10:      UIRequest out = new UIRequest(
+2.11:            SharedResources.testUser, mainDialog,
+2.12:            LevelRating.middle, Locale.ENGLISH,
+2.13:            PrivacyLevel.insensible);
+2.14:      sendUIRequest(out);
+2.15:   }
+</pre>
+<br>
+The devices queried in line 1.23 of the previous code snippets are stored in a global variable. The result of the dialog gives an index of the selected lamp. It would be possible then to query the devices again to get the URI of the selected lamp, but the list of lamps may have changed in the meantime, so this list is stored globally as the data of this specific dialog. When the dialog is finished, the UIProvider can get the URI of the selected lamp by calling the method getDeviceURI() defined in lines 2.01 to 2.05. The method startMainDialog() in lines 2.07 to 2.17 actually creates (if not already created) and starts the dialog. First, an UIRequest is created with the dialog structure and the following parameters:
+* ''user'': the user this dialog is intended for. It is necessary to specify the user to add adaptation parameters to the event and show the dialog according to the user's needs and preferences. In this example, a dummy test user called 'saied' is used.
+* ''form'': the actual dialog.
+* ''priority'': a priority level. Dialogs with higher priorities, like alerts, are shown on top of dialogs with lower priority.
+* ''language'': the language.
+* ''privacy'': a privacy level. The dialog may contain sensible information, like medical data or passwords, so it should be presented in a way that only a limited group of people can observe it.
+In line 2.14, the UI request is sent to the UI Bus, and thus presented to the user.
+<br>
+<br>
+Similar to the Service Bus, there is a corresponding UIResponse for every UIRequest (just like the ServiceResponse to a ServiceRequest). When the dialog is closed by the user, the result of that dialog is send to the calling application in form of a UIResponse. To receive a UIResponse, subclasses of UICaller have to overwrite the method handleUIResponse(UIResponse) as shown in the code snippet below.
+<br>
+<br>
+If the exit button is pressed the dialog is canceled completely (lines 3.03 and 3.04), meaning that there is no further processing and the dialog is not shown again. In line 3.09 the user input for the select control is gathered by providing the appropriate property path (this time, the path is directly a String array) and the according device (i.e., its URI) is retrieved from the previously stored global variable (see line 1.23). If a specific lamp was selected (line 3.16), we call the appropriate method provided by LightingConsumer according to submit button that was pressed. For setting a brightness level (button "scale"), the result of the input field for the scale value is also retrieved from UIResponse.
+<br>
+<br>
+Last but not the least: if a submit button other than the exit button was used to finish the dialog, it is restarted (line 3.34). Currently, it is not possible to get notifications of changes in the UI or to provide modifications of a running UI. When a submit button is pressed, the dialog will always be closed by the UI-Handler. Although the dialog can be restarted, a short flickering can be noticed.
+<br>
+<pre>
+3.01: public void handleUIResponse(UIResponse uir) {
+3.02:     if (ie != null) {
+3.03:         if (UIProvider.SUBMISSION_EXIT.equals(ie.getSubmissionID()))
+3.04:             return; // Cancel Dialog, go back to main dialog
+3.05: 
+3.06:         
+3.07:         // check which lamp was selected
+3.08:         String lampURI = null;
+3.09:         Object o = uir
+3.10:                 .getUserInput(PROP_PATH_SELECTED_LAMP.getThePath());
+3.11:         if (o instanceof LightSource) {
+3.12:             lampURI = ((LightSource) o).getURI();
+3.13:         }
+3.14:         
+3.15: 
+3.16:         if (lampURI != null) {
+3.17:             // button
+3.18:             if (UIProvider.SUBMISSION_ON.equals(uir.getSubmissionID())) {
+3.19:                 LightingConsumer.turnOn(lampURI);
+3.20:             } else if (UIProvider.SUBMISSION_OFF.equals(uir
+3.21:                     .getSubmissionID())) {
+3.22:                 LightingConsumer.turnOff(lampURI);
+3.23:             } else if (UIProvider.SUBMISSION_SCALE.equals(uir
+3.24:                     .getSubmissionID())) {
+3.25:                 // get scale value
+3.26:                 o = uir
+3.27:                         .getUserInput(PROP_PATH_SCALE_VALUE.getThePath());
+3.28:                 if (o instanceof Integer) {
+3.29:                     LightingConsumer.dimToValue(lampURI, (Integer) o);
+3.30:                 }
+3.31:             }
+3.32:         }
+3.33:     }
+3.34:     SharedResources.uIProvider.startMainDialog();
+3.35: }
+</pre>
+<br>
+== Calling the Lighting UI Client from Dialog Manager ==
+Up to now, the client is capable to create and show the UI, and process input of the user. The last question to be handled now is: when is the UI presented to the user? Generally, it is possible for an application to send at any time an UIRequest to the UI Bus. This may be interesting for an alert but the Lighting UI client is an application that is typically only shown when the user explicitly asks for this functionality. A way to realize this is the use of the main dialog of the Dialog Manager.
+<br>
+<br>
+In the current status of implementation, the Java Swing GUI UI-Handler opens a login dialog at startup (called by the class Activator that gets called automatically when the bundle is started). This dialog would normally identify the user with the login data but for testing purposes this function is currently disabled. When the login is finished (a dummy user called 'saied' is used), the main dialog of the Dialog Manager is shown. In later versions, a login could be forced to identify the user. Also, the main dialog could be called, for example, by a specialized button on the remote control for the TV.
+<br>
+<br>
+The following screenshot (Figure 6) shows the main dialog of the Dialog Manager. The buttons at the bottom are for pending messages, pending dialogs, and to close the dialog, and in the upper part a method to search for a specific service is provided. At the top left a button for the Lighting UI Client is given to start that service. This dialog can, of course, be extended to show multiple services installed in the system.
+<br>
+<br>
+[[https://raw.githubusercontent.com/wiki/universAAL/support/Screenshot_GUI_IO-Handler_Main_Menu_with_Lighting_UIClient_Sample.png|thumb|center|border|800px|Figure 6: Screenshot of ''Dialog Manager'' main menu with Lighting UI Client]]
+<br>
+<br>
+The main menu can be configured to show arbitrary services. The configuration files of the ''Dialog Manager'' are in the folder
+  support\trunk\samples\lighting\uiclient\rundir\confadmin\ui.dm
+For every user and every language, a separate configuration is given. The file ''main_menu_saied_de.txt'' (and ''main_menu_saied_en.txt'') is basically a list of services to be shown in the main dialog. Every row stands for a specific service and is specified by three values for the service name, the vendor name, and the ontology URI that the service implements. In this example (due to text formatting limitations, there is an enforced linebreak - please ignore it):
+<pre>
+ /Lighting UI Client|http://www.igd.fraunhofer.de|
+ http://ontology.persona.ima.igd.fhg.de/Lighting.owl#Lighting
+</pre>
+<br>
+When the user selects a service from the main dialog the Dialog Manager sends a service request to the Service Bus. Thus, the Lighting UI Client needs to implement a ServiceCallee:
+<br>
+<pre>
+4.01:  public class ServiceProvider extends ServiceCallee {
+4.02:  
+4.03:     public static final String UI_LIGHTING_CLIENT_NAMESPACE = 
+4.04:        SharedResources.CLIENT_LIGHTING_UI_NAMESPACE + "ServiceProvider#";
+4.05:     public static final String START_URI = UI_LIGHTING_CLIENT_NAMESPACE + "MainDialog";
+4.06:     
+4.07:     ServiceProvider(ModuleContext context) {
+4.08:        super(context, new ServiceProfile[]{
+4.09:              InitialServiceDialog.createInitialDialogProfile(
+4.10:                    Lighting.MY_URI,
+4.11:                    "http://www.igd.fraunhofer.de",
+4.12:                    "Sample Lighting UI Client",
+4.13:                    START_URI)
+4.14:        });
+4.15:     }
+4.16:  
+4.17:     public ServiceResponse handleCall(ServiceCall call) {
+4.18:        if (call != null) {
+4.19:           String operation = call.getProcessURI();
+4.20:           if (operation != null && operation.startsWith(START_URI)) {
+4.21:              SharedResources.uIProvider.startMainDialog();
+4.22:              return new ServiceResponse(CallStatus.succeeded);
+4.23:           }
+4.24:        }
+4.25:        return null;
+4.26:     }
+4.27:  }
+</pre>
+<br>
+The constructor creates and registers a service profile which includes:
+* the ontology URI: this must be equal to the third value of the entry in the configuration file,
+* the vendor name: this must be equal to the second value of the entry in the configuration file,
+* the service name,
+* the URI of this specific service, START_URI, defined in line 4.05. When the Lighting UI client is selected in the main dialog, a service with this URI called.
+The second method handles message of the Service Bus. When a service with START_URI is called the dialog of the Lighting UI Client is started. This answers the question posed at the beginning of this subsection.
+<br>
+<br>
+The screenshots so far have shown the old GUI Handler which was completely re-written and enhanced with skinning ability. Figure 7 shows the Main Dialog of the new GUI Handler with bluesteel skinning, it is based on Java Swing. The menu at the bottom showing the buttons 'Exit', 'uCC', and 'uStore' can be hidden.
+<br>
+<br>
+[[https://raw.githubusercontent.com/wiki/universAAL/support/Screenshot_GUI_Handler_main_menu_2.png|thumb|center|border|800px|Figure 7: Screenshot of ''Dialog Manager'' main menu shown with the new GUI Handler (bluesteel)]]
+<br>
+<br>
+== UI with semantic input (a.k.a. declarative UI) ==
+universAAL is a semantic framework and it's UI couldn't be less. Throughout this subsection you will learn how to use the semantic powers of universAAL and the uAAL UI Framework in your advance.
+
+First, for semantic UI the main idea is that you design a dialog, a dialog for an ontology instance. So you just have to declare the FormControls for each property you want to show to the user, and you don't have to care about the ''content of the actual instance''. Then we decide how is each property going to be represented, or in other words, which FormContols (from the dialog package) we will use. In this decision we have to take into account if we want the user to edit the property or not (ie Input or Output), or the limitations we impose in the interaction. We can also select the order in which they appear and how we group them (using Groups).
+
+Imagine you have the following ontology:
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/UI_Semantic_SimpleOnt.png|center]]
+
+When developing a dialog to show an instance of A to the user, first we have to decide which properties we want to show to the user, for this example, let's say all, ie: PROP_ONE, PROP_B_ONE, and PROP_B_TWO. Let's also say for this example we will use a SimpleOutput for PROP_ONE (since we don't want the user editing this field) an InputField for PROP_B_TWO (since it is a String) and a Range for PROP_B_ONE (since it is an integer, that goes from 1 to 100). So, our basic code to build this Form will look something like this:
+
+ public Form buildForm(A a){
+   // set the instance of A as dataRoot
+   Form f = Form.newDialog("A editor", a);
+   
+   //create SimpleOutput for PROP_ONE
+   new SimpleOutput(
+      f.getIOControls(),                    // put it in IOControls
+      new Label("this is PROP_One", null),  // put a nice understandable Label to it
+      new PropertyPath(null,false,          // Set the property Path, ie the collection of pointers
+         new String[]{A.PROP_ONE}),         // to the data you want to show
+      "default");                           // this is only used if the property above is not set 
+   
+   //create the InputField for PROP_B_TWO
+   new InputField(f.getIOControls(),        // again in IOControls
+      new Label("PROP B two", null),        // another pretty Label
+      new PropertyPath(null,false,          // Set the property Path
+         new String[]
+         {A.PROP_TWO, B.PROP_B_TWO}),       // notice this time there are 2 pointers
+      null,                                 // we could restrict more the input
+      "one");                               // if the value for the property is not set then this
+                                            // is its default value
+   
+   //create the Range for PROP_B_ONE
+   new Range(f.getIOControls(),             // again in IOControls
+      new Label("PROP B one", null),        // another pretty Label
+      new PropertyPath(null,false,          // Set the property Path
+         new String[]
+         {A.PROP_TWO, B.PROP_B_ONE}),       // you should be getting the point
+      MergedRestriction.getAllValuesRestriction(
+         B.PROP_B_ONE,
+         new IntRestriction(                // restrict the range to take values 
+            Integer.valueOf(1), true,       //   from 1 (inclusively)
+            Integer.valueOf(100), true)),   //   to 100 (inclusively)
+      Integer.valueOf(50));                 // default value 50
+   
+   //put a submit to send the data
+   new Submit(f.getSubmits(),               // put it in the submit area
+      new Label("Done", null),              // understandable label
+      SUBMIT_DONE);                         // a
+   return f;
+ }
+
+The graphical representation of this code form would be:
+
+[[https://raw.githubusercontent.com/wiki/universAAL/support/UI_Semantic_graphic.png|center|654px]]
+
+
+When receiving the input from the user, we receive it in a completely new instance of A, completed with the user's input:
+
+ public void handleUIResponse(UIResponse uiResponse) {
+    // make some checks before operating
+    if (uiResponse != null
+           && uiResponse.getSubmissionID().equals(SUBMIT_DONE)
+           && uiResponse.getSubmittedData() instanceof A){
+       A a = (A) uiResponse.getSubmittedData();
+       /*
+        *  now I have a completely functional instance of A that
+        *  I can directly use for other stuff like a service
+        *  call, a context event...
+        */
+    }
+ }
+
+Notice how at any moment we haven't taken care of the actual values, only when there are no values at all (default values).
+
+'''Review''':
+
+# Use an instance of your ontological data as dataRoot for your Forms.
+# Select the FormControls, the order and the grouping to represent the properties you want to represent.<br>FormControls usually have the following parameters:
+#* ''parent group'': the group they should be added to.
+#* ''label'': the label used to identify the FormControl.
+#* ''ref'': the property path, or pointers to the actual data
+#* ''restriction'': additional restrictions to inputs.
+#* ''default value'': the value to be shown when there is no property or no data in the property referenced by ref.
+# Remember always to add a submit so you can retrieve the data.
+# When handling the response your data is already stored in a duplicate ontology instance that can be used directly.
+<br>
+<br>
+
+== About UI Handlers ==
+Up to this point we have talked about the UI Bus, which is part of the platform's "UI Framework". The other two parts of the UI Framework are the Dialog Manager component and the UI Handlers. The purpose of the UI Framework is the realization of a "separation of the application layer and the presentation layer", which means that application developers will not implement actual user interfaces for their applications (like they would normally do when programming for a PC or a mobile device). They rather formulate an abstract representation of the "dialog" (the communication cycle) in question within their application, forward this information as a so-called "UI request" to the UI Bus, and then leave it to the platform's UI Framework to decide for a representational option among those that are available (and feasible). This allows the system to adapt much better to the specific user's preferences and the situation that he or she is currently in. A user lying on the bed, for example, may have his eyes closed and would thus not be able to realize the notifications that are shown on the TV screen and his smartphone's display. In this situation, it would be much better to make use of the some devices' loudspeakers for passing the information (if it is important enough for possibly waking the user up, of course). The smartphone's microphone could also be used to capture the user's reaction, if such is required.
+<br>
+<br>
+To facilitate this kind of system behavior, applications leave it to the UI Bus to choose an appropriate UI Handler for the presentation of the dialog (after the Dialog Manager component has applied modifications to the UI request to reflect the user's personal preference settings, such as a language selection or the information that the user suffers from hearing impairment). The UI Bus is capable of doing this because all UI Handlers have to register themselves to the UI Bus with a specification of their capabilities. The chosen UI Handler receives the UI request from the UI Bus, presents the dialog to the user, captures the user's feedback (if any) and forwards this as an "UI response" back to the UI Bus. The UI response is marked with a specific DialogID to let the UI Bus know, who the recipient of the UI response is. Obviously, there must be at least one UI Handler available in the system as otherwise, the system will not be able to interact with the user at all (the UI Bus will have no options for choosing an interaction modality). Additional UI Handlers, however, improve the system's interaction capabilities by giving the UI Bus more options to chose from. This makes the implementation of new UI Handlers a core activity field of universAAL's developer community.
+<br>
+<br>
+<!--== An exemplary UI Handler ==
+The implementation of a new UI Handler component has two aspects. On the one hand, the UI Handler must be able to communicate with the rest of the platform, more specifically the UI Bus. On the other hand, the UI Handler needs to be able to convert the abstract dialog description that it receives from the sending application (by way of the UI Bus) into a data format that can be processed by the devices that the UI Handler is talking to (e.g., displays/keyboards and/or loudspeakers/microphones). In this section we will try to sketch out how you can register your component to the UI Bus, what to do with the UI requests that your component receives and how to send UI responses back to the bus. We will leave the problem of how to convert the information that is contained within the UI request (and also how to communicate with the technical devices that your UI Handler is utilizing) to your own programming expertise. This section is based on the predefined GUI UI Handler that is part of the platform's UI Framework (you need to join the UI Expert Group if you want access to the corresponding sources). We will use this as a basis to explain the required steps for the implementation of a custom UI Handler. 
+<br>
+<br>
+The GUI UI Handler consists of about a dozen classes. Two of these are of interest to us, these are the classes GUIIOHandler and MyOutputSubscriber (note that the classes' names still reflect the original separation of the UI Bus in two different buses as described in the first chapter). The GUIIOHandler class is the "main" class of the UI Handler. An instance of this class creates and manages an instance of MyOutputSubscriber, which handles the UI requests that are being forwarded to this UI Handler by the UI Bus. We will begin with an analysis of GUIIOHandler, and then proceed with a discussion of MyOutputSubscriber.
+<br>
+<pre>
+5.01: package org.universAAL.ui.handler.gui;
+5.02: 
+5.03: import org.slf4j.Logger;
+5.04: import org.slf4j.LoggerFactory;
+5.05: import org.universAAL.middleware.container.ModuleContext;
+5.06: import org.universAAL.middleware.owl.Restriction;
+5.07: import org.universAAL.middleware.ui.UIHandlerProfile;
+5.08: import org.universAAL.middleware.ui.UIRequest;
+5.09: import org.universAAL.middleware.ui.UIResponse;
+5.10: import org.universAAL.middleware.ui.owl.Modality;
+5.11: import org.universAAL.middleware.ui.rdf.Submit;
+5.12: 
+5.13: public class GUIIOHandler {
+5.14:   
+5.15:    private final static Logger log = LoggerFactory.getLogger(GUIIOHandler.class);
+5.16:
+5.17:    private static final String GUI_NAMESPACE = "http://gui.io.persona.ima.igd.fhg.de/GuiHandler.owl#";
+5.18:  
+5.19:    private static final String OUTPUT_LIST_OF_USERS = GUI_NAMESPACE + "listOfUsers";
+5.20:
+5.21:    private MyOutputSubscriber os = null;
+5.22:
+5.23:    public GUIIOHandler(ModuleContext context) {
+5.24:     super();
+5.25:     os = new MyOutputSubscriber(context, getOutputSubscriptionParams(), this);
+5.26:     Login login = new Login(context, os);
+5.27:    }
+5.28:
+5.29:    public void dialogFinished(Submit s) {
+5.30:     Object o = s.getFormObject().getProperty(UIRequest.MY_URI);
+5.31:     if (o instanceof UIRequest) {
+5.32:       os.dialogFinished(new UIResponse(
+5.33:           ((UIRequest) o).getAddressedUser(), ((UIRequest) o).getPresentationLocation(), s));
+5.34:       } else {
+5.35:        synchronized (os) {
+5.36:       UIResponse ie = new UIResponse(os.currentUIRequest.getAddressedUser(), os.currentUIRequest.getPresentationLocation(), s);
+5.37:       if (s.getDialogID().equals(os.dialogID))
+5.38:           os.currentUIRequest = null;
+5.39:       os.dialogFinished(ie);
+5.40:       }
+5.41:     }
+5.42:   }
+5.43:
+5.44:    private UIHandlerProfile getOutputSubscriptionParams() {
+5.45:     UIHandlerProfile oep = new UIHandlerProfile();
+5.46:     oep.addRestriction(Restriction.getFixedValueRestriction(UIRequest.PROP_PRESENTATION_MODALITY, Modality.gui));
+5.47:     return oep;
+5.48:    }
+5.49:
+5.50:  }
+</pre>
+<br>
+In line 5.21, we create a new variable of our custom class MyOutputSubscriber, which is instantiated in the constructor in line 5.25. This object is used for collecting the UI requests that are send by applications and forwarded to this UI Handler by the UI Bus. The class has two methods, a public method called dialogFinished() (lines 5.29 to 5.42) and a private method called getOutputSubscriberParams() (lines 5.44 to 5.48). 
+<br>
+<br>
+The private method getOutputSubscriberParams() creates and returns an object of type UIHandlerProfile, which is needed for the construction of the MyOutputSubscriber object. As its name implies, the UIHandlerProfile is used for defining the handler's profile and describes its area of application. In line 5.46 we state that this handler is capable of processing requests that require a GUI modality (other supported modalities would be voice, gesture or SMS). Note that this is not the only type of property that can be used to describe the handler's capabilities. We have already predefined a wide variety of other properties like whether the handler is suited for interacting with users that have certain impairments or whether the handler will maintain privacy (think of a voice-based handler).
+<br>
+<br>
+The public method dialogFinished(Submit s) is called when the user has finished his/her dialog related input to the system. In this specific case the method is called by a Swing interface controller object when the user clicks a specific button, thus confirming that the input is complete. The method's purpose is to create the UI response (an object of type UIResponse) that is sent back to the calling application, containing the user's input.            
+<br>
+<pre>
+6.01: package org.universAAL.ui.handler.gui;
+6.02: 
+6.03: import org.universAAL.middleware.container.ModuleContext;
+6.04: import org.universAAL.middleware.rdf.Resource;
+6.05: import org.universAAL.middleware.ui.UIHandler;
+6.06: import org.universAAL.middleware.ui.UIHandlerProfile;
+6.07: import org.universAAL.middleware.ui.UIRequest;
+6.08: import org.universAAL.middleware.ui.rdf.Form;
+6.09: 
+6.10: public class MyOutputSubscriber extends UIHandler {
+6.11: 
+6.12:  protected UIRequest currentUIRequest = null;
+6.13: 
+6.14:  protected String dialogID = null;
+6.15:
+6.16:  protected SwingRenderer renderer = null;
+6.17:
+6.18:  protected MyOutputSubscriber(ModuleContext context, UIHandlerProfile initialSubscription, GUIIOHandler guiHandler) {
+6.19:    super(context, initialSubscription);
+6.20:    renderer = new SwingRenderer(guiHandler);
+6.21:  }
+6.22:
+6.23:  public void adaptationParametersChanged(String dialogID, String changedProp, Object newVal) {
+6.24:   synchronized (this) {
+6.25:       if (dialogID.equals(this.dialogID)) {
+6.26:       if (UIRequest.PROP_SCREEN_RESOLUTION_MAX_X.equals(changedProp)
+6.27:           && newVal instanceof Integer
+6.28:           && ((Integer) newVal).intValue() != currentUIRequest
+6.29:               .getScreenResolutionMaxX()) {           
+6.30:           renderer.updateScreenResolution(((Integer) newVal)
+6.31:               .intValue(), -1, -1, -1);
+6.32:           currentUIRequest.setScreenResolutionMaxX(((Integer) newVal)
+6.33:               .intValue());
+6.34:       } else if (UIRequest.PROP_SCREEN_RESOLUTION_MAX_Y
+6.35:           .equals(changedProp)
+6.36:           && newVal instanceof Integer
+6.37:           && ((Integer) newVal).intValue() != currentUIRequest
+6.38:               .getScreenResolutionMaxY()) {           
+6.39:           renderer.updateScreenResolution(-1, ((Integer) newVal)
+6.40:               .intValue(), -1, -1);
+6.41:           currentUIRequest.setScreenResolutionMaxY(((Integer) newVal)
+6.42:               .intValue());
+6.43:       } else if (UIRequest.PROP_SCREEN_RESOLUTION_MIN_X
+6.44:           .equals(changedProp)
+6.45:           && newVal instanceof Integer
+6.46:           && ((Integer) newVal).intValue() != currentUIRequest
+6.47:               .getScreenResolutionMinX()) {           
+6.48:           renderer.updateScreenResolution(-1, -1, ((Integer) newVal)
+6.49:               .intValue(), -1);
+6.50:           currentUIRequest.setScreenResolutionMinX(((Integer) newVal)
+6.51:               .intValue());
+6.52:       } else if (UIRequest.PROP_SCREEN_RESOLUTION_MIN_Y
+6.53:           .equals(changedProp)
+6.54:           && newVal instanceof Integer
+6.55:           && ((Integer) newVal).intValue() != currentUIRequest
+6.56:               .getScreenResolutionMinY()) {           
+6.57:           renderer.updateScreenResolution(-1, -1, -1,
+6.58:               ((Integer) newVal).intValue());
+6.59:           currentUIRequest.setScreenResolutionMinX(((Integer) newVal)
+6.60:               .intValue());
+6.61:         }
+6.62:       }
+6.63:     }
+6.64:   }
+6.65:
+6.66:  public void communicationChannelBroken() {
+6.67:   // TODO Auto-generated method stub
+6.68:  }
+6.69:
+6.70:  public Resource cutDialog(String dialogID) {
+6.71:   synchronized (this) {
+6.72:       if (dialogID.equals(this.dialogID)) {
+6.73:       renderer.finish();
+6.74:       Resource data = currentUIRequest.getDialogForm().getData();
+6.75:       currentUIRequest = null;
+6.76:       return data;
+6.77:       } else
+6.78:       return null;
+6.79:   }
+6.80:  }
+6.81:
+6.82:  public void handleUICall(UIRequest event) {
+6.83:   Form f = event.getDialogForm();
+6.84:   synchronized (this) {
+6.85:       if (f.isMessage() && currentUIRequest != null) {
+6.86:       f.setProperty(UIRequest.MY_URI, event);
+6.87:       renderer.popMessage(f);
+6.88:       } else {
+6.89:       if (currentUIRequest != null)
+6.90:           renderer.finish();
+6.91:       currentUIRequest = event;
+6.92:       dialogID = f.getDialogID();
+6.93:       renderer.renderForm(f);
+6.94:        }
+6.95:      }
+6.96:    }
+6.97:
+6.98: }
+</pre>
+<br>
+In line 6.10 you can see that the class MyOutputSubscriber extends the abstract class UIHandler. Only instances of a subclass of UIHandler can subscribe to the UI Bus for the receival of UI requests. MyOutputSubscriber implements the four abstract methods predefined by UIHandler, which are adaptionsParameterChanged() (lines 6.23 to 6.64), communicationChannelBroken(' (lines 6.65 to 6.68, just a stub here), cutDialog() (lines 6.70 to 6.80), and handleUICall() (lines 6.82 to 6.96). In the constructor of MyOutputSubscriber, we call the constructor of UIHandler, passing it the ModuleContext and the UIHandlerProfile object that we created in the constructor of GUIIOHandler. The constructor method of UIHandler makes use of this profile to register our custom UI Handler to the UI Bus. Note that the constructor also creates a Swing controller object which will take care of handling the actual user interface.
+<br>
+<br>
+The most important method in the class is handleUICall(). It gets called by the UI Bus when it forwards a new UI request to our UI Handler. We first need to extract the relevant dialog information from the received request (line 6.83) and then pass this Form object to our handler's renderer, in this case a Swing controller object (lines 6.87 and 6.93). Note that we made the actual procedure depend on whether the type of dialog is a Message. As you know from reading reading the first part of this chapter, this is the simplest of the four dialog types, because Messages do not require input from the user (besides his acknowledgement that he has received the Message, as can be achieved through a click on an OK-button). Because of this, Messages can be rendered even though the user is actually in the middle of another dialog (lines 6.85 to 6.87).
+<br>
+<br>
+Moving on to the method cutDialog(), this method is required for aborting a dialog which is currently in progress (in other words a dialog that has been started but that has not yet received all the required input from the user). There is two things that need to be done here: we need to tell our renderer to stop its rendering work (line 6.73) and also need to preserve any data the user may have already provided (lines 6.74 to 6.76).
+<br>
+<br>
+The method adaptationParametersChanged() is originally called by the Dialog Manager component when it notices that relevant parameters for a running dialog have changed. The Dialog Manager then informs the UI Bus about this, which has either the option of notifying the responsible UI Handler, calling this method, or of selecting another UI Handler instead, aborting the running dialog (using the cutDialog() method) and forwarding the acquired data from the aborted dialog to the new one.-->
+<br>
+<br>
+<hr>
+[[Reference Documentation |Home]] | [[RD Using Services |Back]] | [[#top|Up]] | [[RD Core AAPI |Next]]

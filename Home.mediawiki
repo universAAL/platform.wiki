@@ -1,0 +1,34 @@
+[[https://raw.githubusercontent.com/wiki/universAAL/support/Uaal_logo.jpg|300px]]
+== Support Wiki Main page ==
+=== General FAQ ===
+* Getting access to the forge projects
+** Register an account with the GForge server (top-right)
+** Contact the [mailto:andreas.braun@igd.fraunhofer.de GForge admin] if any problems occur
+** Contact project admin to get proper access level to private projects<br>(use the 'Request to join project' button for each project individually)
+* Tips for Forge project administrators
+** [[Software Project Management Rules|Software Project Management Rules]]
+** [[Roles and Access Levels|Roles and Access Levels]]
+** See also [http://gforgegroup.com/help/ GForge Help] (in the navigation bar, select "Project Administration" &rarr; "Admin")
+* List of universAAL pages
+** [http://www.universaal.org universAAL homepage]
+** [http://depot.universaal.org universAAL Developer Depot]
+** [https://project.sintef.no/eRoom/ikt/ICT-20097-ICTAgeing eRoom] (accessible only by universAAL project partners)
+
+=== Developer FAQ ===
+<!--* [[Developer Handbook 0|The Developer Handbook]]-->
+* Documentation
+** '''[[Reference Documentation|Reference Documentation]]'''
+** [[Structure of Expert Group Wiki Pages| Structure of Expert Group Wiki Pages]]
+<!--** [[WP3 Tools Tutorials|Template for WP3 Tools Tutorials]]-->
+<!--** [[Utility API| The uAAL Utility API simplification]]-->
+** [[Javadoc| Tips'n Tricks on Javadoc writing]]
+<!--** [[Transfer|Instructions to transfer to new version of the platform]]-->
+* Software project management with Maven
+** [[Composites Generation|Usage of uaal-maven-plugin to create Composites]]
+** [[Integration Tests|Instructions to write OSGi integration tests]]
+** [[Maven Tricks|Instructions to disable local testing phase during install goal]]
+** [[Using Archetypes|Instructions to use Maven Archetypes (templates)]]
+** [[Directives| Directives for universAAL code Development]]
+<!--* Running the platform
+** [[External Runners|Instructions to create External Runners configurations]]
+** [[RD Installation Guide| Setting up running environment]]-->
