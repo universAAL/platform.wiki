@@ -1,0 +1,99 @@
+==Setup, build, run and debug in OSGI==
+These instructions are for developers willing to build the uAAL source code themselves or just inspect it, but are also helpful for developers willing to implement their own applications over uAAL (in which case they just need to skip steps 4 and 5).
+
+#'''Install Java JDK'''
+#*Download Java JDK (not JRE) from [http://www.oracle.com/technetwork/es/java/javase/downloads/index.html http://www.oracle.com/technetwork/es/java/javase/downloads/index.html]
+#*Versions: Currently Java 8 is not yet supported. The middleware is compatible with Java 1.5 and above, but different managers may require higher versions.
+#'''Install Maven'''
+#*If Maven is not included in your IDE, you can install it standalone from [http://maven.apache.org/download.cgi http://maven.apache.org/download.cgi]
+#*Once installed edit your settings.xml (typically in folder ''.m2'' in your user folder) and add uAAL repositories to the ''<nowiki><profile><repositories></nowiki>'' section:
+#**[http://depot.universaal.org/maven-repo/releases/ http://depot.universaal.org/maven-repo/releases/]
+#**[http://depot.universaal.org/maven-repo/snapshots/ http://depot.universaal.org/maven-repo/snapshots/]
+#**[http://depot.universaal.org/maven-repo/thirdparty/ http://depot.universaal.org/maven-repo/thirdparty/]
+#**[http://depot.universaal.org/maven-repo/thirdparty-snapshots/ http://depot.universaal.org/maven-repo/thirdparty-snapshots/]
+#*You can find an example file in [https://github.com/universAAL/maven/blob/master/maven-local-repo-settings/settings.xml].
+#'''Install Eclipse IDE'''
+#*Any other Java IDE can be used as long as you can create OSGi bundles and handle Maven projects with it. UniversAAL recommends Eclipse IDE, and the instructions here refer to it. Download it from [https://eclipse.org/downloads/ https://eclipse.org/downloads/]
+#*If you plan to use the modeling and conversion tools from AAL Studio, you will need specifically Eclipse version 1.7.3.
+##Install Eclipse Plugins (optional)
+##*For building Maven projects, Maven integration in Eclipse is helpful. Plugin install site: [http://download.eclipse.org/technology/m2e/releases http://download.eclipse.org/technology/m2e/releases] . Latest versions of Eclipse usually already include this plugin.
+##*The uAAL projects are hosted in Subversion repositories. A Subversion plugin for Eclipse may also be helpful, like Subclipse (there are others). Plugin install site: [http://subclipse.tigris.org/update_1.6.x http://subclipse.tigris.org/update_1.6.x]
+##*The AAL Studio is a set of uAAL-specific plugins. Plugin install site: [http://depot.universaal.org/eclipse-update/ http://depot.universaal.org/eclipse-update/] Remember the modelling tools require Eclipse 1.7.3.
+#'''Download source code'''
+#*Clone a repository or check it out from [https://github.com/universAAL].
+#*Each repository usually contains several projects. Regular uAAL projects are Maven projects. Import them into Eclipse as Maven projects: ''File > Import > Maven > Existing Maven Projects.''
+#'''Build the source code'''
+#*Regular uAAL projects are Maven projects. To compile them you have to do a Maven install. If you installed and configured standalone Maven, open a console command line, go to the folder that holds the POM.xml file of the project and type ''mvn install''. If you have the Eclipse Maven plugin, you can do this from Eclipse: ''right-click the project > Run as > Maven Install''.
+#'''Download Karaf Distro'''
+#*In the Support repository you will find folders with preset Karaf distributions ready to run uAAL: [https://github.com/universAAL/support/tree/master/karaf.distros]. Or, alternatively, direct download from [http://universaal.aaloa.org/ http://universaal.aaloa.org/]
+#*Choose either Linux or WIN versions. The 3.0.1 multiplatform is still experimental, and the prototype one is no longer supported.
+#'''Run Karaf'''
+#*You can configure Karaf and uAAL with the configuration files and folders found in ''etc'' folder, but by default distros are properly set up for common usage. Logs can be found in ''data/logs''.
+#*Open the Karaf distro folder, go to ''bin'' folder and execute the ''karaf'' script.
+#'''Install uAAL features'''
+#*The first time you run the Karaf distro it is empty. You have to install some uAAL features to run uAAL. Type ''features:list |grep AAL'' to get a list of uAAL features available.
+#*Each feature installs everything it needs to run, i.e. if you choose an ontology feature, it will install all uAAL and all needed ontologies before it. The "uAAL-Basic.Coordinator" feature is the recommended one for typical basic runs.
+#'''Install your apps'''
+#*Once you have developed your apps, you can install them in the Karaf distro through different methods:
+#**Place the app jar in the ''deploy'' folder of the Karaf distro. Every jar file placed in this folder is automatically installed, and uninstalled if it is removed. This is only recommended for tests - the start order is not reliable.
+#**Manually install the bundle, using the command ''install''. For bundles compiled with Maven this is something like ''install mvn:groupId/artifactId/version'' (add ''wrap:'' before ''mvn:'' if it's a jar library rather than a OSGi bundle).
+#**Create a Karaf feature that includes your app/s in the right order, then register the feature in Karaf and then install it.
+#'''Debug'''
+#*The Karaf distros from the repository are already set up to be debug-able. To debug from Eclipse, create a new debug configuration from ''Run > Debug Configurations > Remote Java Application > New''. Name the newly created config and edit its Connection Properties to host: localhost, and port: 5005.
+#*Once the Karaf distro is running, select the above debug configuration from Eclipse and click Debug. Any breakpoint you set in your code or in uAAL source code will interrupt like debugging as usual.
+
+==Just run in OSGI==
+These instructions are for running uAAL in non-developer environments or user deployments. In other words, it's for just making uAAL run, not developing or debugging.
+
+#'''Install Java JDK'''
+#*Download Java JDK (not JRE) from [http://www.oracle.com/technetwork/es/java/javase/downloads/index.html http://www.oracle.com/technetwork/es/java/javase/downloads/index.html]
+#*Certain features of uAAL require that the installed Java is a JDK, not the regular JRE.
+#*Versions: Currently Java 8 is not yet supported. The middleware is compatible with Java 1.5 and above, but different managers may require higher versions.
+#'''Download Karaf Distro'''
+#*You can download the right Karaf distro as explained in the above instructions or, if you already have that folder of a Karaf distro downloaded somewhere, you can copy/paste it to the destination where you want it to run, e.g. another computer.
+#'''Run Karaf'''
+#*You can configure Karaf and uAAL with the configuration files and folders found in ''etc'' folder, but by default distros are properly set up for common usage. Logs can be found in ''data/logs''.
+#*Open the Karaf distro folder, go to ''bin'' folder and execute the ''karaf'' script.
+#'''Install uAAL features and apps'''
+#*Follow the steps mentioned above to install uAAL features and your own apps and features.
+#*You just need to do this once. Subsequent executions will carry over the apps and features installed before, even if you copy them into other computers.
+#'''Deploy'''
+#*Once you have a Karaf distro folder fully set up to your liking and with all the apps you want on it, you can simply copy and paste it to whatever other location or computer (provided that you adequately configure the properties for that computer, e.g. user name, addresses and similar).
+
+==Setup, build, run and debug in Android==
+These instructions are for developers willing to build the uAAL Android App source code themselves or just inspect it, but are also helpful for developers willing to implement their own uAALized Android Apps. '''Warning''': The uAAL source build configuration is currently set up to work with Eclipse IDE, but Android development in Eclipse is no longer maintained by Google. Instructions here are for setting up the Eclipse IDE with Android, until the uAAL App is migrated to be 100% compatible with Android Studio.
+
+#'''Install Java JDK'''
+#*Download Java JDK (not JRE) from [http://www.oracle.com/technetwork/es/java/javase/downloads/index.html http://www.oracle.com/technetwork/es/java/javase/downloads/index.html]
+#*Version must be Java 7. Android does not support version 8 and previous versions don't work correctly with Eclipse Android Plugins.
+#'''Install Android SDK'''
+#*Download only the SDK from http://developer.android.com/sdk/index.html#Other
+#*It is recommended to setup the ANDROID_HOME environment variable to the SDK folder.
+#*Start the SDK and download the versions of Android and extras you may want. For uAAL, it is recommended to use 5.0.1.
+#'''Install Eclipse IDE'''
+#*The uAAL source build configuration is currently set up to work with Eclipse IDE, but Android development in Eclipse is no longer maintained by Google. Instructions here are for setting up the Eclipse IDE with Android, until the uAAL App is migrated to be 100% compatible with Android Studio.
+#*Download from https://eclipse.org/downloads/ https://eclipse.org/downloads/. You can choose any version that includes Maven integration (the latest one will do).
+##Install Eclipse Plugins
+##*Install Android Plugins from the download site http://dl-ssl.google.com/android/eclipse/
+##*The uAAL source combines Maven and Android. You will need Android-Maven integration plugins. Download site: http://rgladwell.github.com/m2e-android/updates/
+#'''Download source code'''
+#*Get account in uAAL GForge site http://forge.universaal.org/gf/ then browse to the subproject "nativeandroid" and request to join.
+#*Clone or download the Native Android repository: https://github.com/universAAL/nativeandroid . There is just one project there that you need, but there are other resources that may be helpful.
+#*Import the project at ''<nativeandroidLocalCopy>/trunk/mw.container.android'' with Eclipse command ''File > Import > General > Existing Projects into Workspace.''
+#*The project will contain errors, that is normal. You will need to import the Google Play Services library project as explained in http://developer.android.com/google/play-services/setup.html#Setup .  Make sure you have selected "Using Eclipse with ADT" from the drop-down.
+#*Once the library is imported, right click the mw.container.project and go to ''properties > Android''. Make sure the latest version of Android is checked (21) and remove the wrong library from the box. Then add the right one clicking on "Add" and selecting the library you just imported.
+#'''Build source code'''
+#*The mw.container.android project should now be ready to build. Select it and click ''Project > Clean'' and then ''Project > Build project''
+#'''Install and run apps'''
+#*Because of how uAAL App works, it is recommended that you first install your uAALized apps before running uAAL App.
+#*You can install, open, debug and export the uAAL App just like any other Android App.
+#*When you open the uAAL App for the first time, you should configure it properly. Select the settings option from the overflow menu and insert the security PIN 8225. The description of each setting can be found in http://forge.universaal.org/wiki/nativeandroid:UAAL_Android_Middleware_Developer_Guide#Installing_and_Running_the_universAAL.2FAndroid_Middleware_Application
+#*Once the settings are configured, start the uAAL background service with the "Start" option in the same screen. You can stop it with "Stop".
+
+==Just run in Android==
+#'''Download uAAL App'''
+#*Clone the repository or download directly the APK located in https://github.com/universAAL/nativeandroid/blob/master/Files/mw.container.android.apk . This is the latest compiled version of the App.
+#*Install the APK in the Android device or emulator as usual (e.g. "adb install" or transfer it and open it)
+#'''Run uAAL App'''
+#*When you open the uAAL App for the first time, you should configure it properly. Select the settings option from the overflow menu and insert the security PIN 8225. The description of each setting can be found in [http://forge.universaal.org/wiki/nativeandroid:UAAL_Android_Middleware_Developer_Guide#Installing_and_Running_the_universAAL.2FAndroid_Middleware_Application]
+#*Once the settings are configured, start the uAAL background service with the "Start" option in the same screen. You can stop it with "Stop".
