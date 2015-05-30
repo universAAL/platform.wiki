@@ -1,5 +1,0 @@
-A section that details all ways of configuring an universAAL-based system to a specific user's needs. Includes information about user profiles, about configuration parameters, etc.
-
-<br>
-<hr>
-[[Reference Documentation | Home ]] | Recommended next page to read [[RD Hardware Abstraction | >>> How to model hardware abstraction layers ]]
