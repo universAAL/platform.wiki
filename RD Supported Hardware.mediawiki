@@ -1,5 +1,0 @@
-A list of hardware universAAL is planned to support (or if already available existing components --> Currently not!?)
-
-<br>
-<hr>
-[[Reference Documentation | Home ]] | Recommended next page to read [[RD Licenses | >>> License information for universAAL ]]
