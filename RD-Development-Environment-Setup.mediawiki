@@ -1,11 +1,7 @@
 == Setup environment ==
 
 First of all you need the Java SDK to be installed. This guide and all tools have been used and tested with version 6 update 29 of the 32-Bit Java SE available [http://www.oracle.com/technetwork/java/javase/downloads/index.html here]. It is strongly recommended to use this proposed version. AAL Studio is based on Eclipse, so the primary prerequisite for installing it is to have a compatible Eclipse version installed. The version we currently recommend is '''Eclipse Modeling Tools 3.7 (Indigo) SR2''', which can be downloaded from:<br/><br/>
-        
+
 <center>[http://www.eclipse.org/downloads/packages/eclipse-modeling-tools/indigosr2 http://www.eclipse.org/downloads/packages/eclipse-modeling-tools/indigosr2]</center><br/>
 
 Some of the universAAL tools may not work in previous or non-modeling versions. In particular, the Ontology Modeling Wizard will not work in non-modeling versions of Eclipse or in older or newer versions - this will be solved in the future. For more help about installing Java and Eclipse we currently refer to the [http://wiki.eclipse.org/Eclipse/Installation according documentation] of the Eclipse organisation. Also we recommend to read the chapters of the ''Helpful Knowledge'' part of the Reference Documentation first before proceeding.
-
-<br>
-<hr>
-Previous page [[RD Lifecycle Overview | <<< Lifecycle Overview]] | [[Reference Documentation | Home ]] | Recommended next page to read [[RD Available Tools | >>> Overview about the AAL Tools]]
