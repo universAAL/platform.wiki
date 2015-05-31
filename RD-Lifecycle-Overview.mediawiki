@@ -5,8 +5,5 @@ A brief overview about the available tools is given in the following figure:
 
 [[https://raw.githubusercontent.com/wiki/universAAL/support/ToolsOverview.PNG|600px|frame|border|center|Overview about the available tools for the universAAL platform]]
 
-The RD provides basic information about the functionality and usage of most of the tools. All tools that are not included are not ready for use and will be included in further versions of the RD. If you want to know more details and/or are interested in contributing to the development of a specific tool, you can get the current state in development of all tools from the [http://forge.universaal.org/mediawiki/index.php?title=uaaltools:Main_Page Tools Wikipage] (need an account on the [http://forge.universaal.org GForge] to access this page).<br>
+The RD provides basic information about the functionality and usage of most of the tools. All tools that are not included are not ready for use and will be included in further versions of the RD. If you want to know more details and/or are interested in contributing to the development of a specific tool, you can get the current state in development of all tools from the [https://github.com/universAAL/tools/wiki Tools Wikipage].<br>
 Here in the ''universAAL Lifecycle'' chapter we want to help you to setup your working environment for the usage of universAAL and create your first application with as less needed details about the middleware as possible (by using the tools). Nevertheless we suggest to read the two previous chapters ''What is universAAL?'' and ''Helpful Knowledge'' as a good base if not already done. More detailed information about the middleware usage you can get from the next chapter of the RD called ''Core Tutorials''.
-<br>
-<hr>
-[[Reference Documentation | Home ]] | Recommended next page to read [[RD Development Environment Setup | >>> How to setup your development environment]]
