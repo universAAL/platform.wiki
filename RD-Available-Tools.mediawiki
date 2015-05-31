@@ -35,7 +35,7 @@ For most of the pages there are also introducing videos available. They are also
 * [[RD AAL Studio Dashboard video | How to use the Dashboard]]
 * [[RD AAL Studio Project and Item Wizard video | How to create project and item]]
 * [[RD AAL Studio Developer Depot Client video | How to use Developer Depot Client]]
-<!-- * [[support:RD_AAL_Studio_Project_and_Item_Wizard_(part_I)_video | How to create a project (part I)]] --> 
+<!-- * [[support:RD_AAL_Studio_Project_and_Item_Wizard_(part_I)_video | How to create a project (part I)]] -->
 <!-- * [[support:RD_AAL_Studio_Project_and_Item_Wizard_(part_II)_video | How to create a project (part II)]] -->
 <!-- * [[support:RD_AAL_Studio_Project_and_Item_Wizard_(part_III)_video | How to create a new item]] -->
 * [[RD AAL Studio Ontology Project Wizard video | How to use the Ontology Project Wizard]]
