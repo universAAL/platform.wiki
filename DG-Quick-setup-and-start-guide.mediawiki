@@ -61,39 +61,38 @@ These instructions are for running uAAL in non-developer environments or user de
 #*Once you have a Karaf distro folder fully set up to your liking and with all the apps you want on it, you can simply copy and paste it to whatever other location or computer (provided that you adequately configure the properties for that computer, e.g. user name, addresses and similar).
 
 ==Setup, build, run and debug in Android==
-These instructions are for developers willing to build the uAAL Android App source code themselves or just inspect it, but are also helpful for developers willing to implement their own uAALized Android Apps. '''Warning''': The uAAL source build configuration is currently set up to work with Eclipse IDE, but Android development in Eclipse is no longer maintained by Google. Instructions here are for setting up the Eclipse IDE with Android, until the uAAL App is migrated to be 100% compatible with Android Studio.
+These instructions are for developers willing to build the uAAL Android App source code themselves or just inspect it, but are also helpful for developers willing to implement their own uAALized Android Apps. This is a step-by-step summary of the detailed instructions in the [https://github.com/universAAL/nativeandroid/wiki/Importing-and-building-the-source Native Android repository wiki].
 
 #'''Install Java JDK'''
 #*Download Java JDK (not JRE) from [http://www.oracle.com/technetwork/es/java/javase/downloads/index.html http://www.oracle.com/technetwork/es/java/javase/downloads/index.html]
 #*Version must be Java 7. Android does not support version 8 and previous versions don't work correctly with Eclipse Android Plugins.
 #'''Install Android SDK'''
-#*Download only the SDK from http://developer.android.com/sdk/index.html#Other
-#*It is recommended to setup the ANDROID_HOME environment variable to the SDK folder.
-#*Start the SDK and download the versions of Android and extras you may want. For uAAL, it is recommended to use 5.0.1.
-#'''Install Eclipse IDE'''
-#*The uAAL source build configuration is currently set up to work with Eclipse IDE, but Android development in Eclipse is no longer maintained by Google. Instructions here are for setting up the Eclipse IDE with Android, until the uAAL App is migrated to be 100% compatible with Android Studio.
-#*Download from https://eclipse.org/downloads/ https://eclipse.org/downloads/. You can choose any version that includes Maven integration (the latest one will do).
-##Install Eclipse Plugins
-##*Install Android Plugins from the download site http://dl-ssl.google.com/android/eclipse/
-##*The uAAL source combines Maven and Android. You will need Android-Maven integration plugins. Download site: http://rgladwell.github.com/m2e-android/updates/
+#*Download the SDK from http://developer.android.com/sdk/index.html#Other
+#*Remember to setup the ANDROID_HOME environment variable to the SDK folder.
+#*Start the SDK and download the versions of Android and extras you may want. For uAAL, use at least 2.3.3.
+#'''Install Eclipse or Android Studio'''
+#*Eclipse IDE: Download from https://eclipse.org/downloads/ . Choose any version that includes Maven integration (the latest one will do). Install required plugins:
+#**Android Plugins from the download site http://dl-ssl.google.com/android/eclipse/
+#**You will need Android-Maven integration plugins. Download site: http://rgladwell.github.com/m2e-android/updates/
+#*Android Studio: Download from http://developer.android.com/sdk/index.html . You can download it together with the Android SDK.
 #'''Download source code'''
-#*Get account in uAAL GForge site http://forge.universaal.org/gf/ then browse to the subproject "nativeandroid" and request to join.
-#*Clone or download the Native Android repository: https://github.com/universAAL/nativeandroid . There is just one project there that you need, but there are other resources that may be helpful.
-#*Import the project at ''<nativeandroidLocalCopy>/trunk/mw.container.android'' with Eclipse command ''File > Import > General > Existing Projects into Workspace.''
-#*The project will contain errors, that is normal. You will need to import the Google Play Services library project as explained in http://developer.android.com/google/play-services/setup.html#Setup .  Make sure you have selected "Using Eclipse with ADT" from the drop-down.
-#*Once the library is imported, right click the mw.container.project and go to ''properties > Android''. Make sure the latest version of Android is checked (21) and remove the wrong library from the box. Then add the right one clicking on "Add" and selecting the library you just imported.
+#*Clone or download the Native Android repository: https://github.com/universAAL/nativeandroid .
+#**Android Studio: Switch the repository to the '''gradle''' branch. Import the ''mw.container.android'' project and that is all.
+#**Eclipse IDE: Import the project ''mw.container.android'' in Eclipse (''File > Import > General > Existing Projects into Workspace''). The project will contain errors, that is normal.
+#***You will need to import the Google Play Services library project as explained in http://developer.android.com/google/play-services/setup.html#Setup .  Make sure you have selected "Using Eclipse with ADT" from the drop-down.
+#***Once imported, right click ''mw.container.android'', go to ''properties > Android''. Remove the wrong library from the box. Click on "Add" and select the one you just imported.
 #'''Build source code'''
-#*The mw.container.android project should now be ready to build. Select it and click ''Project > Clean'' and then ''Project > Build project''
+#*The mw.container.android project should now be ready to build as any other Android application
 #'''Install and run apps'''
 #*Because of how uAAL App works, it is recommended that you first install your uAALized apps before running uAAL App.
 #*You can install, open, debug and export the uAAL App just like any other Android App.
-#*When you open the uAAL App for the first time, you should configure it properly. Select the settings option from the overflow menu and insert the security PIN 8225. The description of each setting can be found in http://forge.universaal.org/wiki/nativeandroid:UAAL_Android_Middleware_Developer_Guide#Installing_and_Running_the_universAAL.2FAndroid_Middleware_Application
-#*Once the settings are configured, start the uAAL background service with the "Start" option in the same screen. You can stop it with "Stop".
+#*When you open the uAAL App for the first time, you should configure it properly. Follow the instructions in [https://github.com/universAAL/nativeandroid/wiki/Running-uAAL-in-Android#Configuration the Native Android repository wiki].
+#*Once the settings are configured, start the uAAL background service with the "Start" option in the settings screen. 
 
 ==Just run in Android==
 #'''Download uAAL App'''
-#*Clone the repository or download directly the APK located in https://github.com/universAAL/nativeandroid/blob/master/Files/mw.container.android.apk . This is the latest compiled version of the App.
+#*Clone the repository or download directly the APK located in [https://github.com/universAAL/nativeandroid/blob/master/Files/mw.container.android.apk] . This is the latest compiled version of the App.
 #*Install the APK in the Android device or emulator as usual (e.g. "adb install" or transfer it and open it)
 #'''Run uAAL App'''
-#*When you open the uAAL App for the first time, you should configure it properly. Select the settings option from the overflow menu and insert the security PIN 8225. The description of each setting can be found in [http://forge.universaal.org/wiki/nativeandroid:UAAL_Android_Middleware_Developer_Guide#Installing_and_Running_the_universAAL.2FAndroid_Middleware_Application]
-#*Once the settings are configured, start the uAAL background service with the "Start" option in the same screen. You can stop it with "Stop".
+#*When you open the uAAL App for the first time, you should configure it properly. Follow the instructions in [https://github.com/universAAL/nativeandroid/wiki/Running-uAAL-in-Android#Configuration the Native Android repository wiki].
+#*Once the settings are configured, start the uAAL background service with the "Start" option in the settings screen. 
