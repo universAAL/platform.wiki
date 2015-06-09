@@ -82,11 +82,11 @@ osgiContext.registerService(DateValidatorFactory.class.getName(), new DateValida
 === Create configuration using Configuration Editor ===
 Now that we have implemented all needed validators we can create our server configuration. Therefore click on ''Create'' button in the ''Configuration'' group inside the AAL Dashboard or select ''AAL Studio -> Create new configuration'' from Eclipse main menu.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/Start_config_editor.png|center|border|frame|Crate a new configuration]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Start_config_editor.png|center|border|frame|Crate a new configuration]]
 
 The ''New Configuration'' wizard will appear. Select ''smp.lighting.server'' as parent folder and enter ''serverConfiguration.xml'' as name.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/New_configuration.png|center|border|frame|Crate a new configuration]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/New_configuration.png|center|border|frame|Crate a new configuration]]
 
 Press ''Finish'' to finish the dialog. The Configuration Editor will open so you can specify the configuration details.
 First fill out the lines in ''Configuration'' section as shown below. Enter following values:
@@ -96,23 +96,23 @@ First fill out the lines in ''Configuration'' section as shown below. Enter foll
 * version: ''1.0.0''
 * shemaLocation: ''http://www.universaal.org/aal-ucc/v1.0.0/AAL-UCC.xsd''
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/Config_config.png|center|border|frame|Configuration section]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Config_config.png|center|border|frame|Configuration section]]
 
 === Writing the configuration ===
 
 Now we can enter which values we want to be configurable. To structure the configuration, we will create a category which will contain the settings for time-based events. Open the drop-down menu in ''Categories'' section of the configuration editor and select the ''New category'' point.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/Conf_editor_category.png|center|border|frame]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Conf_editor_category.png|center|border|frame]]
 <br>
 
 Enter the name and description of the category as shown below and finish the dialog with ''Add''.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/Conf_editor_add_category.png|center|border|frame]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Conf_editor_add_category.png|center|border|frame]]
 <br>
 
 Mark the newly created category and open the ''Categories'' drop-down menu again. Now select the ''New SimpleConfigItem'' entry to create a new item in the time configuration category.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/Conf_editor_item.png|center]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Conf_editor_item.png|center]]
 <br>
 
 A SimpleConfigItem is a setting entry for a single variable. A dialog for entering the details will appear. Fill out the information as given below.
@@ -124,7 +124,7 @@ A SimpleConfigItem is a setting entry for a single variable. A dialog for enteri
 * ''Description'': Time when daily switch off all lights
 * ''Default value'': 12:00:00
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/Conf_editor_item_fill.png|center]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Conf_editor_item_fill.png|center]]
 <br>
 
 Since we want the user to decide whether automatic turn off behavior is activated or not, create a new SimpleConfigItem in the Time configuration category and enter following values:
@@ -136,29 +136,29 @@ Since we want the user to decide whether automatic turn off behavior is activate
 * ''Description'': Enable automatic behavior
 * ''Default value'': false
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/Conf_editor_item_fill2.png|center]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Conf_editor_item_fill2.png|center]]
 <br>
 
 Finally we have to register our previously created '''DateValidator''' as the validator for the switch off item. First mark the item in the configuration editor. Then open the drop-down menu again and select ''new Validator'' now. 
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/Config_new_validator.png|center]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Config_new_validator.png|center]]
 <br>
 
 A dialog will appear. Press the ''Select class'' button to select our validator class.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/Add_validator.png|center]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Add_validator.png|center]]
 <br>
 
 Now you can enter the first letters of '''DateValidator''' and the wizard will automatically find the corresponding class. Select '''DateValidator''' from the list and press OK.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/Select_validator.png | center]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Select_validator.png | center]]
 <br>
 
 We are not using any attributes in our example, so finish the ''Add validator'' dialog by clicking ''Add''.
 
 If everything was alright, the category section of our configuration should look like this:
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/Validator_ready.png|center]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Validator_ready.png|center]]
 <br>
 
 Our configuration is ready now. Save it pressing ''Ctrl+S'' or using the corresponding menu entry and close the Configuration editor. <br>

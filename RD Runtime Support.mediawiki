@@ -13,19 +13,19 @@ Also make sure that all three projects are build up by using the [[RD Build Supp
 The uAAL Pax Runner is capable to create OSGi run-configurations and automatically add all required bundles and dependencies. 
 To create a new configuration from scratch, use the appropriate quick-button or select "AAL Studio --> Run universAAL application" from the Eclipse main-menu. A dialog will appear and ask for the config file name and location. Enter 'Lighting' as name and the client project as location.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/New_aal_config.png|frame|border|center|New uAAL run config dialog]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/New_aal_config.png|frame|border|center|New uAAL run config dialog]]
 
 Now change to the 'uAAL Runner' tab in the newly appeard window and mark both client and server project while holding the Ctrl-key. Click on '>' to add both project to the run configuration.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/UAAL_Pax_Configuration_Creation.png|frame|border|center|Adding workspace projects to run configuration]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL_Pax_Configuration_Creation.png|frame|border|center|Adding workspace projects to run configuration]]
 
 The tool should should recognize the required middleware version and ask if it is correct. 
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/UAAL_config_Middleware_version.png|frame|border|center|Automatic selection of universAAL version]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL_config_Middleware_version.png|frame|border|center|Automatic selection of universAAL version]]
 
 Click 'Yes' here. Now both client and server projects together with all required dependencies are added to the run configuration. Eventually you have to wait a moment until the process took place. The only thing to do now is to make shure that the lighting client is started after the server by increasing the client start level. Therefor double-click on the 'Level' column of the client project, type in a higher number and press enter.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/UAAL_config_level_selection.png|frame|border|center|Client project start level selection]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL_config_level_selection.png|frame|border|center|Client project start level selection]]
 
 Finally click first 'Apply' to save the changes and then 'Run' on bottom right of the dialog.
 
@@ -34,7 +34,7 @@ The client and server projects will start now and you can continue with [[RD Run
 === Starting the example ===
 So please first select "Apply" and then "Run" from the buttons at the bottom of the dialogue. Later you can restart the application by using "Run --> Run History --> smp.lighting.server" from the Eclipse main-menu. For now you should see a lot of text appearing at the Eclipse-Console and a small GUI like the following one should be created:
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/GUIClient.png|frame|border|center|GUI of the Lighting-Client]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/GUIClient.png|frame|border|center|GUI of the Lighting-Client]]
 
 If you got this including the four list entries for the four virtual lamps we support at our server, everything has been done well so far! To learn a little bit more about the Felix-Runtime you can click at the Eclipse-Console, type "ps" and execute this command. What you should see is this:
 <code>

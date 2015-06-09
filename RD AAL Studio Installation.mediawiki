@@ -9,7 +9,7 @@ With your ready to use Eclipse version like shown in the [[RD Development Enviro
 
 In a new Eclipse instance the installation form should look like in the figure given below:<br/><br/>
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/EclipseAALInstallDialog.png|600px|frame|border|center|Settings for universAAL Eclipse plug-in installation wizard]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/EclipseAALInstallDialog.png|600px|frame|border|center|Settings for universAAL Eclipse plug-in installation wizard]]
 
 <br/>In ''AAL Studio prerequisites'' you will find some external tools that are needed for our one. Stable version of our tools you can find in ''ALL Studio tools''.<br/>
 

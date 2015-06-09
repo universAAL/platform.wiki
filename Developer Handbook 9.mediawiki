@@ -184,7 +184,7 @@ While the previous section gives a general introduction into ontolgies, this sec
 
 As already mentioned it is possible to transform between OWL and e.g. Java classes. Fig. 9.1 shows an overview about the implementation of OWL in universAAL, the ''Basic Data Representation Model'' (BDRM).
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/OWLuniversAAL.png|973px|thumb|center|Fig. 9.1: The universAAL OWL representation]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/OWLuniversAAL.png|973px|thumb|center|Fig. 9.1: The universAAL OWL representation]]
 
 The base class of everything is the class '''Resource''' which corresponds to the concept of a resource in RDF and is therefore more or less in universAAL what the Object class is for pure Java. The elements shown in the middle are exactly the class expressions already described in [[Developer Handbook 5 draft|chapter 5]]. The class '''ManagedIndividual''' on the right side is the base class of all ontology classes. For example the class '''LightSource''' from the lighting ontology is a subclass of ManagedIndividual. An ontological class does not need to be derived ''directly'' from ManagedIndividual. The BDRM provides some basic concepts that can be used in all modules that are building on the BDRM, e.g. '''AbsLocation''' (short for ''abstract location'') represents a very basic notion of the concept '''Location''' that can be specialized in sub classes (there is actually a class '''Location''' in the physical world ontology).
 

@@ -2,7 +2,7 @@ page editor: [http://forge.universaal.org/gf/user/foex/ Thomas Fuxreiter] | last
 <hr>
 <br>
 <br>
-[[https://raw.githubusercontent.com/wiki/universAAL/support/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Hardware Abstraction KNX</font>
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Hardware Abstraction KNX</font>
 <br>
 <br>
 <br>
@@ -60,7 +60,7 @@ Officially supported/tested KNX/IP gateways:
 
 Fig. 1.1 shows the detailed component design of the uAAL KNX integration architecture. The communication chain goes from the bottom hardware device gateway up to uAAL busses through three layers: Access, Abstraction and Integration layer.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/LDDI-layers-KNX-ISO11073-uAAL-simple.png|600px|thumb|center|Fig. 1.1: uAAL KNX integration architecture]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/LDDI-layers-KNX-ISO11073-uAAL-simple.png|600px|thumb|center|Fig. 1.1: uAAL KNX integration architecture]]
 
 One layer consits of one or more components (OSGi bundles). Those components are encapsulated in their layers and have no dependencies to components in other layers (except on the two libraries which are used in multiple layers and do not belong to a specific layer). This means that developers can use just one or two of the existing layers (components) and create components for the third layer on their own. When could this scenario be applicable:
 * E.g. if you want to use another standard than ISO 11073-10471 on the abstraction layer

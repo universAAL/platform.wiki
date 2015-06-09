@@ -3,7 +3,7 @@ page editor: [http://forge.universaal.org/gf/user/timdutz Tim Dutz], [http://for
 <hr>
 <br>
 <br>
-[[https://raw.githubusercontent.com/wiki/universAAL/support/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Hello World!</font>
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Hello World!</font>
 <br>
 <br>
 <br>
@@ -51,7 +51,7 @@ Summarizing, enter the following information:
 <!-- The application creation window has two more text fields, "Name" and "Description". These are for providing informal information about the application. Enter "universAAL Hello World" in the "Name" field and "An awesome application for universAAL training purposes." in the "Description" text field. -->Check figure 1 before you proceed.
 <br>
 <br>
-[[https://raw.githubusercontent.com/wiki/universAAL/support/RD_013.png|frame|border|center|Figure 1: Project Naming]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/RD_013.png|frame|border|center|Figure 1: Project Naming]]
 <br>
 <br>
 The next window asks you to name the package for your Activator. Activators are an OSGi concept, the second software tool (besides Maven) that the universAAL development environment makes use of to simplify and accelerate the development of applications. You do not need to understand all the details of OSGi right know, you just need to know that in the OSGi world, the start()-method of a project's Activator class is the first method that gets called when the application is started (a lot like a program's main()-function). Enter the following information:
@@ -67,13 +67,13 @@ The next window asks you to name the package for your Activator. Activators are 
 <!-- Simply write "mainpackage" in the text box besides the label that says "Activator Package". For "Middleware compliance", select "1.3.0". -->Leave the rest of the options untouched for now and simply click "Finish" after you have compared your screen with figure 2.
 <br>
 <br>
-[[https://raw.githubusercontent.com/wiki/universAAL/support/RD_014.png|frame|border|center|Figure 2: Activator and Middleware compliance]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/RD_014.png|frame|border|center|Figure 2: Activator and Middleware compliance]]
 <br>
 <br>
 Please wait a few moments until the application stub has been completely created. Once done, use the "Package Explorer" on the left to browse your project and locate and double click the file "Activator.java" to open it (see figure 3). 
 <br>
 <br>
-[[https://raw.githubusercontent.com/wiki/universAAL/support/RD_015.png|frame|border|center|Figure 3: Location of "Activator.class"]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/RD_015.png|frame|border|center|Figure 3: Location of "Activator.class"]]
 <br>
 <br>
 == Modifying your application ==
@@ -146,7 +146,7 @@ The process of compiling and running a universAAL-based application is, alas, a 
 The compilation of your application is a simple, one-click process. Simply select your bundle inside the Package Explorer to the left and then click the small symbol that looks like a hammer in the upper toolbar (see figure 4). The building of your application may take a minute, or two. Once complete, you should be informed by a windows saying "Building of application succeeded". Alternatively, you can right-click on your project in Package Explorer and select ''Run As -> 8 Maven install''; you will then see the message "BUILD SUCCESS" in the console.
 <br>
 <br>
-[[https://raw.githubusercontent.com/wiki/universAAL/support/RD_024.png|frame|border|center|Figure 4: Building your application]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/RD_024.png|frame|border|center|Figure 4: Building your application]]
 <br>
 <br>
 == Copying configuration files ==
@@ -156,7 +156,7 @@ Some configuration files are needed which you have to manually copy to the corre
 As mentioned before, universAAL consists of a lot of different bundles; the set of bundles and the order in which to start those bundles is defined in a so-called "Run Configuration" in Eclipse. Such a Run Configuration effectively lists all of the components that belong to a single program - in our case, it's the core bundles of universAAL and your own application bundle "myhelloworld", which can only be started once universAAL is up and running. To create a new Run Configuration for one of your applications, go to top menu of Eclipse, select "AAL Studio" and then "Create a new uAAL Run Config" from the list (see figure 5).  
 <br>
 <br>
-[[https://raw.githubusercontent.com/wiki/universAAL/support/RD_017.png|frame|border|center|Figure 5: Creating a new Run Configuration]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/RD_017.png|frame|border|center|Figure 5: Creating a new Run Configuration]]
 <br>
 <br>
 On the next window, you will be asked to name your Run Configuration and to select a bundle to which it should be associated to. For many of your applications, a single Run Configuration will be sufficient, and in these cases, naming a Run Configuration will be a no-brainer. However, sometimes multiple Run Configurations may come in handy, especially when you want to test different kinds of program structures. In our case, simply put "myHelloWorld" as a name for your Run Configuration (as we will need only a single one), and leave the "default" selection for its destination (which will associate this Run Configuration with the single bundle in your Project Explorer, "myhelloworld"). The Run Configuration Manager window opens. You can later on call this window again by selecting ''Run -> Run Configuration..'' in Eclipse.
@@ -164,19 +164,19 @@ On the next window, you will be asked to name your Run Configuration and to sele
 When you start the Run Configurations manager, you will see a smaller frame on the left and a main window to its right. The explorer to the left lists your available Run Configurations, sorted by categories. The main window to the right displays the Run Configuration itself, and groups its different aspects into tabs. Your Run Configuration is an OSGi type of Run Configuration, so select the "OSGi Framework" category from the list. This should contain a single Run Configuration, named "myHelloWorld" (or whatever name you chose). Click its name to open it. Your Run Configuration has various aspects, most of which you can leave unmodified. Of interest to us is mainly the universAAL-related part of the Run Configuration, so select the tab that says "uAAL Runner" (short for universAAL Run Configuration). Figure 6 highlights the relevant bits of the Run Configuration manager.
 <br>
 <br>
-[[https://raw.githubusercontent.com/wiki/universAAL/support/RD_019.png|frame|border|center|Figure 6: Finding the correct Run Configuration]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/RD_019.png|frame|border|center|Figure 6: Finding the correct Run Configuration]]
 <br>
 <br>
 There are a few steps that we need to perform on this tab in order to make our application run. First of, we need to specify the version of universAAL that we want our application to be based on. The pulldown menu beneath the label which says "Middleware version" lets you pick one of multiple platform versions. Go for 2.0.0, which was the latest stable release at the time this text was written. If you do so, you will notice that a lot of entries are being added to the list labeled "Additional Libraries" in the lower part of the window. This is because the Run Configuration manager has just automatically added all bundles to your program for you, which are required to execute the universAAL platform. You may also note that a "level" is associated to each of these entries. This is because some of the bundles may depend on others, meaning that they can only be started after the bundles they depend on are already running within the OSGi container. The Run Configuration manager automatically organizes the bundles for you. Now, select the single entry named "myhelloworld" from the left sided list of "Workspace projects" in the middle of the window and add it to the right sided list of bundles to be automatically started by using the corresponding button (see figure 7).    
 <br>
 <br>
-[[https://raw.githubusercontent.com/wiki/universAAL/support/RD_020.png|frame|border|center|Figure 7: Adding your bundle to the list of relevant bundles]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/RD_020.png|frame|border|center|Figure 7: Adding your bundle to the list of relevant bundles]]
 <br>
 <br>
 Noticed how the level entry of your bundle changed when you moved it to the right sided list? This is because the Run Configuration manager determined that your bundle requires some of the bundles in the list below in order to start, and so it automatically moved it to a position where this requirement is fulfilled. Now, switch to the tab labeled "Bundles". Find the pulldown-menu next to the "Framework:"-label in the upper part of the window and change the entry to "Felix 2.0.1 via Pax Runner" (see figure 8). Make sure that none of the bundles below is selected. Click the "Apply"-button in the lower right.
 <br>
 <br>
-[[https://raw.githubusercontent.com/wiki/universAAL/support/RD_022.png|frame|border|center|Figure 8: Picking the right OSGi container]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/RD_022.png|frame|border|center|Figure 8: Picking the right OSGi container]]
 <br>
 <br>
 Please note, that the Run Configuration only needs to be created once. From now on, you actually only need to compile your application and then call the correct Run Configuration.
@@ -185,13 +185,13 @@ Please note, that the Run Configuration only needs to be created once. From now 
 Now it's time to put our Run Configuration to use. Reopen the Run Configurations Manager (if not still open) the way you have learned (e.g. with ''Run -> Run Configurations..''), make sure that the correct Run Configuration is selected from the left sided list of all Run Configurations and then click the "Run"-button in the lower right of the manager. If you do this for the first time, then the process of starting your application will probably take a minute, or two. The reason for this delay is that the AAL Studio looks for the missing components of your application online, in this case all bundles that are displayed in the lower list of the Run Configurations manager. When it finds one of the components on one of the specified servers, it downloads this component to your PC. Once all required components are locally available, your application can be executed. This process of searching and downloading all the required parts may take a while, however, and that is why you will probably need a bit of patience at least for the first start.  Please check also the [[RD Troubleshooting | Troubleshooting page]] if it takes too long. If everything goes well, both universAAL and your universAAL-based application will start and you will eventually discover your "Hello World" message in the OSGi console window, somewhere in between all those other status messages that the universAAL Middleware is processing (see figure 9).
 <br>
 <br>
-[[https://raw.githubusercontent.com/wiki/universAAL/support/RD_021.png|frame|border|center|Figure 9: Hello World!]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/RD_021.png|frame|border|center|Figure 9: Hello World!]]
 <br>
 <br>
 Congratulations! Not only have you just started the universAAL platform for the first time, but you have also written your first universAAL-based application. It may not do much at this point, but it's surely a good start and your first step towards the development of far more sophisticated applications. As a final step for this lesson, you will now learn how to correctly stop your running applications. First click into the console window with your left mouse button in order to give it focus. Then hit the enter key on your keyboard a couple of times until the prompt symbol (->) appears in the console window. Once you have a prompt, simply type "shutdown" (without the exclamation marks) to end your application (see figure 10) - ''depending on the version of Felix, the "shutdown" command may not be available. Type "stop 0" instead''. 
 <br>
 <br>
-[[https://raw.githubusercontent.com/wiki/universAAL/support/RD_025.png|frame|border|center|Figure 10: Application shutdown]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/RD_025.png|frame|border|center|Figure 10: Application shutdown]]
 <br>
 <br>
 The termination of your "Hello World" application concludes this section.

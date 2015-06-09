@@ -2,7 +2,7 @@ page editor: [http://forge.universaal.org/gf/user/zowda/ Zaher Owda], [http://fo
 <hr>
 <br>
 <br>
-[[https://raw.githubusercontent.com/wiki/universAAL/support/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Fault Tolerance through Redundancy Management</font>
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Fault Tolerance through Redundancy Management</font>
 <br>
 <br>
 <br>
@@ -34,7 +34,7 @@ Fault tolerance by using passive redundancy is used to increase the reliability 
 == Triple Modular redundancy (TMR)==
 
 As described earlier Triple Module Redundancy is performed on hardware level.  That means that redundancy performed in TMR is by replicating the critical hardware node that runs identical universAAL platform and functions of the application layer. Additionally in a TMR module a node should act as voter. It is so often in critical systems (e.g. avionic systems) that multiple voters are used where the result of each voter is delivered to the next layer of nodes and then new voters create the majority output and so on.
-[[https://raw.githubusercontent.com/wiki/universAAL/support/Redundancy.png|500px|center]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Redundancy.png|500px|center]]
 
 '''Use of TMR redundancy module:'''
 
@@ -47,7 +47,7 @@ In the implementation provided in the [http://forge.universaal.org/svn/middlewar
 == Event duplication ==
 
 The second method of redundancy is the Double Module Redundancy (DMR) where in case of events duplication, the second working event will cover the failure of the first event. To decide our redundancy management approach we need to conduct a “root Cause Analysis” to find the reason of each failure occurrence and use cases that will be covered by us. This analysis has been done and extended from the one that has been done in the diagnosis framework and the fault hypothesis (see [http://forge.universaal.org/wiki/middleware:Reliability_Building_Block#Artefact_.231_:_Failure_Diagnosis_Module_in_universAAL Diagnosis Framework]).
-[[https://raw.githubusercontent.com/wiki/universAAL/support/EventDuplication.png|500px|center]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/EventDuplication.png|500px|center]]
 
 '''Use of Event Duplication:'''
 

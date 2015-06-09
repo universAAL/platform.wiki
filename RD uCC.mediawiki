@@ -18,7 +18,7 @@ Also you need to download the Karaf OSGi runtime. Therefore checkout the [http:/
 Now you can begin with the actual installation of the uCC. Checkout the [http://forge.universaal.org/gf/project/uaaltools/scmsvn/trunk/uCC uCC code] from SVN and install it to your local repository. Therefore go to ucc.pom subfolder and execute <code>mvn install -DskipTests</code> again.
 
 Now you have to start the Karaf OSGi runtime you downloaded before. Go in to the corresponding karaf4uAAL- subfolder according to your operating system. Go in to the bin subfolder of the distribution and start Karaf by executing the karaf file. 
-<center>[[https://raw.githubusercontent.com/wiki/universAAL/support/karaf_console.png|600px]]</center>
+<center>[[https://raw.githubusercontent.com/wiki/universAAL/platform/karaf_console.png|600px]]</center>
 
 You are now just two steps away from running uCC. Type into the Karaf console:
 * <code>features:install profilingserver</code> and press <Enter-Button>
@@ -30,7 +30,7 @@ Note: Please keep the order of the installation commands, because the profiling 
 The features will be installed now. Until this happens you have to wait a while. First starts the middleware, than the profilingserver and last but not least the uCC. The installation of the features is -depending on your system- a more or less lasting task. Your console should at least look like this:
 
 
-<center>[[https://raw.githubusercontent.com/wiki/universAAL/support/successConsole.png|600px]]</center>
+<center>[[https://raw.githubusercontent.com/wiki/universAAL/platform/successConsole.png|600px]]</center>
 
 == Usage of the uCC ==
 
@@ -38,7 +38,7 @@ If you have successfully managed the previous steps, the uCC is now running and 
 
 You can now open a web browser which supports html5, and type into the url field: [http://localhost:8080/ucc http://localhost:8080/ucc]. If everything was successfully done, you should see the next screen on your browser:
 
-<center>[[https://raw.githubusercontent.com/wiki/universAAL/support/ucc.png|600px]]</center>
+<center>[[https://raw.githubusercontent.com/wiki/universAAL/platform/ucc.png|600px]]</center>
 
 Congratulation, you have done it! :) Now you can create a account and login to uCC.
 
@@ -53,11 +53,11 @@ Currently you need to create it by hand and take care by yourself about the vers
 The basic idea when installing an application is to download a '''.uaal'' file from the uStore and save it locally. Then you can use "Install App" to select this file from the local system and get the new application running inside the OSGi instance of the uCC. To test out this process we are going to create a *.uaal file by our own. In every of our three created projects you will find a folder target (e.g. ''<worspacepath>/smp.lighting.ont/target''). If you already [[RD Build Support | build the bundle]] like described in the previous chapters you will find here a jar file called like the project name together with the version of the artefact (e.g. smp.lighting.ont-1.0.0-SNAPSHOT.jar). Simply create a ZIP-file ''<worspacepath>/lighting.zip'' and add the three jar-files to it. Also add a text-file EULA.txt that includes some text and the [http://depot.universaal.org/Resources/config.xml config.xml] like provided in the chapter of the [[RD Configuration | configuration extractor]] (like mentioned there unfortunately the CE currently do not provide valid files for the uCC). Now rename the project to ''lighting.uaal'' and start the uCC if not already done. In case of any trouble you can get an [http://depot.universaal.org/Resources/lighting.uaal example file at the developer depot]. 
 Click on the start button in the top left of the screen and select Install. In the following dialogue you need to select the lighting.uaal file you created before: 
 
-<center>[[https://raw.githubusercontent.com/wiki/universAAL/support/Ucc_install.png|600px]]</center>
+<center>[[https://raw.githubusercontent.com/wiki/universAAL/platform/Ucc_install.png|600px]]</center>
 
 Simply use the ''OK'' button to proceed to the next step. A licence will be presented so you similar as shown below:
 
-<center>[[https://raw.githubusercontent.com/wiki/universAAL/support/License_sreen.png|600px]]</center>
+<center>[[https://raw.githubusercontent.com/wiki/universAAL/platform/License_sreen.png|600px]]</center>
 
 By have a click at ''Accept'' we now come to the configuration of the application. Fill in the configuration values and click ''OK''. 
 

@@ -2,7 +2,7 @@ page editor: [http://forge.universaal.org/gf/user/timdutz Tim Dutz], [http://for
 <hr>
 <br>
 <br>
-[[https://raw.githubusercontent.com/wiki/universAAL/support/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Core Tutorials II - The Context Bus</font>
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Core Tutorials II - The Context Bus</font>
 <br>
 <br>
 <br>
@@ -58,7 +58,7 @@ The following list details the communication flow between three exemplary applic
 * As a reaction to the positive match, the Context Bus sends one copy of the Context Event to Context Subscriber S2 by calling its handleContextEvent()-method (and another copy to the Context History Entrepot) (4).
 * Context Subscriber S2 has received the Context Event that was sent by Context Publisher P1 and can now use this information in its further computations.
 <br>
-[[https://raw.githubusercontent.com/wiki/universAAL/support/RD_ContextBusMatchmaking.png|center|thumb|600px|Figure 1: Context bus matchmaking]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/RD_ContextBusMatchmaking.png|center|thumb|600px|Figure 1: Context bus matchmaking]]
 <br>
 <br>
 
@@ -109,7 +109,7 @@ Because LightSources are resources, they need an URI and that's what why we pass
 Take a moment to reconsider subjects. They are the instances of ontological classes. You probably remember from reading through the previous chapter, that ontology classes usually have properties, whose values are either instances of ontological classes themselves, or data values. For the class LightSource, we have decided to add the properties "ambientCoverage" and "hasType", which both have the instances of other ontology classes as values (Location and LightType, respectively), and the property "brightness", whose value is an integer. Thus, through specifying the subject and the predicate of a Context Event, we automatically get its object, too: the object is the value of the subject's selected property. In our case, because we set the brightness value of our LightSource object to zero (using the corresponding setter method), we already know that the object is an Integer with the value 0. And accordingly, the Context Event that we created in line 2.04 is the triple (lamp1, brightness, 0). This can be seen as a new fact about the current state of the system. Figure 2 shows how this fact is mapped to a Context Event: each event (on the left) has the three elements subject, predicate, and object that constitute the three parts of the RDF triple (on the right).
 <br>
 <br>
-[[https://raw.githubusercontent.com/wiki/universAAL/support/RD_ContextEvent.png|center|thumb|600px|Figure 2: A context event representing the fact that 'lamp1' was turned off.]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/RD_ContextEvent.png|center|thumb|600px|Figure 2: A context event representing the fact that 'lamp1' was turned off.]]
 <br>
 <br>
 Once the Context Event is created, publishing it to the Context Bus is child's play: simply call the publish()-method (already implemented by the class ContextPublisher) and pass it the Context Event (line 2.05).

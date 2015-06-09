@@ -2,7 +2,7 @@ page editor: [http://forge.universaal.org/gf/user/alfiva Alvaro Fides], [http://
 <hr>
 <br>
 <br>
-[[https://raw.githubusercontent.com/wiki/universAAL/support/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Hardware Abstraction ZigBee </font>
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Hardware Abstraction ZigBee </font>
 <br>
 <br>
 <br>
@@ -33,7 +33,7 @@ This chapter is dedicated to readers who are interested in how to export differe
 Fig. 1.1 depicts the service-oriented model defined by the ZigBee 4 OSGi architecture. All of the three layers are represented: Access, Abstraction and Integration layer together with the underlying OSGi platform.
 
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/ThreeLayerArchitecture.png|frame|border|center|Fig. 1.1: The ZigBee 4 OSGi three layer architecture]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/ThreeLayerArchitecture.png|frame|border|center|Fig. 1.1: The ZigBee 4 OSGi three layer architecture]]
 
 
 *The Access Layer directly communicates with the ZigBee network by means of a network adapter (called USB dongle), or by RS232 dongles or other kind of adapters. According to the OSGi Device Access Specification, the component implementing the Access Layer is called Base Driver (ZigBee Base Driver), while the components of the upper layers are called Refinement Drivers. The proxy services registered by the Access Layer are gradually refined and further abstracted by means of the upper layers. In particular, the Access Layer registers a ZigBee service proxy that is cluster neutral: it provides semantic-free methods that accept a ZigBee frame as formal parameter (represented as a sequence of byte) and inject the frame into the ZigBee network.

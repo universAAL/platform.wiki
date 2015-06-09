@@ -1,7 +1,7 @@
 <hr>
 <br>
 <br>
-[[https://raw.githubusercontent.com/wiki/universAAL/support/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Troubleshooting</font>
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Troubleshooting</font>
 <br>
 <br>
 <br>
@@ -31,7 +31,7 @@ Issues that occur when trying to start the universAAL platform.
 
 === felix.main could not be downloaded ===
 ''Symptoms:'' When starting universAAL with the Felix container (e.g. starting a run configuration in Eclipse), I get the message "org.ops4j.pax.runner.platform.PlatformException: [link:classpath:runner-links/org.apache.felix.main-2.0.1.link] could not be downloaded".<br>
-[[https://raw.githubusercontent.com/wiki/universAAL/support/Problem_felix.main-2.0.1.link_could_not_be_downloaded.png|center]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Problem_felix.main-2.0.1.link_could_not_be_downloaded.png|center]]
 
 ''Workaround:'' just start again. Normally, it works at the second time. 
 

@@ -3,7 +3,7 @@ page editor: [http://forge.universaal.org/gf/user/amedrano Alejandro Medrano] | 
 <hr>
 <br>
 <br>
-[[https://raw.githubusercontent.com/wiki/universAAL/support/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Configuration Framework</font>
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Configuration Framework</font>
 <br>
 <br>
 <br>
@@ -45,7 +45,7 @@ If you are only interested in developing applications in universAAL you should o
 ===Definitions===
 Before going in to implementation details, different definitions used to provide the characteristics of the configuration required by your module will have to be explained.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/ConfigurationDefinition.png|center|thumb|600px|Figure 1: Definition of Configuration Entities]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/ConfigurationDefinition.png|center|thumb|600px|Figure 1: Definition of Configuration Entities]]
 
 The unit of Configuration information is defined as a '''Described Entity''' (DE); it has a unique identifier (see later, Scope) and an internationalizable description. DEs are used to define the configuration required by modules, and the Configuration Manager is based upon this interface to identify store and update the configuration.
 
@@ -57,7 +57,7 @@ The last definition type is not a configuration definition itself, it is used to
 
 To uniquely identify each entity the Scope class is provided. Every Scope contains an id, but the scope can be determined according to the expected usage of the configuration entity:
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/Scopes.png|center|thumb|600px|Figure 2: Scope definition overview]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Scopes.png|center|thumb|600px|Figure 2: Scope definition overview]]
 
 *'''AALSpaceScope''': modules defining or consuming DEs from this scope are all over the AALSpace. The configuration described by this scope may apply to the AALSpace itself, in this case take care not confuse configuration with possible profiling definitions of the AALSpace itself. AALSpace scope can be seen as a global placeholder for configurations that apply all over the AALSpace.
 *'''ApplicationScope''': When configurations apply only for an application this scope should be used. The scope still applies to the whole AALSpace (it is distributed along all the instances). Application id is provided per application, this way two different applications can use the same scope id without interfering with each other, as long as their appId is different.
@@ -76,7 +76,7 @@ Once the definitions are clear the implementation is straight forward, and it ca
 #:''HINT'': more than one configurable module can be registered, so the configuration can be directly provided to the classes that need it. 
 #:''HINT'': the list (or array) of described entities can be implemented as a static property (or method) of the Configurable Module, so the configuration is defined and processed in the same source file.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/ConfigurationRegistrationSequence.png|center|thumb|600px|Figure 3: Sequence diagram for basic configuration definition]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/ConfigurationRegistrationSequence.png|center|thumb|600px|Figure 3: Sequence diagram for basic configuration definition]]
 
 Configurable Module interface defines a single method to be extended, configurationChanged with 2 parameters: a Scope and a value. This method will be called every time an entity changes (and during initialization, upon registration), the Scope of the entity will be provided, and the new value. 
 
@@ -116,7 +116,7 @@ Not all applications should provide a configuration interface; a configuration i
 
 ===Definitions===
 The Edition of configuration is an extension of the definition. All the functionality of the DE is extended so it can be edited.
- [[https://raw.githubusercontent.com/wiki/universAAL/support/ConfigurationEditorsDefinitions.png|center|thumb|600px|Figure 4: Extended Definition interfaces for edition]]
+ [[https://raw.githubusercontent.com/wiki/universAAL/platform/ConfigurationEditorsDefinitions.png|center|thumb|600px|Figure 4: Extended Definition interfaces for edition]]
 
 For both configuration parameter and file there is a default set, so the root entity configuration has the methods to directly set to default and check if the default is already set.
 DE does not offer the current value as main functionlity, so for each DE a getter is provided (getConfiguredValue, in case of Configuration Parameter type and pullFile in case of Configuration File type). For edition a setter is also provided (setValue for parameters, pushFile for files).
@@ -179,7 +179,7 @@ To define a DE is capable of self-configuration in addition to the interface fro
 
 When de DDE is registered, the Configuration Manager will register a '''DynamicDescribedEntityListener''' object which should be notified when either the description or the value (or file content) changes. There are two separate methods in this interface for each change.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/ConfigurationDDESequence.png|center|thumb|600px|Figure 5: Sequence diagram showing registration of a DDE and valueChanged event]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/ConfigurationDDESequence.png|center|thumb|600px|Figure 5: Sequence diagram showing registration of a DDE and valueChanged event]]
 
 The implementation is quite similar to any DE, make sure it is registered upon registration a Dynamic Described Entity Listener will be registered.
 When the internal configuration changes just call the Listener, it will take care of validating, storing, propagating (announcing on the network the change) and notifying the required Configurable Modules.

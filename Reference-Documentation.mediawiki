@@ -1,6 +1,6 @@
 __NOTOC__
 
-&nbsp;&nbsp;&nbsp;&nbsp;[[https://raw.githubusercontent.com/wiki/universAAL/support/UAAL-logo-centered.jpg|180px|middle]] &nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;[[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL-logo-centered.jpg|180px|middle]] &nbsp;&nbsp;
 
 '''1 | What is universAAL?''' 
 <hr/>This section introduces you to the universAAL platform. Its chapters cover basic background knowledge on a high, not-too-technical abstraction level. Best starting point for new developers.  

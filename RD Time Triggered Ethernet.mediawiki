@@ -2,7 +2,7 @@ page editor: [http://forge.universaal.org/gf/user/zowda/ Zaher Owda], [http://fo
 <hr>
 <br>
 <br>
-[[https://raw.githubusercontent.com/wiki/universAAL/support/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Extend universAAL using Time Triggered Ethernet(TTE)</font>
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Extend universAAL using Time Triggered Ethernet(TTE)</font>
 <br>
 <br>
 <br>
@@ -45,7 +45,7 @@ A cluster model has been used as shown in Figure 1 to verify the using of TTE. F
 * TTE-switch: for our case, TTE Switch 100 Mbit/s 8port has been used. This switch is provided by TTTech and is responsible for arranging the TTE traffics within the cluster.
 * Communication node: For our model, ebox639-836-fl has been used as a network artefact
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/ClusterModel.png|500px|center]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/ClusterModel.png|500px|center]]
 
 Each node within the cluster should have two Ethernet channels. To prepare these nodes for using TTE as a communication protocol, several elements has to be included:
 * Real time operating system.
@@ -100,7 +100,7 @@ In order to have a holistic view of how TTE-patch can implement its work, a clas
 
 The Activator class of UPnP-Connector begins the process by invoking sendIdMsg() method from TTEMsgHandling class which forward the message to TTEthernet network by invoking the native method. From other side TTEMsgFetching class invokes its native method to receive three types of messages, two of them carry ID information which are forwarded to the TTEMsgHandling to save the message there and to reply the ID request in case of “nul” mode. The third type of messages which represent a uAAL message is forwarded to TTEMsgAction class where an updated image of the local instance resident there. By using the local instance the message can now be forwarded to SodaPop. For more information about how TTE-Patch is implemented, see <ref> http://forge.universaal.org/wiki/middleware:Reliability_Building_Block</ref>
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/TTClass.png|600px|center]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/TTClass.png|600px|center]]
 
 Because of their close relationship to UPnP protocol, the processes of exchanging coupled ID and the transmission of the TT-Messages have been implemented under the package of UPnP connector. However only two new classes have been added:
  *org\universAAL\middleware\acl\upnp\importer\TTEMsgHandling.java

@@ -10,7 +10,7 @@ page editor: [http://forge.universaal.org/gf/user/timdutz Tim Dutz] | latest com
 </div>
 <br>
 <br>
-[[https://raw.githubusercontent.com/wiki/universAAL/support/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Core Tutorials I - Overview</font>
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Core Tutorials I - Overview</font>
 <br>
 <br>
 <br>
@@ -97,7 +97,7 @@ There is one more bus you need to know of, and that is the so-called UI Bus (UI 
 Figure 1 shows how the universAAL platform works network-wise (on the right side of the figure). The sub-net that is shown contains six nodes (= technical devices) that are connected to each other and use the three buses to share information. The detailed view of one of the nodes (on the left side of the figure) reveals that besides the Middleware component, this device is running three additional components (= applications) that use the Middleware's buses to communicate with each other and/or other components which are located on other nodes. 
 <br>
 <br>
-[[https://raw.githubusercontent.com/wiki/universAAL/support/dhb_b_003.png|frame|border|center|Figure 1: The Middleware buses]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/dhb_b_003.png|frame|border|center|Figure 1: The Middleware buses]]
 <br>
 <br>
 The universAAL platform does not solely consist of the Middleware and its buses, even though it is its central component (and consequently the one that you will get to use first). In this chapter, we have already been referring to the "higher level platform components" every now and then without really explaining, what these are. Indeed, there are various of these components that are part of the universAAL platform, but that (just like regular applications) require the Middleware component as a runtime environment for their execution. Some of these components provide context information or services that can be used by your applications while others may make use of your applications in turn (if they provide context information or services, that is). Most of the higher level components are treated in the "Advanced Tutorials" section of the Reference Documentation.

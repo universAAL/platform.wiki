@@ -1,4 +1,4 @@
-[[https://raw.githubusercontent.com/wiki/universAAL/support/Uaal_logo.jpg|300px]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Uaal_logo.jpg|300px]]
 == Support Wiki Main page ==
 === General FAQ ===
 * Getting access to the forge projects

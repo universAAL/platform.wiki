@@ -42,7 +42,7 @@ By specifying identifier for each part of the statement, our example become as f
 in this way, not only the subject has its identifier but the predicate and the object.
 For representing the statement in a graph, RDF provide a graph structure, in which the subject and the object are represented by nodes and the predicate by an arc, as shown in the following figure:
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/Rdf1.png]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Rdf1.png]]
 
 
 In addition to be an URI identifier, the object could be literals i.e. a constant value. In this case the object will be represented by a box rather than ellipse. If we for instance add new statements
@@ -50,7 +50,7 @@ http://www.example.org/index.html has a creation-date whose value is August 16, 
 http://www.example.org/index.html has a language whose value is English 
 in RDF graph, the graph shown below could be used (using suitable URIrefs to name the properties "creation-date" and "language"):
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/Rdf2.png]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Rdf2.png]]
 
 Several syntaxes could be used to represent the RDF statements in a machine–processable way, like XML and TURTLE.
 

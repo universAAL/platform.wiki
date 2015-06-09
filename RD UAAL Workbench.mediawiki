@@ -3,24 +3,24 @@
 === The universAAL menu extensions ===
 Before we start developing let's get an overview about the extensions the universAAL Suite add to Eclipse. If the AAL Suite is installed correctly one basic thing is the add-on to the menu bar from eclipse like you can see in the red surrounded parts in the figure below:
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/AALSuiteMenuOverview.png|frame|border|center|universAAL Add-Ons to the menu-bars of Eclipse]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/AALSuiteMenuOverview.png|frame|border|center|universAAL Add-Ons to the menu-bars of Eclipse]]
 
 The additional "AAL Studio" entry in the menu gives you access to all functions of the AAL Suite. Also there are some tool-icons available (right in the figure) that give quick access to basic functionalities. In the menu-entry you will find the following list: 
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/AALSuiteMenu.png|frame|border|center|universAAL main-menu entry in Eclipse]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/AALSuiteMenu.png|frame|border|center|universAAL main-menu entry in Eclipse]]
 
 Here you can create a new project, add new items to an existing one and upload a ready application. Every bullet in this list will be handled during this guide, but now we want to have a look at the first one and the ''universAAL Dashboard''.
 
 === The universAAL Dashboard ===
 Please use the menu to open the Dashboard. A new view should appear like this:
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/Dashboard1.png|frame|border|center|universAAL Dashboard]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Dashboard1.png|frame|border|center|universAAL Dashboard]]
 
 Alternatively you can also use the more common way by using the menu of Eclipse and go to "Window --> Show View --> Other". Here you can find an entry "AAL Studio" that includes the Dashboard View. The first page of the Dashboard gives you an overview about the development of an universAAL project and the several steps which lead to a published application. First we need to create or import projects into the workspace what is covered in the ''Project'' panel. After we have a project the next step is to create and/or handle the Java-Files in it, which is done in ''Java Classes''. Also there are possibilities to edit configurable (by a user of the application we are going to develop) part of the written application. Then it is next up to build the binary representation of the project. Here we have to cover several features (panels ''Application Binary'' and ''Application Description''). The first important step is to check the conformance of the written Java-Classes and ensure that the source-code fullfill all the needs of a valid universAAL application. At last we need to define a description file for the applications that will also be included to the information of the bundle. The last step in the whole development process is handled in ''Publishable application''. Here we find possibilities to publish applications to the uStore.<br>
 
 You can find more detailed information about the Dashboard on [http://forge.universaal.org/wiki/uaaltools:Dashboard the corresponding documentation page].
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/Dashboard2.png|frame|border|center|universAAL Dashboard - ontology modelling]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Dashboard2.png|frame|border|center|universAAL Dashboard - ontology modelling]]
 
 [[RD Understanding Ontologies | Ontologies]] are a very important aspect of the universAAL platform. Therefore the development process of creating an ontology-project is covered in a separate view of the Dashboard like shown in the figure above. The most important difference is the "transform" step, that allows to create compile-ready Java Eclipse projects out of UML diagrams. Otherwise these projects are more or less handled in the same way like the others. More information you can find in the [[RD Transformations | according chapter]].<br>
 

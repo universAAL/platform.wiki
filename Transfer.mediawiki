@@ -243,11 +243,11 @@ project ''mw.data.representation''
 
 Old data representation model:
 (click to enhance)
-[[https://raw.githubusercontent.com/wiki/universAAL/support/old_data_representation.png|100px|center]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/old_data_representation.png|100px|center]]
 
 New data representation model (class diagram from svn head revision 551, 6.02.2012.): 
 (click to enhance)
-[[https://raw.githubusercontent.com/wiki/universAAL/support/new_data_representation.png|100px|center]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/new_data_representation.png|100px|center]]
 
 In the code most frequent change is this:
 import org.universAAL.middleware.owl.Restriction;  -> import org.universAAL.middleware.owl.MergedRestriction;

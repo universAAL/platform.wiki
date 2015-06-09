@@ -1,6 +1,6 @@
 == Overview about the uStore ==
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/UStore.png|center|border|frame|Screen-shot of the uStore Web-Platform ]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/UStore.png|center|border|frame|Screen-shot of the uStore Web-Platform ]]
 
 The up to here often mentioned uStore is the basic juncture between the developers and the users of the created applications. It is available in the web by using the following link:
 
@@ -17,27 +17,27 @@ First you have to be aware of the terms used by univerAAL. For sure there are de
 === Create your own account ===
 To make things easier and to get full access to all parts of the uStore we suggest to first create your own account for the uStore. Therefore you will find the "Sign In" link at the upper right of the start-page.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/UStoreLoginButton.png|center|border|frame|uStore log-in button]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/UStoreLoginButton.png|center|border|frame|uStore log-in button]]
 
 After you have clicked it you can start the registration process by select the "Register" button at the right:
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/UStoreLoginForm.png|center|border|frame|uStore log-in form]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/UStoreLoginForm.png|center|border|frame|uStore log-in form]]
 
 Now please fill out the log-in form with you credentials. The given values in the example below are only an example how to fill out every field. Only fields that have a small * at its front are need to filled out. All the others can be given as an optional choice. If you are done please close the dialogue by using the "Submit" button.
 If everything works well a page called "My Account Summary" should appear. Otherwise please follow the instructions given by the bubbles at the right of the field that cause the error. If not already automatically done we now can log-in us in the uStore system by using the credentials given before.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/UStoreLogIn.png‎|center|border|frame|uStore login]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/UStoreLogIn.png‎|center|border|frame|uStore login]]
 
 If everything have worked fine the menu-bar of the uStore should look like in the following:
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/UStoreLoggedInHeader.png‎|center|border|frame|Menu-barof uStore after logged in]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/UStoreLoggedInHeader.png‎|center|border|frame|Menu-barof uStore after logged in]]
 
 Since now uStore is able to save your ordered applications and give individual support if needed.
 
 === Search for existing solutions ===
 To find applications there are three possibilities. First is to have a look about the provided applications by their topic. If you are going to the home-page of the uStore, you find these topics at the left under the bullet "AAL Services" (Health Services, Nutrition Services, ...). Next is a quick-search at the upper top of the uStore-Page and last one is the "Advanced Search" at the uStore menu-bar. Do not wonder if you currently do not find an application in most of the topics. Now there is only one available to give an example how to use the uStore. This is located in the topic "Tracking Services", called "TTA service" and available for 782.92€. If you have a click at the service you will see why do you have to pay such a lot for it. This service do not only include the application, but also a Tablet to use it.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/TTAApp.png|center|border|frame|TTA service like available at the uStore]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/TTAApp.png|center|border|frame|TTA service like available at the uStore]]
 
 At the product page there are all elements listed that are a part of this service. Here is it a Galaxy Tablet and the applications. At the bottom you can find a description and attached files (if available). At the upper right you have first the choice to add the service to your Cart, to a compare-list (currently do not make sense) and or to a Wish List. Last one means to not by the application, but remember of it. You can open you wish-list every time you are logged-in by clicking on "My Account" in the uStore menu-bar and then select "Personal Wish List" from the list at the left. 
 

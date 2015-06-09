@@ -37,7 +37,7 @@ The Lighting example is a simple application developed to show how to use the un
 
 It is composed by 2 parts: the client side and the server side, both of them require the universAAL middleware in order to run.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/Screenshot_LightingSample.png|frame|border|center|Figure 3: Run Configuration of the lighting example]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Screenshot_LightingSample.png|frame|border|center|Figure 3: Run Configuration of the lighting example]]
 
 In particular:
 * the server side shows a simple GUI with 4 lamps that can be turned on/off
@@ -184,9 +184,9 @@ at the end of this configuration file
 
 Now you downloaded the bundles associated to the Lighting example. Ok, now run '''first''' the Lighting server side and then the Lighting client side:
  start 86
-[[https://raw.githubusercontent.com/wiki/universAAL/support/Server.png|frame|border|center|Lighting Server side]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Server.png|frame|border|center|Lighting Server side]]
  start 87
-[[https://raw.githubusercontent.com/wiki/universAAL/support/Client.png|frame|border|center|Lighting Client side]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Client.png|frame|border|center|Lighting Client side]]
 
 Where 86 and 87 are the IDs of the bundles Lighting Server and Lighting client. You can check that such IDs match with your configuration by typing:
  list
@@ -206,7 +206,7 @@ The scenario is composed by:
 
 Please note that COORDINATOR and PEER will run on 2 different Karaf instances on the same host, but you can do the same if you run COORDINATOR and PEER on different hosts (on the same network).
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/LightingSce.png|frame|border|center|Lighting example on 2 nodes]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/LightingSce.png|frame|border|center|Lighting example on 2 nodes]]
 
 Follow these steps:
 * crate 2 universAAL releases named differently, for example
@@ -319,7 +319,7 @@ You can read only the first part and follow this tutorial to learn how to run He
 === Preparing Karaf feature for Hello World! ===
 Ok, you have developed and tested the Hello World! application, hence you should have the following project in Eclipse
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/RD_015.png|frame|border|center|Hello World!]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/RD_015.png|frame|border|center|Hello World!]]
 
 Our goal is to create a Karaf feature that:
 * it will install Hello World! on Karaf
@@ -329,7 +329,7 @@ Follow these steps:
 
 * Create a Maven project on the same workspace used for developing Hello World! named:
  myhelloworld.feature.osgi
-[[https://raw.githubusercontent.com/wiki/universAAL/support/MyHelloFeatureOSGI.png|frame|border|center|Hello World!]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/MyHelloFeatureOSGI.png|frame|border|center|Hello World!]]
 
 * Add the following empty XML file:
  /myhelloworld.feature.osgi/src/main/features/myhelloWorld-feature.xml
@@ -498,13 +498,13 @@ Look for the following properties in the script:
 
 * Go to Eclipse and create a Debug Configuration  of type '''Remote Java Application'''
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/Eclipse.png|frame|border|center|Eclipse Debug Remote]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Eclipse.png|frame|border|center|Eclipse Debug Remote]]
 
 * Click on '''Debug'''
 
 * Then put some breakpoint in your code
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/Break.png|frame|border|center|Eclipse Debug Remote]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Break.png|frame|border|center|Eclipse Debug Remote]]
 
 * Add and install the feature 
  features:addurl mvn:org.myuniversaaltraining/myhelloworld.feature.osgi/1.0.0/xml/features
@@ -515,4 +515,4 @@ Look for the following properties in the script:
 
 * Eclipse will automatically stop where you put your breakpoint
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/Debug2.png|frame|border|center|Eclipse Debug Remote]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Debug2.png|frame|border|center|Eclipse Debug Remote]]

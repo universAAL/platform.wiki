@@ -10,7 +10,7 @@ page editor: [http://forge.universaal.org/gf/user/dzmuda Daniel Zmuda] | latest 
 </div>
 <br>
 <br>-->
-[[https://raw.githubusercontent.com/wiki/universAAL/support/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Core Tutorials VI - The Annotation-based API</font>
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Core Tutorials VI - The Annotation-based API</font>
 <br>
 <br>
 <br>

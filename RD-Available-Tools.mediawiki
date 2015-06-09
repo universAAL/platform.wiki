@@ -3,7 +3,7 @@ __TOC__
 == An introducing example ==
 To make your start with universAAL and its tools more easy, we want to show you the usage of all the available tools by creating a sample universAAL application. This will cover the whole developing process from creating a new project up to running and publishing your application. We want to create here  a distributed application consisting of a server and a client able to control some light-sources, like shown in the following figure:
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/LightingExample.png|frame|border|center|Basic idea of the lighting example we are going to create in this guide]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/LightingExample.png|frame|border|center|Basic idea of the lighting example we are going to create in this guide]]
 
 The server is the component that offers service to allow controlling virtual light-sources. Those services will be called remotely by the client then. Therefore we need several functions within the service provided by the server. These are to get the available light-sources, get information about a special one and finally control them by turning them on or off. In following we will create, run and deploy the needed two projects. Where ever needed we give you commented code to copy&paste into your source and for the rest we will take use of our tools. The starting point is the [[RD AAL Studio Installation | installation of the AAL Suite]].<br>
 For every tool we provide a general introduction into the functionality using screen capture videos and a textual description that guide you through the development of the lighting example.

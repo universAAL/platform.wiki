@@ -9,7 +9,7 @@ page editor: [http://forge.universaal.org/gf/user/timdutz Tim Dutz], [http://for
 </div>
 <br>
 <br>-->
-[[https://raw.githubusercontent.com/wiki/universAAL/support/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Core Tutorials III - The Service Bus</font>
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Core Tutorials III - The Service Bus</font>
 <br>
 <br>
 <br>
@@ -60,7 +60,7 @@ The following list shows the individual steps of the communication process (see 
 * The Service Bus aggregates the service responses from all services it has called, in this case only from Service Callee E1 (6).
 * The Service Bus sends the aggregated Service Response back to Service Caller R1 and also notifies it that another Service Callee failed to respond to the request in time (7).
 <br>
-[[https://raw.githubusercontent.com/wiki/universAAL/support/RD_ServiceBusMatchmaking.png|center|thumb|500px|Figure 1: Service bus matchmaking]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/RD_ServiceBusMatchmaking.png|center|thumb|500px|Figure 1: Service bus matchmaking]]
 <br>
 <br>
 

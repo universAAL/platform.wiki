@@ -9,7 +9,7 @@ page editor: [http://forge.universaal.org/gf/user/carsten Carsten Stockloew], [h
 </div>
 <br>
 <br>-->
-[[https://raw.githubusercontent.com/wiki/universAAL/support/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Core Tutorials IV - The User Interaction Bus</font>
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Core Tutorials IV - The User Interaction Bus</font>
 <br>
 <br>
 <br>
@@ -39,7 +39,7 @@ One of the main aspects of user acceptance of a system is the interaction with i
 Providing a general framework for user interaction fulfilling all the requirements for interaction in an AAL space holds many challenges. The user interface must be available on different types of devices (e.g., display, loudspeaker) and devices with different characteristics (e.g., small and big display). To prevent the application developer to address all these devices individually, a separation of Application Layer and Presentation Layer (see Figure 1) was introduced. This way, the application only provides an abstract representation of the user interface (using the universAAL dialog package) and let the UI framework decide on the proper way of presentation. The presentation itself is realized by a so-called UI-Handler which can, for example, be a GUI with Java Swing, or a speech UI-Handler with speech output using loudspeakers and speech input using microphones. The screenshots below are intentionally taken from different versions of the GUI Handler to show how the same information can be presented in different ways. This chapter first covers basic information about the UI framework and then mentions the creation of UI handlers.
 <br>
 <br>
-[[https://raw.githubusercontent.com/wiki/universAAL/support/UI_framework.png|frame|border|center|Figure 1: The UI framework]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/UI_framework.png|frame|border|center|Figure 1: The UI framework]]
 <br>
 <br>
 The main components of the UI framework are:
@@ -57,7 +57,7 @@ To account for the open and distributed nature of AAL space, the UI framework cr
 * the application receives the result through the UI Bus (UIResponse) (5)
 <br>
 <br>
-[[https://raw.githubusercontent.com/wiki/universAAL/support/UI_brokerage.png|frame|border|center|Figure 2: Brokerage of UI Bus]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/UI_brokerage.png|frame|border|center|Figure 2: Brokerage of UI Bus]]
 <br>
 <br>
 There is no direct connection between the UI-Handler and the application. Dialogs are processed asynchronously and can even be delayed a long time if the user is not answering directly. The type of interaction like the output device and the modalities that are used for interacting with the user is controlled by the framework itself and cannot be affected by the application. Please note, that this concept of separating the Application Layer from the Presentation Layer is not new. The realization in universAAL can be compared with websites from the Internet. A server is creating the UI in an abstract form (HTML pages) and sends them to the user via well-defined protocols (HTTP). A browser is responsible for presenting the HTML pages according to the device that is used (e.g. with a big display like a desktop PC, or a small display like a mobile phone) and the impairments of the user (e.g. as GUI or as speech). Input in an HTML form can be transmitted back to the server.
@@ -78,7 +78,7 @@ The four dialog types are:
 The following picture shows examples of the different dialog types. Although this implies a certain pre-defined layout, the actual presentation is the responsibility of the respective UI-Handler and can be different in every GUI UI-Handler (and, of course, different for UI-Handlers that do not use a graphical UI). Nevertheless, the Java Swing GUI Handler of universAAL is using exactly this layout.
 <br>
 <br>
-[[https://raw.githubusercontent.com/wiki/universAAL/support/Quickstart_DialogTypes.png|frame|border|center|Figure 3: Dialog types]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Quickstart_DialogTypes.png|frame|border|center|Figure 3: Dialog types]]
 <br>
 <br>
 A new form can be created by one of the following static methods:
@@ -91,13 +91,13 @@ A new form can be created by one of the following static methods:
 Like all information that is sent to the buses, the dialog package is modeled in RDF and consists of subclasses of org.universAAL.middleware.rdf.Resource (which is defined in the module mw.data.representation). The dialog specific classes (the dialog package) can be found in mw.bus.ui in the package org.universAAL.middleware.ui.rdf. The main class Form is also depicted in Figure 4 in the bottom left. The form controls are not described in detail in this tutorial; more information can be found in javadoc for the respective classes.
 <br>
 <br>
-[[https://raw.githubusercontent.com/wiki/universAAL/support/Quickstart_DialogPackage.jpg|thumb|center|800px|Figure 4: The dialog package]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Quickstart_DialogPackage.jpg|thumb|center|800px|Figure 4: The dialog package]]
 <br>
 <br>
 As a concrete example, the Lighting UI Client is described in the following. This client shows all available lamps and allows to turn on or off or to scale the brightness of a specific lamp. Only one input is gathered at a time, when the user makes his choice, the dialog disappears and has to be called again for further input. The target lamp can be selected in a Combobox. For this lamp, either a button "on" or "off" can be pressed, or a scale value can be entered and acknowledged with the appropriate button. The dialog can also be finished without any change by pressing "Exit". As can be seen in the screenshot (Figure 5), a standard dialog is used.
 <br>
 <br>
-[[https://raw.githubusercontent.com/wiki/universAAL/support/Screenshot Lighting UIClient Sample.png|thumb|center|border|800px|Figure 5: Screenshot of Lighting UI Client]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Screenshot Lighting UIClient Sample.png|thumb|center|border|800px|Figure 5: Screenshot of Lighting UI Client]]
 <br>
 <br>
 The following code snippet shows how this UI is created. It is taken from the class UIProvider which is a subclass of UICaller. The first few lines define URIs of the individual form controls, i.e., for the four submit buttons, the scale value, and the index of the selected lamp. Lines 1.10 to 1.20 define two Property Paths. A Property Path is basically a list of RDF predicates to follow in a RDF graph to find a certain resource. The input gathered from the user is stored in an RDF graph and the property path is used to identify the place in this graph where the data of a certain form control is stored. For dialogs with a bigger amount of form controls and consisting of multiple nested groups it is possible to create a clearly arranged RDF graph for user input but for this small example with only two input possibilities the data is stored directly and the property paths contain only one element. The mechanism for retrieving the data is described in the section about implementation of the Lighting UI Client example.
@@ -247,7 +247,7 @@ In the current status of implementation, the Java Swing GUI UI-Handler opens a l
 The following screenshot (Figure 6) shows the main dialog of the Dialog Manager. The buttons at the bottom are for pending messages, pending dialogs, and to close the dialog, and in the upper part a method to search for a specific service is provided. At the top left a button for the Lighting UI Client is given to start that service. This dialog can, of course, be extended to show multiple services installed in the system.
 <br>
 <br>
-[[https://raw.githubusercontent.com/wiki/universAAL/support/Screenshot_GUI_IO-Handler_Main_Menu_with_Lighting_UIClient_Sample.png|thumb|center|border|800px|Figure 6: Screenshot of ''Dialog Manager'' main menu with Lighting UI Client]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Screenshot_GUI_IO-Handler_Main_Menu_with_Lighting_UIClient_Sample.png|thumb|center|border|800px|Figure 6: Screenshot of ''Dialog Manager'' main menu with Lighting UI Client]]
 <br>
 <br>
 The main menu can be configured to show arbitrary services. The configuration files of the ''Dialog Manager'' are in the folder
@@ -301,7 +301,7 @@ The second method handles message of the Service Bus. When a service with START_
 The screenshots so far have shown the old GUI Handler which was completely re-written and enhanced with skinning ability. Figure 7 shows the Main Dialog of the new GUI Handler with bluesteel skinning, it is based on Java Swing. The menu at the bottom showing the buttons 'Exit', 'uCC', and 'uStore' can be hidden.
 <br>
 <br>
-[[https://raw.githubusercontent.com/wiki/universAAL/support/Screenshot_GUI_Handler_main_menu_2.png|thumb|center|border|800px|Figure 7: Screenshot of ''Dialog Manager'' main menu shown with the new GUI Handler (bluesteel)]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Screenshot_GUI_Handler_main_menu_2.png|thumb|center|border|800px|Figure 7: Screenshot of ''Dialog Manager'' main menu shown with the new GUI Handler (bluesteel)]]
 <br>
 <br>
 == UI with semantic input (a.k.a. declarative UI) ==
@@ -311,7 +311,7 @@ First, for semantic UI the main idea is that you design a dialog, a dialog for a
 
 Imagine you have the following ontology:
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/UI_Semantic_SimpleOnt.png|center]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/UI_Semantic_SimpleOnt.png|center]]
 
 When developing a dialog to show an instance of A to the user, first we have to decide which properties we want to show to the user, for this example, let's say all, ie: PROP_ONE, PROP_B_ONE, and PROP_B_TWO. Let's also say for this example we will use a SimpleOutput for PROP_ONE (since we don't want the user editing this field) an InputField for PROP_B_TWO (since it is a String) and a Range for PROP_B_ONE (since it is an integer, that goes from 1 to 100). So, our basic code to build this Form will look something like this:
 
@@ -359,7 +359,7 @@ When developing a dialog to show an instance of A to the user, first we have to 
 
 The graphical representation of this code form would be:
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/UI_Semantic_graphic.png|center|654px]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/UI_Semantic_graphic.png|center|654px]]
 
 
 When receiving the input from the user, we receive it in a completely new instance of A, completed with the user's input:

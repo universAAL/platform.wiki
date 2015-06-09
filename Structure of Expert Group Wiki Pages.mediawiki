@@ -12,7 +12,7 @@ The basic components of the Runtime Support Platform are handled by seven Expert
 Each EG is represented by one project in GForge and offers information and reference about the group and its developments. This section describes how these Wiki pages are structured.
 The overall structure is depicted in the following figure. Please note that other projects (ontologies, porting to Android, tools, services..) may have a different structure.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/EG_Wiki_structure.png|900px]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/EG_Wiki_structure.png|900px]]
 
 Each EG is described in 2+n Wiki pages that describe the developments of the EG in a top-down manner. The first page presents some general information about the group (Introduction) and the second page presents some general design decisions for the whole group (or big parts of the group). The remaining Wiki pages describe the different Building Blocks (BB) as defined in the universAAL Concrete Architecture. Each BB is described in one Wiki page and provides information about the components (i.e. software artefacts) contained in this block.
 The components (as well as the BBs) are horizontally aligned, as shown in the figure above. That means that the structure of components is the same for all components making it easy to find the required information.

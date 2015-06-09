@@ -7,7 +7,7 @@ After we created our first projects in the last chapters, it is now up to prepar
 == Usage of the Build Tool ==
 To build an universAAL application basically means to enclose the sources of the project into a valid OSGi Bundle and install it into the local Maven repository. This can be done quite easy by selecting the project you want to build in the Project Explorer. You can open it by using ''Window -> Show View -> Project Explorer'' from the Eclipse main menu. Then select the project you want to build (currently only the ''org.universaal.ontology.lightingontology'' project is ready to build) and use the Eclipse main menu to select ''AAL Studio -> Build universAAL Application''. Also you can use the appropriate button in the universAAL tool-bar addition. If everything work well you should see shortly the Eclipse progress bar and then a Message-Box like that:
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/ProjectBuildSuccess.png|center|border|frame|Build process of the smp.lighting.ont project succeeded]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/ProjectBuildSuccess.png|center|border|frame|Build process of the smp.lighting.ont project succeeded]]
 
 At this point the project is built and we can use it locally in our universAAL runtime environment. Please make sure that this step is fulfilled, so that we can proceed with the [[RD Fill Out The Example | next steps ]], where we also will build the other two projects of the example.
 

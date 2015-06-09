@@ -2,7 +2,7 @@ page editor: [http://forge.universaal.org/gf/user/michele/ Michele Girolami] | l
 <hr>
 <br>
 <br>
-[[https://raw.githubusercontent.com/wiki/universAAL/support/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Installing and running in Karaf</font>
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Installing and running in Karaf</font>
 <br>
 <br>
 <br>
@@ -41,7 +41,7 @@ This page explains some steps in order to configure a regular '''Apache Karaf'''
 
 The universAAL middleware (see figure below) is a set of software arifacts that provides some core features to the universAAL platform.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/MW2_concrete.png|500px]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/MW2_concrete.png|500px]]
 
 The middleware provides:
 * Communication capabilities: AAL-aware nodes can send/receive messages across the network
@@ -75,7 +75,7 @@ Installation steps:
 
 * Uncompress the archive and have a look at the Apache karaf structure (see next figure)
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/Karaf osgi.png|500px]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Karaf osgi.png|500px]]
 
 
 '''Run Apache Karaf'''
@@ -87,7 +87,7 @@ Installation steps:
 
 You should now see the Karaf Console customized for the universAAL project (see Figure below)
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/Karaf_console2.png|500px]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Karaf_console2.png|500px]]
  
 
 '''Check the installation'''
@@ -98,7 +98,7 @@ You should now see the Karaf Console customized for the universAAL project (see 
 
 And you get the list of the universAAL components that you can install on the fly (see figure below).
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/UAAL-feat.png|500px]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL-feat.png|500px]]
 
 As you can see this Karaf distro already contains the universAAL MW2.0, the LDDI framework and the UI framework. Such items are called ''features'' in Karaf. A feature is an application that you can install in karaf. We have created a feature for the MW2.0, for the LDDI and for the UI framework.
 
@@ -108,7 +108,7 @@ As you can see this Karaf distro already contains the universAAL MW2.0, the LDDI
 
 At this point all the OSGi bundles that are configured in the MW2.0 feature are downloaded from the universAAL nexus repository '''OR''' fetched from you .m2 local directory. After few seconds you should see the creation of the AAL Space. See below:
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/Run-MW.png|500px]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Run-MW.png|500px]]
 
 '''Browse the AAL Space'''
 * You can now browse the AAL Space by typing 
@@ -117,13 +117,13 @@ At this point all the OSGi bundles that are configured in the MW2.0 feature are 
 
 The output should be the list of AAL Spaces that the MW has discovered:
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/Spaces.png|500px]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Spaces.png|500px]]
 
 The character '*' item menas that you join to this AAL Space 
 
 * You can list the Peers that join to the same AAL Space by typing
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/Peers.png|500px]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Peers.png|500px]]
 
 === Run MW2.0 without network ===
 
@@ -227,7 +227,7 @@ The Karaf distribution that you have installed is pre-configured with 3 universA
 
 And you get the list of the universAAL components that you can install on the fly (see figure below).
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/UAAL-feat.png|500px]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL-feat.png|500px]]
 
 If you need to create you own feature you can follow these steps:
 
@@ -239,7 +239,7 @@ If you need to create you own feature you can follow these steps:
 
 One important aspect of the feature is that you can specify some dependencies among them. For example:
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/Deps-feat.png|500px]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Deps-feat.png|500px]]
 
 This means that the uAAL-LDDI and the uAAL-UI features depends of the uAAL-MW. If the UI or LDDI cannot find the MW installed, they cannot run. This is a logical and easy way to build your own feature: ''if your feature depends on some available features you can add such constraint''.
 

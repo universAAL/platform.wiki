@@ -257,7 +257,7 @@ All that left open now is the method ''communicationChannelBroken'', but here we
 
 At this point the server-project is finished and you can build it. If the build succeed you can process with the client.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/ServerProjectBuildSuccess.png|center|border|frame|Sucessfull build of the server project]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/ServerProjectBuildSuccess.png|center|border|frame|Sucessfull build of the server project]]
 
 == The Client Project ==
 After we have valid project to control light-sources we now need to have a client that is able to get connected to the server (locally or remote). This client will provide a small Swing-Gui to select a light and switch its status. By subscribing to the context-bus we also support to have several clients which status is always up to date.
@@ -454,7 +454,7 @@ The class should compile without any trouble. If you need help about using AWT/S
 </code>
 Now build the project by using the Build Tool and if you got the message below we are finished at this point and can continue to the next tool.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/ClientProjectBuildSuccess.png|center|border|frame|Sucessfull build of the clientproject]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/ClientProjectBuildSuccess.png|center|border|frame|Sucessfull build of the clientproject]]
 
 ----
 

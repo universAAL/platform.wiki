@@ -2,7 +2,7 @@ page editor: [http://forge.universaal.org/gf/user/zowda/ Zaher Owda], [http://fo
 <hr>
 <br>
 <br>
-[[https://raw.githubusercontent.com/wiki/universAAL/support/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Diagnostic Framework Customization</font>
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Diagnostic Framework Customization</font>
 <br>
 <br>
 <br>
@@ -79,7 +79,7 @@ The principle of Error detection by using message classification is introduced f
 
 ===Model of Error detection unit===
 Figure 1 depicts a simple network, which consist of several universAAL aware communication nodes. EDU has been realized in each universAAL node as a separate software component by occupying the location between middleware and the application layer. EDU is not application specific, but it uses some functions from the underlying operating system to ensure its predictable behaviour. However, EDU should be configured by the application developer to meet the specification of his application.
-[[https://raw.githubusercontent.com/wiki/universAAL/support/EDU_conceptual_diagram.jpg|700px|middle]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/EDU_conceptual_diagram.jpg|700px|middle]]
 
 ===How to write your own EDU===
 Before getting into the practical elements of the EDU and how these elements have been implemented, several design aspects might be clarified at first. One of the most important feature in EDU, is its ability to detect the errors in time domain, the error detection mechanism in time domain should be accurate enough to handle the timing errors in high resolution. Thus a high resolution time stamping and timer mechanisms need to be used. To cope with this issue, specific timing functions have been utilized from the OS (Linux OS in our case). Although this procedure might made the EDU a non-portable code, equivalent timing functions of other OS can be found and replace that of Linux.
@@ -89,13 +89,13 @@ To achieve the message classification inside the EDU, a pre-knowledge about the 
 
 So, now, we are going to create an XML configuration file where the pre-knowledge about an error would be. Before starting each uAAL component that intends to subscribe to the EDU, each one should update the xml file with its message configuration.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/Inside-EDU.jpg|700px|middle]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Inside-EDU.jpg|700px|middle]]
 
 As the EDU has been implemented with all the necessary interfaces and parsing elements, the only thing that is needed is to provide this XML configuration file inside EDU. To configure the XML file, the uAAL developer should give a unique ID to its message, then configure each process he want to add according to the data structure of the required check process. The data structure of some standard check process (like periodic, sporadic, range, and first derivative check processes) has been implemented, so that the developer can use it directly. The most important thing about this is that EDU can be configured dynamically without the need to recompile the source code. So update an XML file that defines the knowledge on errors, sit back and relax!
 
 Let's go through an example as the following figure.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/Example-XML-config.jpg|700px|middle]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Example-XML-config.jpg|700px|middle]]
 
 Let's assume, we want to detect errors for periodic messages. If a periodic message, which has a fixed period over time, doesn't comply with its configuration (i.e. period), EDU will detect an error and publish the error event as context event in the context bus. So, to detect periodic messages errors, we have to update the XML in a simple way as in the Figure. We have provided the message a unique ID, put 'periodic' in the <message_process> tag, and then, in the next level of tags, provide period, phase and a threshold window value in the respective XML tags. EDU has been designed in an extendable form in such a way that whenever, the developer wants to add his own check process to detect any type of faults, then he can do it easily in EDU by adding values for the XML tags (see below). The rest the developer doesn't have to take care of as the rest of the processes are done automatically.
  <message_process process= “unKnown“ >
@@ -112,7 +112,7 @@ So, as of now, we have made our own EDU and whenever it detects an error, it cre
 
 The main ideas behind the diagnosis framework and the rule management (with platform rules for diagnosis) are described in Middleware and Context wikipages. See Middleware ([http://forge.universaal.org/wiki/middleware:Reliability_Building_Block#universAAL_Diagnosis_Framework]) and Context ([http://forge.universaal.org/wiki/uaal_context:RulesAndProviders#Reliability_Reasoner])wiki for details. So we are not going into the same discussion here again. We assume that we already know the flow of diagnosis for the whole diagnosis framework. Now we intend to write our own rule for diagnosis looking into the context messages that it is getting from EDU. So we are talking about the non-grayed area of the following figure.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/Diagnosis-framework-edu-shaded.jpg|700px|middle]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Diagnosis-framework-edu-shaded.jpg|700px|middle]]
 
 The Reliability Reasoner has two main units: ReliabilityReasonerSubscriber() and ReliabilityReasonerPublisher(). As the diagnosis framework is already implemented with the necessary interfaces and connections to EDU (also with Context bus), the developer has to do nothing with it. The Reliability Reasoner is only looking into the context messages published by EDU and a context message, generally for universAAL, provides lots of information, such as timestamp, location of the message component etc. The Reasoner is attached as a 'gauge' to EDU as follows.
 

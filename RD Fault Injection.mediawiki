@@ -2,7 +2,7 @@ page editor: [http://forge.universaal.org/gf/user/zowda/ Zaher Owda], [http://fo
 <hr>
 <br>
 <br>
-[[https://raw.githubusercontent.com/wiki/universAAL/support/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Fault Injection Framework Integration</font>
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Fault Injection Framework Integration</font>
 <br>
 <br>
 <br>
@@ -28,7 +28,7 @@ __TOC__
 == Introduction ==
 The current version of the middleware in universAAL lacks of techniques to test the reliability of the system. This leads to the need of a fault injection framework universAAL-based to ensure the platform tolerance to faults that may occur in real time systems. In this chapter a Fault Injection framework is presented on a distributed universAAL cluster as a use case to test the system’s reliability. The Cluster consists of 5 nodes that implement uAAL application on UniversAAL platform. 
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/4.png|500px|center]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/4.png|500px|center]]
 
 In this chapter we are presenting a use case model that has been used to evaluate the Fault Injection framework. The built cluster is a dependable linux-based execution environment, the system consists of local nodes that are monitored and connected to main server that feeds and updates the nodes with their tasks, and receives the testing results from each node. The nodes are communicating with each other through Time Triggered Ethernet TTEthernet, the nodes are exchanging information about its status and the last events through TTEthernet switch which results at the end that each node has full information about the others, this information is needed for each node in order to be considered in its application.
 
@@ -81,7 +81,7 @@ The “ebox” devices represent the nodes in the system. These nodes are the ma
 
 Through this section the hardware architecture are presented. The model components are connected to each other using Ethernet and TTEthernet switches. Next illustrates the hardware architecture:  
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/4.png|500px|center]] 
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/4.png|500px|center]] 
 
 * The nodes are connected to Ethernet switch, TTEthernet Switch and USB-8COM switches.
 * The TTEthernet Switch must be connected to the nodes according the switch configuration. 
@@ -92,7 +92,7 @@ Through this section the hardware architecture are presented. The model componen
 ** Node 5 eth0 port → TTEthernet port 5. 
 * Ethernet Connection :The nodes and the server are connected to the Ethernet switch, for the nodes and  it, must be connected to eth1 port  in the node side while it is free to chose any of the ports available  from the switch side .for the sever the same procedure as the nodes connection must be followed.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/sw.png|600px|center]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/sw.png|600px|center]]
 
 === Software Requirements ===
 The nodes must be configured with special software utilities in order to make the system able to achieve the specified tasks (i.e. run the universAAL Platform, run AAL applications). The Real-Time operating system is one of the most important parts, for the system that we will use, the Linux real time operating system (RT-Linux) was chosen, even though a lot of efficient real time operating systems can be used such as RTAI, but since; the used Time Triggered switch’s drivers and configuration instruction are compatible for RT-Linux, the installation and configuration of RT-Linux are much easier, the RT-Linux is more used and has often updates and maintenance service , the RT-Linux is chosen.
@@ -622,7 +622,7 @@ The configuration file ‘.hex’ must be downloaded to the TTE Switch, for this
 *Run the TTE load utility as a root using sudo, the following window will open 
 *Press on open file button  and load the initiation file in order to load the switch sittings. The file can be found in the demo_config directory under the tte_pl directory
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/tts.png|500px|center]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/tts.png|500px|center]]
 
 If the switch is without any previous configuration the bootstrap_sw0 file must be used, otherwise the programmed_sw0 file must be used.
 *Check for errors by pressing Check for any errors button 
@@ -712,7 +712,7 @@ Through this section the construct steps for the fault injection application wil
 ===== Send Program ===== 
 This program is used to send the events from specific node to the other nodes, the program is design in such a way that allows the user to implement different scenarios of fault injection by changing the program parameters, the program framework description is presented in following diagram:
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/8.png|300px|center]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/8.png|300px|center]]
 
 The Sending program phases are:
 
@@ -735,7 +735,7 @@ The Sending program phases are:
 ===== Receiving Program =====
 The receive program is used by the nodes in order to receive the events that are sent by the other nodes. It consists of two parts; the main part which initiates all the objects that are needed for the receiving task, and the csubscriber which is the actual part that is responsible for receiving the events.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/9.png|100px|center]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/9.png|100px|center]]
 
 In the previous figure, the main parts of the receiving program description are presented:
 
@@ -746,7 +746,7 @@ In the previous figure, the main parts of the receiving program description are 
 
 The context subscriber object, uses another thread to receive the events, it has several functions each one is responsible for a special task, the most critical part of our implementation is the “handle context event” function, which is modified in order to work accordingly to Framework requirements. The algorithm description illustrated in the following.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/10.png|400px|center]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/10.png|400px|center]]
 
 # Receiving events: this function is executed whenever an event is sent to the bus and it’s within the Csubscriber interest, the first step is to receive this event and identify its properties.
 # Assign the event source: through this phase the event source will be defined form which node is this event coming from in order to put this event within its prober counter category.
@@ -765,7 +765,7 @@ The context subscriber object, uses another thread to receive the events, it has
 ==== Framework Launch script ====
 In order to run the OSGI framework and the Felix framework without the need of running Eclipse SDK, a modified pax runner which can be executed through a terminal command were can be used. Executable script will call a Felix file to launch the pax runner, this will start the frameworks required for the universAAL platform, start all the bundles and applications related to the platform, and will a start the Fault Injection Framework
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/11.png|400px|center]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/11.png|400px|center]]
 
 # Initiate OSGI frame work: the script starts by defining the starting level of the osgi at which all the required bundles will be activated and ready. Also the execution environment will be defined including all the required applications.
 # Initiate Felix framework: at this stage the starting level of the Felix framework and the Felix sittings will be defined.
@@ -779,7 +779,7 @@ In order to run the OSGI framework and the Felix framework without the need of r
 * Server Script :
 The server will control the Fault Injection Framework; it will start the script and will trigger application tasks synchronously on the nodes, by the end of this script it will collect the results. 
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/12.png|400px|center]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/12.png|400px|center]]
 
 # Send the Task: the server’s script starts by sending the assigned task to the nodes. 
 # Run the task in the node: the server side script will start the node’s script inside the nodes themselves.
@@ -788,7 +788,7 @@ The server will control the Fault Injection Framework; it will start the script 
 * Node Side Script
 At the nodes side, a script is required in order to execute some essential functions to start the framework.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/support/13.png|400px|center]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/13.png|400px|center]]
 
 # Update the Task: the script starts with updating the task, which is sent from the server, from the node’s specific folder. 
 # Execute the task: at this stage the script executes that task assigned to it by triggering the application. 
