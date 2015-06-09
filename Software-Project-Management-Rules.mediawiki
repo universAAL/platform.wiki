@@ -1,47 +1,7 @@
-During the universAAL project, administrators of forge projects must plan several official releases for each of their artefacts. The official releases of the source files will be created by using the tagging mechanism of SVN (more on that later).  For each such official release of sources, there will be one built version deployed to [http://depot.universaal.org/maven-repo/releases/ the maven '''release''' repository]. Additionally, there might be several deployments of the built artefacts with intermediate version numbers to [http://depot.universaal.org/maven-repo/snapshots/ the maven '''snapshot''' repository]. This document is not about such snapshot deployments. Releases in WP2 are scheduled by considering the plan for the prototype and the work done in WP4.
-
-
-== Release plan for prototype ==
-
-The plan for the official releases must be synchronized with the plans defined for the universAAL Prototype, which is summarized in the table below:
-<pre>
-Prototype release   Release date
------------------   ------------
-0.1         30-Jun-11
-0.2         01-Aug-11
-0.3         06-Sep-11
-1.0         17-Oct-11   -> Prototype 1 (end of the first iteration)
-1.1         17-Jan-12 
-1.2         27-Mar-12
-1.3         05-Jun-12
-1.4         21-Aug-12
-2.0         06-Nov-12   -> Prototype 2 (end of the second iteration)
-2.1         09-Apr-13
-2.2         21-Jun-13
-3.0         03-Sep-13   -> Prototype 3 (end of the third iteration)
-</pre>
-<!-- our plan:
-<pre>
-Prototype release   Release date
------------------   ------------
-0.1         30-Jun-11
-0.2         01-Aug-11
-0.3         06-Sep-11
-1.0         10-Jan-12   -> Prototype 1 (end of the first iteration)
-1.1         27-Mar-12
-1.2         18-Jul-12
-1.3         15-Sep-12
-2.0         06-Nov-12   -> Prototype 2 (end of the second iteration)
-2.1         10-Feb-13
-2.2         21-May-13
-3.0         03-Sep-13   -> Prototype 3 (end of the third iteration)
-</pre>
--->
-
-Later, we will explain how this synchronization can be achieved. More information on the prototype can be found in [https://project.sintef.no/eRoom/ikt/ICT-20097-ICTAgeing/0_523e1 eRoom].
+During the universAAL project, administrators of forge projects must plan several official releases for each of their artefacts. The official releases of the source files will be created by using the tagging mechanism of GIT (more on that later).  For each such official release of sources, there will be one built version deployed to [http://depot.universaal.org/maven-repo/releases/ the maven '''release''' repository]. Additionally, there might be several deployments of the built artefacts with intermediate version numbers to [http://depot.universaal.org/maven-repo/snapshots/ the maven '''snapshot''' repository]. This document is not about such snapshot deployments. Releases in WP2 are scheduled by considering the plan for the prototype and the work done in WP4.
 
 == A note on version numbers ==
-Version numbers must have the form: &lt;major&gt;.&lt;minor&gt;.&lt;micro&gt;, where &lt;micro&gt; must be '0' for official releases but must be greater '0' in all other cases. By default, version numbers must always have a suffix "-SNAPSHOT" except for the day of creating an official release. The first time you create a POM file, the artefact version must be set to '0.0.1-SNAPSHOT'. Immediately after an official version 'x.y.0', the version in the trunk must be changed to 'x.y.1-SNAPSHOT'. During the time-frame before the next official release, an artefact's developers can increase &lt;micro&gt; in the POM file of the artefact for creating intermediate version numbers when needed. In particular, it is recommended to do so (increase the &lt;micro&gt; part in your POM file) when you have a change in your exported interfaces that needs an update by the modules that use your module. If you keep the same version number after such changes, all other artefacts that depend on your artefact will have syntax errors immediately after an SVN update or update of local maven repository and then have to change their dependency to an outdated version as long as they do not adopt your changes.
+Version numbers must have the form: &lt;major&gt;.&lt;minor&gt;.&lt;micro&gt;, where &lt;micro&gt; must be '0' for official releases but must be greater '0' in all other cases. By default, version numbers must always have a suffix "-SNAPSHOT" except for the day of creating an official release. The first time you create a POM file, the artefact version must be set to '0.0.1-SNAPSHOT'. Immediately after an official version 'x.y.0', the version in the trunk must be changed to 'x.y.1-SNAPSHOT'. During the time-frame before the next official release, an artefact's developers can increase &lt;micro&gt; in the POM file of the artefact for creating intermediate version numbers when needed. In particular, it is recommended to do so (increase the &lt;micro&gt; part in your POM file) when you have a change in your exported interfaces that needs an update by the modules that use your module. If you keep the same version number after such changes, all other artefacts that depend on your artefact will have syntax errors immediately after an GIT update or update of local maven repository and then have to change their dependency to an outdated version as long as they do not adopt your changes.
 
 == How to manage official releases ==
 This must be done by the GForge Admin:
@@ -63,30 +23,13 @@ The release of all artefacts is normally done by one person, the '''Release Mana
 * each developer should check the artefacts s/he is responsible for for correct functioning and IPR issues
 * optionally, the current snapshot versions in trunk are tagged
 * the version number of all artefacts is increased to the next non-snapshot version by increasing the minor (and, according to the prototype release plan, the major) part, setting the micro part to zero, and removing the "SNAPSHOT" suffix, e.g. the version 1.1.5-SNAPSHOT will become 1.2.0
-* all artefacts are tagged in &lt;svn-repo&gt;/tags/&lt;version&gt;, e.g. "middleware/tags/1.2.0"
+* all artefacts are tagged in &lt;git-repo&gt;/tags/&lt;version&gt;, e.g. "middleware/tags/1.2.0"
 * all artefacts are deployed to official maven repository
 * the version number of all artefacts is increased to the next snapshot version by setting the micro part to one, and adding the "SNAPSHOT" suffix, e.g. the version 1.2.0 will become 1.2.1-SNAPSHOT
 
 The source code is now released and available on public maven repository. The release will be officially announced in the news, and [[RD Release History|release history]] and [[Transfer|transfer instructions]] will be closed by adding the structure for the next release. Entries to the release history and transfer instructions must be done directly when they appear so that people working with the current development version in trunk can react on new features and adapt their code accordingly.
 
 When an artefact has reached a certain maturity to be included in a release, it will be part of the official release process. The version numbers of all artefacts of a release are the same; for snapshots, the version numbers of certain artefacts may diverge in the micro part depending on how many changes are done. With every release, the version numbers are synchronized again. This also means that the version numbers will be increased for all artefacts even when there is no change at all for a specific artefact.
-
-Remember that you can make as many tags as you want at any time, even for snapshots. To do this, for instance in Tortoise, right click the artefact in trunk that you want to tag and select branch/tag. Then in the field "To URL" put &lt;svn-repo&gt;/tags/SNAPSHOTS/&lt;artifactId&gt;-&lt;version&gt;. E.g: For the ctxt.che artifact we put it under uaal_context/tags/SNAPSHOTS/ctxt.che-1.1.1-SNAPSHOT. Please refer to [http://tortoisesvn.net/docs/release/TortoiseSVN_en/tsvn-dug-branchtag.html SVN documentation] to see how to create tagged versions.
-
-== Synchronization with the prototype ==
-The only criteria for synchronization of your artefacts with the prototype is the release date, which must be at least one working day before a related release date of the prototype itself (recall that prototype release dates can be found in the first table in the beginning of this wiki page). The current plan for WP2 is as follows:
-<pre>
-WP2 release Release date
------------ ------------
-1.0     10-Jan-12   -> Prototype 1 (end of the first iteration)
-1.1     27-Mar-12
-1.2     18-Jul-12
-1.3     15-Sep-12
-2.0     05-Nov-12   -> Prototype 2 (end of the second iteration)
-2.1     10-Feb-13
-2.2     21-May-13
-3.0     03-Sep-13   -> Prototype 3 (end of the third iteration)
-</pre>
 
 == Tracking features ==
 Each artefact has a set of planned features that will be developed in addition to feature requests and bug reports for bugs that need to be fixed. Tracking these items is done with GForge trackers: planned feature must be defined as a To-Do item. Before items can be assigned to a certain release, GForge must be prepared by an administrator.
@@ -122,7 +65,7 @@ When the tracker is prepared, all planned features of all artfeacts have to be d
 
 === Closing tracker items ===
 When a feature is done or a bug is fixed by a developer locally on his computer, the following steps have to be performed:
-* upload the source code that realizes the feature or fixes the bug to SVN (with a meaningful SVN log message)
+* upload the source code that realizes the feature or fixes the bug to GIT (with a meaningful GIT log message)
 * update the related tracker item by setting the state to "closed", optionally provide a message
 * add an entry to the release history and, if necessary, to the transfer instructions
 * if necessary update the wiki page (the content and the development agenda)
