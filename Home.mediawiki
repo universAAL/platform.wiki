@@ -7,10 +7,19 @@ The introduction comes in two flavours: the Developer Guide is a bit more compac
 * [[Reference Documentation|Developer Handbook]] (by Tim et.al.)
 * [[Lifecycle|Lifecycle & Tools]]
 
-* List of universAAL pages
-** [http://www.universaal.org universAAL homepage]
-** [http://depot.universaal.org universAAL Developer Depot (portal for unviversAAL developers)]
-** [http://forge.universaal.org universAAL Forge (Tracker & Forum)]
+=== Developer Support ===
+The section contains mostly links to additional resources such as forums, bug trackers and the like. 
+*[http://www.universaal.org Project Homepage]
+*[http://depot.universaal.org universAAL Developer Depot (portal for unviversAAL developers)]
+*[[RD Release History | Release History]] and [[Transfer | Transfer Instructions]]
+*[[RD Instructions Release | Instructions to create a release]]
+*[[RD Licenses | Licenses]]
+*[http://depot.universaal.org/hudson/job/middleware/site/mw.pom/apidocs/index.html Middleware Java Doc]
+*[http://forge.universaal.org Development Server] (Tracker & Forum)
+*[http://depot.universaal.org/hudson Hudson Continuous Integration Server]
+*[http://depot.universaal.org/maven-repo Maven Bundle Repository]
+
+*[[RD Troubleshooting | Troubleshooting ]]
 
 === General FAQ ===
 * Documentation
