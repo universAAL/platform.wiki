@@ -24,11 +24,7 @@
 ** [[Javadoc| Tips'n Tricks on Javadoc writing]]
 <!--** [[Transfer|Instructions to transfer to new version of the platform]]-->
 * Software project management with Maven
-** [[Composites Generation|Usage of uaal-maven-plugin to create Composites]]
 ** [[Integration Tests|Instructions to write OSGi integration tests]]
-** [[Maven Tricks|Instructions to disable local testing phase during install goal]]
-** [[Using Archetypes|Instructions to use Maven Archetypes (templates)]]
-** [[Directives| Directives for universAAL code Development]]
 <!--* Running the platform
 ** [[External Runners|Instructions to create External Runners configurations]]
 ** [[RD Installation Guide| Setting up running environment]]-->
