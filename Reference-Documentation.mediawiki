@@ -44,6 +44,7 @@ __NOTOC__
 **[[RD Redundancy Management | Redundancy Management]]
 -->
 
+<!--
 '''5 | universAAL Lifecycle'''
 <hr/>The universAAL lifecycle covers the whole process from the planing of your universAAL-based applications to their deployment to the uStore. Among other things, this section has information on how the available tools that can support you in each of the lifecycle's steps. 
 *[[RD Lifecycle Overview | Overview]]
@@ -66,3 +67,4 @@ __NOTOC__
 *[http://depot.universaal.org/maven-repo Maven Bundle Repository]
 
 *[[RD Troubleshooting | Troubleshooting ]]
+-->
