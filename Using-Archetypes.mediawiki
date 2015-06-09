@@ -2,7 +2,7 @@
 When creating a new project it is always a good idea to start with a template, this way the start of the actual developing of the project is not in square 1. Maven realizes this, and one of the countless functionalities it offers is precisely this, a mechanism to provide templates for new projects, these templates are called Archetypes.
 
 The Maven plugin for ecplise also give a fast and easy way to obtain these archetypes and start projects in a snap. To create a new project from an archetype click on File->New->Project... just as you'll do to create any other project.
-[[https://raw.githubusercontent.com/wiki/universAAL/platform/New_project.png|400px|thumb|center|File->New->Project...]]
+[[New_project.png|400px|thumb|center|File->New->Project...]]
 
 The next step is to select a Maven project, because archetypes are Maven projects, and model new Maven projects. 
 
