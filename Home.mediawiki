@@ -23,8 +23,7 @@
 <!--** [[Utility API| The uAAL Utility API simplification]]-->
 ** [[Javadoc| Tips'n Tricks on Javadoc writing]]
 <!--** [[Transfer|Instructions to transfer to new version of the platform]]-->
-* Software project management with Maven
-** [[Integration Tests|Instructions to write OSGi integration tests]]
+
 <!--* Running the platform
 ** [[External Runners|Instructions to create External Runners configurations]]
 ** [[RD Installation Guide| Setting up running environment]]-->
