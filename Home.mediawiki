@@ -1,29 +1,34 @@
 [[https://raw.githubusercontent.com/wiki/universAAL/platform/Uaal_logo.jpg|300px]]
-== Support Wiki Main page ==
+== Reference Documentation ==
+* Introduction
+The introduction comes in two flavours: the Developer Guide is a bit more compact and the Developer Handbook is more detailled.
+** [[Developer Guide|Developer Guide]] (by Alvaro)
+** [[Reference Documentation|Developer Handbook]] (by Tim et.al.)
+** [[Tools|Lifecycle & Tools]]
+
+* List of universAAL pages
+** [http://www.universaal.org universAAL homepage]
+** [http://depot.universaal.org universAAL Developer Depot (portal for unviversAAL developers)]
+** [http://forge.universaal.org universAAL Forge (Tracker & Forum)]
+
 === General FAQ ===
+* Documentation
+** [[Structure of Expert Group Wiki Pages| Structure of Expert Group Wiki Pages]]
+** [[Javadoc| Tips'n Tricks on Javadoc writing]]
 * Getting access to the forge projects
 ** Register an account with the GForge server (top-right)
-** Contact the [mailto:andreas.braun@igd.fraunhofer.de GForge admin] if any problems occur
 ** Contact project admin to get proper access level to private projects<br>(use the 'Request to join project' button for each project individually)
+
+=== Administrative stuff ===
 * Tips for Forge project administrators
 ** [[Software Project Management Rules|Software Project Management Rules]]
 ** [[Roles and Access Levels|Roles and Access Levels]]
 ** See also [http://gforgegroup.com/help/ GForge Help] (in the navigation bar, select "Project Administration" &rarr; "Admin")
-* List of universAAL pages
-** [http://www.universaal.org universAAL homepage]
-** [http://depot.universaal.org universAAL Developer Depot]
-** [https://project.sintef.no/eRoom/ikt/ICT-20097-ICTAgeing eRoom] (accessible only by universAAL project partners)
 
-=== Developer FAQ ===
-<!--* [[Developer Handbook 0|The Developer Handbook]]-->
-* Documentation
-** '''[[Reference Documentation|Reference Documentation]]'''
-** [[Structure of Expert Group Wiki Pages| Structure of Expert Group Wiki Pages]]
 <!--** [[WP3 Tools Tutorials|Template for WP3 Tools Tutorials]]-->
 <!--** [[Utility API| The uAAL Utility API simplification]]-->
-** [[Javadoc| Tips'n Tricks on Javadoc writing]]
 <!--** [[Transfer|Instructions to transfer to new version of the platform]]-->
-
+<!--* [[Developer Handbook 0|The Developer Handbook]]-->
 <!--* Running the platform
 ** [[External Runners|Instructions to create External Runners configurations]]
 ** [[RD Installation Guide| Setting up running environment]]-->
