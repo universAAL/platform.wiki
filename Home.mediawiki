@@ -1,10 +1,10 @@
 [[https://raw.githubusercontent.com/wiki/universAAL/platform/Uaal_logo.jpg|300px]]
 == Reference Documentation ==
-* Introduction
+=== Introduction ===
 The introduction comes in two flavours: the Developer Guide is a bit more compact and the Developer Handbook is more detailled.
-** [[Developer Guide|Developer Guide]] (by Alvaro)
-** [[Reference Documentation|Developer Handbook]] (by Tim et.al.)
-** [[Tools|Lifecycle & Tools]]
+* [[Developer Guide|Developer Guide]] (by Alvaro)
+* [[Reference Documentation|Developer Handbook]] (by Tim et.al.)
+* [[Tools|Lifecycle & Tools]]
 
 * List of universAAL pages
 ** [http://www.universaal.org universAAL homepage]
@@ -20,10 +20,9 @@ The introduction comes in two flavours: the Developer Guide is a bit more compac
 ** Contact project admin to get proper access level to private projects<br>(use the 'Request to join project' button for each project individually)
 
 === Administrative stuff ===
-* Tips for Forge project administrators
-** [[Software Project Management Rules|Software Project Management Rules]]
-** [[Roles and Access Levels|Roles and Access Levels]]
-** See also [http://gforgegroup.com/help/ GForge Help] (in the navigation bar, select "Project Administration" &rarr; "Admin")
+* [[Software Project Management Rules|Software Project Management Rules]]
+* [[Roles and Access Levels|Roles and Access Levels]]
+* See also [http://gforgegroup.com/help/ GForge Help] (in the navigation bar, select "Project Administration" &rarr; "Admin")
 
 <!--** [[WP3 Tools Tutorials|Template for WP3 Tools Tutorials]]-->
 <!--** [[Utility API| The uAAL Utility API simplification]]-->
