@@ -7,20 +7,20 @@ The Maven plugin for ecplise also give a fast and easy way to obtain these arche
 The next step is to select a Maven project, because archetypes are Maven projects, and model new Maven projects. 
 
 The Maven project wizzard is simple, just select where you want lo locate the new project (by default it will be located in a new file in the workspace). Before clicking next make sure create a simple project is '''NOT''' selected, this will skip the Archetype selection, infact it will automatically select a simple Java Maven project Archetype by default. As we wan to use another archetype click next.
-[[https://raw.githubusercontent.com/wiki/universAAL/platform/New_maven_project.png|400px|thumb|center|New maven project wizzard dialog]]
+[[New_maven_project.png|400px|thumb|center|New maven project wizzard dialog]]
 
 The Archetype catalog is a simple interface displaying all the listed and installed Archetypes, but this does not mean that it shows all of them...
-[[https://raw.githubusercontent.com/wiki/universAAL/platform/Archetype_catalog.png|400px|thumb|center|Locally available Archetypes]]
+[[Archetype_catalog.png|400px|thumb|center|Locally available Archetypes]]
 
 To add a Archetype to this list click on "add archetype". The next step is straight forward, fill in the information you are given about the archetype (groupID, artifactID and the version) Maven will look up this Archetype as it does for any other artifact, by looking up the remote repositories listed in your settings XML. This is why the repository URL parameter is not mandatory, as long as you have the universaal nexus repository listed in your settings (which you will if you followed the [[Developer Handbook 2#Configuring your Maven settings|maven configuration procedure]]).
-[[https://raw.githubusercontent.com/wiki/universAAL/platform/Add_archetype.png|400px|thumb|center|add the archetype by giving Maven coordinates]]
+[[Add_archetype.png|400px|thumb|center|add the archetype by giving Maven coordinates]]
 
 This last step will only be necessary once per new archetype used. This is because adding an archetype will install the artifact in the local repository, and therefore then it will be listed in the archetype catalog.
 
 The archetype catalog has a filtering mechanism which is pretty useful to quickly find the artifact you're looking for.
 
 Once the archetype is selected click next, and fill in the last required information. This is the groupID, artifactID, version that your new project should have. Also there is the posibillity to specify the main package's name and other archetype properties. Click on finish and you are ready to go.
-[[https://raw.githubusercontent.com/wiki/universAAL/platform/Archetype_definition.png|400px|thumb|center|Fill in your new porject's information]]
+[[Archetype_definition.png|400px|thumb|center|Fill in your new porject's information]]
 
 ===available Archetypes in uAAL===
 {| align="center" border="1" cellspacing="0" cellpadding="5
