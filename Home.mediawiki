@@ -5,6 +5,7 @@ __NOTOC__
 The introduction comes in two flavours: the Developer Guide is a bit more compact and the Developer Handbook is more detailled.
 * [[Developer Guide|Developer Guide]] (by Alvaro)
 * [[Reference Documentation|Developer Handbook]] (by Tim et.al.)
+* [[Managers|Managers]]
 * [[Lifecycle|Lifecycle & Tools]]
 
 === Developer Support ===
