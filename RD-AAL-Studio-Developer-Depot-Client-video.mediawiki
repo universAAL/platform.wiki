@@ -1,5 +1,5 @@
 This AAL Studio tool simplifies tasks of the developer and make information more readily available for inclusion in the development work compared to acquiring the same resources directly from the Developer Depot Server by other means.
 
 The video-tutorial below will guide you through the process of using Developer Depot Client and Application Description Editor.
-  
+
 [http://forge.universaal.org/mediawiki/images/player.swf?file=developer_depot_client_v2.flv Video]
