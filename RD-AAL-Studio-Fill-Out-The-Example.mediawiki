@@ -1,27 +1,4 @@
 == Overview about the tasks ==
-First thing we need to do is to add some additional dependency to the pom.xml of the ''smp.lighting.client'' (same as for the server):
-
-<pre>
- <dependency>
-        <groupId>org.universAAL.tools.samples</groupId>
-        <artifactId>org.universAAL.tools.samples.lightingontology</artifactId>
-        <version>0.1.0-SNAPSHOT</version>
- </dependency>
-</pre>
-
-<code>
- <dependency>
-        <groupId>org.universAAL.tools.samples</groupId>
-        <artifactId>org.universAAL.tools.samples.lightingontology</artifactId>
-        <version>0.1.0-SNAPSHOT</version>
- </dependency>
-</code>
-
- <dependency>
-        <groupId>org.universAAL.tools.samples</groupId>
-        <artifactId>org.universAAL.tools.samples.lightingontology</artifactId>
-        <version>0.1.0-SNAPSHOT</version>
- </dependency>
 
 Now we are going to implement the Server and the Client project on top of the [[RD Transformations | previously created ontology]]. Except of the Class Wizard there is currently no additional support from side of universAAL that help you during writing special parts of your own application. Therefore we strongly recommend that you at least read the ''What is universAAL?'' from the RD if you want to proceed with this chapter. Here we will give only a quick overview about the meaning of all classes and the basic part of the code. For more detailed information please have a look at the RD ''Core Tutorials''. Our example is a shorted version of that example, which is concentrating only at the functionality to switch on/off the lamps to have some code for further usage.
 
