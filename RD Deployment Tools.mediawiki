@@ -19,15 +19,15 @@ To deploy something to the uStore, we first have to package our application into
 === Video introduction to the usage of the tool ===
 
 An overview about the usage of the uStore Publishing Client tool is given in the video below:
-<center>{{#ev:local|uStore_client_v2.flv|750}}</center>
+[http://forge.universaal.org/mediawiki/images/player.swf?file=uStore_client_v2.flv Video]
 <br>
 
 An overview about the usage of the Developer Depot Client tool is given in the video below:
-<center>{{#ev:local|developer_depot_client_v2.flv|750}}</center>
+[http://forge.universaal.org/mediawiki/images/player.swf?file=developer_depot_client_v2.flv Video]
 <br>
 
 An overview about the usage of the Application Description Editor is given in the video below:
-<center>{{#ev:local|application_description_editor_v2.flv|750}}</center>
+[http://forge.universaal.org/mediawiki/images/player.swf?file=application_description_editor_v2.flv Video]
 <br>
 
 <hr>

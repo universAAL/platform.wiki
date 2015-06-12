@@ -72,19 +72,19 @@ Support for a direct transformation from OWL Files into a valid Java representat
 
 === Video introductions to the use of the UML to Java transformation tool ===
 '''How to use the Ontology Project Wizard:'''
-<center>{{#ev:local|ontology_project_wizard_v2.flv|750}}</center>
+[http://forge.universaal.org/mediawiki/images/player.swf?file=ontology_project_wizard_v2.flv Video]
 <br>
 '''How to use the Ontology Modeling part:'''
-<center>{{#ev:local|ontology_modelling_v2.flv|750}}</center>
+[http://forge.universaal.org/mediawiki/images/player.swf?file=ontology_modelling_v2.flv Video]
 <br>
 '''How to use the Model Transformation:'''
-<center>{{#ev:local|model_transformation_v2.flv|750}}</center>
+[http://forge.universaal.org/mediawiki/images/player.swf?file=model_transformation_v2.flv Video]
 <br>
 '''How to use the Service Modeling DSL:'''
-<center>{{#ev:local|service_modelling_dsl_v2.flv|750}}</center>
+[http://forge.universaal.org/mediawiki/images/player.swf?file=service_modelling_dsl_v2.flv Video]
 <br>
 '''How to use the OWL2UML Transformation:'''
-<center>{{#ev:local|owl2uml_transformation_v2.flv|750}}</center>
+[http://forge.universaal.org/mediawiki/images/player.swf?file=owl2uml_transformation_v2.flv Video]
 <br>
 
 <hr>

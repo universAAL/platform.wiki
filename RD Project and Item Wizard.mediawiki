@@ -48,7 +48,7 @@ This is already very similar to the one provided in the original lighting exampl
 
 The video-tutorial below will guide you through the process of using Project and Item Wizard. This is shown only as an example.
 
-<center>{{#ev:local|project_item_wizard_v2.flv|750}}</center>
+[http://forge.universaal.org/mediawiki/images/player.swf?file=project_item_wizard_v2.flv Video]
 
 <br>
 

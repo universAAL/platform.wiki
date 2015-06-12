@@ -5,7 +5,7 @@ This AAL Studio tool makes it easy to create new universAAL-compliant items.  Th
 The video-tutorial below will guide you through the process of creating a new item that it will be universAAL compliant.  
 ----
 <BR>
-{{#ev:local|create_project_item_wizard_3.flv|750}}
+[http://forge.universaal.org/mediawiki/images/player.swf?file=create_project_item_wizard_3.flv Video]
 
 <br>
 <hr>

@@ -168,7 +168,7 @@ Now we will be able to configure our application when we will install it. How to
 === Video introduction for the Configuration Editor ===
 
 The video below show the usage of the Configuration extractor:
-<center>{{#ev:local|configuration_editor_v2.flv|750}}</center>
+[http://forge.universaal.org/mediawiki/images/player.swf?file=configuration_editor_v2.flv Video]
 
 <br>
 <hr>

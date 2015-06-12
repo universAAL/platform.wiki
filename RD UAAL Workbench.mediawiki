@@ -31,7 +31,7 @@ In the newest version of the AAL Suite there is also an Eclipse Perspective avai
 The video-tutorial below will guide you visually through the process of using the Dashboard.
   
 
-<center>{{#ev:local|dashboard_v2.flv|750}}</center>
+[http://forge.universaal.org/mediawiki/images/player.swf?file=dashboard_v2.flv Video]
 
 <br>
 

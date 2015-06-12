@@ -17,7 +17,7 @@ For sure there could happen some errors during build. To get more detailed infor
 === Video about the project build tool ===
 
 The video below show how to use the project build tool:
-<center>{{#ev:local|service_application_project_build_v2.flv|750}}</center>
+[http://forge.universaal.org/mediawiki/images/player.swf?file=service_application_project_build_v2.flv Video]
 
 == Next steps of this Guide ==
 

@@ -7,7 +7,7 @@ The tool provides wizards for creating universAAL resources in the Eclipse works
 The video-tutorial below will guide you through the process of creating a new client project that it will be universAAL compliant.  
 ----
 
-{{#ev:local|create_project_item_wizard_2.flv|750}}
+[http://forge.universaal.org/mediawiki/images/player.swf?file=create_project_item_wizard_2.flv Video]
 
 <br>
 <hr>

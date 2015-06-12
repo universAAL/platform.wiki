@@ -99,10 +99,10 @@ If you want you can a little bit play around with the created GUI. Just select a
 === Video Introduction for the run-tool ===
 
 The following video give you a visual introduction to the usage of the uAAL pax runner tool:
-<center>{{#ev:local|uaal_pax_runner_v2.flv|750}}</center>
+[http://forge.universaal.org/mediawiki/images/player.swf?file=uaal_pax_runner_v2.flv Video]
 <br><br>
 The following video give you a visual introduction to the usage of the pax runner tool:
-<center>{{#ev:local|pax_runner_v2.flv|750}}</center>
+[http://forge.universaal.org/mediawiki/images/player.swf?file=pax_runner_v2.flv Video]
 
 <br>
 <hr>

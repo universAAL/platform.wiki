@@ -38,7 +38,7 @@ After checking the structure a new browser window in Eclipse will appear and pre
 === Video introduction to the usage of the tool ===
 
 An overview about the usage of the conformance tool is given in the video below:
-<center>{{#ev:local|conformance_v2.flv|750}}</center>
+[http://forge.universaal.org/mediawiki/images/player.swf?file=conformance_v2.flv Video]
 <br>
 <hr>
 Previous page [[RD Configuration | <<< Configure your application]] | [[Reference Documentation | Home ]] | Recommended next page to read [[RD Runtime Support | >>> Execute your universAAL application ]]

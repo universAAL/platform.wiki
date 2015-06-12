@@ -36,7 +36,7 @@ Here, the developer simply needs to write in the URL to the desired SVN Reposito
 === Video introduction for the developer depot client tool ===
 
 The video below show the usage of the Developer Depot Client tool:
-<center>{{#ev:local|developer_depot_client.flv|750}}</center>
+[http://forge.universaal.org/mediawiki/images/player.swf?file=developer_depot_client.flv Video]
 
 <br>
 <hr>

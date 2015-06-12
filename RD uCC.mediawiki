@@ -88,7 +88,7 @@ The work at the uCC is still in progress and much to be done. The basic function
 === Video introduction to the installation and usage of the tool ===
 
 An overview about the installation and usage of the uCC is given in the video below:
-<center>{{#ev:local|uCC_v2.flv|750}}</center>
+[http://forge.universaal.org/mediawiki/images/player.swf?file=uCC_v2.flv Video]
 <br>
 <hr>
 Previous page [[RD uStore | <<< Take use of the uStore]] | [[Reference Documentation | Home ]] | Recommended next page to read [[RD other | >>> More available tools ]]
