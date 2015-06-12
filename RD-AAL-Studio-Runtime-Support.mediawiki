@@ -103,7 +103,3 @@ The following video give you a visual introduction to the usage of the uAAL pax 
 <br><br>
 The following video give you a visual introduction to the usage of the pax runner tool:
 [http://forge.universaal.org/mediawiki/images/player.swf?file=pax_runner_v2.flv Video]
-
-<br>
-<hr>
-Previous page [[RD Conformance Tools | <<< Conformance Tools]] | [[Reference Documentation | Home ]] | Recommended next page to read [[RD uStore | >>> Usage of the uStore to distribute and sell applications ]] <!--[[RD Deployment Tools | >>> How to deploy your application ]] -->
