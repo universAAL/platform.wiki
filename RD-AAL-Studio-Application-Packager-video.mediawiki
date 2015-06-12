@@ -1,0 +1,5 @@
+Application Packager tool helps developers to create a .uapp file. This file contains the application(s) the developer wants to upload to the uStore, making it available for purchasing and downloading.
+
+The video-tutorial below will guide you through the process of using the tool.
+
+[http://forge.universaal.org/mediawiki/images/player.swf?file=application_packager_v2.flv Video]
