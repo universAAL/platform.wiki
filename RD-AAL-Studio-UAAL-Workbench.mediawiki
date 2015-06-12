@@ -32,8 +32,3 @@ The video-tutorial below will guide you visually through the process of using th
   
 
 [http://forge.universaal.org/mediawiki/images/player.swf?file=dashboard_v2.flv Video]
-
-<br>
-
-<hr>
-Previous page [[RD AAL Studio Installation | <<< Installation of the AAL Studio]] | [[Reference Documentation | Home ]] | Recommended next page to read [[RD Project and Item Wizard | >>> Create universAAL projects ]]
