@@ -3,10 +3,5 @@ The AAL Studio Dashboard is developed to streamline the process of developing un
 Using the universAAL Dashboard ensures that developers have access to all the relevant components through a simple interface. Starting from a box and following the arrows that are presented in Dashboard you can develop a universAAL-compliant project. 
 
 The video-tutorial below will guide you through the process of using Dashboard.
-  
 
-{{#ev:local|dashboard_v2.flv|750}}
-
-<br>
-<hr>
-[[RD Available Tools#Available videos | Videos Overview ]] | Appropriate detailed [[RD UAAL Workbench | textual description]] | Recommended next video to see [[RD AAL Studio Project and Item Wizard video | >>> How to create project and item]]
+[http://forge.universaal.org/mediawiki/images/player.swf?file=dashboard_v2.flv Video]
