@@ -37,7 +37,7 @@ So please first select "Apply" and then "Run" from the buttons at the bottom of 
 [[https://raw.githubusercontent.com/wiki/universAAL/platform/GUIClient.png|frame|border|center|GUI of the Lighting-Client]]
 
 If you got this including the four list entries for the four virtual lamps we support at our server, everything has been done well so far! To learn a little bit more about the Felix-Runtime you can click at the Eclipse-Console, type "ps" and execute this command. What you should see is this:
-<code>
+
   START LEVEL 8
     ID   State         Level  Name
  [   0] [Active     ] [    0] System Bundle (1.4.0)
@@ -86,15 +86,12 @@ If you got this including the four list entries for the four virtual lamps we su
  [  43] [Active     ] [    2] universAAL Middleware Manager API (OSGi) (1.3.2.SNAPSHOT)
  [  44] [Active     ] [    1] Apache Felix Shell Service (1.0.2)
  [  45] [Active     ] [    1] Apache Felix Shell TUI (1.0.2)
-</code>
 
 A list of all bundles currently included into the runtime. The first column shows us the ID of the bundle that can be used to e.g. start and stop it (use command "help" for all available other commands). The second column indicates the status of the bundle. All bundles should be "Active". If there is one just "installed" or "resolved" you can try to start it by using "start <id>". If there has been errors during start-up they will now show again. A helpful hint is the fact that you can debug the bundles as every other application in Eclipse. So in case of trouble you can set e.g. a break-point in the start-method of an Activator.
 
 === The running example ===
 
 If you want you can a little bit play around with the created GUI. Just select a lamp in the list and switch it on by using the appropriate button. In the Eclipse-Console the shared messages on the service-bus will be displayed. If you are familiar with RDF and Turtle-Serializer you can see details here or get information about errors. [https://github.com/universAAL/tools/wiki/Others#The_Log_Monitor Later] we will also show a good possibility to display this messages in a more handsome way. For now we are going to proceed with our Guide and continue with the next tool.
-
-<br>
 
 === Video Introduction for the run-tool ===
 
