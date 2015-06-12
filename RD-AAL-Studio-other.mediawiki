@@ -45,7 +45,3 @@ Tools developer page: [https://github.com/universAAL/tools/wiki/Log_Monitor http
 
 <hr>
 You reached the end of the universAAL life-cycle tutorial.
-
-<br>
-<hr>
-Previous page [[RD uCC | <<< using the uCC]] | [[Reference Documentation | Home ]]
