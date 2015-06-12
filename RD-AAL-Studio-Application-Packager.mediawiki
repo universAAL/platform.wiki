@@ -69,6 +69,3 @@ Finally you will get a confirmation about creation and packaging of our applicat
 
 An overview about the usage of the application packager tool is given in the video below:
 [http://forge.universaal.org/mediawiki/images/player.swf?file=application_packager_v2.flv Video]
-<br>
-<hr>
-Previous page [[RD Deployment Tools | >>> How to publish and deploy our application]] | [[Reference Documentation | Home ]] | Recommended next page to read [[RD uCC | >>> How to locally install applications by using the uCC ]]
