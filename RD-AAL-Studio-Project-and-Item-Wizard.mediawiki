@@ -53,8 +53,4 @@ The video-tutorial below will guide you through the process of using Project and
 <br>
 
 == Conclusion ==
-Now we have two empty project as a base for further work. We will fill them in a later step. Before we will leave them and concentrate at a more complex tool that we will be used to create the needed ontology for the example. This means to create a third project that give us a base for the other one. But this is a part of the next chapter.
-
-<br>
-<hr>
-Previous page [[RD UAAL Workbench | <<< The uAAL Workbench ]] | [[Reference Documentation | Home ]] | Recommended next page to read [[RD Transformations | >>> Create ontologies using UML ]]
+Now we have two empty project as a base for further work. We will fill them in a later step. Before we will leave them and concentrate at a more complex tool that we will be used to create the needed ontology for the example. This means to create a third project that give us a base for the other one.
