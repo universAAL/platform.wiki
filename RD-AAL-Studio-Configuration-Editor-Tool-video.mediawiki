@@ -2,10 +2,4 @@ The Configuration Editor supports the developer by creating configuration inform
 
 The video-tutorial below will guide you through the process of using the tool.
 
-----
-<BR>
-{{#ev:local|configuration_editor_v2.flv|750}}
-
-<br>
-<hr>
-[[RD Available Tools#Available videos | Videos Overview ]] | Appropriate [[RD Configuration | textual description]] | [[RD AAL Studio Conformance Tool video | >>> How to use the Conformance Tool]]
+[http://forge.universaal.org/mediawiki/images/player.swf?file=configuration_editor_v2.flv Video]
