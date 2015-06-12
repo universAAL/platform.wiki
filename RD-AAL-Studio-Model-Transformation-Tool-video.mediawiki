@@ -6,9 +6,4 @@ The video-tutorial below will guide you through the process of using the tool.
 
 <b>Note: the example names used in the examples below are inspired by the Lighting example or other examples. To avoid any conflicts with the existing ontologies and examples, please select your own unique identifiers for group id and/or artefact id when creating new ontologies and services.</b>
 
-<BR>
-{{#ev:local|model_transformation_v2.flv|750}}
-
-<br>
-<hr>
-[[RD Available Tools#Available videos | Videos Overview ]] | Appropriate [[RD Transformations | textual description]] | Recommended next video to see [[RD AAL Studio OWL2UML Transformation Tool video | How to use the OWL2UML Transformation Tool]]
+[http://forge.universaal.org/mediawiki/images/player.swf?file=model_transformation_v2.flv Video]
