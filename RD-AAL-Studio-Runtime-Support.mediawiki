@@ -29,7 +29,7 @@ Click 'Yes' here. Now both client and server projects together with all required
 
 Finally click first 'Apply' to save the changes and then 'Run' on bottom right of the dialog.
 
-The client and server projects will start now and you can continue with [[#Starting_the_example | the section after the next one]].
+The client and server projects will start now and you can continue with the section after the next one.
 
 === Starting the example ===
 So please first select "Apply" and then "Run" from the buttons at the bottom of the dialogue. Later you can restart the application by using "Run --> Run History --> smp.lighting.server" from the Eclipse main-menu. For now you should see a lot of text appearing at the Eclipse-Console and a small GUI like the following one should be created:
