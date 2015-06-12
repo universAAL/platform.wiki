@@ -1,1 +1,0 @@
-The Developers' Handbook is now part of the more comprehensive [[Reference Documentation | Reference Documentation]].
