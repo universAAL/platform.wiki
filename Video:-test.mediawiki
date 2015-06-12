@@ -1,2 +1,2 @@
 test
-[Video:-test]
+[[Video:-test]]
