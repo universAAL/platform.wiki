@@ -34,8 +34,8 @@ The section contains mostly links to additional resources such as forums, bug tr
 * [[Roles and Access Levels|Roles and Access Levels]]
 * See also [http://gforgegroup.com/help/ GForge Help] (in the navigation bar, select "Project Administration" &rarr; "Admin")
 *[[RD Instructions Release | Instructions to create a release]]
+* [[Tool Tutorials|Template for Tool Tutorials]]
 
-<!--** [[WP3 Tools Tutorials|Template for WP3 Tools Tutorials]]-->
 <!--** [[Utility API| The uAAL Utility API simplification]]-->
 <!--** [[Transfer|Instructions to transfer to new version of the platform]]-->
 <!--* [[Developer Handbook 0|The Developer Handbook]]-->
