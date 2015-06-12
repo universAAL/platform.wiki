@@ -1,8 +1,8 @@
 == Overview about the Deployment Tools == 
 
-After getting our lighting example locally running and tested are ready to publish it. This means to offer it at a public place. Currently there are two different methods to do this: you can either upload your application to an SVN server as open source and allow other developers to extend it, or you can publish it via the [http://forge.universaal.org/wiki/uaaltools:UStore uStore]. In the uStore only applications that are ready for use and have a provider who distributes it should be deployed.
+After getting our lighting example locally running and tested are ready to publish it. This means to offer it at a public place. Currently there are two different methods to do this: you can either upload your application to an SVN server as open source and allow other developers to extend it, or you can publish it via the [https://github.com/universAAL/tools/wiki/UStore uStore]. In the uStore only applications that are ready for use and have a provider who distributes it should be deployed.
 
-In following we will present those two possibilities. You can find more details about the developer depot client [http://forge.universaal.org/wiki/uaaltools:Developer_Depot_Client here] and details information about the uStore publish client [http://forge.universaal.org/wiki/uaaltools:UStore_Publishing_Client here].
+In following we will present those two possibilities. You can find more details about the developer depot client [https://github.com/universAAL/tools/wiki/Developer_Depot_Client here] and details information about the uStore publish client [https://github.com/universAAL/tools/wiki/UStore_Publishing_Client here].
 
 == Usage of the Deployment Tools ==
 === Upload Open Source ===

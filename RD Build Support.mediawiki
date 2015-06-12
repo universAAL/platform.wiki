@@ -1,6 +1,6 @@
 == Overview about the Build Tool==
 
-After we created our first projects in the last chapters, it is now up to prepare them for runtime. In background we are using Maven Builds, but we here also provide a tool that make things easier for you. Now we are going to use this to build the projects. More detailed information about build support is given on it's [http://forge.universaal.org/wiki/uaaltools:Service/application_project_build developer page].
+After we created our first projects in the last chapters, it is now up to prepare them for runtime. In background we are using Maven Builds, but we here also provide a tool that make things easier for you. Now we are going to use this to build the projects. More detailed information about build support is given on it's [https://github.com/universAAL/tools/wiki/Service/application_project_build developer page].
 
 <b>Note: the example names used in the examples below are inspired by the Lighting example or other examples. To avoid any conflicts with the existing ontologies and examples, please select your own unique identifiers for group id and/or artefact id when creating new ontologies and services.</b>
 

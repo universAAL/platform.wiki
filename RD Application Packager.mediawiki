@@ -1,7 +1,7 @@
 == Overview about the Application Packager == 
 Before we can publish our application to the uStore, we have to package it into a single .uapp file. This file contains the application) the developer wants to upload to the uStore, making it available for purchasing and downloading. To create the .uapp we will use the MPA Packager which provides a graphical wizard to enter all the required information.
 
-More information about the MPA packager can be found on the [http://forge.universaal.org/wiki/uaaltools:MPA_packager developer pages].
+More information about the MPA packager can be found on the [https://github.com/universAAL/tools/wiki/MPA_packager developer pages].
 
 == Packager wizard ==
 Start the tool by either clicking ''Package'' in the Dashboard or ''Package application'' in the AAL Studio menu.

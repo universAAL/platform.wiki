@@ -3,7 +3,7 @@ First we need to create the two projects for server and client. Here the ''Proje
 
 It is also possible to add new classes to an existing project by using the ''Class Wizard''. In out project we won't need additional classes so we will describe the ''Project Wizard'' only. 
 
-Information about the current development of both tools and up-to-date versions you can get from the [http://forge.universaal.org/wiki/uaaltools:Project_and_Item_Wizards developer page].
+Information about the current development of both tools and up-to-date versions you can get from the [https://github.com/universAAL/tools/wiki/Project_and_Item_Wizards developer page].
 
 <b>Note: the example names used in the examples below are inspired by the Lighting example or other examples. To avoid any conflicts with the existing ontologies and examples, please select your own unique identifiers for group id and/or artefact id when creating new ontologies and services.</b>
 <!-- in order to prepare for MW 1.2 I would avoid mentioning OSGi-->

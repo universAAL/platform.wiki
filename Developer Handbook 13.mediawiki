@@ -76,7 +76,7 @@ This is a list of the universAAL project's Expert Groups (list is in alphabetica
 *'''Tools'''
 :This group of developers works on creating and advancing the various tools that simplify the life of application developers. Additionally, the Tools Group provides tools for end-users (which allow them to easily configure their AAL system) and also maintains the uStore.
 :*[http://forge.universaal.org/gf/project/uaaltools// The Tool Group's project page]
-:*[http://forge.universaal.org/wiki/uaaltools:Main_Page The Tool Group's Wiki]
+:*[https://github.com/universAAL/tools/wiki The Tool Group's Wiki]
 :*[http://forge.universaal.org/gf/project/uaaltools/forum/ The Tool Group's forums]
 
 *'''User Interaction Management'''
