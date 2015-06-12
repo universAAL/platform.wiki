@@ -160,7 +160,7 @@ If everything was alright, the category section of our configuration should look
 
 Our configuration is ready now. Save it pressing ''Ctrl+S'' or using the corresponding menu entry and close the Configuration editor. <br>
 
-Now we will be able to configure our application when we will install it. How to do that and how to read the entered settings into our program will be shown in the section about [[RD_AAL_Studio_uCC universAAL Control Center]] later in this tutorial. But for now on we will continue with our application and check whether it is compliant tothe universAAL guidlines.
+Now we will be able to configure our application when we will install it. How to do that and how to read the entered settings into our program will be shown in the section about [[RD AAL Studio uCC | universAAL Control Center]] later in this tutorial. But for now on we will continue with our application and check whether it is compliant tothe universAAL guidlines.
 
 === Video introduction for the Configuration Editor ===
 
