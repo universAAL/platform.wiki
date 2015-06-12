@@ -1,4 +1,5 @@
 == Overview about the tasks ==
+First thing we need to do is to add some additional dependency to the pom.xml of the ''smp.lighting.client'' (same as for the server):
 
 <pre>
  <dependency>
