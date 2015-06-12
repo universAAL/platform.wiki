@@ -50,7 +50,7 @@ If you discover the store a little bit by yourself you will find already several
 
 === Video Introduction for the uStore ===
 
-The following video give you a visual introduction to the usage of the uStore:
+The following video gives you a visual introduction to the usage of the uStore:
 <center>{{#ev:local|ustore_v2.flv|750}}</center>
 
 <br>
