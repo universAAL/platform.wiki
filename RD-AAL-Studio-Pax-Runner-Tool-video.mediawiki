@@ -2,10 +2,4 @@ The Pax Runner plugin extension is used for running and debugging uAAL applicati
 
 The video-tutorial below will guide you through the process of using the tool.
 
-----
-<BR>
-{{#ev:local|pax_runner_v2.flv|750}}
-
-<br>
-<hr>
-[[RD Available Tools#Available videos | Videos Overview ]] | Appropriate detailed [[RD Runtime Support | textual description]] | Recommended next page to read [[RD uCC video | >>> How to install and use uCC]]
+[http://forge.universaal.org/mediawiki/images/player.swf?file=pax_runner_v2.flv Video]
