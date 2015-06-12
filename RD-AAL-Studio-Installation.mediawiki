@@ -38,9 +38,7 @@ After filling out everything just press "next" and continue with the installatio
 
 The video-tutorial below will guide you visually through the process of installing the tools.
 
-
-<center>{{#ev:local|installation_v2.flv|750}}</center>
-
+[http://forge.universaal.org/mediawiki/images/player.swf?file=installation_v2.flv Video]
 <br>
 
 <hr>
