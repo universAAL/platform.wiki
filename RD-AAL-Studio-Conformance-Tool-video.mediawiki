@@ -4,5 +4,5 @@ The conformance tools provide all necessary to guarantee that the code adhere to
 * Programming problems: Support to find dead code, incorrect logical statements, duplicate code or tenuous code.
 
 The video-tutorial below will guide you through the process of using the tool.
-
+<br>
 [http://forge.universaal.org/mediawiki/images/player.swf?file=conformance_v2.flv Video]
