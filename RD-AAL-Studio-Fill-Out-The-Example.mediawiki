@@ -28,11 +28,13 @@ As long as the namespace is a valid URI prefix there are no futher restrictions 
 
 The three dots here and in the following are used to indicates skipped code. At this point the project does not know about the "Lighting" class and therefore we need to add the corresponding dependency to the project. To do so we open the ''pom.xml'' file in the project root of ''smp.lighting.server'' and add the following to the ''<dependency>'' tag:
 
+<pre>
  <dependency>
         <groupId>org.universAAL.tools.samples</groupId>
         <artifactId>org.universAAL.tools.samples.lightingontology</artifactId>
         <version>0.1.0-SNAPSHOT</version>
  </dependency>
+</pre>
 
 This allows us to use the previously created ontology in our project. Now save the file and after the automatic build of the workspace we can add the ''import org.universAAL.ontology.lighting.Lighting;'' to SCalleeProvidedService and the class should compile without errors (the ontology project need do be build like shown in the [[RD Build Support | Build Tool chapter]]). Next we need three additional URIs, one for every function we want to provide in our service. So we will add the following attributes to SCalleeProvidedService:
 
