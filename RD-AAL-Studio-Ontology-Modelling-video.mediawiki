@@ -17,11 +17,13 @@ The video-tutorial below will guide you through the process of using the tool.
 <BR>
 {{#ev:local|ontology_modelling_v2.flv|750}}
 
+<html>
 <object height="618" width="750">
 <param name="movie" value="http://forge.universaal.org/mediawiki/images/player.swf?file=ontology_modelling_v2.flv">
 <param name="wmode" value="transparent">
 <embed src="http://forge.universaal.org/mediawiki/images/player.swf?file=ontology_modelling_v2.flv" type="application/x-shockwave-flash" wmode="transparent" height="618" width="750">
 </object>
+</html>
 
 <br>
 <hr>
