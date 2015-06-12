@@ -1,11 +1,11 @@
 Tutorials:
 * [[Developer Guide|Developer Guide]] (by Alvaro)
-* [[Reference-Documentation|Developer Handbook]] (by Tim et.al.)
-* [[Lifecycle|Lifecycle & Tools]]
+* [[Developer Handbook|Reference Documentation]] (by Tim et.al.)
+* [[Lifecycle & Tools|Lifecycle]]
 
 Support:
-* [[RD Release History | Release History]] and [[Transfer | Transfer Instructions]]
+* [[Release History | RD Release History]] and [[Transfer | Transfer Instructions]]
 * [http://depot.universaal.org/Resources/app-doc/latest/ JavaDoc for application developers]
-* [[RD Troubleshooting | Troubleshooting ]]
+* [[Troubleshooting | RD Troubleshooting]]
 
 
