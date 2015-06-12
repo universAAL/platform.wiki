@@ -13,7 +13,7 @@ Information about the current development of both tools and up-to-date versions 
 === Create new projects ===
 Now we are going to create the server-project of the [[RD AAL Studio | lighting example]] by using "AAL Studio -> Create a new application project" from the menu or "File -> New Project -> AAL Studio -> universAAL project". For sure you can also start it by using the Dashboard (Project Definition --> Create). You should see a dialog like given in the following figure at the left:
 
-[[https://raw.githubusercontent.com/wiki/universAAL/platform/Create server project.png|300px|frame|border|center|Create server project]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Create_server_project.png|300px|frame|border|center|Create server project]]
 
 Used values:<br/>
 '''Group ID: '''org.universAAL.tools.samples<br/>
@@ -28,7 +28,7 @@ In the figure we already filled out all fields according the server of the light
 To publish Context-Events or call services there are default classes available and you do not necessarily derive your own implementations. In most cases the default classes will satisfy your needs. More information about that you can get [[RD Fill Out The Example | later in the tutorial]].
 But now we will concentrate on our example, where we finish the wizard (by using the "Finish" button) and the server-project will be created. The client-project can now be created straightforward. To make things easier you can see all filled out fields like for the server in the following figure:
 
-[[https://raw.githubusercontent.com/wiki/universAAL/platform/Create client project.png|300px|frame|border|center|Create client project]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Create_client_project.png|300px|frame|border|center|Create client project]]
 
 Used values:<br/>
 '''Group ID: '''org.universAAL.tools.samples<br/>
@@ -40,7 +40,7 @@ Used values:<br/>
 
 The main differences when creating the client are the changed Artifact-ID and choice of other Prebuilt-classes (right). Because here we want to receive context-events and call for services, we are going to create a service-caller and a context-subscriber. If both projects are created properly they should have a structure like shown in the following figure:
 
-[[https://raw.githubusercontent.com/wiki/universAAL/platform/Overview about the created projects.png|frame|border|center|Overview about the created projects]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Overview_about_the_created_projects.png|frame|border|center|Overview about the created projects]]
 
 This is already very similar to the one provided in the original lighting example, except of that we are going to create extra classes for context publishing and service caller. This is not mandatory because there are standard implementations available ( DefaultContextPublisher and DefaultServiceCaller), but we will use it here anyway to clarify the concept. The project structure also fits the best practice (source and resource folders for code and testing) and needs of Maven (the pom.xml file). Like you can see within the server there is already created an additional class SCalleeProvidedService that must be used for extension of the service-ontology.
 
