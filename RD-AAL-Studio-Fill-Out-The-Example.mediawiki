@@ -208,9 +208,7 @@ First we are parsing the index of the lamp from the passed URI and then change t
 <br/>
 All that left open now is the method ''communicationChannelBroken'', but here we will not have to do something at this point. Finally do not forget the enclosing bracket of the class:
 
-<code>
- }    
-</code>
+ }
 
 At this point the server-project is finished and you can build it. If the build succeed you can process with the client.
 
@@ -233,32 +231,25 @@ First thing we need to do is to add some additional dependency to the pom.xml of
 
 Save the file and we can start to fill the CSubscriber with code:
 
-<code>
  public class CSubscriber extends ContextSubscriber {
     private static ServiceCaller caller;
-</code>
 
 Since we want to publish context-events in this class we take ''org.universAAL.middleware.context.ContextSubscriber'' as a base (like generated). To make this example as easy as possible we will also make our needed server-calls in this class and use a standard implementation of the ''org.universAAL.middleware.service.ServiceCaller''. This mean that the class ''SCaller'' should be deleted (together with according lines in the Constructor and the server Activator class). Next we define again two needed URI's:
 
-<code>
     private static final String LIGHTING_CONSUMER_NAMESPACE = "http://sample.universAAL.org/LightingConsumer.owl#";
     
     private static final String OUTPUT_LIST_OF_LAMPS = LIGHTING_CONSUMER_NAMESPACE + "controlledLamps";
-</code>
 
 First is the namespace of the client and second one the URI for the output of a request for the controlled lamps. Now we will add method to create the needed request to receive the available light-sources in the system somewhere in the class:
 
-<code>
     public ServiceRequest getAllLampsRequest() {
        ServiceRequest getAllLamps = new ServiceRequest(new Lighting(), null);
        getAllLamps.addRequiredOutput(OUTPUT_LIST_OF_LAMPS, new String[] { Lighting.PROP_LIGHT_SOURCE});
        return getAllLamps;
     }
-</code>
 
 ''org.universAAL.middleware.service.ServiceRequest'' is also a by the middleware provided class. What we pass to its constructor is the shared base from the server like created in the ''smp.lighting.ont'' project, the ''org.universAAL.tools.samples.lighting.ont.owl.Lighting'' class, to indicate the type of services we are searching for. The second parameter offers to provide a user that is involved in the process, but we can still leave it used. What we need is a call to ''addRequiredOutput''. This to indicate that we expect to get an output ''OUTPUT_LIST_OF_LAMPS'' from the path ''Lighting.PROP_LIGHT_SOURCE''. OUTPUT_LIST_OF_LAMPS do not have to be similar with the output-property in the server-project! This is only to identify the output later in the request like is done in the following method:
 
-<code>
     public String[] getControlledLamps() {
        ServiceResponse sr = caller.call(getAllLampsRequest());
  
@@ -272,12 +263,10 @@ First is the namespace of the client and second one the URI for the output of a 
  
        return null;
     }
-</code>
 
 Here we use ''getAllLampsRequest'' to create a request that we pass to the call method of the ServiceCaller (created below in the constructor). As feedback we get back a ''org.universAAL.middleware.service.ServiceResponse'' object, like we already seen for the ''invalid_input'' attribute from the server. From where we got the result we do not know (without further steps) and all this is completely up to the system. If the call-status of the request is not ''CallStatus.succeeded'' (''org.universAAL.middleware.service.CallStatus'') it has been failed and we have to return ''null''. Otherwise we have a look at the requested output by passing the URI of the output to the method ''getOutput'' from ServiceResponse. Like we defined in the server this is a list with LightSources. We iterate the list, extract the URI's and return the result.<br/>
 One more service-request is needed to control the different lamps after we received them. This is done with the following methods:
 
-<code>
     private ServiceRequest getLampValueRequest(String lampURI, int value) {
        ServiceRequest request = new ServiceRequest( new Lighting(), null);
        request.addValueFilter(new String[] { Lighting.PROP_LIGHT_SOURCE}, new LightSource(lampURI));    
@@ -292,42 +281,34 @@ One more service-request is needed to control the different lamps after we recei
        ServiceResponse sr = caller.call(getLampValueRequest(lampURI, on ? 100 : 0));    
        return sr.getCallStatus() == CallStatus.succeeded;
     }
-</code>
 
 Lets first have a look at ''switchLamp''. Here we again pass a ServiceRequest object to the call-method of ServiceCaller and return if the operation has been a success or not. A little bit more complicated is ''getLampValueRequest''. The creation of the ServiceRequest object is similar to the one in ''getAllLampsRequest''. But then we have no output put need to define an input value. First we use ''addValueFilter'' to filter the affected elements of the request to be a part of Lighting.PROP_LIGHT_SOURCE and a light-source with ''lampURI''. The we add the change-effect wit ''addChangeEffect'' and passes the path to the property to change and the value to set the light-source to.<br/>
 This was all about the call of services, but still open is the handling of the context-subscription. Therefore we first need to create appropriate patterns in the already given method ''getPermanentSubscriptions'':
 
-<code>
      private static ContextEventPattern[] getPermanentSubscriptions() {
         ContextEventPattern cep = new ContextEventPattern();
         cep.addRestriction(MergedRestriction.'''getAllValuesRestriction'''(ContextEvent.PROP_RDF_SUBJECT, LightSource.MY_URI));
         return new ContextEventPattern[] {cep};
      }
-</code>
 
 We take use of the provided class ''org.universAAL.middleware.context.ContextEventPattern'' and create a new instance of it. Then we add a ''org.universAAL.middleware.owl.MergedRestriction'' to the pattern like already done in the server-project (in the static-part of ''SCalleeProvidedService''). Here we use ''Restriction.getAllValuesRestriction'' to restrict the passed events to all these where the subject (ContextEvent.PROP_RDF_SUBJECT) is (an instance of) a light-source (LightSource.MY_URI). We give it back as array so that we can directly pass it to the parent constructor (first of the two automatically created constructors can be deleted):
 
-<code>
     protected CSubscriber(ModuleContext context) {
        super(context, ''getPermanentSubscriptions()'');
        caller = new DefaultServiceCaller(context);
     }
-</code>
 
 Only surprising thing here is the construction of the ''org.universAAL.middleware.service.DefaultServiceCaller'', but it need to have only the provided Module-Context as parameter. All context-events that passes the filter then are handled in the method ''handleContextEvent'':
 
-<code>
     public void handleContextEvent(ContextEvent event) {
        System.out.println("Received a context-event with subject " + event.getSubjectURI() + " and predicate " + event.getRDFPredicate());
     }
-</code>
 
 Here we only make a small text out about the incoming events. In principle you can put here everything you want to do handle the new context information.
 
 === Lighting GUI ===
 To really control the lamps we need to have a small user-interface. Please create a new class in your smp.lighting.client project (same package like the other one, right-click this, select "New -> Class" and use ''LightingGUI'' as name) and fill it like this:
 
-<code>
  package org.universAAL.tools.samples.lighting.client;
  
  import java.awt.Dimension;
@@ -395,12 +376,10 @@ To really control the lamps we need to have a small user-interface. Please creat
        this.csubscriber = csub;
        start(csub.getControlledLamps());
     }
- } 
-</code>
+ }
  
 The class should compile without any trouble. If you need help about using AWT/Swing you can find help for example at the [http://download.oracle.com/javase/tutorial/uiswing/ pages of oracle]. But in principle the class should be ready for compile without any errors. It simply starts a small GUI including two buttons and a list that shows the available buttons. To load the GUI we need to initialize it in the start method of the ''Activator'' class from the client-project. Therefore this have to look like presented in the following:
 
-<code>
     public void start(BundleContext bcontext) throws Exception {
        Activator.osgiContext=bcontext;
        Activator.context = uAALBundleContainer.THE_CONTAINER
@@ -408,7 +387,7 @@ The class should compile without any trouble. If you need help about using AWT/S
        csubscriber=new CSubscriber(context);
        new LightingGUI(csubscriber);
     }
-</code>
+
 Now build the project by using the Build Tool and if you got the message below we are finished at this point and can continue to the next tool.
 
 [[https://raw.githubusercontent.com/wiki/universAAL/platform/ClientProjectBuildSuccess.png|center|border|frame|Sucessfull build of the clientproject]]
