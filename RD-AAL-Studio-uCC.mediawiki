@@ -71,12 +71,9 @@ To access the configuration parameters from the program code we have to register
 
 Now you are able to access this configuration with an instance of the "ConfigurationPreferences" class. So if we want to use the values given by the user we need to read it out. This can be done for example by the following code somewhere in the constructor of the SCallee class in the ''smp.lighting.server'' project:
 
-
-<pre>
-config = new ConfigPreferences(FrameworkUtil.getBundle(this.getClass()).getBundleContext().getBundle());
-setAutomaticBehaviour(config.getBoolean("time_config.AutomaticBehaviour"));
-setTimeToDisable(config.getBoolean("time_config.SwitchOffTime"));
-</pre>
+ config = new ConfigPreferences(FrameworkUtil.getBundle(this.getClass()).getBundleContext().getBundle());
+ setAutomaticBehaviour(config.getBoolean("time_config.AutomaticBehaviour"));
+ setTimeToDisable(config.getBoolean("time_config.SwitchOffTime"));
 
 == Future work ==
 The work at the uCC is still in progress and much to be done. The basic functionalities will be improved in the future and additional one will be included. One way we are going is to make it possible to write applications as a plug-in for the uCC. This allows you to directly show your graphical interfaces as a part of the universAAL platform. Also we will improve the interaction between uStore and uCC to make using of universAAL for a user as easy as possible.
