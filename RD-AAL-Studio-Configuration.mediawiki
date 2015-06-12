@@ -11,7 +11,6 @@ For example if we would like to extend our lighting application to automatically
 
 To enable the usage of the Configuration Editor together with our application, we have to enter two further dependencies to the ''pom.xml'' file of the server project like already done in the previous chapter. Open the pom file and add following dependency tags:
 
-<code>
  <dependency>
     <groupId>org.universAAL.tools.ucc</groupId>
     <artifactId>ucc.configuration.model</artifactId>
@@ -22,8 +21,6 @@ To enable the usage of the Configuration Editor together with our application, w
     <artifactId>ucc.configuration.configinstancestorage</artifactId>
     <version>2.0.1-SNAPSHOT</version>
  </dependency>
-</code>
-
 
 === Configuration Validator ===
 
@@ -163,13 +160,9 @@ If everything was alright, the category section of our configuration should look
 
 Our configuration is ready now. Save it pressing ''Ctrl+S'' or using the corresponding menu entry and close the Configuration editor. <br>
 
-Now we will be able to configure our application when we will install it. How to do that and how to read the entered settings into our program will be shown in the section about [[http://forge.universaal.org/wiki/RD uCC universAAL Control Center]] later in this tutorial. But for now on we will continue with our application and check whether it is compliant tothe universAAL guidlines.
+Now we will be able to configure our application when we will install it. How to do that and how to read the entered settings into our program will be shown in the section about [[RD_AAL_Studio_uCC universAAL Control Center]] later in this tutorial. But for now on we will continue with our application and check whether it is compliant tothe universAAL guidlines.
 
 === Video introduction for the Configuration Editor ===
 
 The video below show the usage of the Configuration extractor:
 [http://forge.universaal.org/mediawiki/images/player.swf?file=configuration_editor_v2.flv Video]
-
-<br>
-<hr>
-Previous page [[RD Fill Out The Example | <<< Write universAAL Code]] | [[Reference Documentation | Home ]] | Recommended next page to read [[RD Conformance Tools | >>> How to use the Conformance Tools ]]
