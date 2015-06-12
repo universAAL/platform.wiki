@@ -6,10 +6,4 @@ The main prerequisites for the AAL Studio are:
 
 The video-tutorial below will guide you through the process of installing the tools.
 
-
-
-{{#ev:local|installation_v2.flv|750}}
-
-<br>
-<hr>
-[[RD Available Tools#Available videos | Videos Overview ]] | Appropriate detailed [[RD AAL Studio Installation | textual description]] | Recommended next video to see [[RD AAL Studio Dashboard video | >>> How to use the Dashboard]]
+[http://forge.universaal.org/mediawiki/images/player.swf?file=installation_v2.flv Video]
