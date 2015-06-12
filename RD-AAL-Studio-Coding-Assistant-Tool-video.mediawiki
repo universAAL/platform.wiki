@@ -3,10 +3,4 @@ This tool is responsible for presentation of universAAL OWL file and facilitates
 
 The video-tutorial below will guide you through the process of using the tool.
 
-----
-<BR>
-{{#ev:local|coding_assistant_v2.flv|750}}
-
-<br>
-<hr>
-[[RD Available Tools#Available videos | Videos Overview ]] | Appropriate [[RD Build Support | textual description]] | Recommended next video to see [[RD AAL Studio Configuration Editor Tool video | >>> How to use the Configuration Editor Tool]]
+[http://forge.universaal.org/mediawiki/images/player.swf?file=coding_assistant_v2.flv Video]
