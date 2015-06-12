@@ -37,7 +37,3 @@ Here, the developer simply needs to write in the URL to the desired SVN Reposito
 
 The video below show the usage of the Developer Depot Client tool:
 [http://forge.universaal.org/mediawiki/images/player.swf?file=developer_depot_client.flv Video]
-
-<br>
-<hr>
-Previous page [[RD Fill Out The Example | <<< Write universAAL code]] | [[Reference Documentation | Home ]] | Recommended next page to read [[RD Configuration | >>> How to use the Configuration Tool ]]
