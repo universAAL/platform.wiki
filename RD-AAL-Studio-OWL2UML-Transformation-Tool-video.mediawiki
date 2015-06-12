@@ -2,10 +2,4 @@ This AAL Studio tool is intended to simplify the usage of ontologies while devel
 
 The video-tutorial below will guide you through the process of using the tool.
 
-----
-<BR>
-{{#ev:local|owl2uml_transformation_v2.flv|750}}
-
-<br>
-<hr>
-[[RD Available Tools#Available videos | Videos Overview ]] | Appropriate [[RD Transformations | textual description]] | Recommended next video to see [[RD AAL Studio Build Tool video | How to build Services/Applications]]
+[http://forge.universaal.org/mediawiki/images/player.swf?file=owl2uml_transformation_v2.flv Video]
