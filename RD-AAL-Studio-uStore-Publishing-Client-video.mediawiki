@@ -1,0 +1,5 @@
+uStore Publishing Client tool is intended for universAAL application developers. It allows the uploading of an application from AAL Studio to uStore through the implemented wizard.
+
+The video-tutorial below will guide you through the process of using the tool.
+
+[http://forge.universaal.org/mediawiki/images/player.swf?file=uStore_client_v2.flv Video]
