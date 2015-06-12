@@ -16,7 +16,7 @@ The video-tutorial below will guide you through the process of using the tool.
 
 <BR>
 {{#ev:local|ontology_modelling_v2.flv|750}}
-[http://forge.universaal.org/mediawiki/images/player.swf?file=ontology_modelling_v2.flv" type="application/x-shockwave-flash"]
+[http://forge.universaal.org/mediawiki/images/player.swf?file=ontology_modelling_v2.flv" Video]
 
 <br>
 <hr>
