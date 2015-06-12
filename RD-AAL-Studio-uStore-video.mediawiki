@@ -2,10 +2,4 @@ uStore is the one-stop-shop for universAAL services of all kinds: software, hard
 
 The video-tutorial below will guide you through the process of using the tool.
 
-----
-<BR>
-{{#ev:local|ustore_v2.flv|750}}
-
-<br>
-<hr>
-[[RD Available Tools#Available videos | Videos Overview ]] | Appropriate [[RD uStore | textual description]] | Recommended next page to read [[RD AAL Studio uAAL Pax Runner Tool video | >>> How to run the project using the uAAL Pax Runner Tool]]
+[http://forge.universaal.org/mediawiki/images/player.swf?file=ustore_v2.flv Video]
