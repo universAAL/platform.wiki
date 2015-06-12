@@ -66,10 +66,8 @@ The lighting example should be started now and you should be able to see the lam
 === Read the configuration values  ===
 To access the configuration parameters from the program code we have to register the configuration first.
 
-<pre>
-configURL = FrameworkUtil.getBundle(this.getClass()).getResource("/serverConfiguration.xml ");
-configReg.registerConfigurationDefinition(configURL);
-</pre>
+ configURL = FrameworkUtil.getBundle(this.getClass()).getResource("/serverConfiguration.xml ");
+ configReg.registerConfigurationDefinition(configURL);
 
 Now you are able to access this configuration with an instance of the "ConfigurationPreferences" class. So if we want to use the values given by the user we need to read it out. This can be done for example by the following code somewhere in the constructor of the SCallee class in the ''smp.lighting.server'' project:
 
@@ -89,6 +87,3 @@ The work at the uCC is still in progress and much to be done. The basic function
 
 An overview about the installation and usage of the uCC is given in the video below:
 [http://forge.universaal.org/mediawiki/images/player.swf?file=uCC_v2.flv Video]
-<br>
-<hr>
-Previous page [[RD uStore | <<< Take use of the uStore]] | [[Reference Documentation | Home ]] | Recommended next page to read [[RD other | >>> More available tools ]]
