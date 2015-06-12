@@ -51,7 +51,3 @@ For most of the pages there are also introducing videos available. They are also
 * [[RD AAL Studio uAAL Pax Runner Tool video | How to run the project using the uAAL Pax Runner Tool]]
 * [[RD AAL Studio Pax Runner Tool video | How to run the project using the Pax Runner Tool]]
 * [[RD AAL Studio uCC video | How to install and use universAAL Control Center (uCC)]]
-
-<br>
-<hr>
-Previous page [[RD Development Environment Setup | <<< Environment Setup]] | [[Reference Documentation | Home ]] | Recommended next page to read [[RD AAL Studio | >>> The AAL Studio ]]
