@@ -1,8 +1,0 @@
-A section that describes the concepts on which the Service Orchestrator component will be based on.
-*What it does
-*How it can be used
-*Examples for how to use it
-
-<br>
-<hr>
-[[Reference Documentation | Home ]] | Recommended next page to read [[RD Profiling | >>> Manage profiles of different users ]]
