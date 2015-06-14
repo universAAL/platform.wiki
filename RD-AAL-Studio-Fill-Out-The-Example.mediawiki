@@ -5,7 +5,7 @@ Now we are going to implement the Server and the Client project on top of the [[
 <b>Note: the example names used in the examples below are inspired by the Lighting example or other examples. To avoid any conflicts with the existing ontologies and examples, please select your own unique identifiers for group id and/or artefact id when creating new ontologies and services.</b>
 
 == The Server Project ==
-If you have finished the steps like given in the [[RD Project and Item Wizard | chapter about the Project Wizard]], all classes we need in the ''smp.lighting.server'' project are already created. We will fill out the classes step by step like given by the caption of every sub-chapter. The class ''Activator'' can remain like it is at this point. 
+If you have finished the steps like given in the [[RD AAL Studio Project and Item Wizard | chapter about the Project Wizard]], all classes we need in the ''smp.lighting.server'' project are already created. We will fill out the classes step by step like given by the caption of every sub-chapter. The class ''Activator'' can remain like it is at this point. 
 
 === The class "SCalleeProvidedService" ===
 First thing we want to lay hand on is the created class ''SCalleeProvidedService''. This class is used to extend the provided service of an ontology by the special needs of the application (for sure you can also implement a new service or directly use the one of the ontology). Including a first small extension it should look like this:
