@@ -40,8 +40,3 @@ The video-tutorial below will guide you visually through the process of installi
 
 
 [http://forge.universaal.org/mediawiki/images/player.swf?file=installation_v2.flv Video]
-
-<br>
-
-<hr>
-Previous page [[RD AAL Studio | <<< The AAL Studio]] | [[Reference Documentation | Home ]] | Recommended next page to read [[RD UAAL Workbench | >>> Functionalities of the AAL Studio Dashbord]]
