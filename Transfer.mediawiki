@@ -5,7 +5,8 @@ This page contains instruction on how to transfer your existing code from one re
 
 == General Upgrade Instructions ==
 
-#test
+Unfortunately Apache Karaf does not support automatic feature upgrade yet, but there are some OSGi commands to upgrade uAAL bundles on the go:
+#Manually force an upgrade of bundle with number XX (repeat, in order, for all bundles)
 
 {|
 !old dependency
