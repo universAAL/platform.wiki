@@ -162,7 +162,7 @@ Some explanations:
  ----------------------------------------
  * Peer ID: 89d9d2b2-ce62-4123-bb60-d4a5a11f1d54 - Peer Role: COORDINATOR
 
-* Lastly, you can find [http://forge.universaal.org/wiki/RD Middleware| here] some more information on how to configure the universAAL middleware (configure the communication channels, discovery connectors or how to run universAAL without networks)
+* Lastly, you can find [[RD Middleware| here]] some more information on how to configure the universAAL middleware (configure the communication channels, discovery connectors or how to run universAAL without networks)
 
 == Running the Lighting Example of one Karaf instance ==
 
