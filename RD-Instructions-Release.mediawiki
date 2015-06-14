@@ -9,7 +9,7 @@ The universAAL platform requires:
 * Java 1.6, please configure also the JAVA_HOME environment variable
  export JAVA_HOME=<PATH TO YOUR JAVA command, ie. usr/java/jdk1.5.0_07/bin/java>
 
-* OSGi execution environment. We recommend to run the universAAL platform with Apache Karaf and develop by means of our AAL Studio (Eclipse-based IDE well integrated with Felix) [http://forge.universaal.org/wiki/support:RD_Development_Environment]
+* OSGi execution environment. We recommend to run the universAAL platform with Apache Karaf and develop by means of our AAL Studio (Eclipse-based IDE well integrated with Felix) [[RD-Development-Environment]]
 
 == Creating a universAAL release ==
 
