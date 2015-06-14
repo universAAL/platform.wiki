@@ -301,7 +301,7 @@ The main difference is that you are running an AAL Space composed by 2 nodes. On
 
 As soon as you invoke '''Get Lamps''' or '''ON/OFF''' buttons, the nodes exchange message over the [[RD-Overview| universAAL busses]]
 
-Refer to [http://forge.universaal.org/wiki/RD Middleware#Useful_karaf_features| this page] to configure the universAAL middleware.
+Refer to [[RD-Middleware#Useful_karaf_features| this page]] to configure the universAAL middleware.
 
 = How to develop with Karaf =
 
