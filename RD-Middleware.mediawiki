@@ -1,9 +1,9 @@
 = Advanced Topics =
-This section provides more detailed information about how to configure the universALL middleware.
+This section provides more detailed information about how to configure the universAAL middleware.
 
 == Configuration Files ==
 
-The [http://universaal.aaloa.org/| universAAL releases] has been prepared by modifying the Karaf 2.2.9 with some extra configuration files. This section describes the configuration files we added for the purpose of universAAL.
+The [http://universaal.aaloa.org/| universAAL releases] have been prepared by modifying the Karaf 2.2.9 with some extra configuration files. This section describes the configuration files we added for the purpose of universAAL.
 
 === universAAL MW configuration files ===
 The universAAL middleware relies on the following configuration files (universaal-3.2.0-on-karaf is home directory of the universAAL release) :
@@ -89,13 +89,13 @@ We noticed that by removing the previous line ('''-Djava.net.preferIPv4Stack=tru
 If you find some troubles starting the universAAL mw under Unix, try exporting the following environmental variable before stating the universAAL MW: 
  $ export JAVA_OPTS='-Djava.net.preferIPv4Stack=true -Dnet.slp.port=5555'
 
-=== Run univeraAAL middleware without network ===
+=== Run universAAL middleware without network ===
 
 You can run the universAAL middleware without the network. In this is the case you will use your loopback network interface.
 
 * First of all you '''must''' have all the bundles installed locally (in your .m2 directory). Remember that without Internet, Karaf cannot download any bundle at runtime. You need at lease to install with Maven the following universAAL projects
-# [http://forge.universaal.org/gf/project/middleware/scmsvn/?action=browse&path=%2Ftrunk%2F| univerAAL middleware]
-# [http://forge.universaal.org/gf/project/support/scmsvn/?action=browse&path=%2Ftrunk%2F| univerAAL support]
+# [https://github.com/universAAL/middleware| universAAL middleware]
+# [https://github.com/universAAL/distro.karaf| univerAAL Karaf distro]
 
 Usually you need to move to the pom directory,
  universAAL-middleware/trunk/pom
@@ -111,7 +111,7 @@ On Windows append thhe following property at the end of the configuration file:
  universaal-3.2.0-on-karaf/etc/system.properties
  -Dnet.slp.intefaces=127.0.0.1
 
-* Run the [http://forge.universaal.org/wiki/support:Karaf-runner| universAAL release]
+* Run the [[Karaf-runner universAAL release]]
 
 
 === Run multiple Karaf instances with the universAAL middleware on the same node ===
