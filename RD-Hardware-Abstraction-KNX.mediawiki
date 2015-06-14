@@ -40,7 +40,7 @@ Fig. 1.1 shows the detailed component design of the uAAL KNX integration archite
 
 [[https://raw.githubusercontent.com/wiki/universAAL/platform/LDDI-layers-KNX-ISO11073-uAAL-simple.png|600px|thumb|center|Fig. 1.1: uAAL KNX integration architecture]]
 
-One layer consits of one or more components (OSGi bundles). Those components are encapsulated in their layers and have no dependencies to components in other layers (except on the two libraries which are used in multiple layers and do not belong to a specific layer). This means that developers can use just one or two of the existing layers (components) and create components for the third layer on their own. When could this scenario be applicable:
+One layer consists of one or more components (OSGi bundles). Those components are encapsulated in their layers and have no dependencies to components in other layers (except on the two libraries which are used in multiple layers and do not belong to a specific layer). This means that developers can use just one or two of the existing layers (components) and create components for the third layer on their own. When could this scenario be applicable:
 * E.g. if you want to use another standard than ISO 11073-10471 on the abstraction layer
 * or, if you want to integrate the KNX components to another system/platform (non-uAAL), you can use just Access and/or Abstraction Layer components
 * even using other sensors than KNX and integrate them in uAAL is possible. Just take existing components from Intergration and/or Abstraction Layer and create new Access Layer components for your sensor protocol
