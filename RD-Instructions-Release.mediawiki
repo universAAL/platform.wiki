@@ -155,4 +155,4 @@ In the line output by each of the above commands watch out for
 Version numbers in parenthesis at the end of each row should all be the same.
 
 == Testing R-API (TO DO) ==
-http://forge.universaal.org/wiki/rinterop:Remote_API
+https://github.com/universAAL/remote/wiki/Remote-API
