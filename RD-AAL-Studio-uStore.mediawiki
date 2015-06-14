@@ -26,11 +26,11 @@ After you have clicked it you can start the registration process by select the "
 Now please fill out the log-in form with you credentials. The given values in the example below are only an example how to fill out every field. Only fields that have a small * at its front are need to filled out. All the others can be given as an optional choice. If you are done please close the dialogue by using the "Submit" button.
 If everything works well a page called "My Account Summary" should appear. Otherwise please follow the instructions given by the bubbles at the right of the field that cause the error. If not already automatically done we now can log-in us in the uStore system by using the credentials given before.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/platform/UStoreLogIn.png‎|center|border|frame|uStore login]]
+[[UStoreLogIn.png‎]]
 
 If everything have worked fine the menu-bar of the uStore should look like in the following:
 
-[[https://raw.githubusercontent.com/wiki/universAAL/platform/UStoreLoggedInHeader.png‎|center|border|frame|Menu-barof uStore after logged in]]
+[[UStoreLoggedInHeader.png‎]]
 
 Since now uStore is able to save your ordered applications and give individual support if needed.
 
