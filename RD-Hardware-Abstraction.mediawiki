@@ -1,28 +1,6 @@
-page editor: [http://forge.universaal.org/gf/user/alfiva Alvaro Fides], [http://forge.universaal.org/gf/user/foex/ Thomas Fuxreiter] | last revision: 2013-01-29 | based on platform version: [[RD Release History |2.0.0]]
-<hr>
-<br>
-<br>
+
 [[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Hardware Abstraction ZigBee </font>
-<br>
-<br>
-<br>
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=black; align=left; valign=top;"
-! align="left" bgcolor="#EEEEEE" colspan="2" | Audience
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | &nbsp;
-| Interested Reader (is still learning, what the universAAL platform is)
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | x
-| universAAL Beginner (is planning to write a first universAAL-based application)
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | x
-| universAAL Intermediate (has written a couple of simple applications using the platform's middleware) 
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | x
-| universAAL Expert (has written sophisticated applications using various platform components)
-|-
-|}
-<br>
+
 __TOC__
 == Introduction ==
 
@@ -219,7 +197,3 @@ Before you run, you will have to configure the devices you want to export to uAA
 (The character "\" is for Java. Just put it before every character ":") If you don´t know the identifier of a device, don´t worry. New detected devices are automatically added and assigned to Uninitialized location. You can change that location later and it will be updated when the exporter is restarted. In the future there will be special configuration applications instead of files.
 
 To start the exporter just make sure that all uAAL bundles and all ZB4OSGi bundles are already started.
-
-<br>
-<hr>
-[[Reference Documentation |Home]] | [[External Runners |Back]] | [[#top|Up]] | [[RD Hardware Abstraction KNX |Next]]
