@@ -92,7 +92,7 @@ Not all applications should provide a configuration interface; a configuration i
 
 ===Definitions===
 The Edition of configuration is an extension of the definition. All the functionality of the DE is extended so it can be edited.
- [[https://raw.githubusercontent.com/wiki/universAAL/platform/ConfigurationEditorsDefinitions.png|center|thumb|600px|Figure 4: Extended Definition interfaces for edition]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/ConfigurationEditorsDefinitions.png|center|thumb|600px|Figure 4: Extended Definition interfaces for edition]]
 
 For both configuration parameter and file there is a default set, so the root entity configuration has the methods to directly set to default and check if the default is already set.
 DE does not offer the current value as main functionlity, so for each DE a getter is provided (getConfiguredValue, in case of Configuration Parameter type and pullFile in case of Configuration File type). For edition a setter is also provided (setValue for parameters, pushFile for files).
