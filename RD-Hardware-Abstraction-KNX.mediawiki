@@ -57,11 +57,8 @@ Tools you need to build and run the components:
 
 
 ==Running uAAL KNX components (version 2.0.2) in Apache Karaf with uAAL middleware 2.0.0==
-We use an uAAL customized Karaf framework which can be obtained from the uAAL Support repository:
-<pre>svn co http://forge.universaal.org/svn/support/trunk/karaf.distros/karaf4uAAL2.2.9-WIN</pre>
-There are several Karaf frameworks available in the karaf.distros folder (e.g. for Linux). We use the Windows version in this tutorial.
-
-Note: To get access to the uAAL Support repository please read [http://forge.universaal.org/wiki/RD First Steps First Steps].
+We use an uAAL customized Karaf framework which can be obtained from
+[https://github.com/universAAL/distro.pax].
 
 There is a uAAL KNX karaf feature in place. The feature includes all needed KNX artefacts together with configuration files and a demo KNX configuration. Using this feature in Karaf you have almost no additional setup work to do :)
 This feature is already included in the above universAALized Karaf framework (karaf4uAAL2.2.9-WIN).
