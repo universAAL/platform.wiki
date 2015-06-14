@@ -26,7 +26,7 @@ If you don't mind uninstalling all bundles of your Karaf distro you can upgrade 
    <artifactId>org.osgi.core</artifactId>
  </dependency></code>
 |
- &lt;dependency&lt;
+ <<nowiki />dependency>
    &lt;groupId&lt;org.osgi&lt;/groupId&lt;
    &lt;artifactId&lt;org.osgi.core&lt;/artifactId&lt;
  &lt;/dependency&lt;
