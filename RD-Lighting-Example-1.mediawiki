@@ -21,7 +21,3 @@ The Lighting Example is a set of universAAL-based applications that simulate the
 <br>
 <br>
 Once you have learned how to compile and run universAAL-based applications, we will get back to the Lighting Example and you will run it yourself on your PC as a first "real" universAAL-based application. As hinted at above, we will also refer to the Lighting Example now and again in subsequent chapters in order to explain various aspects of universAAL.  
-<br>
-<br>
-<hr>
-[[Reference Documentation |Home]] | [[RD Overview |Back]] | [[#top|Up]] | [[RD First Steps |Next]]
