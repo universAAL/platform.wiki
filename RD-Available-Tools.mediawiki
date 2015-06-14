@@ -18,7 +18,6 @@ Below you find an overview about the available pages. We recommend to follow the
 * [[RD AAL Studio Transformations | Transformations]]
 * [[RD AAL Studio Build Support | Build support]]
 * [[RD AAL Studio Fill Out The Example | Write universAAL code]]
-* [[RD AAL Studio Developer Depot Client | Developer Depot Client]]
 * [[RD AAL Studio Configuration | Configuration]]
 * [[RD AAL Studio Conformance Tools | Conformance]]
 * [[RD AAL Studio Runtime Support | Runtime support]]
