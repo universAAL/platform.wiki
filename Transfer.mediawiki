@@ -3,6 +3,22 @@ __NOTOC__
 
 This page contains instruction on how to transfer your existing code from one release to the next release. For a compact overview of all changes and bug fixes, please refer to the [[RD Release History|Release History]]
 
+<pre>
+ <dependency>
+   <groupId>org.apache.felix</groupId>
+   <artifactId>org.osgi.core</artifactId>
+ </dependency>
+</pre>
+
+<test>
+
+<pre>
+ <dependency>
+   <groupId>org.apache.felix</groupId>
+   <artifactId>org.osgi.core</artifactId>
+ </dependency>
+</pre>
+
 == General Upgrade Instructions ==
 
 Unfortunately Apache Karaf does not support automatic feature upgrade yet, but there are some OSGi commands to upgrade uAAL bundles on the go:
