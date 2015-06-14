@@ -16,8 +16,8 @@ We recommend to use our pre-configured Karaf distribution for the universAAL pro
 
 In the following, we will refer to the universAAL release 3.2.0 as the most recent one (at the time this page was written).
 Below a list of useful links with extra documentation you might find interesting:
-* [http://forge.universaal.org/wiki/RD Instructions Release How to prepare and run the universAAL release]
-* [http://forge.universaal.org/wiki/RD Middleware universAAL middleware configurations]
+* [[RD Instructions Release|How to prepare and run the universAAL release]]
+* [[RD Middleware|universAAL middleware configurations]]
 
 == Pre-requisites and background knowledge==  
 
