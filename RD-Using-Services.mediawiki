@@ -1,35 +1,6 @@
-page editor: [http://forge.universaal.org/gf/user/timdutz Tim Dutz], [http://forge.universaal.org/gf/user/alexandermarinc Alexander Marinc] | last revision: 2013-06-03 | based on platform version: [[RD Release History |2.0.0]]
-<hr>
-<br>
-<br>
-<!--<div style="background:#FFC5C5; border:1px solid #FF5050;">
-<br>
-:DISCLAIMER: Please note that this chapter is a draft. We are working on improving it and will remove this disclaimer once the text has been finalized. Thank you for your patience. 
-<br>
-</div>
-<br>
-<br>-->
+
 [[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Core Tutorials III - The Service Bus</font>
-<br>
-<br>
-<br>
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=black; align=left; valign=top;"
-! align="left" bgcolor="#EEEEEE" colspan="2" | Audience
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | &nbsp;
-| Interested Reader (is still learning, what the universAAL platform is and how it works)
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | x
-| universAAL Beginner (is planning to write a first universAAL-based application)
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | x
-| universAAL Intermediate (has written a couple of simple applications using the platform's middleware) 
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | &nbsp;
-| universAAL Expert (has written sophisticated applications using various platform components)
-|-
-|}
-<br>
+
 __TOC__
 == Introduction ==
 In the [[RD Managing Context Information |previous chapter]], we have investigated the first of the three communication channels of the universAAL platform, the Context Bus. The Context Bus is responsible for transferring "contextual information" between running applications, which basically means that the Context Bus is used for sharing knowledge within an universAAL-based system. This chapter is dedicated to another one of the Middleware buses, the Service Bus. The Service Bus passes so-called "Service Requests" from one application to another, in which the requesting application specifies a functionality that it would like another application to perform, unbeknownst of whether such a service is actually available at the time of its request. In this regard, the Service Bus is used for sharing functionality among a distributed system's nodes. Because the requester of a service usually needs to know, whether the requested service has been performed or not, the Service Bus is a call-based communication channel, which makes it a bit more complicated to work with than the event-based, "fire and forget"-natured Context Bus.
@@ -181,7 +152,7 @@ String[] ppControls = new String[] { Lighting.PROP_LIGHT_SOURCE};
 String[] ppBrightness = new String[] { Lighting.PROP_LIGHT_SOURCE, LightSource.PROP_BRIGHTNESS};  
 </pre>
 <br>
-The "pp" at the beginning of the local variables is an abbreviation for ''Property-Path''. If we are later going to access properties (reading, changing, ...) a Property-Path denotes the path in the RDF-Graph. So ''ppControls'' indicates the path to the controlled lamps from the server. ''ppBrightness'' indicates the property ''PROP_BRIGHTNESS'' from the controlled lamps. If ppBrithness would be a object-property we could continue this list. Next we want to do is to define ''Restrictions''. A Restriction are a well known concept of OWL and they are the basic possibility to associate properties (that are currently nothing more then a alphanumeric value) with a concrete description (like the type). First thing we want to do is to copy the restriction given to the derived property ''Lighting.PROP_LIGHT_SOURCE''. If you have a look at the [[RD Transformations | example in the Transformation chapter]], this property has been automatically created by the transformation tool as an interpretation of the association from ''Lighting'' to ''LightSource''. Copy the restriction is quite easy:
+The "pp" at the beginning of the local variables is an abbreviation for ''Property-Path''. If we are later going to access properties (reading, changing, ...) a Property-Path denotes the path in the RDF-Graph. So ''ppControls'' indicates the path to the controlled lamps from the server. ''ppBrightness'' indicates the property ''PROP_BRIGHTNESS'' from the controlled lamps. If ppBrithness would be a object-property we could continue this list. Next we want to do is to define ''Restrictions''. A Restriction are a well known concept of OWL and they are the basic possibility to associate properties (that are currently nothing more then a alphanumeric value) with a concrete description (like the type). First thing we want to do is to copy the restriction given to the derived property ''Lighting.PROP_LIGHT_SOURCE''. If you have a look at the [[RD AAL Studio Transformations | example in the Transformation chapter]], this property has been automatically created by the transformation tool as an interpretation of the association from ''Lighting'' to ''LightSource''. Copy the restriction is quite easy:
 <br>
 <pre>
 addRestriction(
@@ -399,7 +370,3 @@ The method getAllLampsRequest() creates a Service Request that asks for all the 
 <br>
 <br>
 Here we use getAllLampsRequest to create a request that we pass to the call method of the Service Caller (created in the constructor). As feedback we get back a ServiceResponse object. From where we got the result we do not know (without further steps) and all this is completely up to the system. If the call-status of the request is not CallStatus.succeeded it has been failed and we have to return null. Otherwise we have a look at the requested output by passing the URI of the output to the method getOutput from ServiceResponse. Like we defined in the server this is a list with LightSources. We iterate the list, extract the URI's and return the result. One additional Service Request is needed to control the different lamps after we received them. This is done with the getLampValueRequest()-method and the switchLamp()-method. Let's first have a look at switchLamp. Here we again pass a ServiceRequest object to the call-method of ServiceCaller and return if the operation has been a success or not. A little bit more complicated is getLampValueRequest. The creation of the ServiceRequest object is similar to the one in getAllLampsRequest. But then we have no output put need to define an input value. First we use addValueFilter to filter the affected elements of the request to be a part of Lighting.PROP_LIGHT_SOURCE and a light-source with lampURI. Then we add the change-effect with addChangeEffect and pass the path to the property to change and the value to set the light source to.
-<br>
-<br>
-<hr>
-[[Reference Documentation |Home]] | [[RD Managing Context Information |Back]] | [[#top|Up]] | [[RD Handling User Interaction |Next]]
