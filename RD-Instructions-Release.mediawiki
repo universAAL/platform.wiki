@@ -6,15 +6,27 @@ This page describes how to run the universAAL platform by using a pre-configured
 
 ==Prerequisites==
 The universAAL platform requires:
-* Java 1.6, please configure also the JAVA_HOME environment variable
+* Java 1.6 JDK, please configure also the JAVA_HOME environment variable
  export JAVA_HOME=<PATH TO YOUR JAVA command, ie. usr/java/jdk1.5.0_07/bin/java>
+
+* Maven installed, preferably 3.0.0+.
 
 * OSGi execution environment. We recommend to run the universAAL platform with Apache Karaf and develop by means of our AAL Studio (Eclipse-based IDE well integrated with Felix) [[RD-Development-Environment]]
 
 == Creating a universAAL release ==
 
-Steps to check a release on a Unix box are as follows.
+1.  Run script (platform/uAAL.pom/src/scripts/PreReleaseBranch.sh)[https://github.com/universAAL/platform/blob/master/uAAL.pom/src/scripts/PreReleaseBranch.sh] with arguments <New Release Version> <Next Development Version>. This will create a branch called prerelease_<New Release Version> that can be used to (test the release) [[RD Instructions Release#Testing universAAL release]] before the actual release is done(remember to maven install locally the prerelease branch if you are testing on a different machine). On root repository of platform repo run something like:
+  ´´´
+  uAAL.pom/src/scripts/PreReleaseBranch.sh 3.4.0 3.4.1-SNAPSHOT
+  ´´´
+2.  Once the checks are cleared run (platform/uAAL.pom/src/scripts/ReleaseDo.sh)[https://github.com/universAAL/platform/blob/master/uAAL.pom/src/scripts/ReleaseDo.sh] with the argument <New Release Version>. This script will checkout the latest version of the prerelease branch (created in the previous step), check for building errors, deploy to maven repository, tag the release and remove the banch, and lastly push all the changes (deletion and tag) to github.On root repository of platform repo run something like:
+  ´´´
+  uAAL.pom/src/scripts/ReleaseDo.sh 3.4.0
+  ´´´
 
+== Testing universAAL release ==
+
+Steps to check a release on a Unix box are as follows.
 
 === Starting up Karaf ===
 
@@ -114,27 +126,27 @@ If the output above appears (note the asterisk before "Peer ID": it is important
 
 == Checking that the features are installed ==
 
-Middleware (responsible Stefano Lenzi):
+Middleware (responsible Stefano Lenzi @kismet ):
 
  karaf@uAAL>features:list -i | grep runtime
  [installed  ] [3.2.0 ] uAAL-MW                  universAAL-3.2.0                   The universAAL runtime based on the Middleware 2.0
 
-Context (responsible Álvaro Fides Valero):
+Context (responsible Álvaro Fides Valero @Alfiva ):
 
  karaf@uAAL>features:list -i | grep Entrepot
  [installed  ] [3.2.0 ] uAAL-ctxt.CHe            universAAL-Context                 The Context History Entrepot.
 
-Ontologies (responsible Álvaro Fides Valero):
+Ontologies (responsible Álvaro Fides Valero @Alfiva ):
 
  karaf@uAAL>features:list -i | grep 'Profile Ont'
  [installed  ] [3.2.0 ] uAAL-Ont.Profile         universAAL-Ontologies              The Profile Ontology
 
-Remote interoperability (responsible Álvaro Fides Valero):
+Remote interoperability (responsible Álvaro Fides Valero @Alfiva ):
 
  karaf@uAAL>features:list -i | grep uAAL-RI.Service
  [installed  ] [3.2.0 ] uAAL-RI.Service.Gateway  universAAL-RemoteInteroperability  AALSpace to\from web services.
 
-User interface (responsible Alejandro Medrano)
+User interface (responsible Alejandro Medrano @amedreanogil )
 
  karaf@uAAL>features:list -i | grep UI.DM
  [installed  ] [3.2.0 ] uAAL-UI.DM               universAAL-UI                      The UI Dialog Manager
