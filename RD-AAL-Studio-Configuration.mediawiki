@@ -1,6 +1,6 @@
 == Overview about the Configuration Tool ==
 
-The basic idea of the Configuration Editor (CE) is to provide the developer a way to create configuration descriptions which can be accessed and filled out by other developers and application end-users. The Configuration Editorcreates a file that includes all the extracted parameters and can be distributed together with the application. Later at install time of the application on the target-system using the uCC (more about [[RD uCC | uCC]] later in the Guide) this file can be used to create appropriate interfaces to ask for the parameters. Additional information about the CE you can get from the [https://github.com/universAAL/tools/wiki/Configuration_Editor developer page].
+The basic idea of the Configuration Editor (CE) is to provide the developer a way to create configuration descriptions which can be accessed and filled out by other developers and application end-users. The Configuration Editorcreates a file that includes all the extracted parameters and can be distributed together with the application. Later at install time of the application on the target-system using the uCC (more about [[RD AAL Studio uCC | uCC]] later in the Guide) this file can be used to create appropriate interfaces to ask for the parameters. Additional information about the CE you can get from the [https://github.com/universAAL/tools/wiki/Configuration_Editor developer page].
 
 == Usage of the Configuration Tool ==
 
