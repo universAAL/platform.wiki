@@ -1,29 +1,7 @@
 __NOTOC__
-page editor: [http://forge.universaal.org/gf/user/timdutz Tim Dutz] | last revision: 2013-04-30 | based on platform version: [[RD Release History |2.0.0]]
-<hr>
-<br>
-<br>
+
 [[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Development Environment Setup</font>
-<br>
-<br>
-<br>
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=black; align=left; valign=top;"
-! align="left" bgcolor="#EEEEEE" colspan="2" | Audience
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | &nbsp;
-| Interested Reader (is still learning, what the universAAL platform is)
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | x
-| universAAL Beginner (is planning to write a first universAAL-based application)
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | &nbsp;
-| universAAL Intermediate (has written a couple of simple applications using the platform's middleware) 
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | &nbsp;
-| universAAL Expert (has written sophisticated applications using various platform components)
-|-
-|}
-<br>
+
 == Introduction ==
 After you have [[RD First Steps |registered yourself]] to the universAAL project, now it's time to set up your development environment for the development of universAAL-based applications. This involves the installation of the Java JDK, the installation of the Eclipse IDE, and the installation of the universAAL AAL Suite.
 <br>
@@ -86,7 +64,3 @@ This completes the set up of your development environment for universAAL. As a n
 <br>
 == Maven ==
 Maven is a build management tool that is used to manage dependencies and compile the projects that run in universAAL. So far you do not need to know much or even anything about Maven yet, it is even included as a plugin already in Eclipse. But if for whatever reason you are having trouble compiling universAAL projects, it may help to at least configure Maven properly. To do so, just get the file '''settings.xml''' from http://github.com/universAAL/maven/tree/master/maven-repo-settings and place it in the '''.m2''' folder located in your user folder (e.g. C:\Users\yourname in Windows). Then go to ''Eclipse > Window > Preferences > Maven > Installations'' and set the "Global settings" to point to this new file.
-<br>
-<br>
-<hr>
-[[Reference Documentation |Home]] | [[RD First Steps |Back]]  | [[#top|Up]] | [[RD Hello World |Next]]
