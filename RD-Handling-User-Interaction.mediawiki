@@ -1,35 +1,6 @@
-page editor: [http://forge.universaal.org/gf/user/carsten Carsten Stockloew], [http://forge.universaal.org/gf/user/timdutz Tim Dutz], [http://forge.universaal.org/gf/user/amedrano Alejandro Medrano] | latest revision: 2013-06-05 | based on platform version: [[RD Release History |2.0.0]]
-<hr>
-<br>
-<br>
-<!--<div style="background:#FFC5C5; border:1px solid #FF5050;">
-<br>
-:DISCLAIMER: Please note that this chapter is a draft. We are working on improving it and will remove this disclaimer once the text has been finalized. Thank you for your patience. 
-<br>
-</div>
-<br>
-<br>-->
+
 [[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Core Tutorials IV - The User Interaction Bus</font>
-<br>
-<br>
-<br>
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=black; align=left; valign=top;"
-! align="left" bgcolor="#EEEEEE" colspan="2" | Audience
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | &nbsp;
-| Interested Reader (is still learning, what the universAAL platform is and how it works)
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | x
-| universAAL Beginner (is planning to write a first universAAL-based application)
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | x
-| universAAL Intermediate (has written a couple of simple applications using the platform's middleware) 
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | &nbsp;
-| universAAL Expert (has written sophisticated applications using various platform components)
-|-
-|}
-<br>
+
 __TOC__
 == Introduction ==
 One of the main aspects of user acceptance of a system is the interaction with it. The User Interaction framework (UI framework) supports the developer of AAL services and applications by providing methods for explicit interaction with the user, taking into account various adaptation parameters - like the user's location, impairments, and preferences - as well as the open and distributed nature of AAL spaces. This section introduces the basic concepts of the UI framework, the components that are required to create and handle a user interface, and a client for the lighting example that extends the client of the previous sections to use the UI framework instead of handling the user interface directly. The Lighting UI Client can be found in the "Support project" SVN repository at support\trunk\samples\lighting\uiclient.
@@ -97,7 +68,7 @@ Like all information that is sent to the buses, the dialog package is modeled in
 As a concrete example, the Lighting UI Client is described in the following. This client shows all available lamps and allows to turn on or off or to scale the brightness of a specific lamp. Only one input is gathered at a time, when the user makes his choice, the dialog disappears and has to be called again for further input. The target lamp can be selected in a Combobox. For this lamp, either a button "on" or "off" can be pressed, or a scale value can be entered and acknowledged with the appropriate button. The dialog can also be finished without any change by pressing "Exit". As can be seen in the screenshot (Figure 5), a standard dialog is used.
 <br>
 <br>
-[[https://raw.githubusercontent.com/wiki/universAAL/platform/Screenshot Lighting UIClient Sample.png|thumb|center|border|800px|Figure 5: Screenshot of Lighting UI Client]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Screenshot_Lighting_UIClient_Sample.png|thumb|center|border|800px|Figure 5: Screenshot of Lighting UI Client]]
 <br>
 <br>
 The following code snippet shows how this UI is created. It is taken from the class UIProvider which is a subclass of UICaller. The first few lines define URIs of the individual form controls, i.e., for the four submit buttons, the scale value, and the index of the selected lamp. Lines 1.10 to 1.20 define two Property Paths. A Property Path is basically a list of RDF predicates to follow in a RDF graph to find a certain resource. The input gathered from the user is stored in an RDF graph and the property path is used to identify the place in this graph where the data of a certain form control is stored. For dialogs with a bigger amount of form controls and consisting of multiple nested groups it is possible to create a clearly arranged RDF graph for user input but for this small example with only two input possibilities the data is stored directly and the property paths contain only one element. The mechanism for retrieving the data is described in the section about implementation of the Lighting UI Client example.
@@ -579,7 +550,3 @@ Moving on to the method cutDialog(), this method is required for aborting a dial
 <br>
 <br>
 The method adaptationParametersChanged() is originally called by the Dialog Manager component when it notices that relevant parameters for a running dialog have changed. The Dialog Manager then informs the UI Bus about this, which has either the option of notifying the responsible UI Handler, calling this method, or of selecting another UI Handler instead, aborting the running dialog (using the cutDialog() method) and forwarding the acquired data from the aborted dialog to the new one.-->
-<br>
-<br>
-<hr>
-[[Reference Documentation |Home]] | [[RD Using Services |Back]] | [[#top|Up]] | [[RD Core AAPI |Next]]
