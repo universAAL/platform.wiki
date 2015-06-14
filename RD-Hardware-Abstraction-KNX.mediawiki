@@ -13,13 +13,13 @@ Chapter 3 shows a graphical overview of how uAAL KNX components are interrelated
 
 Chapter 4, 5 and 6 tells you how to get the involved components running and customize them to your needs.
 
-'''Detailed documentation on the KNX components can be found on the [http://forge.universaal.org/wiki/lddi:KNX_Integration KNX Wiki page].'''
+'''Detailed documentation on the KNX components can be found on the [https://github.com/universAAL/lddi/wiki/KNX-Integration KNX Wiki page].'''
 
 == Prerequisites ==
 * ETS4 configuration file
 * KNX/IP Gateway
 
-To make your own KNX hardware installation uAAL-aware you need to have a ETS4 configuration of the installation. (ETS4 is the standard tool for management and configuration of KNX networks and devices, and is provided by the KNX Association[http://www.knx.org/].)ETS4 features an export functionality of the whole project as a set of XML files, packed into one zip file with extension '.knxproj'.
+To make your own KNX hardware installation uAAL-aware you need to have a ETS4 configuration of the installation. (ETS4 is the standard tool for management and configuration of KNX networks and devices, and is provided by the KNX Association [http://www.knx.org/].)ETS4 features an export functionality of the whole project as a set of XML files, packed into one zip file with extension '.knxproj'.
 This file is imported by uAAL KNX components (KNX device manager) which creates virtual KNX devices according to the real configuration. This means that without this ''.knxproj'' file you cannot put uAAL KNX components to work!
 
 Furthermore a connection between the KNX network and your computer is necessary. The uAAL KNX network driver uses a UDP multicast channel to communicate to the KNX/IP gateway. The address of this channel is defined by KNX as follows: IP: 224.0.23.12, Port: 3671. The KNX/IP Router has to be configured in ''router'' mode, which enables the UDP multicast channel. (The alternative configuration is tunneling, which offers only 1 point-to-point connection to your KXN/IP gateway.) Using a multicast channel offers the possibility to talk to the KNX network from many uAAL peers, not only one.
