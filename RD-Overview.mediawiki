@@ -1,29 +1,6 @@
 __NOTOC__
-page editor: [http://forge.universaal.org/gf/user/timdutz Tim Dutz] | last revision: 2013-04-30 | based on platform version: [[RD Release History |2.0.0]]
-<hr>
-<br>
-<br>
 [[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Overview</font>
-<br>
-<br>
-<br>
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=black; align=left; valign=top;"
-! align="left" bgcolor="#EEEEEE" colspan="2" | Audience
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | x
-| Interested Reader (is still learning, what the universAAL platform is)
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | x
-| universAAL Beginner (is planning to write a first universAAL-based application)
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | &nbsp;
-| universAAL Intermediate (has written a couple of simple applications using the platform's middleware) 
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | &nbsp;
-| universAAL Expert (has written sophisticated applications using various platform components)
-|-
-|}
-<br>
+
 == Introduction & a bit of history ==
 Hi and welcome to the introductory chapter of the universAAL Reference Documentation. This first chapter is meant to provide you with the "big picture": what is the universAAL platform, what does it do, and how does it work? For this first chapter, we will try to remain as non-technical as possible.
 <br>
@@ -79,7 +56,3 @@ There is actually a fourth bus, the ''Control Bus'', which is responsible for ma
 <br>
 <br>
 The universAAL platform does not solely consist of the Middleware and its buses, even though it is its central component (and consequently the one that you will get to use first). In this chapter, we have already been referring to the "higher level platform components" every now and then without really explaining, what these are. Indeed, there are various of these components that are part of the universAAL platform, but that (just like regular applications) require the Middleware component as a runtime environment for their execution. Some of these components provide context information or services that can be used by your applications while others may make use of your applications in turn (if they provide context information or services, that is). Most of the higher level components are treated in the "Advanced Tutorials" section of the Reference Documentation.
-<br>
-<br>
-<hr>
-[[Reference Documentation |Home]] | [[Reference Documentation |Back]] | [[#top|Up]] | [[RD Lighting Example 1 |Next]]
