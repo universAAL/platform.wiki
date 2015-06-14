@@ -85,7 +85,7 @@ public static final String MY_URI
    = LIGHTING_CALLEE_NAMESPACE + "LightingService";
 </pre>
 <br>
-As long as the namespace is a valid URI prefix there are no further restrictions to it. Note that the attribute ''MY_URI'' is mandatory and must be included in every class that is based on a class from the universAAL middleware. Therefore our next step is to extend here the service-class ''Lighting'' of the [http://forge.universaal.org/wiki/ontologies:Lighting Lighting Ontology]. This means to change the class definition as follows:
+As long as the namespace is a valid URI prefix there are no further restrictions to it. Note that the attribute ''MY_URI'' is mandatory and must be included in every class that is based on a class from the universAAL middleware. Therefore our next step is to extend here the service-class ''Lighting'' of the [https://github.com/universAAL/ontology/wiki/Lighting Lighting Ontology]. This means to change the class definition as follows:
 <br>
 <pre>
 public class SCalleeProvidedService extends Lighting {
