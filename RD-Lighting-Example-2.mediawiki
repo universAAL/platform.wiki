@@ -1,29 +1,7 @@
 __NOTOC__
-page editor: [http://forge.universaal.org/gf/user/timdutz Tim Dutz], [http://forge.universaal.org/gf/user/carsten Carsten Stockloew] | last revision: 2013-08-16 | based on platform version: [[RD Release History |2.0.0]]
-<hr>
-<br>
-<br>
+
 [[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">The Lighting Example (Part 2)</font>
-<br>
-<br>
-<br>
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=black; align=left; valign=top;"
-! align="left" bgcolor="#EEEEEE" colspan="2" | Audience
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | &nbsp;
-| Interested Reader (is still learning, what the universAAL platform is)
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | x
-| universAAL Beginner (is planning to write a first universAAL-based application)
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | &nbsp;
-| universAAL Intermediate (has written a couple of simple applications using the platform's middleware) 
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | &nbsp;
-| universAAL Expert (has written sophisticated applications using various platform components)
-|-
-|}
-<br>
+
 == Introduction ==
 The purpose of this chapter is to show you how to execute universAAL's Lighting Example. You should already be familiar with the concept of the Lighting Example from reading through the chapter on the [[RD Lighting Example 1 |first part]] of that example. Now, we will put your knowledge of how to compile and run universAAL-based applications - as acquired in the [[RD Hello World |previous chapter]] - to good use and actually make the Lighting Example run on your PC.
 <br>
@@ -75,6 +53,3 @@ Please note, that the server in this case is not capable of dimming, therefore t
 <br>
 <br>
 [[https://raw.githubusercontent.com/wiki/universAAL/platform/Screenshot_LightingSample.png|frame|border|center|Figure 4: Screenshot of the lighting example]]
-<br>
-<hr>
-[[Reference Documentation |Home]] | [[RD Hello World |Back]] | [[#top|Up]] | [[RD Understanding Ontologies |Next]]
