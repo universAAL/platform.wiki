@@ -116,7 +116,7 @@ On Windows append thhe following property at the end of the configuration file:
 
 === Run multiple Karaf instances with the universAAL middleware on the same node ===
 
-This subsection provides some more detailed with respect to the  [http://forge.universaal.org/wiki/support:Karaf-runner#Running_the_Lighting_example_on_2_Karaf_instances| basic tutorial]
+This subsection provides some more detailed with respect to the  [[Karaf-runner#Running_the_Lighting_example_on_2_Karaf_instances| basic tutorial]]
 
 You can run more universAAL instances locally. This section describes:
 * Configure and Run 2 universAAL instances from Karaf
