@@ -1,7 +1,7 @@
 The section covers additional aspects and components of the platform that experienced developers may find useful for the development of more sophisticated applications. 
 * Simplification of Bus APIs
-** [[RD Core AAPI | Annotation-based API for Service Bus]]
 ** [[Utility API | Utility API]]
+** [[RD Core AAPI | Annotation-based API for Service Bus]]
 * Running in different [[RD Container|Container]]s
 ** [[Karaf-runner|Apache Karaf]]
 ** [[External Runners|Pax Runner]]
