@@ -115,7 +115,7 @@ UI:
 ** to use set ui.handler.gui.swing Configuration file to contain: LookandFeel.package=org.universAAL.ui.gui.swing.bluesteelLAF
 
 == Transfer from 1.1.0 to 1.2.0 ==
-* unified ontology structure, the new form can be found in the [http://forge.universaal.org/wiki/ontologies:Guidelines Guidelines for ontologies]. Changes consist mainly of renaming package names. If you are importing classes from existing ontologies check if the package names have changed.
+* unified ontology structure, the new form can be found in the [https://github.com/universAAL/ontology/wiki/Guidelines Guidelines for ontologies]. Changes consist mainly of renaming package names. If you are importing classes from existing ontologies check if the package names have changed.
 * When starting run configurations in Eclipse, some ontologies may remain "Installed" if they are all set for the same level, and you will have to start them manually (in the right order).
 
 === OSGi/Core separation ===
