@@ -1,7 +1,5 @@
 This page contains a short list of changes for each release of the runtime platform. More Detailed information about how to transfer your working code from one release to the next can be found in the [[Transfer|Transfer Instructions]].
 
-{{TOClimit|2}}
-
 <!--
 {{TOClimit|2}}
 *Here a developer can get newest information about changes in the middleware and new versions.
