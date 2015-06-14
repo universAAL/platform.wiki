@@ -16,8 +16,28 @@ There some general rules that should receive attention during every kind of tuto
 * Contains the tutorial examples of use for every relevant part?
 * Is it concise and do not tell stories?
 
-How to design a tutorial is within the freedom of every developer. A tutorial could be based on a video, include only text and pictures (most common), use interactive content or explain code examples (see at [http://a1gforge.igd.fraunhofer.de/mediawiki/index.php?title=support:Possible_methods_for_tutorials Possible methods for tutorials]).
+How to design a tutorial is within the freedom of every developer. A tutorial could be based on a video, include only text and pictures (most common), use interactive content or explain code examples (see at ''Possible methods for tutorials'').
 
+== Possible methods for tutorials ==
+
+=== Overview ===
+
+The possibilities to design a tutorial are only limited by what you can imagine. To make things easier we will distinguish four kinds:
+
+# text and pictures
+# audio-tutorials
+# video-tutorials
+# interactive-tutorials
+
+Of course a nearly arbitrary combination of these types are possible. In particular the interactive-tutorials need to use elements from the others to communicate with the user. Tutorials with text and (static) pictures are the most common form. Because we want to present links, code examples, visual user instructions, etc. pure audio-tutorials will not be suitable for our tools. Video-tutorials (in combination with written or taped text) could be a good choice if you want to show something special exact and in a short time (e.g. the [http://a1gforge.igd.fraunhofer.de/mediawiki/index.php?title=support:10-minute_introduction 10-minute introductions]). Interactive-tutorials like eLearning-Platforms are the most complex kind of tutorial. There are existing whole sciences only how to write such documents. Currently we don't see the necessity to use this costly (in respect to the required time) method. Therefore we will concentrate ourself on the first and the third method.
+
+=== Tutorials with text and pictures === 
+
+This most common form normally offers the best proportion with regard to creation-time and benefit (for the user). In particular for tutorials with many details or parts that have to be ready for copy-and-paste (code-examples) this is the best choice. Also it is easy to combine it with the other methods (e.g. some kind of audio). Only if a lot is to show what a user have to to in the GUI or other content that strongly depends on visual input, video-tutorials are the better choice.
+
+=== Video-tutorials === 
+
+There are existing freeware-tools that are able to capture the screen activity as well as the current sound (e.g. [http://camstudio.softonic.de/ camstudio]). So it is possible to present the tutorial as one video. The advantages are that it is very easy for a user to reproduce the given content and it could be easier for you to get the attention of the user. On the other side this method is not applicable to show complicated details or code-examples. Such videos would become to long and you lost your viewer half the way. It could make sense to create a "text and pictures" tutorial which are replaced the pictures with videos. So you produce many and consequently easy to manage (in creation and presentation) videos instead of only one big.
 
 == Already existing positive examples ==
 
