@@ -1,29 +1,7 @@
 __NOTOC__
-page editor: [http://forge.universaal.org/gf/user/timdutz Tim Dutz], [http://forge.universaal.org/gf/user/carsten Carsten Stockloew] | last revision: 2013-08-16 | based on platform version: [[RD Release History |2.0.0]]
-<hr>
-<br>
-<br>
+
 [[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">First Steps</font>
-<br>
-<br>
-<br>
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=black; align=left; valign=top;"
-! align="left" bgcolor="#EEEEEE" colspan="2" | Audience
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | &nbsp;
-| Interested Reader (is still learning, what the universAAL platform is)
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | x
-| universAAL Beginner (is planning to write a first universAAL-based application)
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | &nbsp;
-| universAAL Intermediate (has written a couple of simple applications using the platform's middleware) 
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | &nbsp;
-| universAAL Expert (has written sophisticated applications using various platform components)
-|-
-|}
-<br>
+
 == Introduction ==
 There are a few steps you need to perform before you can actually start with setting up your development environment for universAAL ([[RD Development Environment |in the next chapter]]) and with writing your first application (which you will do [[RD Hello World |in this chapter]]). Please note that we will implicitly assume that you have a Windows 7 system, although deriving the installation steps for other versions of the Windows OS (XP and Vista) should not be very difficult. Also be aware that you will need to have administrator rights on your PC to be able to perform many of the steps as described below.
 <br>
@@ -73,7 +51,3 @@ In the popup window, you need to specify the online SVN repository that you want
 <br>
 <br>
 [[https://raw.githubusercontent.com/wiki/universAAL/platform/RD_005.png|frame|border|center|Figure 5: SVN checkout window]]
-<br>
-<br>
-<hr>
-[[Reference Documentation |Home]] | [[RD Lighting Example 1 |Back]] | [[#top|Up]] | [[RD Development Environment |Next]]
