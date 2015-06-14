@@ -197,13 +197,6 @@ In order to use this "tapas" developer has to add the following dependencies to 
   <version>1.2.1-SNAPSHOT</version>
 </pre>
 
-The source code is available in the following locations: 
-* http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.bus.service.aapi.core/ 
-* http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.bus.service.aapi.osgi/
-
-Samples (including cross verification integration tests) are located at:
-* http://forge.universaal.org/svn/support/trunk/samples/aapi/
-
 === What is a SimpleServiceRegistrator and a SimpleServiceLocator? ===
 
 SimpleServiceRegistrator of AAPI is used for registering the service in the bus. ServiceProfile and implementation of ServiceCallee are created on the fly on basis of annotations.
