@@ -1,3 +1,5 @@
+This page contains a short list of changes for each release of the runtime platform. More Detailed information about how to transfer your working code from one release to the next can be found in the [[Transfer|Transfer Instructions]].
+
 <!--
 {{TOClimit|2}}
 *Here a developer can get newest information about changes in the middleware and new versions.
@@ -15,8 +17,6 @@
 === Misc ===
 Misc contains everything else: support, ontologies...
 -->
-
-This page contains a short list of changes for each release of the runtime platform. More Detailed information about how to transfer your working code from one release to the next can be found in the [[Transfer|Transfer Instructions]].
 
 The available information is categorized in the different expert groups and may be marked with either
 * ''Bug Fix'': fix of a bug; followed by an ID if it was reported in the tracker system
