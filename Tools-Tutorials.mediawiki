@@ -16,7 +16,7 @@ There some general rules that should receive attention during every kind of tuto
 * Contains the tutorial examples of use for every relevant part?
 * Is it concise and do not tell stories?
 
-How to design a tutorial is within the freedom of every developer. A tutorial could be based on a video, include only text and pictures (most common), use interactive content or explain code examples (see at ''Possible methods for tutorials'').
+How to design a tutorial is within the freedom of every developer. A tutorial could be based on a video, include only text and pictures (most common), use interactive content or explain code examples (see at [[#possible-methods-for-tutorials | Possible methods for tutorials]]).
 
 == Possible methods for tutorials ==
 
