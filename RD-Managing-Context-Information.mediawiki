@@ -1,28 +1,6 @@
-page editor: [http://forge.universaal.org/gf/user/timdutz Tim Dutz], [http://forge.universaal.org/gf/user/carsten Carsten Stockloew] | last revision: 2013-06-05 | based on platform version: [[RD Release History |2.0.0]]
-<hr>
-<br>
-<br>
+
 [[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Core Tutorials II - The Context Bus</font>
-<br>
-<br>
-<br>
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=black; align=left; valign=top;"
-! align="left" bgcolor="#EEEEEE" colspan="2" | Audience
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | &nbsp;
-| Interested Reader (is still learning, what the universAAL platform is and how it works)
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | x
-| universAAL Beginner (is planning to write a first universAAL-based application)
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | x
-| universAAL Intermediate (has written a couple of simple applications using the platform's middleware) 
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | &nbsp;
-| universAAL Expert (has written sophisticated applications using various platform components)
-|-
-|}
-<br>
+
 __TOC__
 == Introduction ==
 You have already learned a little something about universAAL's Middleware and the three communication buses of the platform. This chapter is dedicated to one of them, the so-called Context Bus. The Context Bus is responsible for transferring contextual information between all running applications. "Contextual information" is information about the state of the assistive system and its environment (i.e., what the system's user is currently doing). Because of its straightforward "fire and forget" philosophy, the Context Bus is the easiest of the three buses to work with and that's also why it's being introduced first.  
@@ -213,6 +191,3 @@ You already know that Context Publishers need to specify the Context Events that
 * Section [http://forge.universaal.org/gf/download/docmanfileversion/15/526/CASF2.pdf 3.2 Basic Concepts]
 * Section [http://forge.universaal.org/gf/download/docmanfileversion/16/527/CASF3.pdf 3.3 The Role of the Middleware]
 * Section [http://forge.universaal.org/gf/download/docmanfileversion/17/528/CASF4.pdf 3.5 Special Components]
-<br>
-<hr>
-[[Reference Documentation |Home]] | [[RD Understanding Ontologies |Back]] | [[#top|Up]] | [[RD Using Services |Next]]
