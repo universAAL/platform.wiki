@@ -268,7 +268,3 @@ More complex is the next class (LightSource in lines 2.25 - 2.49) which is not a
 </pre>
 <br>
 The ontology is registered at the ontology management as described in the previous paragraph (just replace MyOntology with LightingOntology).
-<br>
-<br>
-<hr>
-[[Reference Documentation |Home]] | [[RD Lighting Example 2 |Back]] | [[#top|Up]] | [[RD Managing Context Information |Next]]
