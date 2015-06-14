@@ -10,15 +10,15 @@ Currently there do not exist an "easy" to install the uCC. Instead multiple step
 
 === Prerequisites ===
 
-Before installing the uCC some prerequisites are required, involving installing the middleware and ontologies project. First download the uAAL Middleware 2.0 from [http://forge.universaal.org/gf/project/middleware/scmsvn/ SVN]. Open the command window / console and switch to trunk/pom. Type <code>mvn install -DskipTests</code> to install the middleware into your local maven repository. When finished, to the same for ontologies. To do that, download [http://forge.universaal.org/gf/project/ontologies/scmsvn/ the code], switch to trunk/ont.pom and execute <code>mvn install -DskipTests</code>. <br>
+Before installing the uCC some prerequisites are required, involving installing the middleware and ontologies project. First download the uAAL Middleware from [https://github.com/universAAL/middleware GIT]. Open the command window / console and switch to trunk/pom. Type <code>mvn install -DskipTests</code> to install the middleware into your local maven repository. When finished, to the same for ontologies. To do that, download [https://github.com/universAAL/ontology the code], switch to trunk/ont.pom and execute <code>mvn install -DskipTests</code>. <br>
 
-Also you need to download the Karaf OSGi runtime. Therefore checkout the [http://forge.universaal.org/gf/project/support/scmsvn/trunk/karaf.distros karaf.distros folder] from SVN. After you have downloaded and unpacked the distribution on your device you have to copy also the [http://forge.universaal.org/gf/project/uaaltools/scmsvn/trunk/uCC/uccDB uccDB] directory with it's xml files into the karaf folder.
+Also you need to download the Karaf OSGi runtime. Therefore checkout the [https://github.com/universAAL/distro.karaf karaf.distros folder] from SVN. After you have downloaded and unpacked the distribution on your device you have to copy also the [https://github.com/universAAL/tools/tree/master/uCC/uccDB uccDB] directory with it's xml files into the karaf folder.
 
 === uCC Installation ===
-Now you can begin with the actual installation of the uCC. Checkout the [http://forge.universaal.org/gf/project/uaaltools/scmsvn/trunk/uCC uCC code] from SVN and install it to your local repository. Therefore go to ucc.pom subfolder and execute <code>mvn install -DskipTests</code> again.
+Now you can begin with the actual installation of the uCC. Checkout the [https://github.com/universAAL/tools/tree/master/uCC uCC code] from SVN and install it to your local repository. Therefore go to ucc.pom subfolder and execute <code>mvn install -DskipTests</code> again.
 
 Now you have to start the Karaf OSGi runtime you downloaded before. Go in to the corresponding karaf4uAAL- subfolder according to your operating system. Go in to the bin subfolder of the distribution and start Karaf by executing the karaf file. 
-<center>[[https://raw.githubusercontent.com/wiki/universAAL/platform/karaf_console.png|600px]]</center>
+<center>[[karaf_console.png|600px]]</center>
 
 You are now just two steps away from running uCC. Type into the Karaf console:
 * <code>features:install profilingserver</code> and press <Enter-Button>
