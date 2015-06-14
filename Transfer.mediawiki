@@ -1,40 +1,5 @@
 <!--{{TOClimit|2}}-->
 
-{|
-!old dependency
-!new dependency
-|-
-|<pre>
- <dependency>
-   <groupId>org.apache.felix</groupId>
-   <artifactId>org.osgi.core</artifactId>
- </dependency>
-</pre>
-|<pre>
- <dependency>
-   <groupId>org.osgi</groupId>
-   <artifactId>org.osgi.core</artifactId>
- </dependency>
-</pre>
-|-
-||<pre>
- <dependency>
-   <groupId>org.apache.felix</groupId>
-   <artifactId>org.osgi.compendium</artifactId>
- </dependency>
-</pre>
-|<pre>
- <dependency>
-   <groupId>org.osgi</groupId>
-   <artifactId>org.osgi.compendium</artifactId>
- </dependency>
-</pre>
-|-
-|}
-
-
-
-
 This page contains instruction on how to transfer your existing code from one release to the next release. For a compact overview of all changes and bug fixes, please refer to the [[RD Release History|Release History]]
 
 == General Upgrade Instructions ==
@@ -67,37 +32,34 @@ If you don't mind uninstalling all bundles of your Karaf distro you can upgrade 
 * UICaller interface has changed: method dialogAborted(String) is now dialogAborted(String,Resource), to let applications know the user's data updates up until the dialog was aborted.
 * mw.pom.osgi no longer manages org.apache.felix dependencies, these dependencies should be changed (can be automatically changed by executing "mvn udir:felix-check -Ddirective.fix":
 {|
-! old dependency
-! new dependency
+!old dependency
+!new dependency
 |-
-<pre>
+|<pre>
  <dependency>
    <groupId>org.apache.felix</groupId>
    <artifactId>org.osgi.core</artifactId>
  </dependency>
-</pre> 
-|
-<code>
-      <dependency>
-        <groupId>org.osgi</groupId>
-        <artifactId>org.osgi.core</artifactId>
-      </dependency>
-</code>
-|
+</pre>
+|<pre>
+ <dependency>
+   <groupId>org.osgi</groupId>
+   <artifactId>org.osgi.core</artifactId>
+ </dependency>
+</pre>
 |-
-<code>
-      <dependency>
-        <groupId>org.apache.felix</groupId>
-        <artifactId>org.osgi.compendium</artifactId>
-      </dependency>
-</code> 
-|
-<code>
-      <dependency>
-        <groupId>org.osgi</groupId>
-        <artifactId>org.osgi.compendium</artifactId>
-      </dependency>
-</code>
+|<pre>
+ <dependency>
+   <groupId>org.apache.felix</groupId>
+   <artifactId>org.osgi.compendium</artifactId>
+ </dependency>
+</pre>
+|<pre>
+ <dependency>
+   <groupId>org.osgi</groupId>
+   <artifactId>org.osgi.compendium</artifactId>
+ </dependency>
+</pre>
 |-
 |}
 
