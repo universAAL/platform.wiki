@@ -11,7 +11,7 @@ The usage of the Conformance Tool is quite easy. First select again the project 
 === Check Style===
 We first going to try out the ''Check against code style rules'' button and should get the following hint:
 
-[[ConformanceWaitStyle.png ‎| Waiting for the conformance check to be finished]]
+[[ConformanceWaitStyle.png]]
 
 After processing is finished a new browser window within Eclipse should pop-up and display the results of the check. If you want to share or save the results you will find the sources of the resulting HTML-Page in the target folder of the according project. The report provides an overview about all classes in the project, as well as detailed information about mistakes in the code-style for every class. Here are general rules for programming in Java are checked like the pattern for the names of variables or missing Javadoc. Hints given here are normally should not indicate error, but help you to write better Java-Code. Basic things that getting checked are:
 * ''Annotations'': Check if needed annotations like ''override'' are given and if style of the annotations is correct
