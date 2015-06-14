@@ -1,7 +1,7 @@
 == Introduction ==
 This page describes how to run the universAAL platform by using a pre-configured OSGi execution environment. Please consider the following links:
 
-* Learn more about the universAAL middleware (architecture of the middleware, building blocks and some useful implementation details: [http://forge.universaal.org/wiki/middleware:Main_Page]
+* Learn more about the universAAL middleware (architecture of the middleware, building blocks and some useful implementation details: [https://github.com/universAAL/middleware/wiki]
 * How to start using the universAAL platform: [http://depot.universaal.org/]
 
 ==Prerequisites==
