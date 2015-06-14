@@ -9,7 +9,7 @@ If you want to use it in the most common approach of using Maven for building an
 
 * '''org.universAAL.support/uAAL.utils/x.y.z'''
 
-Because it´s not a bundle, remember to precede "wrap" in the run configurations, and you can leave the version blank to use the latest one. The sources can be found in http://forge.universaal.org/svn/support/trunk/utilities/uAAL.utils/.
+Because it´s not a bundle, remember to precede "wrap" in the run configurations, and you can leave the version blank to use the latest one. The sources can be found in [https://github.com/universAAL/utilities/tree/master/uAAL.utils].
 
 You may wonder how this Utility API relates to the Annotated API. Well, it practically does the same: assisting you in using uAAL by writing less code, but in a different approach. The Utility API is purely Java code, it does not use annotations. You can consider it as an API that wraps the Native API, encapsulating its features into shorter methods, reduced classes and defaulted features. This also means that you can use pieces of it directly into the Native API at different levels.
 
@@ -19,13 +19,11 @@ Here it is assumed that you already know at least the basic technical concepts o
 
 You can start using universAAL features with the simplest API included in the Utility: The UAAL Helper class. Just create an instance with the right uAAL Module Context and you´ll be ready to use the basic methods:
 
-<code>
  // Obtain the Module Context, for instance from an OSGi Bundle Context bcontext
  ModuleContext context = uAALBundleContainer.THE_CONTAINER.registerModule(new Object[] { bcontext });
  
  // Instantiate the UAAL helper
  UAAL u = new UAAL(context);
-</code>
 
 You can now use the <code>u</code> instance throughout your app to perform uAAL operations. When your application is supposed to stop, remember to free the uAAL resources by calling:
 
