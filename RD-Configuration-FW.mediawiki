@@ -1,34 +1,10 @@
 __NOTOC__
-page editor: [http://forge.universaal.org/gf/user/amedrano Alejandro Medrano] | last revision: 2014-10-28| based on platform version: [[RD Release History |3.0.0]]
-<hr>
-<br>
-<br>
+
 [[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Configuration Framework</font>
-<br>
-<br>
-<br>
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=black; align=left; valign=top;"
-! align="left" bgcolor="#EEEEEE" colspan="2" | Audience
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | 
-| Interested Reader (is still learning, what the universAAL platform is)
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" |  
-| universAAL Beginner (is planning to write a first universAAL-based application)
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | x
-| universAAL Intermediate (has written a couple of simple applications using the platform's middleware) 
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | x
-| universAAL Expert (has written sophisticated applications using various platform components)
-|-
-|}
-<br>
 
 The universAAL configuration Framework has two features that no other configuration framework possesses:
 *'''Distribution''': The ability of sharing and managing configuration In a distributed environment i.e: exchanging configuration information between nodes in the same network.
 *'''Semantic''': The units of configuration can be described, in fact is mandatory for all to provide a human readable description, and in the case of parameters their type can be specified.
-
 
 An AALSpace is a universAAL concept, it contains one or more instances of universAAL middleware (or nodes) each instance can contain many modules that can interact which each other, and not restricted to the modules residing in the same instance but, thanks to the middleware, any module in the AALSpace.
 
