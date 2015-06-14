@@ -31,19 +31,17 @@ If you don't mind uninstalling all bundles of your Karaf distro you can upgrade 
 * ont.profile.userid is deprecated, either use the authenticator.client or the new ont.security (userPasswordCredentials is now a subclass of credentials, a security subprofile has credentials; userPasswordCredentials contains a 3rd field to determine the codification of the password field. Uncodified password fields are not recommended, implemented services will not work with passwords not codificated).
 * UICaller interface has changed: method dialogAborted(String) is now dialogAborted(String,Resource), to let applications know the user's data updates up until the dialog was aborted.
 * mw.pom.osgi no longer manages org.apache.felix dependencies, these dependencies should be changed (can be automatically changed by executing "mvn udir:felix-check -Ddirective.fix":
-{| style="margin: 1ex auto 1ex auto"
-|-
+{|
 ! old dependency
 ! new dependency
 |-
-|
 <pre>
  <dependency>
    <groupId>org.apache.felix</groupId>
    <artifactId>org.osgi.core</artifactId>
  </dependency>
 </pre> 
-||
+|
 <code>
       <dependency>
         <groupId>org.osgi</groupId>
@@ -51,14 +49,13 @@ If you don't mind uninstalling all bundles of your Karaf distro you can upgrade 
       </dependency>
 </code>
 |-
-|
 <code>
       <dependency>
         <groupId>org.apache.felix</groupId>
         <artifactId>org.osgi.compendium</artifactId>
       </dependency>
 </code> 
-||
+|
 <code>
       <dependency>
         <groupId>org.osgi</groupId>
