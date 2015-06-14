@@ -312,7 +312,7 @@ in RDF graph, the graph shown below could be used (using suitable URIrefs to nam
 Several syntaxes could be used to represent the RDF statements in a machine–processable way, like XML and TURTLE.
 
 So, a RDF node consists of:
-* Resources (URIs) <http://www.rpi.edu/>
+* Resources (URIs) &lt;http://www.rpi.edu/&gt;
 * Literals (Strings)
 * Blank Nodes
 RDF statements are triples consisting of a subject, a predicate and an object:
@@ -360,7 +360,7 @@ SPARQL is based on '''matching graph patterns against RDF graphs'''. Now the que
 A '''triple pattern''' is like an RDF triple, but with the option of a variable in place of RDF terms (i.e., IRIs, literals or blank nodes) in the subject, predicate or object positions. 
 Example:
 
-<http://example.org/book/book1> <http://purl.org/dc/elements/1.1/title> ?title. 
+&lt;http://example.org/book/book1&gt; &lt;http://purl.org/dc/elements/1.1/title&gt; ?title. 
 Here "?title" is a '''variable'''.
 Now we discuss about SPARQL graph patterns and we can distinguish the following graph patterns in SPARQL.
 
@@ -397,13 +397,13 @@ Only CONSTRUCT is used by us. We construct statements.  In a situation reasoner 
 '''Example:''' a simple SPARQL query
 
 '''*Data:'''
-<http://example.org/book/book1> <http://purl.org/dc/elements/1.1/title> "SPARQL Tutorial". 
+ <http://example.org/book/book1> <http://purl.org/dc/elements/1.1/title> "SPARQL Tutorial". 
 
 '''*Query:'''
-SELECT ?title
-WHERE { <http://example.org/book/book1> 
-<http://purl.org/dc/elements/1.1/title>
-?title. }
+ SELECT ?title
+ WHERE { <http://example.org/book/book1> 
+ <http://purl.org/dc/elements/1.1/title>
+ ?title. }
 
 '''•Result:'''
 
@@ -427,13 +427,13 @@ WHERE { <http://example.org/book/book1>
 
 In case of matching RDF literals we have to be careful in writing queries with RDF literals. '''As an example''',
 *Data:
-@prefix dt: <http://example.org/datatype#> . 
-@prefix ns: <http://example.org/ns#> . 
-@prefix : <http://example.org/ns#> . 
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-:x ns:p"cat"@en . 
-:y ns:p"42"^^xsd:integer . 
-:z ns:p"abc"^^dt:specialDatatype .
+ @prefix dt: <http://example.org/datatype#> . 
+ @prefix ns: <http://example.org/ns#> . 
+ @prefix : <http://example.org/ns#> . 
+ @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+ :x ns:p"cat"@en . 
+ :y ns:p"42"^^xsd:integer . 
+ :z ns:p"abc"^^dt:specialDatatype .
 
 *Query
 The queries SELECT ?v WHERE { ?v ?p "cat" }and SELECT ?v WHERE { ?v ?p "cat"@en} provide different results. Only the second query finds a matching and returns the following result.
@@ -462,22 +462,22 @@ Now we have laid the foundation of writing SPARQL queries . Now we will present 
 '''Example of CONSTRUCT:'''
 
 *Data:
-@prefix org: <http://example.com/ns#> .
-_:a org:employeeName"Alice" . 
-_:a org:employeeId12345 . 
-_:b org:employeeName"Bob" . 
-_:b org:employeeId67890 . 
+ @prefix org: <http://example.com/ns#> .
+ _:a org:employeeName"Alice" . 
+ _:a org:employeeId12345 . 
+ _:b org:employeeName"Bob" . 
+ _:b org:employeeId67890 . 
 
 *Query:
-PREFIX foaf: <http://xmlns.com/foaf/0.1/> 
-PREFIX org: <http://example.com/ns#> 
-CONSTRUCT { ?x foaf:name?name} 
-WHERE { ?x org:employeeName?name}
+ PREFIX foaf: <http://xmlns.com/foaf/0.1/> 
+ PREFIX org: <http://example.com/ns#> 
+ CONSTRUCT { ?x foaf:name?name} 
+ WHERE { ?x org:employeeName?name}
 
 *The result now is a graph:
-@prefix foaf: <http://xmlns.com/foaf/0.1/>
-_:c foaf:name"Alice" . 
-_:d foaf:name"Bob" .
+ @prefix foaf: <http://xmlns.com/foaf/0.1/>
+ _:c foaf:name"Alice" . 
+ _:d foaf:name"Bob" .
 
 We can now see that answers to a SPARQL query can be formalized as sets of mappings, i.e., partial functions from the set of variables to the set of RDF terms (URIs, literals and blank nodes).
 
@@ -797,9 +797,9 @@ The universAAL platform enables interoperability in open distributed systems wit
 
 The term ''Ontology'' is derived from the Greek words "onta" (of being, existence or reality) and "logos" (science, study, theory). Before the wide-spread usage in computer science, ''ontology'' was mostly classified as a philosophical term with its original meaning (the theory of being). In information technology, however, it is used to refer to an explicit specification of a set of concepts and their relationships from a domain in a formal language that is developed with the goal to be shared by humans and machines as a shared understanding of the domain. Some important discussion points that we would like to highlight in conjunction with ontologies, are (you can skip the following enumeration if you are less interested in a general-purpose technology analysis):
 * Being based on a formal language, it must be obvious that by introducing ontologies, computer scientists aimed at enabling computer programs to benefit from ontologies in data and information processing. 
-* When writing an application in a domain, a developer creates a model of that domain in his/her mind that will eventually be reflected in his/her program implicitly or explicitly. No matter how explicit or implicit domain models are created, they already reflect the programmer's understanding of the domain. Hence, the programmer is already working with something similar to an ontology; the question, however, is about the <u>explicitness</u>, <u>share-ability</u>, and used <u>formalism</u>.
+* When writing an application in a domain, a developer creates a model of that domain in his/her mind that will eventually be reflected in his/her program implicitly or explicitly. No matter how explicit or implicit domain models are created, they already reflect the programmer's understanding of the domain. Hence, the programmer is already working with something similar to an ontology; the question, however, is about the ''explicitness'', ''share-ability'', and used ''formalism''.
 * The degree of explicitness of domain models in computer programs depends on different factors, such as the programming language. For example, object-oriented programming (OOP) languages are designed for more explicit capturing of domain models. Using OOP languages, it is possible to specify the entities in the domain and the relationships among them. This is pretty similar to what you can also do with ontologies, namely modeling a domain. But, there are still three important differences:
-*# When it comes to share-ability, computer programs often focus on sharing functionality so that the role of domain models (even if created explicitly) becomes secondary / auxiliary. Instead, interface specifications get into the center of attention. An interface specification consists of a set of operations with certain input and output parameters. The names of the operations are arbitrary strings even if they are usually chosen in a way that humans can guess what the operations are going to do. The same applies to the names of the parameters. The types of the parameters, as a matter of fact, might be selected from among the types of entities explicitly defined in the domain model. That is, interfaces are specified as contracts among <u>developers</u> and are not interpretable by computer programs because parts of the knowledge about the purpose of operations often remain implicit; especially, there is nothing interpretable for computer programs about the effects of operations specified in interface definitions.
+*# When it comes to share-ability, computer programs often focus on sharing functionality so that the role of domain models (even if created explicitly) becomes secondary / auxiliary. Instead, interface specifications get into the center of attention. An interface specification consists of a set of operations with certain input and output parameters. The names of the operations are arbitrary strings even if they are usually chosen in a way that humans can guess what the operations are going to do. The same applies to the names of the parameters. The types of the parameters, as a matter of fact, might be selected from among the types of entities explicitly defined in the domain model. That is, interfaces are specified as contracts among ''developers'' and are not interpretable by computer programs because parts of the knowledge about the purpose of operations often remain implicit; especially, there is nothing interpretable for computer programs about the effects of operations specified in interface definitions.
 *# In order to enhance the capabilities of computer programs, some of the execution environments provide facilities for querying the type system (Java reflection is an example facility in this regard). However, the knowledge about the underlying domain model in these type systems is limited to the capacities of OOP languages of today. Java reflection, for example, cannot help to find out anything about possible interrelationships between two instance variables because in terms of modeling the properties of instances of a class, the corresponding Java class can just specify them in terms of instance variables along with their types while indirectly providing a hint about their cardinality (no definite specification of cardinality but in case of non-array, the cardinality is at most one, even if it is still not clear if the instance variable is mandatory or optional; similarly, in case of arrays, there is a hint that the number of values might be more than just one but again nothing can be deduced about any upper or lower limit).
 *# Even the explicit part of domain models in computer programs can only (with acceptable amount of effort) be shared among programs that are written in the same programming language and / or run in the same execution environment.
 : That is, computer programs are so far not suitable for explicit sharing of domain models because (1) some knowledge eventually remains implicit, (2) the formalism of programming language is not powerful enough for this purpose, and (3) share-ability remains confined in the scope of a certain technology.
@@ -810,17 +810,17 @@ The term ''Ontology'' is derived from the Greek words "onta" (of being, existenc
 ** especially, names represented by URIs / IRIs must be globally unique - a part of which usually "points to" a namespace and the rest of which is a local name within that namespace (cf. [http://www.w3.org/TR/xml-names/ XML namespaces])
 
 The universAAL platform is based on the ontological framework of the Semantic Web, especially the following four specifications:
-# A meta model for data representation called the [http://www.w3.org/RDF/ Resource Description Framework (RDF)]. RDF provides a standard model for representing data that is independent from the data itself (all sorts of data can be serialized in terms of RDF). The most popular syntaxes for RDF serialization are (1) the original [http://www.w3.org/TR/2004/REC-rdf-syntax-grammar-20040210/ XML syntax], (2) the [http://www.w3.org/DesignIssues/Notation3 N3 Notation] that was developed by Tim Berners-Lee specifically for the RDF model, and (3) a simplified version of N3 called [http://www.w3.org/2010/01/Turtle/ Turtle] that is currently the most wide-spread syntax for RDF. The universAAL platform also uses the Turtle syntax. The RDF model basically says that data can be represented either as a <u>literal</u> or as a <u>resource</u>. Resources can be identified by URIs / IRIs and can be described based on their <u>properties</u>. The types of resources and the names of their properties are also resources, and as such, must be identified by URIs / IRIs. The names of resource types and resource properties follow the rule formulated in the last bullet of the previous enumeration. To describe a resource, <u>statements</u> must be built. A statement comprises a <u>subject</u> (the resource to be described), a <u>predicate</u> (a distinct property of that resource), and an <u>object</u> (the value of that property, which might be a literal or a resource).
-# A first-level schema definition language for explicit specification of data models called [http://www.w3.org/TR/2004/REC-rdf-schema-20040210/ RDF Schema (RDFS)]. RDFS extends the language constructs so that not only data but also data models can be represented in terms of RDF model. The most important language keywords added by RDFS are: <u>rdfs:Class</u> (the class of all classes), <u>rdfs:Datatype</u> (the type of all datatypes), <u>rdfs:Resource</u> (the root class for all resources), <u>rdfs:Literal</u> (the root datatype), <u>rdfs:domain</u> and <u>rdfs:range</u> that can be used for specifying certain relationships between a property (an instance of <u>rdf:Property</u>) and classes or datatypes, namely the domain and range of properties, <u>rdfs:subClassOf</u> that can be used for specifying hierarchical relationships between classes, and <u>rdfs:subPropertyOf</u> (similarly for specifying hierarchical relationships between properties).
-# The [http://www.w3.org/2001/sw/wiki/OWL Web Ontology Language (OWL)] which builds on top of RDFS and introduces a set of new language constructs that provide us with the power of [http://dl.kr.org/ Description Logic (DL)] for definition of ontologies. OWL divides ''rdfs:Resource'' into four <u>disjoint</u> subclasses, namely <u>owl:Class</u> (the class of all abstract classes), <u>owl:Thing</u> (the class of all individuals), <u>owl:ObjectProperty</u> (the class of properties that only accept individuals as value) and <u>owl:DatatypeProperty</u> (the class of properties that only accept literal values). It additionally defines (among others):
-#* <u>owl:FunctionalProperty</u> as the class of all properties &ndash; no matter if an object property or a datatype property &ndash; that are not multi-valued and accept at most one value
-#* <u>owl:SymmetricProperty</u>, <u>owl:TransitiveProperty</u>, and <u>owl:InverseFunctionalProperty</u> as subclasses of ''owl:ObjectProperty'' and equivalent to their counterparts in the theory of functions / relations in mathematics
-#* <u>owl:equivalentProperty</u> and <u>owl:inverseOf</u> for defining further relationships (in addition to ''rdfs:subPropertyOf'') between properties
-#* <u>owl:equivalentClass</u>, <u>owl:disjointWith</u>, and <u>owl:complementOf</u> for defining further relationships (in addition to ''rdfs:subClassOf'') between classes
-#* <u>owl:intersectionOf</u> and <u>owl:unionOf</u> for constructing classes as intersection or union of other classes
-#* <u>owl:oneOf</u> for constructing classes by enumerating all of their instances
-#* <u>owl:sameAs</u> and <u>owl:differentFrom</u> for defining relationships between individuals
-#* OWL defines another special construct for defining classes that is used in universAAL very intensively, namely <u>owl:Restriction</u>. Each restriction defines the class of all individuals that satisfy a condition <u>on a certain property</u>, e.g., the class of all individuals that are colored green or the class of all individuals that have at most three moons. To define a restriction, we have to specify a certain property as the value of <u>owl:onProperty</u> as well as exactly one of the following language keywords: <u>owl:minCardinality</u> (the minimum number of values), <u>owl:maxCardinality</u> (the maximum number of values &ndash; see the above example with "three" moons), <u>owl:cardinality</u> (the exact number of values), <u>owl:hasValue</u> (the exact value &ndash; see the above example with "green"), <u>owl:allValuesFrom</u> (exactly one specific type for all acceptable values), and <u>owl:someValuesFrom</u> (the mandatory type for some acceptable values).
+# A meta model for data representation called the [http://www.w3.org/RDF/ Resource Description Framework (RDF)]. RDF provides a standard model for representing data that is independent from the data itself (all sorts of data can be serialized in terms of RDF). The most popular syntaxes for RDF serialization are (1) the original [http://www.w3.org/TR/2004/REC-rdf-syntax-grammar-20040210/ XML syntax], (2) the [http://www.w3.org/DesignIssues/Notation3 N3 Notation] that was developed by Tim Berners-Lee specifically for the RDF model, and (3) a simplified version of N3 called [http://www.w3.org/2010/01/Turtle/ Turtle] that is currently the most wide-spread syntax for RDF. The universAAL platform also uses the Turtle syntax. The RDF model basically says that data can be represented either as a ''literal'' or as a ''resource''. Resources can be identified by URIs / IRIs and can be described based on their ''properties''. The types of resources and the names of their properties are also resources, and as such, must be identified by URIs / IRIs. The names of resource types and resource properties follow the rule formulated in the last bullet of the previous enumeration. To describe a resource, ''statements'' must be built. A statement comprises a ''subject'' (the resource to be described), a ''predicate'' (a distinct property of that resource), and an ''object'' (the value of that property, which might be a literal or a resource).
+# A first-level schema definition language for explicit specification of data models called [http://www.w3.org/TR/2004/REC-rdf-schema-20040210/ RDF Schema (RDFS)]. RDFS extends the language constructs so that not only data but also data models can be represented in terms of RDF model. The most important language keywords added by RDFS are: ''rdfs:Class'' (the class of all classes), ''rdfs:Datatype'' (the type of all datatypes), ''rdfs:Resource'' (the root class for all resources), ''rdfs:Literal'' (the root datatype), ''rdfs:domain'' and ''rdfs:range'' that can be used for specifying certain relationships between a property (an instance of ''rdf:Property'') and classes or datatypes, namely the domain and range of properties, ''rdfs:subClassOf'' that can be used for specifying hierarchical relationships between classes, and ''rdfs:subPropertyOf'' (similarly for specifying hierarchical relationships between properties).
+# The [http://www.w3.org/2001/sw/wiki/OWL Web Ontology Language (OWL)] which builds on top of RDFS and introduces a set of new language constructs that provide us with the power of [http://dl.kr.org/ Description Logic (DL)] for definition of ontologies. OWL divides ''rdfs:Resource'' into four ''disjoint'' subclasses, namely ''owl:Class'' (the class of all abstract classes), ''owl:Thing'' (the class of all individuals), ''owl:ObjectProperty'' (the class of properties that only accept individuals as value) and ''owl:DatatypeProperty'' (the class of properties that only accept literal values). It additionally defines (among others):
+#* ''owl:FunctionalProperty'' as the class of all properties &ndash; no matter if an object property or a datatype property &ndash; that are not multi-valued and accept at most one value
+#* ''owl:SymmetricProperty'', ''owl:TransitiveProperty'', and ''owl:InverseFunctionalProperty'' as subclasses of ''owl:ObjectProperty'' and equivalent to their counterparts in the theory of functions / relations in mathematics
+#* ''owl:equivalentProperty'' and ''owl:inverseOf'' for defining further relationships (in addition to ''rdfs:subPropertyOf'') between properties
+#* ''owl:equivalentClass'', ''owl:disjointWith'', and ''owl:complementOf'' for defining further relationships (in addition to ''rdfs:subClassOf'') between classes
+#* ''owl:intersectionOf'' and ''owl:unionOf'' for constructing classes as intersection or union of other classes
+#* ''owl:oneOf'' for constructing classes by enumerating all of their instances
+#* ''owl:sameAs'' and ''owl:differentFrom'' for defining relationships between individuals
+#* OWL defines another special construct for defining classes that is used in universAAL very intensively, namely ''owl:Restriction''. Each restriction defines the class of all individuals that satisfy a condition ''on a certain property'', e.g., the class of all individuals that are colored green or the class of all individuals that have at most three moons. To define a restriction, we have to specify a certain property as the value of ''owl:onProperty'' as well as exactly one of the following language keywords: ''owl:minCardinality'' (the minimum number of values), ''owl:maxCardinality'' (the maximum number of values &ndash; see the above example with "three" moons), ''owl:cardinality'' (the exact number of values), ''owl:hasValue'' (the exact value &ndash; see the above example with "green"), ''owl:allValuesFrom'' (exactly one specific type for all acceptable values), and ''owl:someValuesFrom'' (the mandatory type for some acceptable values).
 # The [http://www.w3.org/2001/sw/wiki/SPARQL SPARQL Protocol And RDF Query Language (SPARQL)] that is a SQL-like query language for querying data represented in terms of RDF. The usage of SPARQL in universAAL is, however, currently very limited but is planned to be used more in future versions. For this reason, we are not providing any example here and invite the reader to refer to [http://www.w3.org/TR/rdf-sparql-query/ its original specification] when interested.
 
 Now, it's time to have a look at common topics by example (using the Turtle syntax that is also used in universAAL) so that we get ready for the more practical things in the next chapters. The examples are all from the domain of normal office working places in a simplified form with entities like ''Employee''s and ''Manager''s. 
