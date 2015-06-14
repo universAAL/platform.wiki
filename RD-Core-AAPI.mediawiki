@@ -1,36 +1,7 @@
 __NOTOC__
-page editor: [http://forge.universaal.org/gf/user/dzmuda Daniel Zmuda] | latest complete revision: 2012-07-30 | based on platform version: [[RD Release History |2.0.0]]
-<hr>
-<br>
-<br>
-<!--<div style="background:#FFC5C5; border:1px solid #FF5050;">
-<br>
-:DISCLAIMER: Please note that this chapter is a draft. We are working on improving it and will remove this disclaimer once the text has been finalized. Thank you for your patience. 
-<br>
-</div>
-<br>
-<br>-->
-[[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Core Tutorials VI - The Annotation-based API</font>
-<br>
-<br>
-<br>
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=black; align=left; valign=top;"
-! align="left" bgcolor="#EEEEEE" colspan="2" | Audience
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | &nbsp;
-| Interested Reader (is still learning, what the universAAL platform is and how it works)
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | x
-| universAAL Beginner (is planning to write a first universAAL-based application)
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | x
-| universAAL Intermediate (has written a couple of simple applications using the platform's middleware) 
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | x 
-| universAAL Expert (has written sophisticated applications using various platform components)
-|-
-|}
-<br>
+
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">The Annotation-based API</font>
+
 == Introduction ==
 
 This page presents an approach for the usage of middleware Service Bus in a simplified manner in the universAAL project. In order to do so, we had realized an Annotation-based API which could be used instead of an ordinary low-level service bus API. All examples are presented in case of Lighting Example and are tested with the use of OSGi Integration Testing Framework implemented also in the universAAL project. 
@@ -251,7 +222,3 @@ The AAPI annotations are used for generation of the following elements of Classi
 *ServiceCallee
 *ServiceRequest
 *ServiceResponse
-
-<br>
-<hr>
-[[Reference Documentation |Home]] | [[RD Handling User Interaction |Back]] | [[#top|Up]] | [[Utility API |Next]]
