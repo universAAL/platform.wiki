@@ -6,7 +6,7 @@ At the end of this tutorial the reader will be able to:
 * install a simple universAAL application, namely the Lighting Example
 * configure 2 nodes running the Lighting example, both the client and server side
 
-Please note that we also support other way to run universAAL, refer to [[RD Container this]] page for more information.
+Please note that we also support other way to run universAAL, refer to [[RD-Container|this]] page for more information.
 
 
 == Introduction ==
