@@ -45,13 +45,13 @@ If you are wondering how the <code>event</code> instance is created, well, there
 ===Subscribe to Context Events===
 In the Native API you would need to implement your own extension of ContextSubscriber, with its subscription and its <code>handleContextEvent</code> method. The UAAL Helper nails it to just those two items whenever you want to subscribe for events. Assuming you already have the Context Event Patterns you want to subscribe to:
 
-<code>
+<pre>
  u.subscribeC(ceparray, new ICListener() {
      public void handleContextEvent(ContextEvent event) {
     // Do something with the received event
      }
  });
-</code>
+</pre>
 
 As you see an interface ICListener is used, which performs the only thing useful from a ContextSubscriber: the <code>handleContextEvent</code> method, which is passed the received event. If you want to know how to make the Context Event Patterns that form that <code>ceparray</code> array, you can look into [http://forge.universaal.org/wiki/RD Managing Context Information Reference Documentation] or use the Utility API class [[Utility API#Defining_Context_Event_Patterns|Pattern]].
 
