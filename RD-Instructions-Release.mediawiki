@@ -16,13 +16,10 @@ The universAAL platform requires:
 == Creating a universAAL release ==
 
 1.  Run script (platform/uAAL.pom/src/scripts/PreReleaseBranch.sh)[https://github.com/universAAL/platform/blob/master/uAAL.pom/src/scripts/PreReleaseBranch.sh] with arguments <New Release Version> <Next Development Version>. This will create a branch called prerelease_<New Release Version> that can be used to (test the release) [[RD Instructions Release#Testing universAAL release]] before the actual release is done(remember to maven install locally the prerelease branch if you are testing on a different machine). On root repository of platform repo run something like:
-  ´´´
   uAAL.pom/src/scripts/PreReleaseBranch.sh 3.4.0 3.4.1-SNAPSHOT
-  ´´´
+
 2.  Once the checks are cleared run (platform/uAAL.pom/src/scripts/ReleaseDo.sh)[https://github.com/universAAL/platform/blob/master/uAAL.pom/src/scripts/ReleaseDo.sh] with the argument <New Release Version>. This script will checkout the latest version of the prerelease branch (created in the previous step), check for building errors, deploy to maven repository, tag the release and remove the banch, and lastly push all the changes (deletion and tag) to github.On root repository of platform repo run something like:
-  ´´´
   uAAL.pom/src/scripts/ReleaseDo.sh 3.4.0
-  ´´´
 
 == Testing universAAL release ==
 
