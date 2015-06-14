@@ -29,7 +29,7 @@ The possibilities to design a tutorial are only limited by what you can imagine.
 # video-tutorials
 # interactive-tutorials
 
-Of course a nearly arbitrary combination of these types are possible. In particular the interactive-tutorials need to use elements from the others to communicate with the user. Tutorials with text and (static) pictures are the most common form. Because we want to present links, code examples, visual user instructions, etc. pure audio-tutorials will not be suitable for our tools. Video-tutorials (in combination with written or taped text) could be a good choice if you want to show something special exact and in a short time (e.g. the [http://a1gforge.igd.fraunhofer.de/mediawiki/index.php?title=support:10-minute_introduction 10-minute introductions]). Interactive-tutorials like eLearning-Platforms are the most complex kind of tutorial. There are existing whole sciences only how to write such documents. Currently we don't see the necessity to use this costly (in respect to the required time) method. Therefore we will concentrate ourself on the first and the third method.
+Of course a nearly arbitrary combination of these types are possible. In particular the interactive-tutorials need to use elements from the others to communicate with the user. Tutorials with text and (static) pictures are the most common form. Because we want to present links, code examples, visual user instructions, etc. pure audio-tutorials will not be suitable for our tools. Video-tutorials (in combination with written or taped text) could be a good choice if you want to show something special exact and in a short time (e.g. the [[Tools-Tutorials#10-minute-introduction | 10-minute introduction]]). Interactive-tutorials like eLearning-Platforms are the most complex kind of tutorial. There are existing whole sciences only how to write such documents. Currently we don't see the necessity to use this costly (in respect to the required time) method. Therefore we will concentrate ourself on the first and the third method.
 
 === Tutorials with text and pictures === 
 
@@ -55,13 +55,13 @@ What we got is a general structure for all tutorials for every tool like shown i
 :* General information (this document)
 :* How to use the tutorials
 :* Tool 1
-::* [http://a1gforge.igd.fraunhofer.de/mediawiki/index.php?title=support:Features_and_benefits_of_the_tool Features and benefits of the tool] (*)
-::* [http://a1gforge.igd.fraunhofer.de/mediawiki/index.php?title=support:Tools_installation_guide Installation guide] (*)
-::* [http://a1gforge.igd.fraunhofer.de/mediawiki/index.php?title=support:10-minute_introduction 10-minute introduction]
-::* [http://a1gforge.igd.fraunhofer.de/mediawiki/index.php?title=support:Short_code_and/or_usage_example Short code and/or usage example] (*)
-::* [http://a1gforge.igd.fraunhofer.de/mediawiki/index.php?title=support:Detailed_tutorials Detailed tutorials]
+::* [[Tools-Tutorials#features-and-benefits-of-the-tool | Features and benefits of the tool]] (*)
+::* [[Tools-Tutorials#tools-installation-guide | Installation guide]] (*)
+::* [[Tools-Tutorials#10-minute-introduction | 10-minute introduction]]
+::* [[Tools-Tutorials#short-code-andor-usage-example | Short code and/or usage example]] (*)
+::* [[Tools-Tutorials#Detailed_tutorials | Detailed tutorials]]
 :::* ...
-::* [http://a1gforge.igd.fraunhofer.de/mediawiki/index.php?title=support:Full_documentation Full documentation]
+::* [[Tools-Tutorials#full-documentation | Full documentation]]
 :::* ...
 :* Tool 2
 ::* Features and benefits of the tool
@@ -133,7 +133,7 @@ The installation is always a necessity for every user and not a feature. A ten p
 :* 15 pages with mostly pictures will looking more friendly than 15 with only text
 :* A 15 minute video also looking better den 15 pages of text
 
-The following example structure have some redundancies to the last section of the [http://a1gforge.igd.fraunhofer.de/mediawiki/index.php?title=support:Features_and_benefits_of_the_tool Features and Benefits] tutorial. But before you should give a more general overview and now any important detail should be listed. 
+The following example structure have some redundancies to the last section of the [[Tools-Tutorials#features-and-benefits-of-the-tool | Features and benefits]] tutorial. But before you should give a more general overview and now any important detail should be listed. 
 
 ==== An example structure with descriptions ====
 
@@ -198,7 +198,7 @@ What we want to have are detailed instruction that are helping to show the benef
 * Some kind of goal a user could reach to give him the feeling of success at the end
 * Pictures and videos wherever it is feasible 
 
-It is very important that this tutorial is always coinciding with the recent version of the tool! The code example is the last barrier to convince the user to use our tool. If he finished the whole tutorial without any problems he will use it afterwards with a high probability. If you want to show more than one example and there are more details to teach take use of the [http://a1gforge.igd.fraunhofer.de/mediawiki/index.php?title=support:Detailed_tutorials Detailed Tutorials] section.
+It is very important that this tutorial is always coinciding with the recent version of the tool! The code example is the last barrier to convince the user to use our tool. If he finished the whole tutorial without any problems he will use it afterwards with a high probability. If you want to show more than one example and there are more details to teach take use of the [[Tools-Tutorials#Detailed_tutorials | Detailed tutorials]] section.
 
 ==== An example structure with descriptions ====
 
