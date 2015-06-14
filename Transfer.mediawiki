@@ -17,35 +17,6 @@ If you don't mind uninstalling all bundles of your Karaf distro you can upgrade 
 *Find the uAAL.karaf.feature entry and change its version to the latest one
 *Restart Karaf and repeat feature installation procedure for all your bundles
 
-{|
-!old dependency
-!new dependency
-|-
-|
-<code> <dependency></code>
-   <groupId>org.apache.felix</groupId>
-   <artifactId>org.osgi.core</artifactId>
- </dependency>
-|
- <dependency>
-   &lt;groupId&lt;org.osgi&lt;/groupId&lt;
-   &lt;artifactId&lt;org.osgi.core&lt;/artifactId&lt;
- &lt;/dependency&lt;
-|-
-|}
-
-Unfortunately Apache Karaf does not support automatic feature upgrade yet, but there are some OSGi commands to upgrade uAAL bundles on the go:
-#Manually force an upgrade of bundle with number XX (repeat, in order, for all bundles)
-#*<code>update --force XX mvn:group/artifact/version</code> (do not add <code>/version</code> and it will update to latest one)
-#Do not specify a version when installing a bundle with number XX (repeat, in order, for all bundles, or enable daily updates)
-#*When installing: <code>install mvn:group/artifact</code>
-#*When updating: <code>update XX</code>
-If you don't mind uninstalling all bundles of your Karaf distro you can upgrade it all by:
-*Remove <karaf>/data/cache
-*Open <karaf>/etc/org.apache.karaf.features.cfg
-*Find the uAAL.karaf.feature entry and change its version to the latest one
-*Restart Karaf and repeat feature installation procedure for all your bundles
-
 == Transfer from 3.2.0 to 3.3.0 ==
 *No relevant API changes.
 
