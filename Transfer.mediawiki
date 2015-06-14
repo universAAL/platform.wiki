@@ -5,6 +5,7 @@ This page contains instruction on how to transfer your existing code from one re
 
 == General Upgrade Instructions ==
 
+#test
 
 {|
 !old dependency
@@ -14,9 +15,9 @@ This page contains instruction on how to transfer your existing code from one re
 <code> <dependency></code>
    <groupId>org.apache.felix</groupId>
    <artifactId>org.osgi.core</artifactId>
- </dependency></code>
+ </dependency>
 |
- <<nowiki />dependency>
+ <dependency>
    &lt;groupId&lt;org.osgi&lt;/groupId&lt;
    &lt;artifactId&lt;org.osgi.core&lt;/artifactId&lt;
  &lt;/dependency&lt;
