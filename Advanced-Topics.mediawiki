@@ -9,14 +9,9 @@ The section covers additional aspects and components of the platform that experi
 * Configuration
 ** [[RD Configuration FW| Configuration Framework]]
 ** [[RD Middleware|Advanced Middleware configurations]]
-<!-- *[http://forge.universaal.org/wiki/uaal_context:Context_History_Entrepot_Artifact Accessing the Knowledge Base] -->
-<!-- *[[RD Situation Reasoning | Situation Reasoning]] -->
-<!-- *Service Orchestration [[RD Service Orchestration | Service Orchestration]] -->
-<!-- *Profiling [[RD Profiling | Profiling]] -->
 * Hardware Abstraction
-** [[RD Hardware Abstraction |ZigBee]]
+** [[RD Hardware Abstraction ZigBee |ZigBee]]
 ** [[RD Hardware Abstraction KNX | KNX]])
-<!--*universAAL Supported Hardware  [[RD Supported Hardware | universAAL Supported Hardware]] -->
 * Dedicated Managers
 ** [[ASOR|AAL Space Orchestrator]]
 <!--
