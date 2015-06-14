@@ -1,6 +1,7 @@
 '''Tutorials:'''
 * [[Developer Guide|Developer Guide]] (by Alvaro)
 * [[Developer Handbook|Developer Handbook]] (by Tim et.al.)
+* [[Advanced Topics|Advanced Topics & Managers]]
 * [[Lifecycle|Lifecycle & Tools]]
 
 '''Support:'''
