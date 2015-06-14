@@ -1,6 +1,5 @@
-{{TOClimit|2}}
-
 <!--
+{{TOClimit|2}}
 *Here a developer can get newest information about changes in the middleware and new versions.
 *Also the different versions are listed and primary changes are highlighted.
 *Tipps for changing between version are at least linked here
@@ -17,13 +16,18 @@
 Misc contains everything else: support, ontologies...
 -->
 
-This page contains a short list of changes for each release of the runtime platform. More Detailed information about how to transfer your working code from one release to the next can be found in the [[Transfer|Transfer Instructions]].
+This page contains a short list of changes for each release of the runtime platform. More Detailed information about how to transfer your working code from one release to the next can be found in the [[support:Transfer|Transfer Instructions]].
 
 The available information is categorized in the different expert groups and may be marked with either
 * ''Bug Fix'': fix of a bug; followed by an ID if it was reported in the tracker system
 * ''New Feature'': a new feature; followed by an ID if it was requested in the tracker system (''Feature Request'' or ''To-Do'')
 
-== Release 3.3.0 ==
+== Release 3.4.0 (ongoing) ==
+
+
+== Release 3.3.0 (05.2015) ==
+Browse the [http://depot.universaal.org/Resources/maven-site/3.3.0/ project reports], [http://depot.universaal.org/Resources/maven-plugin/3.3.0/ maven-plugins], and [http://depot.universaal.org/Resources/maven-site/3.3.0/apidocs/index.html API documentation].
+
 === Middleware ===
 * New Feature: added methods for human-readable names for bus members
 * Bug fix: handle the case when one ServiceResponse in a MultiServiceResponse has output null
@@ -66,8 +70,12 @@ Android MW App:
 *Bug Fix: Android 5.0 can no longer call implicit service intents - only broadcasts. Attempting the first caused exception, which is now caught and tries with broadcast.
 *Bug Fix: Android 5.0 caused a bug because of its new WiFi connection system, that requires a new security permission. The WiFi state machine of the app has been reworked.
 *Bug Fix: There was a bug in the Wifi state machine that was rarely encountered, but the new state machine removed it.
+Tools:
+*New Feature: #354 Update PaxRunner with latest Felix Framework
 
 == Release 3.2.0 (10.2014) ==
+Browse the [http://depot.universaal.org/Resources/maven-site/3.2.0/ project reports] and [http://depot.universaal.org/Resources/maven-site/3.2.0/apidocs/index.html API documentation].
+
 === Middleware ===
 * Bug Fix #430 Bus Model Thread does not stop when closing
 * Bug Fix #393 Service Responses with multiple outputs may fail with >1 instances
@@ -79,7 +87,8 @@ Android MW App:
 *Bug Fix #409: proper getRoomFunctionByOrder in phWorld ontology
 
 === Service ===
-* New Feature: AAL Space Orchestrator based on Javascript
+* New Feature: #227 Realization of the Orchestrator with context-aware activation (AAL Space Orchestrator based on Javascript)
+* New Feature: #226 Realization of the language interpreter (AAL Space Orchestrator based on Javascript)
 
 === UI ===
 === Remote Interoperability ===
@@ -100,6 +109,8 @@ Support:
 *Bug Fix: #436 uaal-manifest-maven-plugin fails to load default configuration under linux
 
 == Release 3.1.0 (06.2014) ==
+Browse the [http://depot.universaal.org/Resources/maven-site/3.1.0/ project reports] and [http://depot.universaal.org/Resources/maven-site/3.1.0/apidocs/index.html API documentation].
+
 === Middleware ===
 * New Feature #389: Update of AALSpace Manager in Abstract Bus
 * Bug Fix #400 Cannot restart (or sometimes start) buses because of ontology lock
@@ -141,6 +152,7 @@ Browse the [http://depot.universaal.org/Resources/maven-site/3.0.0/ project repo
 * Done #212 Type filters in outputs seem not to have effect
 * Done #281 Add a meaningful strategy for multiple calls with no aggregating filters
 * Done #206 Unregister ontologies
+* Done #197 Multiple inheritance for RDF/OWL classes
 
 === Security ===
 * New Feature for buses: check permissions
@@ -342,9 +354,9 @@ Browse the [http://depot.universaal.org/Resources/maven-site/1.3.0/ project repo
 == Release 1.2.0 (18.07.2012) ==
 
 === Middleware ===
-* Bug Fix #131  TurtleParser fails to deserialize ServiceCall
-* Bug Fix #133  ServiceRealization is missing from ServiceBusOntology
-* Bug Fix #138  Serialization + Deserialization does not work for messages in the Lighting Example/Plain Java
+* Bug Fix #131	TurtleParser fails to deserialize ServiceCall
+* Bug Fix #133	ServiceRealization is missing from ServiceBusOntology
+* Bug Fix #138	Serialization + Deserialization does not work for messages in the Lighting Example/Plain Java
 * New Feature #49 Deserialize multiple root resources and return the one with a given URI
 * New Feature: container.osgi extender to automatically start modules (call ModuleActivator); needed for merging .osgi and .core ontologies
 
@@ -375,8 +387,8 @@ Browse the [http://depot.universaal.org/Resources/maven-site/1.3.0/ project repo
 
 === UI ===
 * Bug fixes on ui.handler.gui.swing
-** #142 Show images using MediaObject
-** #129 TextArea class does not display corresponding Label
+** #142	Show images using MediaObject
+** #129	TextArea class does not display corresponding Label
 * old ui.handler.gui deprecated
 
 === Remote Interoperability ===
@@ -402,9 +414,9 @@ Browse the [http://depot.universaal.org/Resources/maven-site/1.3.0/ project repo
 == Release 1.1.0 (27.03.2012) ==
 
 === Middleware ===
-* Bug Fix #20   exception during shutdown
-* Feature Request #22   New method to make easier getStandardPropertyURIs() method of ontolgy concept
-* Feature Request #39   UnManagedIndividuals Resources cannot be deserialized
+* Bug Fix #20	exception during shutdown
+* Feature Request #22	New method to make easier getStandardPropertyURIs() method of ontolgy concept
+* Feature Request #39	UnManagedIndividuals Resources cannot be deserialized
 * New Feature: During deserialization, allow specialization also for RDF classes, not only OWL classes.
 * New Feature: Restrictions restructured for OWL conformance
 
@@ -470,8 +482,3 @@ no release
 === UI ===
 === Remote Interoperability ===
 === Misc ===
-
-
-<br>
-<hr>
-[[Reference Documentation | Home ]] | Recommended next page to read [[RD Helpful Knowledge Overview | >>> Basic knowledge to use universAAL ]]
