@@ -31,7 +31,7 @@ Please fill it out with the parameters like given above. Also consider the check
 
 [[PreparedOntologyProject.png|center|border|frame|So far automatically created Ontology Eclipse Project]]
 
-The wizard creates a full featured new Maven-Eclipse project including the needed base structure and the ''pom.xml'' like described in the [[RD Maven | chapter about Maven]]. At this point the ''pom.xml'' is nearly empty and no Java-Code is included in the project. For this we first need to create our model in UML. Every model from Papyrus UML brings three files with it. *.notation and *.uml (the resulting XMI-File) are both automatically generated and updated by using the Papyrus Editor for the model-file (*.di). Please make a double-click at the generated LightingOntology.di now. In the now given diagram you can see some prepared classes like in the following:
+The wizard creates a full featured new Maven-Eclipse project including the needed base structure and the ''pom.xml''. At this point the ''pom.xml'' is nearly empty and no Java-Code is included in the project. For this we first need to create our model in UML. Every model from Papyrus UML brings three files with it. *.notation and *.uml (the resulting XMI-File) are both automatically generated and updated by using the Papyrus Editor for the model-file (*.di). Please make a double-click at the generated LightingOntology.di now. In the now given diagram you can see some prepared classes like in the following:
 
 [[NewOntDiagram.png|center|border|frame|A new UML diagram for an ontology like created by the wizard]]
 
