@@ -52,7 +52,7 @@ Another important fact is that only components in the Integration Layer are boun
 There are several ways how to get the uAAL KNX components downloaded and running. They are explained in the next subsections.
 
 Tools you need to build and run the components:
-* SVN client in order to get the code
+* GIT client in order to get the code (alternatively, you can download the code as zip file via github)
 * Apache Maven to build the projects [http://maven.apache.org/Maven] (Maven will take care to download all the dependencies, so if it's your first time '''the building process may take some minutes''')
 
 
