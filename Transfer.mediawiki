@@ -20,13 +20,6 @@ This page contains instruction on how to transfer your existing code from one re
  </dependency>
 </pre>
 |-
-|<pre>
- <dependency>
-   <groupId>org.apache.felix</groupId>
-   <artifactId>org.osgi.compendium</artifactId>
- </dependency>
-</pre>
-|-
 |}
 
 == General Upgrade Instructions ==
