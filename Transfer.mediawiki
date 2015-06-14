@@ -48,6 +48,7 @@ If you don't mind uninstalling all bundles of your Karaf distro you can upgrade 
         <artifactId>org.osgi.core</artifactId>
       </dependency>
 </code>
+|
 |-
 <code>
       <dependency>
