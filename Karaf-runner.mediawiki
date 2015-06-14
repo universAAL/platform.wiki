@@ -311,7 +311,7 @@ As you know, we love using universAAL with Karaf. In Karaf you can use the featu
 
 We recommend to read carefully the  [http://karaf.apache.org/manual/latest/users-guide/provisioning.html| Karaf feature page] before continuing.
 
-This tutorial assume you developed you first universAAL application named [http://forge.universaal.org/wiki/RD Hello World| Hello World!].
+This tutorial assume you developed you first universAAL application named [[RD-Hello-World| Hello World!]].
 
 [http://forge.universaal.org/wiki/RD Hello World| Such tutorial] tells you how to implement a simple universAAL application by means of the AAL Studio, and it tells you also how to run it with Eclipse.
 You can read only the first part and follow this tutorial to learn how to run Hello World! on Karaf instead with Eclipse.
