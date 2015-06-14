@@ -4,7 +4,7 @@ Now our application is ready for first runtime test. In terms of our basic conce
 
 The middleware uses a symmetric encryption to secure the exchange of messages over the communication buses. We need to place the needed symmetric key at the right place in the workspace, so that the middleware can find it at runtime. Also some addidional configuration files are required. If not already available we first create a folder named "rundir" in ''<workspacepath>''. This is also available in the [http://a1gforge.igd.fraunhofer.de/svn/middleware/rundir SVN of the middleware project] and if you want you can export it into <workspacepath>. However this contains also also some files we do not need in this example. For convenience you can simply download the rundir folder from [http://depot.universaal.org/Resources/rundir.zip our depot] and place it in your ''<workspacepath>'' path.<br/>
 
-Also make sure that all three projects are build up by using the [[RD Build Support | build-tool]].
+Also make sure that all three projects are build up by using the [[RD AAL Studio Build Support | build-tool]].
 
 <b>Note: the example names used in the examples below are inspired by the Lighting example or other examples. To avoid any conflicts with the existing ontologies and examples, please select your own unique identifiers for group id and/or artefact id when creating new ontologies and services.</b>
 
