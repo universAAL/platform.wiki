@@ -196,7 +196,7 @@ universAAL can be run also from Eclipse by means of the universAAL Plugin as rep
 [[https://raw.githubusercontent.com/wiki/universAAL/platform/Plugin.png|600px|Figure 1: universAAL plugin]] 
 
 If you want to run 2 universAAL instances from Eclipse you must create two different configuration folders for each of the universAAL instances. 
-As you know (if not, please read: [http://forge.universaal.org/wiki/support:RD_Lighting_Example_2]) every time you run universAAL from inside Eclipse, universAAL reads all the needed configuration files from the '''rundir''' folder inside you Eclipse workspace. For example:
+As you know (if not, please read: [[RD-Lighting-Example-2]]) every time you run universAAL from inside Eclipse, universAAL reads all the needed configuration files from the '''rundir''' folder inside you Eclipse workspace. For example:
  ${workspace_loc}/rundir/smp.lighting 
 Since you want to run 2 instances, every universAAL instance must use one '''rundir''' folder with its own configuration files. The next configuration files are modified by every universAAL instance:
 * mw.managers.aalspace.osgi/peer.ids: this file stores the last ID for the universAAL instance, if such file is duplicated in every universAAL instance, all the instances will share erroneously the same ID
