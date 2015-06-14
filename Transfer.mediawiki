@@ -12,6 +12,10 @@ Unfortunately Apache Karaf does not support automatic feature upgrade yet, but t
 #*When installing: <code>install mvn:group/artifact</code>
 #*When updating: <code>update XX</code>
 If you don't mind uninstalling all bundles of your Karaf distro you can upgrade it all by:
+*Remove <karaf>/data/cache
+*Open <karaf>/etc/org.apache.karaf.features.cfg
+*Find the uAAL.karaf.feature entry and change its version to the latest one
+*Restart Karaf and repeat feature installation procedure for all your bundles
 
 {|
 !old dependency
