@@ -2,7 +2,10 @@ The section covers additional aspects and components of the platform that experi
 * Simplification
 ** [[RD Core AAPI | Annotation-based API for Service Bus]]
 ** [[Utility API | Utility API]]
-* [[RD Container|Container]] <!--([[External Runners |External Runners]])-->
+* [[RD Container|Container]]
+** [[Karaf-runner|Apache Karaf]]
+** [[External Runners|Pax Runner]]
+** [http://github.com/universAAL/nativeandroid Native Android]
 * Configuration
 ** [[RD Configuration FW| Configuration Framework]]
 ** [[RD Middleware|Advanced Middleware configurations]]
