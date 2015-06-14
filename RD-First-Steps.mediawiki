@@ -7,7 +7,7 @@ There are a few steps you need to perform before you can actually start with set
 <br>
 <br>
 == Registration ==
-The first thing that you need to do is to register yourself as an universAAL developer. This will grant you access to the universAAL sources and the forums. To do so, go to [http://forge.universAAL.org http://forge.universAAL.org] and click on the link that says "Register" in the upper right (as shown on figure 1). 
+You may want to register as an universAAL developer to get access to trackers and the forums. To do so, go to [http://forge.universAAL.org http://forge.universAAL.org] and click on the link that says "Register" in the upper right (as shown on figure 1). 
 <br>
 <br>
 [[https://raw.githubusercontent.com/wiki/universAAL/platform/RD_001.png|frame|border|center|Figure 1: Registration link]]
