@@ -21,7 +21,7 @@ If you don't mind uninstalling all bundles of your Karaf distro you can upgrade 
 !new dependency
 |-
 |
-<code> <dependency>
+<code> <<nowiki />dependency>
    <groupId>org.apache.felix</groupId>
    <artifactId>org.osgi.core</artifactId>
  </dependency></code>
