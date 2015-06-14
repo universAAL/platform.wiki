@@ -92,9 +92,9 @@ Browse the [http://depot.universaal.org/Resources/maven-site/3.2.0/ project repo
 
 === UI ===
 === Remote Interoperability ===
-*New Feature #395 #396 Remote API: As described in http://forge.universaal.org/wiki/rinterop:Remote_API
+*New Feature #395 #396 Remote API: As described in https://github.com/universAAL/remote/wiki/Remote-API
 *Bug Fix: RI GW Communicator no longer imports Bus Tracker Activator
-*New Feature Multi-tenancy support as described in http://forge.universaal.org/wiki/rinterop:AAL_Space_Gateway#ASG-ASG_with_Multi-tenant_feature
+*New Feature Multi-tenancy support for inter-AAL-Space communication
 
 === Misc ===
 Android MW App:
@@ -231,7 +231,7 @@ Browse the [http://depot.universaal.org/Resources/maven-site/2.0.0/ project repo
 
 === Security ===
 === LDDI ===
-* [http://forge.universaal.org/wiki/lddi:KNX_Exporter lddi.knx.exporter] - New component which connects to a KNX/IP gateway and loads a certains KNX configuration. Incoming sensor events are forwarded directly to uAAL Context Bus using the new device ontology [http://forge.universaal.org/wiki/ontologies:Devices (ont.device)].
+* KNX_Exporter - New component which connects to a KNX/IP gateway and loads a certains KNX configuration. Incoming sensor events are forwarded directly to uAAL Context Bus using the new device ontology.
 * New simulator component for activityhub sensor events smp.activityhub.simulator. Creates a configured set of Activityhub Sensors and sends randomly sensor events to uAAL context bus using ont.activityhub
 * Tracker #106: LDDI Connects the localization system HW into the platform (UC15): KNX Sensor network is integrated both, with and without ISO 11073 abstraction
 * Tracker #161: Unified ontology for all devices: The new ont.devices Ontology was designed and developed considering other (older) device ontologies and standards as ISO 11073-10471
@@ -373,7 +373,7 @@ Browse the [http://depot.universaal.org/Resources/maven-site/1.3.0/ project repo
 * New feature (in package smp.activityhub.client): Client app with GUI for testing. Listening on the uAAL context bus for events based on the activity hub ontology (ISO 11073-10471) and invoking services related to activity hub sensors on the service bus. Tracker #168
 
 === Context & Ontologies ===
-* Unified ontology structure, see [http://forge.universaal.org/wiki/ontologies:Guidelines Guidelines for ontologies]
+* Unified ontology structure, see [https://github.com/universAAL/ontology/wiki/Guidelines Guidelines for ontologies]
 * Measurement Ontology: New version.
 * Unit Ontology: New version.
 * Context bus: Refactory for Android: ID Generation if the system property has value then take it from there without time generation.
