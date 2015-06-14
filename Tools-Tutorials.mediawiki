@@ -216,8 +216,6 @@ Give the possibility for the user to run some tests by his own, in the best case
 
 === Detailed tutorials ===
 
-==== Detailed tutorials ====
-
 Under this topic we want to collect every other tutorials that could be helpful for some users. This collection is only optional, as well as the number of tutorials and the corresponding length of each. If you decide that the mandatory tutorials are suffer every users need, you do not have to put here anything. But be aware of the following questions:
 
 * Do I really satisfy all primary user-groups?
@@ -226,4 +224,5 @@ Under this topic we want to collect every other tutorials that could be helpful 
 
 There may be many more reasons to write more tutorials. As long as the amount of tutorials is manageable there can not be enough of them. With a widespread collection of tutorials every user can decide by his own how much he want to read. The exact design and content of every tutorial is within the freedom over every developer. Just remember the principles like shown for the the mandatory tutorials and be aware of all the [http://a1gforge.igd.fraunhofer.de/mediawiki/index.php?title=support:Possible_methods_for_tutorials possible methods].
 
-
+=== Full documentation ===
+Everything in the documentation folder is optional. This is a place where you can put anything that not strictly belongs to the tutorials, but could help a user to save time and frustration. The easiest way to do this is one document with links to other pages. You can refer to the Java-Doc of the tool, some third party tutorials or more prepared documents that belongs to the content of the tool.<br/>
