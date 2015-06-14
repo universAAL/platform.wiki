@@ -5,7 +5,7 @@ __TOC__
 Here you can learn how to create External Runners, also known as Runner Folders. With these you can execute universAAL platform without using Eclipse, in a folder in your file system, and can then pack them, move them to wherever you want, and finally run universAAL in a computer without Maven, Eclipse and all those things you had to install in order to develop. You just need Java.
 
 ==An example that is ready to run==
-You can find a template runner folder that is ready to run in https://github.com/universAAL/samples/tree/master/Runner-Folder-TEMPLATE or you can [https://github.com/universAAL/maven/wiki/Using-Archetypes|use the Archetype] ''org.universAAL.runners/template-archetype''.
+You can find a template runner folder that is ready to run in https://github.com/universAAL/samples/tree/master/Runner-Folder-TEMPLATE or you can [https://github.com/universAAL/maven/wiki/Using-Archetypes | use the Archetype] ''org.universAAL.runners/template-archetype''.
 
 You can run uAAL from a runner folder in many ways, but in order to get the example up and running you just need to execute the '''run.bat''' batch file in Runner-Folder-TEMPLATE/runner/
 
