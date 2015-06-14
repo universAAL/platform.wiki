@@ -33,16 +33,16 @@ If you don't mind uninstalling all bundles of your Karaf distro you can upgrade 
 * mw.pom.osgi no longer manages org.apache.felix dependencies, these dependencies should be changed (can be automatically changed by executing "mvn udir:felix-check -Ddirective.fix":
 {| style="margin: 1ex auto 1ex auto"
 |-
-  ! old dependency
-  ! new dependency
+! old dependency
+! new dependency
 |-
 |
-<code>
+<pre>
       <dependency>
         <groupId>org.apache.felix</groupId>
         <artifactId>org.osgi.core</artifactId>
       </dependency>
-</code> 
+</pre> 
 ||
 <code>
       <dependency>
