@@ -1,29 +1,7 @@
 __NOTOC__
-page editor: [http://forge.universaal.org/gf/user/timdutz Tim Dutz] | last revision: 2013-04-30 | based on platform version: [[RD Release History |2.0.0]]
-<hr>
-<br>
-<br>
+
 [[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">The Lighting Example (Part 1)</font>
-<br>
-<br>
-<br>
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=black; align=left; valign=top;"
-! align="left" bgcolor="#EEEEEE" colspan="2" | Audience
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | x
-| Interested Reader (is still learning, what the universAAL platform is)
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | x
-| universAAL Beginner (is planning to write a first universAAL-based application)
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | &nbsp;
-| universAAL Intermediate (has written a couple of simple applications using the platform's middleware) 
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | &nbsp;
-| universAAL Expert (has written sophisticated applications using various platform components)
-|-
-|}
-<br>
+
 == Introduction ==
 The universAAL project provides a couple of exemplary applications that demonstrate the functionality of the universAAL platform and which can be used for training purposes. The most important of these is probably the so-called "Lighting Example". We will rely on this application (its actually a set of applications) throughout the entire Reference Documentation to explain various aspects of universAAL, whereby this initial chapter describes the Lighting Example's general concept without going into any details as to how this concept is realized technically (we'll get back to this later).  
 <br>
