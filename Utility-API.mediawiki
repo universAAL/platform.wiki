@@ -19,11 +19,13 @@ Here it is assumed that you already know at least the basic technical concepts o
 
 You can start using universAAL features with the simplest API included in the Utility: The UAAL Helper class. Just create an instance with the right uAAL Module Context and you´ll be ready to use the basic methods:
 
+<pre>
  // Obtain the Module Context, for instance from an OSGi Bundle Context bcontext
  ModuleContext context = uAALBundleContainer.THE_CONTAINER.registerModule(new Object[] { bcontext });
  
  // Instantiate the UAAL helper
  UAAL u = new UAAL(context);
+</pre>
 
 You can now use the <code>u</code> instance throughout your app to perform uAAL operations. When your application is supposed to stop, remember to free the uAAL resources by calling:
 
