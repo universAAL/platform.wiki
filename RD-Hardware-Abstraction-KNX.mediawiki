@@ -102,27 +102,8 @@ log:tail</pre>
 If everything works incoming sensor events from the KXN network are sent to the context bus using the uAAL Device Ontology.
 
 == Get the code from source repository and build for yourself ==
-
-'''Building from the source instructions:'''
-
-<ol>
-<li>Either download the whole development branch from http://forge.universaal.org/svn/lddi/trunk, for example with the command:</li>
-<pre>svn co http://forge.universaal.org/svn/lddi/trunk lddi-trunk</pre>
-
-and build all by executing the following command on a Shell in the ''lddi.pom'' folder:
-<pre>mvn install</pre>
-
-or:
-
-<li>download all KNX related and common projects</li>
-<pre>svn co http://forge.universaal.org/svn/lddi/trunk/lddi.knx</pre>
-<pre>svn co http://forge.universaal.org/svn/lddi/trunk/lddi.common</pre>
-
-and build them seperately by running following command in each project parent folder (''lddi.pom.knx'' and ''lddi.pom.common''):
-<pre>mvn install</pre>
-</ol>
-
-
+You can get the source from [https://github.com/universAAL/lddi]. Go to the parent pom (folder ''lddi.pom'') and call
+ mvn install
 
 == Use KNX artifacts from uAAL Nexus Server ==
 You can obtain KNX artifacts from the [http://depot.universaal.org/nexus/ universAAL Nexus Server].
