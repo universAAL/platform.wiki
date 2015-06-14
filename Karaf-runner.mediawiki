@@ -33,7 +33,7 @@ The reader should have some basic knowledge of:
 
 == Running the Lighting example with Karaf ==
 
-The Lighting example is a simple application developed to show how to use the universAAL platform. You can find [http://forge.universaal.org/wiki/support:RD_Lighting_Example_1| here] a detailed description of the Lighting example.
+The Lighting example is a simple application developed to show how to use the universAAL platform. You can find [[RD_Lighting_Example_1| here]] a detailed description of the Lighting example.
 
 It is composed by 2 parts: the client side and the server side, both of them require the universAAL middleware in order to run.
 
