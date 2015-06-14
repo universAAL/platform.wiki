@@ -1,5 +1,45 @@
 <!--{{TOClimit|2}}-->
 
+{|
+!old dependency
+!new dependency
+|-
+|
+<pre>
+ <dependency>
+   <groupId>org.apache.felix</groupId>
+   <artifactId>org.osgi.core</artifactId>
+ </dependency>
+</pre> 
+|
+<code>
+      <dependency>
+        <groupId>org.osgi</groupId>
+        <artifactId>org.osgi.core</artifactId>
+      </dependency>
+</code>
+|
+|-
+|
+<code>
+      <dependency>
+        <groupId>org.apache.felix</groupId>
+        <artifactId>org.osgi.compendium</artifactId>
+      </dependency>
+</code> 
+|
+<code>
+      <dependency>
+        <groupId>org.osgi</groupId>
+        <artifactId>org.osgi.compendium</artifactId>
+      </dependency>
+</code>
+|-
+|}
+
+
+
+
 This page contains instruction on how to transfer your existing code from one release to the next release. For a compact overview of all changes and bug fixes, please refer to the [[RD Release History|Release History]]
 
 == General Upgrade Instructions ==
