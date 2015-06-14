@@ -139,7 +139,7 @@ It's important to also include following 3rd party artifacts which are needed fo
 
 If any problems occur during runtime please '''check first if all needed bundles are in place in your framework'''!
 
-And consultant the detailed documentation in the [http://forge.universaal.org/wiki/lddi:KNX_Integration LDDI wiki].
+And consultant the detailed documentation in the [https://github.com/universAAL/lddi/wiki/KNX-Integration LDDI wiki].
 
 
 
