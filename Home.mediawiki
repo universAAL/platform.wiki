@@ -1,8 +1,8 @@
 __NOTOC__
 [[https://raw.githubusercontent.com/wiki/universAAL/platform/Uaal_logo.jpg|300px]]
 == Reference Documentation ==
-=== Introduction ===
-The introduction comes in two flavours: the Developer Guide is a bit more compact and the Developer Handbook is more detailled.
+=== Tutorials ===
+The basic tutorial comes in two flavours: the Developer Guide is a bit more compact and the Developer Handbook is more detailled.
 * [[Developer Guide|Developer Guide]] (by Alvaro)
 * [[Developer Handbook|Developer Handbook]] (by Tim et.al.)
 * [[Advanced Topics|Advanced Topics & Managers]]
