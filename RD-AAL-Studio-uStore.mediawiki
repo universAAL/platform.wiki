@@ -30,7 +30,7 @@ If everything works well a page called "My Account Summary" should appear. Other
 
 If everything have worked fine the menu-bar of the uStore should look like in the following:
 
-[[UStoreLoggedInHeader.png‎]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/UStoreLoggedInHeader.png]]
 
 Since now uStore is able to save your ordered applications and give individual support if needed.
 
