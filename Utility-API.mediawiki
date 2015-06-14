@@ -40,7 +40,7 @@ The UAAL Helper lets you send Context Events into the Context Bus directly. Assu
  u.sendC(event);
 </code>
 
-If you are wondering how the <code>event</code> instance is created, well, there is no simplification for that because the Native API is already simple. You should head to [http://forge.universaal.org/wiki/RD Managing Context Information Reference Documentation] to find out.
+If you are wondering how the <code>event</code> instance is created, well, there is no simplification for that because the Native API is already simple. You should head to [[RD Managing Context Information | Reference Documentation]] to find out.
 
 ===Subscribe to Context Events===
 In the Native API you would need to implement your own extension of ContextSubscriber, with its subscription and its <code>handleContextEvent</code> method. The UAAL Helper nails it to just those two items whenever you want to subscribe for events. Assuming you already have the Context Event Patterns you want to subscribe to:
