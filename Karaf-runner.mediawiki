@@ -313,7 +313,7 @@ We recommend to read carefully the  [http://karaf.apache.org/manual/latest/users
 
 This tutorial assume you developed you first universAAL application named [[RD-Hello-World| Hello World!]].
 
-[http://forge.universaal.org/wiki/RD Hello World| Such tutorial] tells you how to implement a simple universAAL application by means of the AAL Studio, and it tells you also how to run it with Eclipse.
+This tutorial tells you how to implement a simple universAAL application by means of the AAL Studio, and it tells you also how to run it with Eclipse.
 You can read only the first part and follow this tutorial to learn how to run Hello World! on Karaf instead with Eclipse.
 
 === Preparing Karaf feature for Hello World! ===
