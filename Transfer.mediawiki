@@ -4,21 +4,18 @@
 !old dependency
 !new dependency
 |-
-|
-<pre>
+|<pre>
  <dependency>
    <groupId>org.apache.felix</groupId>
    <artifactId>org.osgi.core</artifactId>
  </dependency>
 </pre> 
-|
-<code>
+|<code>
       <dependency>
         <groupId>org.osgi</groupId>
         <artifactId>org.osgi.core</artifactId>
       </dependency>
 </code>
-|
 |-
 |
 <code>
