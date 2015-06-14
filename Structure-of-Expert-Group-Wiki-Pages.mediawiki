@@ -2,14 +2,14 @@
 
 == Overview ==
 The basic components of the Runtime Support Platform are handled by seven Expert Groups (EG):
-* [http://forge.universaal.org/wiki/middleware:Main_Page Middleware]
-* [http://forge.universaal.org/wiki/uaalsecurity:Main_Page Security]
-* [http://forge.universaal.org/wiki/lddi:Main_Page Local Device Discovery and Integration]
-* [http://forge.universaal.org/wiki/uaal_context:Main_Page Context Management] (and [http://forge.universaal.org/wiki/ontologies:Main_Page Ontologies])
-* [http://forge.universaal.org/wiki/service:Main_Page Service Infrastructure]
-* [http://forge.universaal.org/wiki/uaal_ui:Main_Page User Interaction Management]
-* [http://forge.universaal.org/wiki/rinterop:Main_Page Remote Interoperability]
-Each EG is represented by one project in GForge and offers information and reference about the group and its developments. This section describes how these Wiki pages are structured.
+* [https://github.com/universAAL/middleware/wiki Middleware]
+* [https://github.com/universAAL/security/wiki Security]
+* [https://github.com/universAAL/lddi/wiki Local Device Discovery and Integration]
+* [https://github.com/universAAL/context/wiki Context Management] (and [https://github.com/universAAL/ontology/wiki Ontologies])
+* [https://github.com/universAAL/service/wiki Service Infrastructure]
+* [https://github.com/universAAL/ui/wiki User Interaction Management]
+* [https://github.com/universAAL/remote/wiki Remote Interoperability]
+Each EG is represented by one project in GForge/GIT and offers information and reference about the group and its developments. This section describes how these Wiki pages are structured.
 The overall structure is depicted in the following figure. Please note that other projects (ontologies, porting to Android, tools, services..) may have a different structure.
 
 [[https://raw.githubusercontent.com/wiki/universAAL/platform/EG_Wiki_structure.png|900px]]
