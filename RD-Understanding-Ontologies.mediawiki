@@ -1,35 +1,6 @@
-page editor: [http://forge.universaal.org/gf/user/timdutz Tim Dutz], [http://forge.universaal.org/gf/user/carsten Carsten Stockloew], [http://forge.universaal.org/gf/user/saied Saied Tazari] | last revision: 2013-06-03 | based on platform version: [[RD Release History |2.0.0]]
-<hr>
-<br>
-<br>
-<!--<div style="background:#FFC5C5; border:1px solid #FF5050;">
-<br>
-:DISCLAIMER: Please note that this chapter is a draft. We are working on improving it and will remove this disclaimer once the text has been finalized. Thank you for your patience. 
-<br>
-</div>
-<br>
-<br>-->
+
 [[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Core Tutorials I - Understanding Ontologies</font>
-<br>
-<br>
-<br>
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=black; align=left; valign=top;"
-! align="left" bgcolor="#EEEEEE" colspan="2" | Audience
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | &nbsp;
-| Interested Reader (is still learning, what the universAAL platform is and how it works)
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | x
-| universAAL Beginner (is planning to write a first universAAL-based application)
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | x
-| universAAL Intermediate (has written a couple of simple applications using the platform's middleware) 
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | &nbsp;
-| universAAL Expert (has written sophisticated applications using various platform components)
-|-
-|}
-<br>
+
 __TOC__
 == Introduction ==
 The universAAL platform makes extensive use of ontologies and of the related standards RDF and OWL. The whole topic is quite comprehensive and we will thus try to limit the details to those basic concepts that are needed to understand and use the platform components as described in the following chapters. Still, this chapter is a bit on the theoretical side, so bear with us: real source code writing action awaits just around the corner.
