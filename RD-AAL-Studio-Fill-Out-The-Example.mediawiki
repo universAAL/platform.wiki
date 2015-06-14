@@ -20,13 +20,13 @@ First thing we need to do is to define an URI for the namespace of the server an
  public static final String LIGHTING_SERVER_NAMESPACE = "http://sample.universAAL.org/LightingServer.owl#";
  public static final String MY_URI = LIGHTING_SERVER_NAMESPACE + "LightingService";
 
-As long as the namespace is a valid URI prefix there are no futher restrictions about the naming. The attribute ''MY_URI'' is mandatory and must be included in every class that is based on a class from the universAAL middleware. Therefore our next step is to extend here the service-class ''Lighting'' of the [[RD Transformations | previous created ontology]]. This means to change the class definition as follows:
+As long as the namespace is a valid URI prefix there are no futher restrictions about the naming. The attribute ''MY_URI'' is mandatory and must be included in every class that is based on a class from the universAAL middleware. Therefore our next step is to extend here the service-class ''Lighting'' of the [[RD AAL Studio Transformations | previous created ontology]]. This means to change the class definition as follows:
 
  public class SCalleeProvidedService extends Lighting {
     ... 
  }
 
-The three dots here and in the following are used to indicates skipped code. At this point the project does not know about the "Lighting" class and therefore we need to add the corresponding dependency to the project. To do so we open the ''pom.xml'' file in the project root of ''smp.lighting.server'' and add the following to the ''<dependency>'' tag:
+The three dots here and in the following are used to indicates skipped code. At this point the project does not know about the "Lighting" class and therefore we need to add the corresponding dependency to the project. To do so we open the ''pom.xml'' file in the project root of ''smp.lighting.server'' and add the following to the ''&lt;dependency&gt;'' tag:
 
 <pre>
  <dependency>
@@ -36,7 +36,7 @@ The three dots here and in the following are used to indicates skipped code. At 
  </dependency>
 </pre>
 
-This allows us to use the previously created ontology in our project. Now save the file and after the automatic build of the workspace we can add the ''import org.universAAL.ontology.lighting.Lighting;'' to SCalleeProvidedService and the class should compile without errors (the ontology project need do be build like shown in the [[RD Build Support | Build Tool chapter]]). Next we need three additional URIs, one for every function we want to provide in our service. So we will add the following attributes to SCalleeProvidedService:
+This allows us to use the previously created ontology in our project. Now save the file and after the automatic build of the workspace we can add the ''import org.universAAL.ontology.lighting.Lighting;'' to SCalleeProvidedService and the class should compile without errors (the ontology project need do be build like shown in the [[RD AAL Studio Build Support | Build Tool chapter]]). Next we need three additional URIs, one for every function we want to provide in our service. So we will add the following attributes to SCalleeProvidedService:
 
     static final String SERVICE_GET_CONTROLLED_LAMPS = LIGHTING_SERVER_NAMESPACE + "getControlledLamps"; // allows return of controlled lamps
     static final String SERVICE_TURN_OFF = LIGHTING_SERVER_NAMESPACE + "turnOff"; // allow to switch off a light
@@ -74,7 +74,7 @@ Every class that is a part of an ontology managed by universAAL needs to be regi
     String[] ppControls = new String[] { Lighting.PROP_LIGHT_SOURCE};
     String[] ppBrightness = new String[] { Lighting.PROP_LIGHT_SOURCE, LightSource.PROP_BRIGHTNESS};  
 
-The "pp" at the beginning of the local variables is a short for ''Property-Path''. If we are later going to access properties (reading, changing, ...) a Property-Path denotes the path in the RDF-Graph. So ''ppControls'' indicates the path to the controlled lamps from the server. ''ppBrightness'' indicates the property ''PROP_BRIGHTNESS'' from the controlled lamps. If ppBrithness would be a object-property we could continue this list. Next we want to do is to define ''Restrictions''. A Restriction are a well known concept of OWL and they are the basic possibility to associate properties (that are currently nothing more then a alphanumeric value) with a concrete description (like the type). First thing we want to do is to copy the restriction given to the derived property ''Lighting.PROP_LIGHT_SOURCE''. If you have a look at the [[RD Transformations | example in the Transformation chapter]], this property has been automatically created by the transformation tool as an interpretation of the association from ''Lighting'' to ''LightSource''. Copying the restriction is quite easy:
+The "pp" at the beginning of the local variables is a short for ''Property-Path''. If we are later going to access properties (reading, changing, ...) a Property-Path denotes the path in the RDF-Graph. So ''ppControls'' indicates the path to the controlled lamps from the server. ''ppBrightness'' indicates the property ''PROP_BRIGHTNESS'' from the controlled lamps. If ppBrithness would be a object-property we could continue this list. Next we want to do is to define ''Restrictions''. A Restriction are a well known concept of OWL and they are the basic possibility to associate properties (that are currently nothing more then a alphanumeric value) with a concrete description (like the type). First thing we want to do is to copy the restriction given to the derived property ''Lighting.PROP_LIGHT_SOURCE''. If you have a look at the [[RD AAL Studio Transformations | example in the Transformation chapter]], this property has been automatically created by the transformation tool as an interpretation of the association from ''Lighting'' to ''LightSource''. Copying the restriction is quite easy:
 
     addRestriction(
        (MergedRestriction) Lighting
