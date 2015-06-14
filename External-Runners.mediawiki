@@ -5,7 +5,7 @@ __TOC__
 Here you can learn how to create External Runners, also known as Runner Folders. With these you can execute universAAL platform without using Eclipse, in a folder in your file system, and can then pack them, move them to wherever you want, and finally run universAAL in a computer without Maven, Eclipse and all those things you had to install in order to develop. You just need Java.
 
 ==An example that is ready to run==
-You can find a template runner folder that is ready to run in http://forge.universaal.org/svn/support/trunk/samples/Runner-Folder-TEMPLATE/ or you can [[Using Archetypes|use the Archetype]] ''org.universAAL.runners/template-archetype''.
+You can find a template runner folder that is ready to run in https://github.com/universAAL/samples/tree/master/Runner-Folder-TEMPLATE or you can [[https://github.com/universAAL/maven/wiki/Using-Archetypes|use the Archetype]] ''org.universAAL.runners/template-archetype''.
 
 You can run uAAL from a runner folder in many ways, but in order to get the example up and running you just need to execute the '''run.bat''' batch file in Runner-Folder-TEMPLATE/runner/
 
@@ -35,7 +35,7 @@ There are some other items that may be present or automatically generated afterw
 
 ==How to create your own Runner, step by step==
 First thing you need to know: You can only ''create'' Runner folders in uAAL-development computers, that have the whole development environment installed (that includes Maven). So make sure you have it before starting.
-# First, it is always recommended that you copy/paste a Runner folder that you already know is working, and then modify it. You can use the example from Support SVN or one of the [https://project.sintef.no/eRoom/ikt/ICT-20097-ICTAgeing/0_523e1 Prototype packages]. The best practice is [[Using Archetypes|use Archetype]] ([[Using Archetypes#available Archetypes in uAAL| preferentially the latest one]]) and skip to 2.2.
+# First, it is always recommended that you copy/paste a Runner folder that you already know is working, and then modify it. You can use the example from Samples Repository or one of the [https://project.sintef.no/eRoom/ikt/ICT-20097-ICTAgeing/0_523e1 Prototype packages]. The best practice is [https://github.com/universAAL/maven/wiki/Using-Archetypes|use Archetype] ([https://github.com/universAAL/maven/wiki/Using-Archetypes#available-archetypes-in-uaal| preferentially the latest one]) and skip to 2.2.
 # Edit the '''pom.xml'''
 ## Change GroupId if you want, but you ''must'' change the ArtifactId ''or'' the version number.
 ## Put the bundles you want into the provision list. Put them in the order you want them to start. If you use for instance the example folder, you´ll see the bundles are ordered in sections, for better reading. Which bundles you need or want to run is out of scope in this tutorial, but the example provides a good starting point.
