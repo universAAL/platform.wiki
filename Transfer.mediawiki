@@ -251,11 +251,4 @@ import org.universAAL.middleware.owl.Restriction;  -> import org.universAAL.midd
 
 ==== New data representation javadoc ====
 Note that this javadoc is always up to date since it is automatically created by hudson and that in case of future updates on the svn some discrepancies from the above class diagram may appear.
-
-*org.universAAL.middleware.datarep: http://depot.universaal.org/hudson/job/middleware/javadoc/org/universAAL/middleware/datarep/package-summary.html
-*org.universAAL.middleware.datarep.osgi: http://depot.universaal.org/hudson/job/middleware/javadoc/org/universAAL/middleware/datarep/osgi/package-summary.html
-*org.universAAL.middleware.owl: http://depot.universaal.org/hudson/job/middleware/javadoc/org/universAAL/middleware/owl/package-summary.html
-*org.universAAL.middleware.owl.supply: http://depot.universaal.org/hudson/job/middleware/javadoc/org/universAAL/middleware/owl/supply/package-summary.html
-*org.universAAL.middleware.rdf: http://depot.universaal.org/hudson/job/middleware/javadoc/org/universAAL/middleware/rdf/package-summary.html
-*org.universAAL.middleware.rdf.impl: http://depot.universaal.org/hudson/job/middleware/javadoc/org/universAAL/middleware/rdf/impl/package-summary.html
-*org.universAAL.middleware.util: http://depot.universaal.org/hudson/job/middleware/javadoc/org/universAAL/middleware/util/package-summary.html
+[http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.data.representation.core/apidocs/index.html]
