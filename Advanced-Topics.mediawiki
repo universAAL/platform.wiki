@@ -1,8 +1,8 @@
 The section covers additional aspects and components of the platform that experienced developers may find useful for the development of more sophisticated applications. 
-* Simplification
+* Simplification of Bus APIs
 ** [[RD Core AAPI | Annotation-based API for Service Bus]]
 ** [[Utility API | Utility API]]
-* [[RD Container|Container]]
+* Running in different [[RD Container|Container]]s
 ** [[Karaf-runner|Apache Karaf]]
 ** [[External Runners|Pax Runner]]
 ** [http://github.com/universAAL/nativeandroid Native Android]
