@@ -9,7 +9,7 @@
    <groupId>org.apache.felix</groupId>
    <artifactId>org.osgi.core</artifactId>
  </dependency>
-</pre> 
+</pre>
 |<pre>
       <dependency>
         <groupId>org.osgi</groupId>
@@ -22,7 +22,7 @@
         <groupId>org.apache.felix</groupId>
         <artifactId>org.osgi.compendium</artifactId>
       </dependency>
-</pre> 
+</pre>
 |<pre>
       <dependency>
         <groupId>org.osgi</groupId>
