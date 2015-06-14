@@ -1,28 +1,6 @@
-page editor: [http://forge.universaal.org/gf/user/foex/ Thomas Fuxreiter] | last revision: 2013-09-06 | based on platform version: [[RD Release History |2.0.0]]
-<hr>
-<br>
-<br>
+
 [[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Hardware Abstraction KNX</font>
-<br>
-<br>
-<br>
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=black; align=left; valign=top;"
-! align="left" bgcolor="#EEEEEE" colspan="2" | Audience
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | &nbsp;
-| Interested Reader (is still learning, what the universAAL platform is)
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | &nbsp;
-| universAAL Beginner (is planning to write a first universAAL-based application)
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | x
-| universAAL Intermediate (has written a couple of simple applications using the platform's middleware) 
-|-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | x
-| universAAL Expert (has written sophisticated applications using various platform components)
-|-
-|}
-<br>
+
 __TOC__
 
 == Introduction ==
@@ -329,7 +307,3 @@ Starting the ''KNX device manager'' initiates the import process of your ETS4 KN
 
 
 When the ''KNX device manager'' is started and your ETS4 project file could be imported without problems.
-
-<br>
-<hr>
-[[Reference Documentation |Home]] | [[RD Hardware Abstraction |Back]] | [[#top|Up]] | [[RD Fault Injection |Next]]
