@@ -181,15 +181,15 @@ and start them again restarting the script file.
 == Using the exporter bundle to register the devices in universAAL ==
 
 <!--''In this section will be described how to use the exporter bundle to register the device with the universAAL infrastructure according to a specific ontology. In particular how to register a service with a specific profile to send commands to the remote device and how to register context source with the context bus to notify about asynchronous events. The section will be completed maybe with an example.''-->
-Because universAAL also runs over OSGi with a bunch of bundles, you need to mix those with ZB4OSGi. You can either add uAAL bundles of a [http://forge.universaal.org/wiki/External Runners running configuration] to the one of ZB4OSGi, or add the ZB4OSGi ones (all the above) to an already existing running configuration of uAAL. But having both set of bundles in the same OSGi platform is not enough. You need to link them by using an exporter, that is, the upper layer shown in the first diagram above (instead of a UPnP exporter in that example, it would be a uAAL one).
+Because universAAL also runs over OSGi with a bunch of bundles, you need to mix those with ZB4OSGi. You can either add uAAL bundles of a [[External Runners | running configuration]] to the one of ZB4OSGi, or add the ZB4OSGi ones (all the above) to an already existing running configuration of uAAL. But having both set of bundles in the same OSGi platform is not enough. You need to link them by using an exporter, that is, the upper layer shown in the first diagram above (instead of a UPnP exporter in that example, it would be a uAAL one).
 
-The exporter bundle can be found in http://forge.universaal.org/svn/lddi/trunk/hw.exporter.zigbee.ha/. Currently it will only export devices of the ZB home automation profile (right now only light, dimmer light, presence detector and temperature sensor). These will be exported as context providers, publishing events according to ZB "reporting" configuration parameters, and as service callees for getting sensor status or performing actions in case of actuators.
+The exporter bundle can be found in [http://github.com/universAAL/lddi/tree/master/lddi.zigbee/lddi.zigbee.exporter]. Currently it will only export devices of the ZB home automation profile (right now only light, dimmer light, presence detector and temperature sensor). These will be exported as context providers, publishing events according to ZB "reporting" configuration parameters, and as service callees for getting sensor status or performing actions in case of actuators.
 
 In order to include it in the OSGi running configuration you will need not only the basic uAAL platform (basic libraries plus the busses) but also some ontologies:
-*[http://forge.universaal.org/wiki/ontologies:Physical_World Physical world] (ont.phWorld)
-*[http://forge.universaal.org/wiki/ontologies:Devices_Extra Extra devices] (ont.devices.extra))
-*[http://forge.universaal.org/wiki/ontologies:Lighting Lighting devices] (ont.lighting)
-*[http://forge.universaal.org/wiki/ontologies:Weather Weather devices] (ont.weather)
+*[https://github.com/universAAL/ontology/wiki/Physical-World Physical world] (ont.phWorld)
+*[https://github.com/universAAL/ontology/wiki/Devices-Extra Extra devices] (ont.devices.extra))
+*[https://github.com/universAAL/ontology/wiki/Lighting Lighting devices] (ont.lighting)
+*[https://github.com/universAAL/ontology/wiki/Weather Weather devices] (ont.weather)
 Then you can have the exporter in the running configuration. Notice that the exporter is not released, so you will need to download the source and Maven-install manually.
 
 Before you run, you will have to configure the devices you want to export to uAAL. Currently that is done manually by using some property file called '''ZB.properties''' placed in the root running folder. In such file you can associate a device to a room by assigning its identifier to a name of Room. Published events and services will be associated to a Room object with that name. Here is an example:
