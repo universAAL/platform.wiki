@@ -7,7 +7,7 @@ This page contains instruction on how to transfer your existing code from one re
 
 Unfortunately Apache Karaf does not support automatic feature upgrade yet, but there are some OSGi commands to upgrade uAAL bundles on the go:
 #Manually force an upgrade of bundle with number XX (repeat, in order, for all bundles)
-#*<code>update --force XX mvn:group/artifact/version</code> (do not add <code>/version</code> and it will update to latest one)
+#*<code>update --force XX mvn:group/artifact/version</code> 
 #Do not specify a version when installing a bundle with number XX (repeat, in order, for all bundles, or enable daily updates)
 #*When installing: <code>install mvn:group/artifact</code>
 #*When updating: <code>update XX</code>
