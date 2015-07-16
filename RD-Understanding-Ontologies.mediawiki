@@ -6,7 +6,7 @@ __TOC__
 The universAAL platform makes extensive use of ontologies and of the related standards RDF and OWL. The whole topic is quite comprehensive and we will thus try to limit the details to those basic concepts that are needed to understand and use the platform components as described in the following chapters. Still, this chapter is a bit on the theoretical side, so bear with us: real source code writing action awaits just around the corner.
 <br>
 <br>
-Besides explaining what ontologies are, how they are required for universAAL-based applications, this chapter also points out how you can manually create new ontologies (should that be a necessity). Note, however, that although this can be done by hand, we would rather suggest that you use the universAAL tools to create your own ontology project, to model the required classes as UML diagrams and to then have the whole of it automatically transformed to Java classes. The chapter about the [[AAL Studio RD Transformations |Transformation Tool]] explains how this works.  
+Besides explaining what ontologies are, how they are required for universAAL-based applications, this chapter also points out how you can manually create new ontologies (should that be a necessity). Note, however, that although this can be done by hand, we would rather suggest that you use the universAAL tools to create your own ontology project, to model the required classes as UML diagrams and to then have the whole of it automatically transformed to Java classes. The chapter about the [[RD AAL Studio Transformations |Transformation Tool]] explains how this works.  
 <br>
 <br>
 There are a lot of sources in the Internet about ontologies, e.g.
