@@ -30,6 +30,7 @@ The available information is categorized in the different expert groups and may 
 * Bug fix #379: get and set Resource Label are not syncronized correctly
 * Done #195: Reduce the use of Java Reflection
 * New Feature #117: new method to get log level
+* New Feature #306: Sending (or logging) Context Events when there are no subscribers
 === Security ===
 === LDDI ===
 === Context & Ontologies ===
