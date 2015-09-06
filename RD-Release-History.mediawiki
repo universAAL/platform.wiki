@@ -24,6 +24,9 @@ The available information is categorized in the different expert groups and may 
 
 == Release 3.4.0 (ongoing) ==
 === Middleware ===
+* Bug Fix: fixed stopping of UI Bus
+* Bug Fix #443: When a Callee throws an exception (typical rookie mistake) the bus, or at least the caller is locked for ever.
+* Bug Fix #430: Bus Model Thread does not stop when closing (2)
 * Bug fix #379: get and set Resource Label are not syncronized correctly 
 === Security ===
 === LDDI ===
