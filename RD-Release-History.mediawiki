@@ -29,6 +29,7 @@ The available information is categorized in the different expert groups and may 
 * Bug Fix #430: Bus Model Thread does not stop when closing (2)
 * Bug fix #379: get and set Resource Label are not syncronized correctly
 * Done #195: Reduce the use of Java Reflection
+* Done #117: new method to get log level
 === Security ===
 === LDDI ===
 === Context & Ontologies ===
