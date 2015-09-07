@@ -34,7 +34,16 @@ The available information is categorized in the different expert groups and may 
 * New Feature #306: Sending (or logging) Context Events when there are no subscribers
 === Security ===
 === LDDI ===
+*Bug Fix: ZWave makes correct use of Motino and Contact Sensor value property.
+*Update: BT Continua exporter makes correct use of updated ontologies: BloodPressureSensor, HeartRateSensor, WeighingScale
 === Context & Ontologies ===
+*New Feature: CHE can now be configured to be tenant-aware: each tenant has its events stored in different graphs.
+*Update: Personalhealthdevice ontology has been completely updated and fixed, and makes correct use of Measurements and its restrictions. Fixed typo in diastolic blood pressure property. Fixed its Karaf feature.
+*Bug Fix: ActivityHub ontology updated to use correct value properties from ont.device.
+*Bug Fix #470: ont.device.extra had same class names as ont.device 
+*Update: Health Profile removed Assisted Person property to avoid cyclical property propagation reducing privacy issues. Fixed use of PlannedSession instead of PerformedSession in TreatmentPlanning.
+*Bug Fix: In Ont.device DoorController extends DoorActuator not WindowActuator
+*New Feature: Added multi-factor authentication ontology.
 === Service ===
 === UI ===
 === Remote Interoperability ===
