@@ -37,17 +37,42 @@ The available information is categorized in the different expert groups and may 
 *Bug Fix: ZWave makes correct use of Motino and Contact Sensor value property.
 *Update: BT Continua exporter makes correct use of updated ontologies: BloodPressureSensor, HeartRateSensor, WeighingScale
 === Context & Ontologies ===
-*New Feature: CHE can now be configured to be tenant-aware: each tenant has its events stored in different graphs.
-*Update: Personalhealthdevice ontology has been completely updated and fixed, and makes correct use of Measurements and its restrictions. Fixed typo in diastolic blood pressure property. Fixed its Karaf feature.
-*Bug Fix: ActivityHub ontology updated to use correct value properties from ont.device.
 *Bug Fix #470: ont.device.extra had same class names as ont.device 
-*Update: Health Profile removed Assisted Person property to avoid cyclical property propagation reducing privacy issues. Fixed use of PlannedSession instead of PerformedSession in TreatmentPlanning.
+*Bug Fix: ActivityHub ontology updated to use correct value properties from ont.device.
 *Bug Fix: In Ont.device DoorController extends DoorActuator not WindowActuator
+*New Feature: CHE can now be configured to be tenant-aware: each tenant has its events stored in different graphs.
 *New Feature: Added multi-factor authentication ontology.
+*Update: Personalhealthdevice ontology has been completely updated and fixed, and makes correct use of Measurements and its restrictions. Fixed typo in diastolic blood pressure property. Fixed its Karaf feature.
+*Update: Health Profile removed Assisted Person property to avoid cyclical property propagation reducing privacy issues. Fixed use of PlannedSession instead of PerformedSession in TreatmentPlanning.
 === Service ===
 === UI ===
 === Remote Interoperability ===
+*Bug Fix #448/New Feature: Added possibility to disable security definition in Multitenant GW.
+*Bug Fix #450: Multitenant GW now connects at any time, no longer needs bus members to start after GW connection.
+*Bug Fix #475: Fixed full support for UTF-8 special characters.
+*Bug Fix: Fixed the Keep-Alive Karaf Features
+*Bug Fix: Keep-Alive was using test period multiples of 36 seconds. Now it correctly uses 1 hour. 
+*New Feature #SCALA_1: Added Karaf Feature for running Apache ACE in tenants/remote instances. Allows remote deployment and update of bundles from a managed central server.
+*Update: Multitenant GW no longer uses ROUTER/FORWARD modes, just CLIENT/SERVER.
+=== Android ===
+*Bug Fix #464: Send OK response to received GCM intents
+*Bug Fix #468: Fixed bug when receiving SCalls from R-API GCM.
+*Bug Fix #465: Every time the GCM server ID changes it triggers GCM registration again.
+*Bug Fix #462: Creates config folder for mw.maangers.aalspace.osgi
+*Bug Fix #475: Full support for UTF-8
+*Bug Fix: The signaling broadcasts for configuration and start was wrong. Fixed.
+*Bug Fix: Now default files are created in the storage also when uAAL is started from a 3rd party app.
+*Bug Fix: Fixed NPE when calling a service in a server through R API and the server was not running.
+*Bug Fix: Ignore blankspaces in ontology config files.
+*Bug Fix: Support for native datatypes Float and Short during variable substitution, and all non-compatible ones are converted to their .toString.
+*New Feature: Apps can now retrieve CallStatus from intent extras (extra name: CallStatus.MY_URI)
+*New Feature: Access resources in a received context event in deeper levels (ppath) in subject or object.
+*Update: Updated the lighting example apps with simpler code and better UI.
+*Update: The package receiver is now enabled = all apps metadata scanned when installed/updated.
 === Misc ===
+*Samples updated to use latest fixed ontologies
+*Lighting example .launch now uses custom peer ID.
+*Removed outdated examples and ontologies.
 
 == Release 3.3.0 (05.2015) ==
 Browse the [http://depot.universaal.org/Resources/maven-site/3.3.0/ project reports], [http://depot.universaal.org/Resources/maven-plugin/3.3.0/ maven-plugins], and [http://depot.universaal.org/Resources/maven-site/3.3.0/apidocs/index.html API documentation].
