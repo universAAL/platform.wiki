@@ -1,7 +1,4 @@
-
 Most of the problems that you may run into can be solved by following the famous sentence: "Have you tried turning it off an on again?". However, for some concrete issues you may find help here.
-
-This page is relatively new and will be extended over time.
 
 == Installation ==
 Issues that occur when trying to install the universAAL development environment.
@@ -19,6 +16,7 @@ Issues that occur when trying to install the universAAL development environment.
      To: org.eclipse.m2e.core.ui [1.6.1.20150625-2338]
 
 ''Workaround:'' try installing an older version, e.g.use
+
 http://download.eclipse.org/technology/m2e/releases/1.3
 
 == External Tools: running ==
