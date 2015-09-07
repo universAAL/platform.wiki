@@ -15,6 +15,8 @@ Issues that occur when trying to install the universAAL development environment.
      From: m2e - Maven Integration for Eclipse (includes Incubating components) 1.6.1.20150625-2338 (org.eclipse.m2e.feature.feature.group 1.6.1.20150625-2338)
      To: org.eclipse.m2e.core.ui [1.6.1.20150625-2338]
 
+''Reason:'' The latest version no longer supports the old eclipse indigo. However, this version of eclipse is currently needed to use the universAAL tools.
+
 ''Workaround:'' try installing an older version, e.g.use <br>http://download.eclipse.org/technology/m2e/releases/1.3
 
 == External Tools: running ==
