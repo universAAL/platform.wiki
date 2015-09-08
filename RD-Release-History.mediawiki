@@ -43,7 +43,7 @@ The available information is categorized in the different expert groups and may 
 *New Feature: CHE can now be configured to be tenant-aware: each tenant has its events stored in different graphs.
 *New Feature: Added multi-factor authentication ontology.
 *Update: Personalhealthdevice ontology has been completely updated and fixed, and makes correct use of Measurements and its restrictions. Fixed typo in diastolic blood pressure property. Fixed its Karaf feature.
-*Update: Health Profile removed Assisted Person property to avoid cyclical property propagation reducing privacy issues. Fixed use of PlannedSession instead of PerformedSession in TreatmentPlanning.
+*Update: HealthProfile "assignedTo" property put back with REDUCED serialization. Fixed use of PlannedSession instead of PerformedSession in TreatmentPlanning.
 === Service ===
 === UI ===
 === Remote Interoperability ===
