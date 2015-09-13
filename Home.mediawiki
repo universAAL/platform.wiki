@@ -12,6 +12,7 @@ The basic tutorial comes in two flavours: the Developer Guide is a bit more comp
 The section contains mostly links to additional resources such as forums, bug trackers and the like. 
 *[http://www.universaal.org Project Homepage]
 *[http://depot.universaal.org universAAL Developer Depot] (portal for unviversAAL developers)
+*[[Building-from-Source| Build from source]]
 *[[RD Release History | Release History]] and [[Transfer | Transfer Instructions]]
 *[[RD Licenses | Licenses]]
 *[http://depot.universaal.org/Resources/app-doc/latest/ JavaDoc for application developers]
