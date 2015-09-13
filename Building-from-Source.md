@@ -12,6 +12,7 @@ git clone https://github.com/universAAL/platform
 3.initialise and update submodules:
 
 ```
+cd platform
 git submodule update --init
 ```
 
