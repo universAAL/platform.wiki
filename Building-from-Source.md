@@ -19,7 +19,7 @@ git submodule update --init
 4.go to uAAL.pom and install:
 
 ```
-cd platform/uAAL.pom
+cd uAAL.pom
 mvn install
 ```
 ###Tips###
