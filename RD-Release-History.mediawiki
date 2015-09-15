@@ -22,7 +22,7 @@ The available information is categorized in the different expert groups and may 
 * ''Bug Fix'': fix of a bug; followed by an ID if it was reported in the tracker system
 * ''New Feature'': a new feature; followed by an ID if it was requested in the tracker system (''Feature Request'' or ''To-Do'')
 
-== Release 3.4.0 (ongoing) ==
+== Release 3.4.0 (09.2015) ==
 === Middleware ===
 * Bug Fix: fixed stopping of UI Bus
 * Bug Fix #443: When a Callee throws an exception (typical rookie mistake) the bus, or at least the caller is locked for ever.
@@ -32,16 +32,22 @@ The available information is categorized in the different expert groups and may 
 * Done #195: Reduce the use of Java Reflection
 * New Feature #117: new method to get log level
 * New Feature #306: Sending (or logging) Context Events when there are no subscribers
+* New Feature: Distributed MW
+* New Feature: Added PrivateResource ontology class to Data Represenation, to make it easier to define private permissions
+* Update: Ontological superclass hierarchy issues now log error messages rather than exceptions
 === Security ===
 === LDDI ===
 *Bug Fix: ZWave makes correct use of Motino and Contact Sensor value property.
 *Update: BT Continua exporter makes correct use of updated ontologies: BloodPressureSensor, HeartRateSensor, WeighingScale
+*New Feature: Added an Abstraction bundle that should help future Exporters use uAAL ontologies
 === Context & Ontologies ===
 *Bug Fix #470: ont.device.extra had same class names as ont.device 
 *Bug Fix: ActivityHub ontology updated to use correct value properties from ont.device.
-*Bug Fix: In Ont.device DoorController extends DoorActuator not WindowActuator
+*Bug Fix: In Ont.device DoorController extends DoorActuator not WindowActuator.
+*Bug Fix: Fixed some cyclic hierarchy in some ontologies.
 *New Feature: CHE can now be configured to be tenant-aware: each tenant has its events stored in different graphs.
 *New Feature: Added multi-factor authentication ontology.
+*New Feature: Made all root resources of profile-related ontologies inherit PrivateResource too
 *Update: Personalhealthdevice ontology has been completely updated and fixed, and makes correct use of Measurements and its restrictions. Fixed typo in diastolic blood pressure property. Fixed its Karaf feature.
 *Update: HealthProfile "assignedTo" property put back with REDUCED serialization. Fixed use of PlannedSession instead of PerformedSession in TreatmentPlanning.
 === Service ===
@@ -50,6 +56,7 @@ The available information is categorized in the different expert groups and may 
 *Bug Fix #448/New Feature: Added possibility to disable security definition in Multitenant GW.
 *Bug Fix #450: Multitenant GW now connects at any time, no longer needs bus members to start after GW connection.
 *Bug Fix #475: Fixed full support for UTF-8 special characters.
+*Bug Fix #474: Made access to CHE store always open rather than open/close on each event. This should improve speed and memory performance in the long run.
 *Bug Fix: Fixed the Keep-Alive Karaf Features
 *Bug Fix: Keep-Alive was using test period multiples of 36 seconds. Now it correctly uses 1 hour. 
 *New Feature #SCALA_1: Added Karaf Feature for running Apache ACE in tenants/remote instances. Allows remote deployment and update of bundles from a managed central server.
