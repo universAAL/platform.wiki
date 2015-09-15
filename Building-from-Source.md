@@ -22,6 +22,14 @@ git submodule update --init
 cd uAAL.pom
 mvn install
 ```
+
+if working offline (of if the previous command reports some artefact is missing), it may be required to build maven plugins before building everything else:
+```
+cd xtras/maven/plugins
+mvn install
+cd ../../../
+```
+Then repeat installation of uAAL.pom
 ###Tips###
 If you wish to build a stable version, then do this after step 2:
 ```
