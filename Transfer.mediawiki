@@ -16,6 +16,15 @@ If you don't mind uninstalling all bundles of your Karaf distro you can upgrade 
 *Open &lt;karaf&gt;/etc/org.apache.karaf.features.cfg
 *Find the uAAL.karaf.feature entry and change its version to the latest one
 *Restart Karaf and repeat feature installation procedure for all your bundles
+For your own bundles you can also take advantage of [https://github.com/universAAL/remote/wiki/Remote-Deployment Apache ACE].
+
+== Transfer from 3.3.0 to 3.4.0 ==
+There have been changes in some ontologies. If your code previously used these ontologies (to produce or consume information), make sure you apply the changes when using version 3.4.0:
+*'''ont.device.extra''': Some classes names have changed
+*'''ont.activityhub''': Changed the "has value" property to the correct one
+*'''ont.personalhealthdevice''': Completely updated, and makes correct use of Measurements and its restrictions. Fixed typo in diastolic blood pressure property. 
+*'''ont.profile.health''': The "assignedTo" property is back with REDUCED serialization. Fixed use of PlannedSession instead of PerformedSession in TreatmentPlanning.
+*Some deprecated ontologies have been removed. If you used one of those, search and use one of the up-to-date equivalents.
 
 == Transfer from 3.2.0 to 3.3.0 ==
 *No relevant API changes.
