@@ -80,6 +80,7 @@ The available information is categorized in the different expert groups and may 
 *Samples updated to use latest fixed ontologies
 *Lighting example .launch now uses custom peer ID.
 *Removed outdated examples and ontologies.
+* New Feature: Log monitor now shows information about the space, its nodes, and the registered bus members
 
 == Release 3.3.0 (05.2015) ==
 Browse the [http://depot.universaal.org/Resources/maven-site/3.3.0/ project reports], [http://depot.universaal.org/Resources/maven-plugin/3.3.0/ maven-plugins], and [http://depot.universaal.org/Resources/maven-site/3.3.0/apidocs/index.html API documentation].
