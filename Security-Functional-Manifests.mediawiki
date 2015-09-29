@@ -78,20 +78,20 @@ The tag ''bus name'' is one of {mw.bus.context, mw.bus.service, mw.bus.ui} and '
 Functional manifests can also be created programmatically during unit tests. This has the advantage that the normal API can be used and, typically, also existing methods can be exploited. For example, if you already have a method ''getAllLampsRequest()'' that returns a ServiceRequest, then this method can be called from the unit test. For requests with specific values there is a possibility to generalize the request so that this value is variable.
 
 The unit tests looks like this:
+
  public class ManifestTest extends ManifestTestCase {
     protected void setUp() throws Exception {
-	super.setUp();
-	// register required ontologies here
-	OntologyManagement.getInstance().register(mc, new LocationOntology());
-	OntologyManagement.getInstance().register(mc, new ShapeOntology());
-	OntologyManagement.getInstance().register(mc, new PhThingOntology());
-	OntologyManagement.getInstance().register(mc, new LightingOntology());
+        super.setUp();
+        // register required ontologies here
+        OntologyManagement.getInstance().register(mc, new LocationOntology());
+        OntologyManagement.getInstance().register(mc, new ShapeOntology());
+        OntologyManagement.getInstance().register(mc, new PhThingOntology());
+        OntologyManagement.getInstance().register(mc, new LightingOntology());
     }
-
     public void testCreateManifest() {
-	add("title", "description", permission);
-	// more calls to 'add' here
-	writeManifest();
+        add("title", "description", permission);
+        // more calls to 'add' here
+        writeManifest();
     }
  }
 In the method ''setUp'' all the required ontologies are registered (in the right order). The method ''testCreateManifest'' actuall creates the manifest by calling the method ''add'' with title, description, and the permission (ServiceRequest, ServiceProfile, ContextEventPattern etc) for all the permissions. At the end, you have to call ''writeManifest'' which dumps all the information into the file ''target/uaal-manifest.xml''.
