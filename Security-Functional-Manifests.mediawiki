@@ -33,7 +33,18 @@ The following table lists all bus members and the permissions that must be provi
 |} 
 
 ==Creating a functional manifest==
-The functional manifest must be available in the bundle manifest in a certain format. To simplify the creation, there are currently two ways possible, a manual one and a way based on unit tests.
+The functional manifest must be available in the bundle manifest in a certain format. To simplify the creation, there are currently two ways possible, a manual one and a way based on unit tests. Both ways are integrated into the maven lifecycle and executed during maven-install.
+
+===Integration in Maven Lifecycle===
+When calling a maven goal (like ''install'') maven runs through a set of goals in a certain order, compare also for the [https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html#Lifecycle_Reference Maven Lifecycle]. These goals include, for example, compiling, performing unit tests, packaging as bundle, performing integration tests, and installing into the local repository.
+
+The creation of functional manifests is integrated into this lifecycle as follows:
+* '''create functional manifest''' (phase: test)<br>During unit tests, the functional manifest can be created programmatically in XML-format
+* '''prepare functional manifest''' (phase: prepare-package)<br>The functional manifests created manually or via unit tests are tranformed into the format used by jar files. As input, the files ''uaal-manifest.xml'' (manual) and ''target/uaal-manifest.xml'' (from unit test) are considered and combined. The output is the file ''target/uaal-manifest.mf''.
+* '''create jar file''' (phase: package)<br>The bundle is created and the manifest is added.
+* '''integration test with manifests''' (phase: integration-test)<br>During integration tests, the functional manifest is available and can be included in the test.
+
+Please note, that maven needs to be configured correctly for this to work. This is already done if you use uAAL.pom as parent in your maven pom file.
 
 ===Manual Creation===
 
