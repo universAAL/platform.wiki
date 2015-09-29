@@ -1,9 +1,46 @@
+TODO: just working on it, please reload in a few minutes ;-)
+
 ==Introduction==
 As the main communication at space-level (between different universAAL-aware nodes/peers) in universAAL is realized via the different communication buses (service bus, context bus, and ui bus), there is a need for an appropriate security mechanism. This mechanism is provided by an extension of the bus model and the ''functional manifests'' that are inspired by security mechanisms from OSGi and Android.
 
 ==The Functional Manifest==
+The functional manifest basically is a list of all bus operations that an application can perform on the different buses. For example, if a ServiceCallee registers a ServiceProfile, then this profile needs to be part of the functional manifest. During registration, the actual profile is matched against the profile(s) defined in the functional manifest and is accordingly accepted or rejected.
 
+The main purpose of this is to show all these bus operations from the functional manifest during installation to the user (i.e. the deployer) who can decide whether an application is allowed to perform these operations. This is similar to the permissions of an Android App, but in an extendable way by using the extendable set of ontologies. In universAAL, this can also be used to further restrict the permissions and change the permissions at runtime.
 
+The following table lists all bus members and the permissions that must be provided in the functional manifest
+{|
+!bus member
+!permission
+|-
+|ServiceCallee
+|ServiceProfile
+|-
+|ServiceCaller
+|ServiceRequest
+|-
+|ContextProvider
+|ContextEventPattern
+|-
+|ContextSubscriber
+|ContextEventPattern
+|-
+|UICaller
+|UIRequest
+|-
+|UIHandler
+|UIHandlerProfile
+|} 
 
+==Creating a functional manifest==
+The functional manifest must be available in the bundle manifest in a certain format. To simplify the creation, there are currently two ways possible, a manual one and a way based on unit tests.
 
-TODO: just working on it, please reload in a few minutes ;-)
+===Manual Creation===
+
+===Creation with Unit Tests===
+
+==Exection==
+- sytem parameters
+
+==Known issues and limitations==
+* Changing the permissions at runtime is not yet possible, it's all or nothing.
