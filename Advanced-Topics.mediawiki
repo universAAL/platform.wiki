@@ -13,6 +13,7 @@ The section covers additional aspects and components of the platform that experi
 ** [[ASOR|AAL Space Orchestrator]]
 * Security
 ** [[Security Overview|Overview]]
+** [[Security Functional Manifests|Space-level Security with Functional Manifests]]
 <!--
 * Reliability
 **[[RD Fault Injection | Fault Injection]]
