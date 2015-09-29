@@ -11,6 +11,8 @@ The section covers additional aspects and components of the platform that experi
 ** [[RD Middleware|Advanced Middleware configurations]]
 * Dedicated Managers
 ** [[ASOR|AAL Space Orchestrator]]
+* Security
+** [[Overview|Security Overview]]
 <!--
 * Reliability
 **[[RD Fault Injection | Fault Injection]]
