@@ -9,9 +9,6 @@ The section covers additional aspects and components of the platform that experi
 * Configuration
 ** [[RD Configuration FW| Configuration Framework]]
 ** [[RD Middleware|Advanced Middleware configurations]]
-* Hardware Abstraction
-** [[RD Hardware Abstraction ZigBee |ZigBee]]
-** [[RD Hardware Abstraction KNX | KNX]]
 * Dedicated Managers
 ** [[ASOR|AAL Space Orchestrator]]
 <!--
