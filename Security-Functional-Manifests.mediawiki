@@ -54,9 +54,27 @@ The creation of functional manifests is integrated into this lifecycle as follow
 Please note, that maven needs to be configured correctly for this to work. This is already done if you use uAAL.pom as parent in your maven pom file.
 
 ===Manual Creation===
-You can manually create a functional manifest at your bundle directory (where the pom file is located). 
+You can manually create a functional manifest at your bundle directory (where the pom file is located) in a file called ''uaal-manifest.xml''. The basic structure in XML format is as follows:
+ <application>
+    <permissions>
+       <bus name>
+          <type>
+             <title>-- human-readable title --</title>
+             <description>-- human-readable description --</description>
+             <serialization>
+                -- serialization in turtle format --
+             </serialization>
+          </type>
+          .. more types here
+       </bus name>
+       .. more buses here
+    </permissions>
+ </application>
+The tag ''bus name'' is one of {mw.bus.context, mw.bus.service, mw.bus.ui} and ''type'' is one of {advertisement, requirement} as given in the table above.
 
 ===Creation with Unit Tests===
+
+
 
 ==Exection==
 - sytem parameters
