@@ -1,5 +1,3 @@
-TODO: just working on it, please reload in a few minutes ;-)
-
 ==Introduction==
 As the main communication at space-level (between different universAAL-aware nodes/peers) in universAAL is realized via the different communication buses (service bus, context bus, and ui bus), there is a need for an appropriate security mechanism. This mechanism is provided by an extension of the bus model and the ''functional manifests'' that are inspired by security mechanisms from OSGi and Android.
 
@@ -109,7 +107,8 @@ There are two parameters that influence the behaviour of the buses regarding the
 * '''org.universaal.bus.permission.modeupdate'''<br>Possible values:
 ** always: for each bus operation, the mode is updated and read out as a system parameter. This allows to change the mode during runtime. This value can be useful during development.
 ** never: The mode is only set at start up and can not be changed. This value is preferred in deployments.
-These parameters are system parameters and can be set when starting universAAL with ''-D''. The default is ''log''/''always'' which is optimal for development but this also means that this security feature must be enabled explicitely.
+These parameters are system parameters and can be set when starting universAAL with ''-D''. The default is ''log''/''always'' which is optimal for development but this also means that this security feature must be enabled explicitely. To enable this feature, use:
+ -Dorg.universaal.bus.permission.mode=full -Dorg.universaal.bus.permission.modeupdate=never
 
 ==Example==
 An example is available with the lighting sample (server, client, and ui client). Please have a look at the unit tests and (after calling maven-install) the generated manifest files in ''target/uaal-manifest.xml'' and inside the jar file.
