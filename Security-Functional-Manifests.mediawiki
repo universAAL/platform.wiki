@@ -42,7 +42,7 @@ The following table lists all bus members and the permissions that must be provi
 It is important to note, that the manifest must contain all possible permissions. For example, if you are sending requests to turn on a specific light source, then the ServiceRequest contains the URI of that light source. However, as it is normally not known which light sources are available, the ServiceRequest in the functional manifest must be written in a way that this value is a variable. This can be done automatically if you create the functional manifest as a unit test (see below).
 
 ==Creating a functional manifest==
-The functional manifest must be available in the bundle manifest in a certain format. To simplify the creation, there are currently two ways possible, a manual one and a way based on unit tests. Both ways are integrated into the maven lifecycle and executed during maven-install.
+The functional manifest must be available in the bundle manifest in a certain format. To simplify the creation, there are currently two ways possible, a manual one and a way based on unit tests. Both ways are integrated into the maven lifecycle and executed during maven-install. It is recommended to use unit tests for manifest creation.
 
 ===Integration in Maven Lifecycle===
 When calling a maven goal (like ''install'') maven runs through a set of goals in a certain order, compare also for the [https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html#Lifecycle_Reference Maven Lifecycle]. These goals include, for example, compiling, performing unit tests, packaging as bundle, performing integration tests, and installing into the local repository.
@@ -100,8 +100,16 @@ There are some special cases:
 * For the context bus, a ContextEventPattern must be provided for both, publisher and subscriber. To distinguish between the two, the add-method requires another parameter - a boolean value that determines whether it is a publisher or not.
 * For service requests, there are two methods to determine how a generalization should be done. The first method requires a boolean parameter to determine whether everything or nothing should be generalized. The second method requires an int parameter that is a mask to determine what exactly should be generalized. Possible values are provided in the super class ''ManifestTestCase''. For example, EXTEND_HASVALUE will try to generalize all owl:hasValue restrictions and EXTEND_CHANGE_EFFECT will try to generalize all change effects. For example, if you have a request to set the brightness of a light source, then a concrete request would contain a concrete light source URI as a filtering input (which is an owl:hasValue restriction) and a concrete value for the desired brightness as a change effect. This can be extended to a request which is valid for all light sources and an arbitrary int-value for the brightness. This generalized request should go into the manifest.
 
-==Exection==
-- sytem parameters
+==Execution==
+There are two parameters that influence the behaviour of the buses regarding the functional manifests:
+* '''org.universaal.bus.permission.mode'''<br>determines whether the manifests should be evaluated and how the system should react. Possible values:
+** none: the functional manifest is ignored, everything is allowed.
+** log: the functional manifest is used but no action is taken except from a log message.
+** full: the functional manifest is used. Depending on the implementation of the specific bus, a SecurityException may be thrown.
+* '''org.universaal.bus.permission.modeupdate'''<br>Possible values:
+** always: for each bus operation, the mode is updated and read out as a system parameter. This allows to change the mode during runtime. This value can be useful during development.
+** never: The mode is only set at start up and can not be changed. This value is preferred in deployments.
+These parameters are system parameters and can be set when starting universAAL with ''-D''. The default is ''log''/''always'' which is optimal for development but this also means that this security feature must be enabled explicitely.
 
 ==Example==
 An example is available with the lighting sample (server, client, and ui client). Please have a look at the unit tests and (after calling maven-install) the generated manifest files in ''target/uaal-manifest.xml'' and inside the jar file.
