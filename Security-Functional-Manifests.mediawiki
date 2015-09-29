@@ -1,0 +1,9 @@
+==Introduction==
+As the main communication at space-level (between different universAAL-aware nodes/peers) in universAAL is realized via the different communication buses (service bus, context bus, and ui bus), there is a need for an appropriate security mechanism. This mechanism is provided by an extension of the bus model and the ''functional manifests'' that are inspired by security mechanisms from OSGi and Android.
+
+==The Functional Manifest==
+
+
+
+
+TODO: just working on it, please reload in a few minutes ;-)
