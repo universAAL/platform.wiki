@@ -12,7 +12,7 @@ The section covers additional aspects and components of the platform that experi
 * Dedicated Managers
 ** [[ASOR|AAL Space Orchestrator]]
 * Security
-** [[Overview|Security Overview]]
+** [[Security Overview|Overview]]
 <!--
 * Reliability
 **[[RD Fault Injection | Fault Injection]]
