@@ -39,6 +39,8 @@ The following table lists all bus members and the permissions that must be provi
 |advertisement
 |} 
 
+It is important to note, that the manifest must contain all possible permissions. For example, if you are sending requests to turn on a specific light source, then the ServiceRequest contains the URI of that light source. However, as it is normally not known which light sources are available, the ServiceRequest in the functional manifest must be written in a way that this value is a variable. This can be done automatically if you create the functional manifest as a unit test (see below).
+
 ==Creating a functional manifest==
 The functional manifest must be available in the bundle manifest in a certain format. To simplify the creation, there are currently two ways possible, a manual one and a way based on unit tests. Both ways are integrated into the maven lifecycle and executed during maven-install.
 
@@ -73,8 +75,30 @@ You can manually create a functional manifest at your bundle directory (where th
 The tag ''bus name'' is one of {mw.bus.context, mw.bus.service, mw.bus.ui} and ''type'' is one of {advertisement, requirement} as given in the table above.
 
 ===Creation with Unit Tests===
+Functional manifests can also be created programmatically during unit tests. This has the advantage that the normal API can be used and, typically, also existing methods can be exploited. For example, if you already have a method ''getAllLampsRequest()'' that returns a ServiceRequest, then this method can be called from the unit test. For requests with specific values there is a possibility to generalize the request so that this value is variable.
 
+The unit tests looks like this:
+ public class ManifestTest extends ManifestTestCase {
+    protected void setUp() throws Exception {
+	super.setUp();
+	// register required ontologies here
+	OntologyManagement.getInstance().register(mc, new LocationOntology());
+	OntologyManagement.getInstance().register(mc, new ShapeOntology());
+	OntologyManagement.getInstance().register(mc, new PhThingOntology());
+	OntologyManagement.getInstance().register(mc, new LightingOntology());
+    }
 
+    public void testCreateManifest() {
+	add("title", "description", permission);
+	// more calls to 'add' here
+	writeManifest();
+    }
+ }
+In the method ''setUp'' all the required ontologies are registered (in the right order). The method ''testCreateManifest'' actuall creates the manifest by calling the method ''add'' with title, description, and the permission (ServiceRequest, ServiceProfile, ContextEventPattern etc) for all the permissions. At the end, you have to call ''writeManifest'' which dumps all the information into the file ''target/uaal-manifest.xml''.
+
+There are some special cases:
+* For the context bus, a ContextEventPattern must be provided for both, publisher and subscriber. To distinguish between the two, the add-method requires another parameter - a boolean value that determines whether it is a publisher or not.
+* For service requests, there are two methods to determine how a generalization should be done. The first method requires a boolean parameter to determine whether everything or nothing should be generalized. The second method requires an int parameter that is a mask to determine what exactly should be generalized. Possible values are provided in the super class ''ManifestTestCase''. For example, EXTEND_HASVALUE will try to generalize all owl:hasValue restrictions and EXTEND_CHANGE_EFFECT will try to generalize all change effects. For example, if you have a request to set the brightness of a light source, then a concrete request would contain a concrete light source URI as a filtering input (which is an owl:hasValue restriction) and a concrete value for the desired brightness as a change effect. This can be extended to a request which is valid for all light sources and an arbitrary int-value for the brightness. This generalized request should go into the manifest.
 
 ==Exection==
 - sytem parameters
