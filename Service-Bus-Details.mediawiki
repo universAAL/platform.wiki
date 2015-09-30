@@ -318,3 +318,24 @@ to be executed as unit test (go to file 'src/test/java/MyTest' and select 'Run A
 ** can be extracted from the call by retrieving the value of INPUT_LAMP_URI.
 * The change effect for ppBrightness is defined to a fix value of 100 in both profile and request.
 
+===Dimming===
+'''Goal''': we want to dim a lamp to a specific value
+
+'''Model''': from LampService at ppBrightness set a specific brightness value for a specific lamp value at ppControls (the lamp ID)
+* add a filter for ppControls to be a specific lamp<br>for the profile, get the ID of that lamp as input
+* at property path ppBrightness add a change-effect<br>for the request, provide the value to which to change (here: 50)<br>for the profile, get the new value as input
+'''Profile''':
+ Service dim = new LampService(SERVICE_DIM);
+ dim.addFilteringInput(INPUT_LAMP_URI, Lamp.MY_URI, 1, 1, ppControls);
+ dim.addInputWithChangeEffect(INPUT_LAMP_BRIGHTNESS,
+        TypeMapper.getDatatypeURI(Integer.class), 1, 1, ppBrightness);
+'''Request''':
+ ServiceRequest dim = new ServiceRequest(new LampService(), null);
+ dim.addValueFilter(ppControls, new Lamp(lampURI));
+ dim.addChangeEffect(ppBrightness, 50);
+'''Remarks''':
+* The profile defines an input parameter for the lamp as described in the turnOn function.
+* Another input for the profile is defined by addInputWithChangeEffect to be an integer value.
+* The change-effect in the request defines a fixed value of 50. If the request would specify a value of 100, the TurnOn profile would also match. If both profiles are registered by the same ServiceCallee, then the TurnOn profile would be favoured over the dimming profile because it has less parameters.
+* The TypeMapper can be used to retrieve the URI of a primitive datatype. For ontology classes (sub classes of ManagedIndividual), this URI is typically defined in the class itself as field MY_URI (as can be seen by Lamp.MY_URI). The TypeMapper can be used for classes like Integer, String, Float, Long, Base64Binary.
+
