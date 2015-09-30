@@ -339,3 +339,5 @@ to be executed as unit test (go to file 'src/test/java/MyTest' and select 'Run A
 * The change-effect in the request defines a fixed value of 50. If the request would specify a value of 100, the TurnOn profile would also match. If both profiles are registered by the same ServiceCallee, then the TurnOn profile would be favoured over the dimming profile because it has less parameters.
 * The TypeMapper can be used to retrieve the URI of a primitive datatype. For ontology classes (sub classes of ManagedIndividual), this URI is typically defined in the class itself as field MY_URI (as can be seen by Lamp.MY_URI). The TypeMapper can be used for classes like Integer, String, Float, Long, Base64Binary.
 
+==Advanced topics==
+This section will cover some advanced topics like additional functionalities of the service bus that are not needed for the basic operation. However, even if you don't use it regularly it may help in understanding the details of the service bus and on future plans.
