@@ -1,0 +1,130 @@
+TODO: This page is currently being written. Check back soon!
+
+
+==Introduction==
+This tutorial provides a more detailed description on some features that were not (fully) described in the official Service Bus chapter. It is highly recommended to read that chapter first; and, of course, some knowledge about ontology modelling in universAAL is needed.
+Basically, the Service Bus is a call-based bus and realizes the functionality of calling services. It is similar to calling a method from a certain API or library, but it does this in a semantic and distributed way.
+To keep this tutorial simple, we use the client-server terminology and treat the following terms as equal:
+* Server = Callee = Provider
+* Client = Caller = Consumer
+There is actually a small difference between them and we will go into this in the advanced section. Additionally, for all URIs we assume a default namespace, e.g. 'Lamp' is short for something like <nowiki>'http://ontology.universAAL.org/myont.owl#Lamp'</nowiki>.
+
+==Shared model==
+Client and server in universAAL are completely decoupled, i.e. they will never communicate directly with each other. In fact, the client does not even know if there is a server available, or if there is more than one server to handle the request of the client. The only thing they know of each other is a ''shared model'' – the ontology.
+
+===Ontological model===
+For the purpose of this tutorial, we use the ontologies shown in the following figure with the root concept PhTing (physical thing) and its sub classes Device and Lamp. Each PhThing has a location and each lamp has a brightness which is an integer between 0 and 100 (the brightness as a value in percent). These ontology classes are partly taken from the actual ontologies ont.phWorld and ont.device.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/ServiceBusDetails_Ontology.png]]
+
+A special class for making use of the service bus is the class ''Service'' that is defined by the service bus itself. Sub classes of Service are used to provide some categorization of all existing services (inspired by the ''service category'' of [http://www.w3.org/Submission/OWL-S/ OWL-S]). They denote a certain ''view'' on the set of existing ontologies. In our example, the DeviceService controls devices and its attached concepts like concrete devices or their location. However, there is no connection to other kinds of services like a calendar service or a medication service (not shown in the picture), unless someone creates a connection by extending the existing ontologies. The LampService inherits the property 'controls' but it only controls Lamps, no other kind of device.
+
+Please note, that for our example in this tutorial the DeviceService is defined in the device ontology and is only aware of devices, but not lamps and its property 'hasBrightness'. The LampService and lamps are defined in the Lamp ontology.
+
+===Instances of the model===
+As usual in universAAL there is exactly one Java class for each ontology class. Therefore, both client and server know the ''concept'' of a Lamp and can use this for communication and to understand each other. However, the following question remains: where are the instances?
+
+If the class Lamp is known, then we also need to have some concrete instances according to the concrete environment in which universAAL is running, e.g. lamp1, lamp2 or kitchenLamp, livingRoomLamp, etc.
+
+The answer is: ''instances are maintained by the server'' and it is up to the server to decide in which way those instances are maintained. The server could store this data in a database or in memory in form of Java objects. It is also possible that the instances are not directly available. For example, for lamps the server may decide to directly control the physical lamp and retrieve its status over some sort of Home Automation protocol.
+
+In the end, the client does not know how instances are maintained. However, it helps to imagine that this data is available and we will have a look at two ways how a client can assume the availability of data by introducing the two viewpoints of either Java objects or a distributed database. These views can help to formulate the profile with which the server registers at the service bus and to formulate the request for the client to communicate with a server.
+
+===Viewpoint RDF/OWL/OOP===
+If the structural part of the ontology is modeled in form of classes in an object-oriented programming (OOP) language like Java, we can use the well-known UML graphical notation to visualize the instances in form of an object diagram as shown in the following picture.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/ServiceBusDetails_LampService.png]]
+
+In this example, the lamp service controls two concrete lamps:
+* lamp1 with brightness 100 (= turned on) in the kitchen, and
+* lamp2 with brightness 0 (= turned off) in the living room
+If there is more than one server that controls lamps, then there is more than one lamp service, each with its own set of lamps it controls. One server could provide lamps in the kitchen via the home automation protocol KNX and the other server in the living room via ZigBee.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/ServiceBusDetails_VirtualService.png]]
+
+However, for the client this is transparent. The client does not know how many server are available. If there are more than one, it will still “see” only one lamp server which controls all the lamps (in the picture denoted as “VirtualService”). This way, the distribution between different servers is hidden from the client.
+
+===Viewpoint distributed database===
+Another way to assume the availability of instances is the viewpoint of a distributed database. In this case, the service can be seen as a table in a database and all of its properties and property paths are the columns of this table. Each concrete instance is then one entry – one row – in the table.
+
+{|
+! colspan="3" | Table LampService
+|-
+! controls
+! controls &rarr; hasBrightness
+! controls &rarr; hasLocation
+|-
+| lamp1
+| 100
+| kitchen
+|-
+| lamp2
+| 0
+| livingRoom
+|-
+| colspan="3" | ...
+|}
+
+Equivalently to the viewpoint of OOP, the client perceives only one combined table even if the content of this table is maintained by different servers. Hence, it can be seen as a ''distributed database''.
+
+The service request then becomes an SQL-like query. There is actually an SQL-like language for RDF stores called SPARQL (SPARQL Protocol And RDF Query Language) and there is a strong relationship between a service request and a SPARQL query. A query to retrieve all lamps that are turned on (= brightness is 100) could look like this:
+  SELECT ?lamp
+  FROM LampService
+  WHERE {
+    ?x controls ?lamp .
+    ?lamp hasBrightness 100 .
+  }
+
+==Workflow==
+===Bus, Client, Server===
+All communication regarding services are done through the service bus. That way, the distribution is hidden to the application; if it is needed to transfer a message to another node, then the transmission is performed by the bus.
+
+First, the server registers itself with one or more service profiles (1). This step needs to be done only once and is typically done when the server starts. Afterwards, calling a service works as follows:
+
+The client sends a service request to the bus (2) which performs a matchmaking to find all server that have a profile that match the request. The bus sends a service call to all those servers (3). The server processes the call and sends a service response back to the bus (4). The bus aggregates all responses from the different matching servers that have been called and sends a single, aggregated response back to the client (5).
+
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/ServiceBusDetails_Workflow.png]]
+
+The main difference between ''request'' and ''call'' is that for the request it is not known how many servers are available. There may not be any server at all. The service call, on the other hand, is sent by the bus to a concrete server that has registered its profile before.
+
+===Multiple profiles per Callee===
+To be able to receive service calls from the service bus, the server needs to register a sub class of ServiceCallee with a set of profiles at the service bus. It is also possible to register more than one ServiceCallee and distribute the set of profiles between those callees. As an extreme case, the server could register a set of callees and each callee has only one profile.
+
+There is a difference between these possibilities: ''if there are more than one matching profiles then only one service is called per callee''.
+
+This is shown in the following figure: there are matching profiles for server 1 and server 2. Thus, both server are called. Server 1 even has two profiles that match the request. However, only one of those profiles is considered in the call.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/ServiceBusDetails_MultipleProfiles.png]]
+
+Let's have a look at an example: suppose we have two profiles, one that turns on a lamp (set brightness to 100) and another one that can dim a lamp (it gets the brightness value as input). Thus, the first profile can be seen as a special case of the second profile. When we create a service request to turn on the lamp, then both profiles would match the request and the call would be as follows:
+* If the server has registered two callees, each with only one profile, then both callees would be called (equivalently, if there would be multiple independent server, then all servers would be called; the service bus does not distinguish between different servers, only between different callees).
+* If the server has registered only one callee with both profiles, then only one profile would be called.
+If more than one profile match for a callee, it does not matter which one is called as both provide the requested functionality. It is actually an internal decision of the service bus to make. Currently, the strategy of the service bus selects the callee that has the least parameters. In our example, the turnOn service would be favoured over the dimming service. This has mainly two reasons:
+# the messages are shorter and produce less network traffic and processing power
+# the server does not need to evaluate the parameter if the parameter is already given and known.
+
+==API==
+===ServiceProfile and ServiceRequest===
+Both, profile and request, specify the same kind of information: service, filter, effects and output. The representation is inspired by OWL-S.
+
+The '''service''' basically denotes the service category, i.e. a sub class of the class ''Service''. For the database viewpoint, the service denotes the table; it corresponds to the FROM-clause in SQL.
+
+The '''filter''' is best described by considering the database viewpoint: the filter basically corresponds to the WHERE-clause of an SQL-like query. It is meant to restrict the set of instances to only those that fulfil a certain criterion. ''The remaining operations – effects and outputs – are only applied on this filtered set of instances''.
+
+There are three types of '''effects''': add, remove and change. Basically, those three effects work on the level of RDF to add to/remove from sets of values, or change the value of a property; for the database view the effects can add, remove or change a certain row in a table. Let's consider our lamp service that controls a set of lamps. The cardinality of the property ''controls'' is 0..n, which means that we can have an arbitrary number of lamps. In Java, this could be realized as a List object, e.g. a LinkedList&lt;Lamp&gt; or an ArrayList&lt;Lamp&gt;. If we want to add or remove an object from this list, we have to specify an add-effect or a remove-effect, respectively. Accordingly, if we want to ''change'' a specific lamp we would have to specify a change effect. Each effect requires a property path to determine at which point in the RDF graph something needs to be added, changed, or removed. This specification needs to be done in both, profile and request.
+
+From the viewpoint of a database, there are the following correspondences:
+* add-effect corresponds to SQL INSERT INTO, 
+* remove-effect corresponds to SQL DELETE FROM, and
+* change-effect corresponds to SQL UPDATE.
+Please note, that add-effect and change-effect require an additional parameter: the value that is to be added and the new value to which to change, respectively. The remove-effect, on the other hand, does ''not'' take an additional parameter: ''all'' elements of the filtered set are removed (at the specified property path).
+
+The '''output''' defines the return value of the service: ''all'' elements of the filtered set are returned (at the specified property path). It corresponds to SQL SELECT.
+
+You can specify only one service but an arbitrary number of filters, effects and outputs.
+
+Please note, that profile and request are based on the ontology and use all the definitions of the ontology. That means that the LampService only controls Lamps whereas the DeviceService controls Lamps as well as all other kinds of devices. As this knowledge is already provided by our shared model, we do not need to repeat it in profile or request.
+
+
+
+
