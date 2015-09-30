@@ -138,3 +138,33 @@ Therefore, the following order has been defined:
 Please note, that this ordering is ''not'' considered during matchmaking. However, you should keep it in mind when creating your profile or request so that both have the same meaning: it is important that only the structure of profile/request and the ontology itself is needed to have a common understanding of the communicated messages in contrast to conventional methods where the semantics lies in the method name and the documentation – both parts can not be easily understood by a computer.
 
 ===Need of property paths===
+For the interface of the service bus, most elements of profile and request need as information a ''property path'' (in OWL-2 called ''property chain'') This path denotes the element in the RDF graph, beginning with the sub class of Service. For example, if we want to change the brightness for a specific lamp we need to specify the lamp (let's call it “lamp1”) as filter and the new value for brightness (let's set it to 100), i.e. we have to specify:
+* filter: at property path 'controls', there must be the object 'lamp1' 
+* effect: at property path 'controls - hasBrightness' the value should be changed to 100.
+The property path is needed because different paths can have different meanings. This does not happen in our simple model in this tutorial, so let's have a look at some other models.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/ServiceBusDetails_PropertyPath.png]]
+
+Example (a) extends the existing Location concept by another property called 'adjacentTo'. This can be used to turn off the lamps in all adjacent locations, e.g. the user wants the lamp to be turned on only in the room where he resides. Thus, there is a difference between the property path 'controls - hasLocation' and the path 'controls - hasLocation – adjacentTo', although both describe a Location.
+
+In example (b) the Location is reachable by the two paths 'managedObjects - hasLocation' and the path 'managedLocations'. The first path denotes the Location of a specific physical thing (e.g. a lamp, a table, a chair..) and the second path denotes the set of locations that are known to the system. Clearly, there is a difference between the two.
+
+Example (c) shows a simple calendar service with some active and some archived (old) events. If you want to remove all old events you can specify a remove effect on the archived events. But if the path would not be specified, it is unclear which events should be removed.
+
+By looking at these simple examples it should be clear that it is needed to specify the property path to get the correct understanding of what the server actually does and what a client actually requests. However, it makes the API a bit more complicated as the developer needs to provide this path.
+
+Please note, that it is not possible to work around this problem by defining ontologies where this ambiguity does not exist. Keep in mind that all ontologies can be extended (even at runtime) by defining new ones, and those new ontologies may create new property paths.
+
+===Set-based description===
+To understand the structure of profile and request better, we should take a step back and look at what we can actually express with OWL(-S) and what classes and properties stand for. This is something that most developers typically use without really thinking about it: ''a class represents a set of objects (and a datatype represents a set of values)''. For example, the class Lamp represents the set of all concrete lamps: {lamp1, lamp2, …} and the datatype Integer represents the set of all integer values: {0, 1, -1, 2, -2..}. This is the same for OOP as well for OWL. For this reason, OWL can use set-theoretic operations like union, intersection, and complement.
+
+Profile and request are not different. The profile describes a set of objects and the request describes a set of objects (sometimes, the set described by the request is a set with only one element). Having this in mind, a specific profile and request match if the profile is a ''subset'' of the request: '''profile &sube; request'''.
+
+This sounds contradictory to the typical usage of methods in OOP. If we would consider the profile as similar to a method definition and the request as similar to a method call, then the subset relationship is normally the other way around. For example, if we have the method
+ Location getLocation(Device d);
+then we can call this method with instances of Device (as well as instances of sub classes of Device, i.e. Lamps):
+ getLocation(myDevice);
+ getLocation(myLamp);
+Thus, the method definition (&tilde; profile) can be seen as a ''superset'' of the call (&tilde; request), not a ''subset'' as it is in universAAL. However, we will see in the next sections, that this is not really a contradiction and that it still works out.
+
+
