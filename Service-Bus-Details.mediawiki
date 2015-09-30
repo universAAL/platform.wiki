@@ -263,4 +263,58 @@ After the filter, the '''effects''' are considered in the matchmaking. Basically
 
 The '''output''' specifies the return value. All outputs that are requested must be returned by the server. The server can provide more outputs (on different property paths), but then these additional outputs are ignored.
 
+==Examples==
+In this section we will put our knowledge of the previous sections into praxis and see how to create profiles and requests according to some real examples. As you will see, all profiles/requests are formulated according to our shared model, the ontology, and with the two viewpoints of sets of instances and the distributed database in mind.
+
+The examples define some shortcut variables for property paths:
+ // property path 'controls'
+ String[] ppControls = new String[] { DeviceService.PROP_CONTROLS };
+ // property path 'controls – hasBrightness'
+ String[] ppBrightness = new String[] { DeviceService.PROP_CONTROLS,
+        Lamp.PROP_SOURCE_BRIGHTNESS };
+ // property path 'controls – hasLocation'
+ String[] ppLocation = new String[] { DeviceService.PROP_CONTROLS,
+        PhysicalThing.PROP_PHYSICAL_LOCATION };
+and a bunch of URIs to be used for variables and services. You can find the code in
+SVN\support\sandboxes\carsten.stockloew\support.tutorial.sbus
+to be executed as unit test (go to file 'src/test/java/MyTest' and select 'Run As' – 'Junit Test').
+
+===Get lamps===
+'''Goal''': we want to get all lamps
+
+'''Model''': from LampService (or DeviceService) get all elements at ppControls that are lamps
+* add a filter for ppControls to be instances of Lamp
+* add an output to get all elements at ppControls
+'''Profile''':
+ Service getControlledLamps = new LampService(SERVICE_GET_LAMPS);
+ getControlledLamps.addOutput(OUTPUT_CONTROLLED_LAMPS, Lamp.MY_URI, 0, 0, ppControls);
+'''Request''':
+ ServiceRequest getAllLamps = new ServiceRequest(new LampService(), null);
+ getAllLamps.addRequiredOutput(OUTPUT_LIST_OF_LAMPS, ppControls);
+'''Remarks''':
+* We could create the request also for the DeviceService, but then we would get all devices. If we only want to get lamps, we have to use either LampService or add a filter:<br>addTypeFilter(ppControls, Lamp.MY_URI);<br>For LampService, this filter is already set by the ontology.
+* For the profile, a filter is added by the method addOutput so that there are only Lamps at ppControls (see the second parameter of addOutput). This is actually not needed as this information is already contained in the ontology, but if the LampService would control more than just Lamps (maybe a hierarchy of objects), then this additional filter could be set to differentiate.
+* If the profile would be for DeviceService and the request for LampService, there would be no match. Remember to make the Service in the profile as specific as possible.
+* The cardinality of the output is set to (0..0) which means that the service provides a minimum of 0 and a maximum of 0 elements. However, as it does not make sense to define an output with a maximum of 0 elements, this value is a placeholder for ''infinite''. Therefore, the actual output has a cardinality of (0..n). Instead of using 0 for an infinite maximum cardinality, you can also use a negative value.
+
+===Turn on===
+'''Goal''': we want to turn on a lamp
+
+'''Model''': from LampService at ppBrightness set the value to 100 for a specific value at ppControls (the lamp ID)
+* select the lamp with the given ID:<br>add a filter for ppControls to be a specific lamp<br>for the profile, get the ID of that lamp as input
+* and set its brightness to 100:<br>at ppBrightness add a change-effect to 100
+'''Profile''':
+ Service turnOn = new LampService(SERVICE_TURN_ON);
+ turnOn.addFilteringInput(INPUT_LAMP_URI, Lamp.MY_URI, 1, 1, ppControls);
+ turnOn.getProfile().addChangeEffect(ppBrightness, new Integer(100));
+'''Request''':
+ ServiceRequest turnOn = new ServiceRequest(new LampService(), null);
+ turnOn.addValueFilter(ppControls, new Lamp(lampURI));
+ turnOn.addChangeEffect(ppBrightness, new Integer(100));
+'''Remarks''':
+* The profile defines an input parameter by specifying turnOn.addFilteringInput: this input
+** is of type Lamp
+** is expected to be exactly one value (cardinality = 1..1)
+** can be extracted from the call by retrieving the value of INPUT_LAMP_URI.
+* The change effect for ppBrightness is defined to a fix value of 100 in both profile and request.
 
