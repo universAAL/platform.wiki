@@ -125,6 +125,16 @@ You can specify only one service but an arbitrary number of filters, effects and
 
 Please note, that profile and request are based on the ontology and use all the definitions of the ontology. That means that the LampService only controls Lamps whereas the DeviceService controls Lamps as well as all other kinds of devices. As this knowledge is already provided by our shared model, we do not need to repeat it in profile or request.
 
+===Ordering of operations===
+The ordering of operations is important because different orderings can have a different meaning. For example, if we have some filters and a remove effect, then it is important to know whether the removing will work on the complete set of instances or only on the filtered set of instances, i.e. we need to know whether the filter is processed first and then the remove-effect, or the other way around.
 
+Therefore, the following order has been defined:
+# service
+# filter
+# remove-effect
+# change-effect
+# add-effect
+# output
+Please note, that this ordering is ''not'' considered during matchmaking. However, you should keep it in mind when creating your profile or request so that both have the same meaning: it is important that only the structure of profile/request and the ontology itself is needed to have a common understanding of the communicated messages in contrast to conventional methods where the semantics lies in the method name and the documentation – both parts can not be easily understood by a computer.
 
-
+===Need of property paths===
