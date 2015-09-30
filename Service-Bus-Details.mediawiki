@@ -165,6 +165,88 @@ This sounds contradictory to the typical usage of methods in OOP. If we would co
 then we can call this method with instances of Device (as well as instances of sub classes of Device, i.e. Lamps):
  getLocation(myDevice);
  getLocation(myLamp);
-Thus, the method definition (&tilde; profile) can be seen as a ''superset'' of the call (&tilde; request), not a ''subset'' as it is in universAAL. However, we will see in the next sections, that this is not really a contradiction and that it still works out.
+Thus, the method definition (&tilde;profile) can be seen as a ''superset'' of the call (&tilde;request), not a ''subset'' as it is in universAAL. However, we will see in the next sections, that this is not really a contradiction and that it still works out.
+
+===API===
+Profile and request are both formulated semantically, that means that the profile describes in detail what it does and the request describes in detail what it wants, the actual ''goal'' of the request. Both can be best understood when having the two viewpoints in mind that were introduced above: the viewpoint of a set of instances and the viewpoint of a distributed database.
+
+There are many helper methods available to create a profile or a request, and those are shown in the following table (there are more methods available, some are described in the advanced section, some only in javadoc, but the methods described here should be sufficient for most use cases). For the profile, a sub class of Service is used and each instance of the class Service has a related ServiceProfile. To be formally correct, some of those helper methods are provided by the class Service and some by the class ServiceProfile. The 'type' in the following table refers to the structural parts of profile or request.
+
+{|
+! Type
+! Profile
+! Request
+|-
+| service
+| Create an instance of Service with attached ServiceProfile
+| Create an instance of Service and provide it to constructor of ServiceRequest
+|-
+| filter
+| Service.addInstanceLevelRestriction
+Service.addFilteringInput
+Service.addFilteringType
+| Service.addInstanceLevelRestriction
+addValueFilter
+addTypeFilter
+|-
+| remove-effect
+| Service.addInputWithRemoveEffect
+ServiceProfile.addRemoveEffect
+| addRemoveEffect
+|-
+| change-effect
+| Service.addInputWithChangeEffect
+ServiceProfile.addChangeEffect
+| addChangeEffect
+|-
+| add-effect
+| Service.addInputWithAddEffect,
+ServiceProfile.addAddEffect
+| addAddEffect
+|-
+| output
+| Service.addOutput
+| addRequiredOutput
+|}
+
+Most of these methods take a ''property path'' in form of an array of Strings (each string being the URI of a property in an ontology definition) and some methods – especially for the profile – need a specification of the ''cardinality'', i.e. you have to define how many elements can be changed or are expected as input/output.
+
+Some methods automatically add a filter, e.g. the method addOutput for the profile adds a filter for a certain type (in addition to defining the output). Therefore, you don't have to specify the filter separately (see javadoc for details).
+
+The method addInstanceLevelRestriction can be used to provide an arbitrary filter as an OWL expression defining a restriction on a property path. It is rarely used as there are the two other helper methods: the value filter specifies a specific value and the type filter specifies a type at a certain property path. From the viewpoint of the distributed database, the value filter denotes a specific value at a column and the type filter denotes that the value at a column must be of a specific type (i.e. an instance of a specific class). For example, we can create a filter to select only the Lamp 'lamp1' or we can create a filter to select only objects that are located outdoors, i.e. at property path 'controls – hasLocation' must be only instances of the class Outdoor.
+
+With these helper methods we can create profiles and requests and interact with the service bus as described in the following.
+
+Creating the '''client side''' is quite simple: we create the request and call a DefaultServiceCaller with it (the DefaultServiceCaller needs to be created only once and can be used for multiple calls):
+ ServiceCaller caller = new DefaultServiceCaller(myModuleContext);
+ ServiceRequest myRequest = new ServiceRequest(new SomeService(), null);
+ myRequest...   // setup the request: add filter, effects, and output
+ ServiceResponse sr = caller.call(myRequest);
+Creating the '''server side''' is a bit more complicated because we need to create the profile(s) and register a callback so that we can get notified as soon as a service call arrives. Therefore, we need to create a sub class of ServiceCallee which takes an array of ServiceProfiles in its constructor and implement the method handleCall(..) as callback:
+ class SCallee extends ServiceCallee {
+    private static ServiceProfile[] profiles = new ServiceProfile[1];
+    static {
+        Service myService = new SomeService(SERVICE_URI);
+        myService...  // setup the profile: add filter, effects, and output
+        profiles[0] = myService.getProfile();
+    }
+    public SCallee(ModuleContext context) {
+        super(context, profiles);
+    }
+    public ServiceResponse handleCall(ServiceCall call) {
+        ..  // handle the call here
+    }
+ }
+Please note, that this is only possible from version 3.1.0 onwards. In the older versions, some methods of Service were protected and, therefore, a sub class needed to be created to create the profile, e.g.:
+ new SomeService(SERVICE_URI) {
+    void init() {
+        ..  // setup the profile: add filter, effects, and output
+        profiles[0] = myProfile;
+    }
+ }.init();
+If several profiles need to be created, then it is easier to create a sub class of the desired Service (e.g. LampService) and create all the profiles in a static block. This approach was also taken in the lighting sample.
+
+As a sidenote, it should be mentioned that the class ServiceCallee also needs to override the method communicationChannelBroken(); it was omitted from this description as its functionality is not used in this tutorial (the method is called when the bus is stopped as a notification for all bus members).
+
 
 
