@@ -1,4 +1,5 @@
 TODO: This page is currently being written. Check back soon!
+
 TODO: change svn link to git
 
 
@@ -417,4 +418,33 @@ By default, a node is a coordinator to simplify the setup for a development envi
  -Dorg.universAAL.middleware.peer.is_coordinator=false
 or you can use the configuration file at
  rundir\confadmin\services\org.universAAL.mw.data.representation.properties
+
+===Relation to Context Bus===
+There is no direct dependency between the service bus and the context bus. Hence, you can decide for a node whether it will start only one bus or both buses. For example, a small node that integrates only a small sensor may only use the context bus.
+
+However, there is a strong relation between the two buses on a conceptual level. For both buses ''you define what you actually want'' instead of using a functionality defined by a certain identifier. For the context bus, it would be possible not to use RDF/OWL and send events in form of OSGi services by defining strict interfaces for each event, or by subscribing to a certain 'channel' where each channel needs to be defined properly (probably in a way that is human-understandable but not processable by a machine). In this case, there would be no sophisticated matchmaking (e.g. DeviceService and LampService would not match); extending the model is very difficult and most of the connections between components are – more or less – hardcoded. Also, rule-based reasoning is not easy to realize. To handle context data in AAL environments the current trend goes towards RDF and OWL and the current state of the environment is expressed as RDF triples, the facts of the system (like 'lamp1 hasBrightness 100').
+
+When you subscribe for a certain set of context events you define a ''context event pattern'' that basically describes which events you want to receive. For example, you can define a pattern to say that you only want events for devices or for furniture or for users (that would be the subject of the RDF triple). You can also define which property you are interested in, e.g. a change of the brightness, the location, the managed objects etc. With the Pattern you can define very detailed what events you would like to receive. You describe ''what you actually want''.
+
+For call-based functionality as provided by the service bus, most systems still use a procedural interface like OSGi services or web services/RESTful services which has the disadvantages like not having a sophisticated matchmaking and not having a simple possibility to extend the current model. However, if we assume that there are already shared models in terms of ontologies available as they are needed for the context bus – why not using this for the service bus as well?
+
+With the service profile and request you can do the same for services what you can do for contextual data: you say ''what you actually want''. Methods, as known from OOP, hide most of their semantic meaning in the method name and in the documentation; both parts cannot be easily processed by a machine. With profile and request you put this semantics into the description of profile and request so that it can be processed by a machine. If the service will add an element, you specify an add-effect. If the service can change something you specify a change-effect etc. This processing is then possible without a pre-defined API.
+
+Ideally, profile and request can be processed without further documentation and provide the potential for a very sophisticated automation of the system, also including communication with end users.
+
+There is another relation between the service bus and the context bus: some kinds of requests should always result in an appropriate (set of) context event(s). For example, if you call the service “TurnOn” for a certain lamp (let's call it 'lamp1') it should result in a context event. As you can see from the profile of this service, it defines a change-effect for the property 'hasBrightness'. If this property changes it means that there is a new fact available in the system and this new fact will be transferred to other, interested components via the context bus. Thus, you should receive a context event 'lamp1 hasBrightness 100'. Which context events you can expect can be seen directly in the profile.
+
+===User-specific services===
+So far, profile and request were done without specifying the user for which the service should be called. Sometimes it is needed to make a request for a specific user and this is also possible. If we assume that the user is somehow identified by the system we can pass this information in the request to the server.
+
+That's what the second parameter of the ServiceRequest is for (in our examples so far this value was simply null). The server can retrieve this information via ServiceCall.getInvolvedUser(). ''If the server requests another service during its processing, it should pass this information to the next server. So, even if you don't use this information, it may be helpful for the services that you call''.
+
+If the UI Framework of universAAL is used, the user has to identify himself somehow at the UI Handler (we don't want to go into the details of the identification process at this point, we just assume that it is done somehow). If an entry in the main menu is selected, the UI Handler can pass this information to the according service request for the main menu entry. This is one way to get the current user.
+
+==Misuses==
+There are several ways to misuse the service bus and the modeling that are not easy to detect automatically. This section provides some information about possible misuses that are partially related to ontology modeling and should help you in modeling good ontologies.
+
+Please note, that this is currently not verified by the bus (and it may not be possible to verify it automatically at all). So, your profile and request could match, but you certainly get into trouble when running it in a target environment with other applications.
+
+DO NOT DO IT THAT WAY!
 
