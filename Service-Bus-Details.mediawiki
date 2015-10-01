@@ -448,3 +448,52 @@ Please note, that this is currently not verified by the bus (and it may not be p
 
 DO NOT DO IT THAT WAY!
 
+===Modelling behaviour vs data===
+When talking about RDF, it is all about ''data''. What you are modeling is data, what you receive as context event is (a change of) data, when your request a service it operates on data.
+
+This is a paradigm shift from the usual way of creating an API that models ''behaviour''. For example, you would normally create an interface 'LampService' that has the methods 'getLamps', 'turnOn', 'turnOff' etc. With universAAL, you define how the ''data'' is changed, e.g. the brightness of a lamp is changed and you formulate your profile and request accordingly.
+
+There would be a possibility to model these concrete services as separate classes as shown in the following picture; all parameters would be added as a filtering input.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/ServiceBusDetails_Misuse_ModellingBehaviour.png]]
+
+When using this, we have the advantage of a simple interface and of the same interface between services from different vendors; assuming that all vendors would use this ontology.
+
+However, there is no description of what the service actually does and there is no relation between the services. Especially, we do not know that the service 'TurnOn' and 'TurnOff' would do anything with the brightness of a lamp. This information would probably be hidden again in the documentation that is not processable by a machine. Additionally, there is no relation between the services itself, e.g. that the service 'TurnOn' is a special case of the service 'Dim'. There would be a possibility to add this relation to the model by adding an owl:equivalentclass saying that dimming to 100 is equivalent to turning on, but this relation must be added to the ontology, and this kind of modelling can be quite complex compared to the simple model we already have: remember, that we already have the concept 'Lamp' with the property 'hasBrightness' to be able to send this information as context event on the context bus!
+
+===Unrelated data===
+Similar to the previous example, it would be possible to model the data without any relation between the actual values (&rarr; unrelated data). This is shown in the next picture:
+
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/ServiceBusDetails_Misuse_ModellingUnrelatedData.png]]
+
+Please note that there is no relation between 'Lamp' and the Integer value for brightness. The property 'hasBrightness' is only available for a sub class of service ('LampService'). Again, this does not make sense as this does not model the data. When the brightness of a lamp has changed, it should be communicated through the context bus, but there is no direct connection between lamps and their brightness.
+
+Even though not everything should be fired as context event on the context bus (there are certain rules), you should always keep the context bus in mind and, especially, you should model your ontology in a way that all information ''can'' be fired as context event.
+
+If the 'Lamp' gets its property 'hasBrightness', then it does not make sense to have it a second time for the LampService; and if we remove that property from the LampService we end up exactly with the model we have defined at the beginning of this tutorial.
+
+===Making it match “somehow”===
+The worst thing you can do is making it match “somehow”. As the number of effects must be the same for profile and request to match, you could distinguish your different profiles by using a different number of effects. For example, the first profile has one effect, the second profile has two effects, etc.
+
+Although it would match (if you only have ''your'' own clients and servers), there is everything wrong with this approach! There is no meaning in the type of effects, no relation between profile/request and what it actually does, and surely, you will have problems when trying it in a target environment with other applications!
+
+===Passing additional arguments===
+A question that sometimes occurs is: if you already have a profile and request that match (e.g. the turnOn profile/request) – can you pass some additional parameters or values that are not considered in the matchmaking? The answer is: no. And this section should clarify this question.
+
+You cannot pass a parameter without affecting the matchmaking because (more or less) the matchmaking is done according to the parameters. That's also how it is done in 'plain old Java': suppose you have a method
+ void tunOn(String deviceID);
+and you call it with
+ turnOn("kitchenLamp");
+then this would "match" and the java compiler can link the method call with the actual method. Now suppose you want to just "pass an additional parameter" and try to call the method with
+ turnOn("kitchenLamp", "additionalInfo");
+then this would not match (the method has only one parameter) and the java compiler complains about it. If you want to pass this additional parameter you have to ''extend'' the API, i.e. you have to provide a method that takes this additional parameter.
+
+Now to the "universAAL way" of doing things. The service profile describes what the service does and the service request describes what you want to achieve. Basically, a service describes in its profile the inputs and the results of the service which are either return value(s) and/or effects (add, remove, or change). For turnOn you would formulate your profile to take a filtering input (the device URI) and a change effect for the property "brightness" to 100 (being a brightness value in percent, if the ontology is modelled this way). The effect is only applied to the device given as input (hence, the word "filtering input" - you first filter the set of all devices to be only this specific device and then you apply the effect on it).
+
+In universAAL, the API is the API of the buses (which is fixed) AND the extendible set of ontologies (which can be extended for different domains like devices, agenda, calendar, measurement..). Again, if something is not possible, you have to ''extend'' the API, which is in our case the ontologies.
+
+But you should always consider one basic fact: ''you should not use the service bus for the communication between exactly your two components''. If you are writing a server and a client (or service callee and caller), then you should always do this in a way that it is independent of your concrete implementation. If you want to pass an additional parameter - what would this be? What is the meaning of this parameter? And ''how would other services from other vendors use it?'' Is this parameter required?
+
+For the example (turnOn) this means: the services defines the basic parameters that are required to describe what the service actually does. This can be implemented by a provider of ZigBee devices, by a provider of KNX devices, or whatever. It is always the same profile because it's always the same functionality, and thereby the service is independent of the concrete implementation and underlying protocol. In your request you are just saying "set the brightness of device x", no need to add protocol-specific parameters. But if the profile expects an additional parameter, then EVERY request (from ''every'' vendor) needs to provide this parameter for a matching. And they can only know of the meaning of this parameter if it is modelled in an ontology and if they know about this ontology.
+
+==Conclusion and further reading==
