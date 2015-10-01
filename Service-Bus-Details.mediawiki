@@ -1,4 +1,5 @@
 TODO: This page is currently being written. Check back soon!
+TODO: change svn link to git
 
 
 ==Introduction==
@@ -341,3 +342,79 @@ to be executed as unit test (go to file 'src/test/java/MyTest' and select 'Run A
 
 ==Advanced topics==
 This section will cover some advanced topics like additional functionalities of the service bus that are not needed for the basic operation. However, even if you don't use it regularly it may help in understanding the details of the service bus and on future plans.
+
+===Terminology===
+At the beginning of this tutorial we made some simplification regarding the terminology and used mostly the client-server terminology. Now, it's time to have a detailed look at this topic (some parts have been introduced already). To help in understanding this level of detail we will not restrict this section to the service bus alone. Instead we will mention partially other buses as well to see how these concepts relate to each other.
+
+At the lowest level, all components communicate with each other through the buses. Hence, each component must have some connection to the bus and participate in the message exchange. This is done by attaching a '''bus member''' to the bus. There are different kinds of bus members, each realizing a certain communication pattern, i.e. '''caller''' and '''callee''' as well as '''publisher''' and '''subscriber'''. The bus model  (one of the artifacts of the middleware) defines those basic patterns. Caller/Callee is used by the service bus and the UI bus, hence the concrete sub classes '''ServiceCaller/ServiceCallee''' (for UI bus: UIHandler/UICaller).
+
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/ServiceBusDetails_BusMember.png]]
+
+Each application can register an arbitrary number of these bus members in parallel. An application can register, for example, multiple service callers, service callees and context publishers at the same time.
+
+An application is called a '''Provider''' if it provides some information/functionality on the bus, meaning that is provides some functionality in the space. Therefore, a provider can register a ServiceCallee (or a ContextPublisher). On the other hand, an application is called a '''Consumer''' if it consumes some information/functionality from the space. A consumer can register a ServiceCaller (or a ContextSubscriber). Thus, the client would be the consumer with a service caller; the server would be the provider with a service callee. An application can act as both, provider and consumer, just as it can act as both, client and server.
+
+There is also a hierarchy of interfaces for profile and request. However, it is rarely used outside of the middleware, so you might wanna skip this paragraph. However, as all of these classes implement the interface Matchable, all of them implement the method matches(subset other) which returns ''true'' if the given object is a subset of this object. The service bus actually uses this during matchmaking by calling myRequest.matches(myProfile) and this may be used by applications during testing phase.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/ServiceBusDetails_Matchable.png]]
+
+===Automatic service decomposition===
+Status: not implemented
+
+If services are described semantically, i.e. if their profile and request describe exactly what is done or requested, it is possible to make an automatic service decomposition in the bus transparently to the bus members. Decomposition, in this case, means that a service request is handled by more than one service and each service does only a part of what was requested. Only if multiple services are called sequentially (or in parallel or in some sort of workflow), the goal of the request is fulfilled.
+
+For example, if you have the service “TurnOff” which requires the ID of a lamp, and the service “GetLamps” which provides the IDs of all lamps in the system, then you can fulfill a request to turn off all lamps. This request would not specify a specific lamp ID, only a new value for brightness (=0); thus, it would not match the TurnOff service. The service bus could then determine that the request could be fulfilled if we first call the service GetLamps to get all lamp ID and then for each lamp ID we call the service TurnOff. This can be done in the bus without the need for the applications to change their behavior in any way.
+
+===SPARQL-like queries===
+Status: not implemented
+
+The viewpoint of a distributed database is a very powerful view and the matchmaking basically works similar to this pattern. The similarities and correspondences have already been discussed a few times throughout this tutorial. Thus, it is possible (at least to a certain degree, that needs to be determined) to use a SPARQL-like dialect for profile and request. As many people are familiar with SQL, it may be possible to offer this representation as an alternative to the existing OWL-S-like representation.
+
+===Aggregating filters and Non-functional parameters===
+Status: partially implemented and rarely used
+
+Aggregation filter can only be used in the request and determine how to handle multiple callees with matching profiles. There are two types of aggregation filters: (1) service selection and (2) output aggregation. Both can be created with the AggregatingFilterFactory.
+
+The '''service selection''' filter comes into play after the matchmaking between profile and request and before the services are actually called. If we have multiple matching profiles, then the filter reduces this set of profiles to only one profile. That means, that only one service is called. The simplest one is the random filter, it just randomly selects one profile to call and abandons the other matching ones (it could be an internal strategy of the bus to make some kind of load-balancing when selecting a profile). The other service selection filters consider some non-functional parameters that are defined by the bus (they cannot be extended by applications), e.g. to select the service with the maximum Quality of Service (QoS) rating or the minimum response time. Another set of non-functional parameters include the location of the node on which the service provider resides, e.g. the parameter ServiceProfile#PROP_uAAL_HOST_LOCATION can be used to call a service that runs on the node that has the smallest distance to a given Location.
+
+In development environments, there is normally a small setup with only one server and one client. ''However, when writing your profile and request you should always have in mind: there may be other apps in a production environment that match your profile/request.'' For example, you create an app that requests some flowers to be sent via snail mail to the user. If you send this request in your testing environment, only your own app would match and it works. However, when deploying it in a target environment at an end user, there may be more than one provider for this functionality! If you send a request and multiple profiles match, then ''all'' of them are called; in our example, every flower-delivery service would be called and for each one, the user will get the flowers. Apart from being expensive, you probably can also think of services where it may lead to problems.
+
+You can add the random selection filter to your request with the following command:
+ myRequest.addAggregatingFilter(AggregatingFilterFactory
+         .createServiceSelectionFilter());
+The '''output aggregation''' filter is used to filter the return values to only one value (no matter if the return values come from one callee or more than one callee). There are, for example, the parameters 'min' and 'max' that basically correspond to the appropriate SQL statements, e.g. you can have as output all brightness values and then you filter those values to retrieve the highest value (to get highest brightness value from the set of all lamps) – the SQL equivalent could like like this:
+ SELECT MAX(?brightness)
+ FROM LampService;
+ WHERE {
+    ?x controls ?lamp .
+    ?lamp hasBrightness ?brightness .
+ }
+
+===Conversions===
+Status: partially implemented and rarely used
+
+The ontology defines (more or less) exactly the type of all individuals and literals. However, sometimes it is necessary to get a different type when requesting this value as output from a service. This can be achieved with so-called “conversions” There are three types of conversions: (1) UnitConversion, e.g. when the value of a reachable property that is originally represented in, say, meters is put out in, say, feet; (2) LanguageConversion, e.g. when the value of a reachable property that is originally represented in, say, English is put out in, say, German; and (3) ClassConversion, e.g. when the value of a reachable property that is originally represented as an instance of, say, myOnt:Person is put out in, say, youOnt:Human.
+
+===Complex output bindings===
+Status: not implemented
+
+When defining an output in the profile it means that, in SQL-like terms, all values of a certain column of a table are provided by the server to the client. If we want to have more than one output, then we will get the values of more than one column, but this second output has no relation to the first output. This is called a ''simple output binding''.
+
+For example, if we request all lamps and the brightness of all lamps (so, we define two outputs) we would get two lists that are identified by some URI defined in the request, e.g.:
+ out_controlled_lamps = (lamp1, lamp2, lamp3)
+ out_brightness = (100, 0, 80)
+However, as these resource and values relate to each other through the property 'hasBrightness' it would be good to get only one list as a set of RDF graphs, e.g. having the individual lamp1 with the property value 100 and lamp2 with the property value 0 for the property 'hasBrightness' etc:
+ out_controlled_lamps_with_brightness =
+        (lamp1 hasBrightness 100,
+         lamp2 hasBrightness 0,
+         lamp3 hasBrightness 80)
+This is an example for a ''complex output binding''.
+
+===Running in distributed environments===
+The service bus in its current implementation (status: version 3.4.0) needs a coordinator, i.e. exactly one node in the AAL space must be configured as coordinator and all other nodes are non-coordinators. The coordinator takes over the role of a service registry. All registered profiles are managed at the coordinator and the matchmaking is done there.
+
+By default, a node is a coordinator to simplify the setup for a development environment with only one node. All other nodes need to specify an environment variable (“org.universAAL.middleware.peer.is_coordinator”) that is set to false. You can specify this setting on command line via
+ -Dorg.universAAL.middleware.peer.is_coordinator=false
+or you can use the configuration file at
+ rundir\confadmin\services\org.universAAL.mw.data.representation.properties
+
