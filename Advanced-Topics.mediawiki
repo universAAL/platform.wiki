@@ -11,7 +11,7 @@ The section covers additional aspects and components of the platform that experi
 ** [[RD Middleware|Advanced Middleware configurations]]
 * Dedicated Managers
 ** [[ASOR|AAL Space Orchestrator]]
-* Security
+* Security &amp; Privacy
 ** [[Security Overview|Overview]]
 ** [[Functional Manifests|Space-level Security with Functional Manifests]]
 <!--
