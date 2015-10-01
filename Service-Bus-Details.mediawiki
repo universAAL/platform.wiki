@@ -497,3 +497,40 @@ But you should always consider one basic fact: ''you should not use the service 
 For the example (turnOn) this means: the services defines the basic parameters that are required to describe what the service actually does. This can be implemented by a provider of ZigBee devices, by a provider of KNX devices, or whatever. It is always the same profile because it's always the same functionality, and thereby the service is independent of the concrete implementation and underlying protocol. In your request you are just saying "set the brightness of device x", no need to add protocol-specific parameters. But if the profile expects an additional parameter, then EVERY request (from ''every'' vendor) needs to provide this parameter for a matching. And they can only know of the meaning of this parameter if it is modelled in an ontology and if they know about this ontology.
 
 ==Conclusion and further reading==
+This tutorial has provided some detail about the service bus, its usage, its meaning, and some future plans. Hopefully, it will help to understand the service bus and its place in the universAAL ecosystem.
+
+We have seen that it is not that complicated to create a profile and a request (with some knowledge presupposed). However, there has been some effort to provide simplifications and abstractions on top of this bus, most notably the Utility API and AAPI.
+
+The '''Utility API''' provides an abstraction of all three buses: context, service and UI. It basically does the same as what is already provided by the service bus, but it does this in a slightly different way. Thus, it is also a matter of taste whether to use the bus directly or the Utility API. Please note, that the Utility API was created before the helper methods of the service bus existed and at that time the difference between those two APIs was much bigger. An example for the profile of the dimming service:
+ Profile prof2 = new Profile(new LampService(SERVICE_TURN_DIM));
+ prof2.put(Path.at(DeviceService.PROP_CONTROLS), Arg.in(Lamp.MY_URI),
+   INPUT_LAMP_URI);
+ prof2.put(Path.at(DeviceService.PROP_CONTROLS).to(Lamp.PROP_SOURCE_BRIGHTNESS)
+   ,Arg.change(TypeMapper.getDatatypeURI(Integer.class)), INPUT_BRIGHTNESS);
+As you can see, property paths are simply defined with Path.at. Line 1 creates the profile, line 2 adds a filtering input at path 'controls', and line 3 adds an input with change-effect at path 'controls – hasBrightness'.
+
+Utility API and the API of the service bus are compatible, so you can use them interchangeably.
+
+More information can be found in a [https://github.com/universAAL/utilities/wiki/Utility-API separate tutorial].
+
+The '''Annotation-based API (AAPI)''' uses an approach that is more similar to OSGi services and it defines interfaces and methods that are annotated with universAAL-specific extensions. The following example defines a LampService as interface with the two methods getControlledLamps and turnOff.
+ @UniversAALService(namespace = LampServiceInterfaceLevel1.namespace, name = "LampService")
+ @OntologyClasses(value = { LampService.class })
+ public interface LampServiceInterfaceLevel1 {
+   public final static String namespace =
+      "http://ontology.igd.fhg.de/LampService.owl#";
+   @ServiceOperation(value = "getControlledLamps")
+   @Output(name = "controlledLamps", propertyPaths =
+      { LampService.PROP_CONTROLS })
+   public Lamp[] getControlledLamps();
+   @ServiceOperation
+   @ChangeEffect(propertyPaths = { LampService.PROP_CONTROLS,
+      Lamp.PROP_SOURCE_BRIGHTNESS }, value = "0", valueType = Integer.class)
+   public void turnOff(@Input(name = "lampURI", propertyPaths =
+      { LampService.PROP_CONTROLS }) Lamp lamp);
+ }
+This interface can be defined in the ontology itself or in a separate bundle because the same interface can be used by the server and the client. The server implements this interface and the client queries the implementation and uses it.
+
+There are three levels of annotated API, the third level is most similar to usual procedural methods and the first level realizes the full ontological API. Therefore, the first level is compatible with regular universAAL services; you can use AAPI for the client and regular API for the server and vice versa.
+
+More information can be found in a [[RD Core AAPI | separate tutorial]].
