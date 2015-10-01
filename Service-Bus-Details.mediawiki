@@ -1,8 +1,3 @@
-TODO: This page is currently being written. Check back soon!
-
-TODO: change svn link to git
-
-
 ==Introduction==
 This tutorial provides a more detailed description on some features that were not (fully) described in the official Service Bus chapter. It is highly recommended to read that chapter first; and, of course, some knowledge about ontology modelling in universAAL is needed.
 Basically, the Service Bus is a call-based bus and realizes the functionality of calling services. It is similar to calling a method from a certain API or library, but it does this in a semantic and distributed way.
@@ -278,7 +273,7 @@ The examples define some shortcut variables for property paths:
  String[] ppLocation = new String[] { DeviceService.PROP_CONTROLS,
         PhysicalThing.PROP_PHYSICAL_LOCATION };
 and a bunch of URIs to be used for variables and services. You can find the code in
-SVN\support\sandboxes\carsten.stockloew\support.tutorial.sbus
+GIT\samples\tutorials\support.tutorial.servicebusdetails
 to be executed as unit test (go to file 'src/test/java/MyTest' and select 'Run As' – 'Junit Test').
 
 ===Get lamps===
