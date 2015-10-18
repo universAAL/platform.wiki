@@ -45,3 +45,17 @@ git clone git@github.com:universAAL/platform.git
 git merge remotes/origin/ssh_access
 ```
 (if you also wish to build a stable version do the version checkout before the merging)
+
+#Getting source for Platform development#
+To get the latest source development for each repository, checkout master branch for each of the submodules:
+```
+git submodule foreach git checkout master
+```
+
+To update the latests changes for all your repositories, run a git pull for all of them, including the platform repository itself.
+```
+git submodule foreach git pull origin master
+git pull origin master
+```
+
+a similar command can be issued to push all changes to the repositories at once.
