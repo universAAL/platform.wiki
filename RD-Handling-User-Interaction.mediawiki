@@ -3,7 +3,7 @@
 
 __TOC__
 == Introduction ==
-One of the main aspects of user acceptance of a system is the interaction with it. The User Interaction framework (UI framework) supports the developer of AAL services and applications by providing methods for explicit interaction with the user, taking into account various adaptation parameters - like the user's location, impairments, and preferences - as well as the open and distributed nature of AAL spaces. This section introduces the basic concepts of the UI framework, the components that are required to create and handle a user interface, and a client for the lighting example that extends the client of the previous sections to use the UI framework instead of handling the user interface directly. The Lighting UI Client can be found in the "Support project" SVN repository at support\trunk\samples\lighting\uiclient.
+One of the main aspects of user acceptance of a system is the interaction with it. The User Interaction framework (UI framework) supports the developer of AAL services and applications by providing methods for explicit interaction with the user, taking into account various adaptation parameters - like the user's location, impairments, and preferences - as well as the open and distributed nature of AAL spaces. This section introduces the basic concepts of the UI framework, the components that are required to create and handle a user interface, and a client for the lighting example that extends the client of the previous sections to use the UI framework instead of handling the user interface directly. The Lighting UI Client can be found in the "samples project" GIT repository at lighting\uiclient.
 <br>
 <br>
 == Components and concepts ==
@@ -222,11 +222,10 @@ The following screenshot (Figure 6) shows the main dialog of the Dialog Manager.
 <br>
 <br>
 The main menu can be configured to show arbitrary services. The configuration files of the ''Dialog Manager'' are in the folder
-  support\trunk\samples\lighting\uiclient\rundir\confadmin\ui.dm
-For every user and every language, a separate configuration is given. The file ''main_menu_saied_de.txt'' (and ''main_menu_saied_en.txt'') is basically a list of services to be shown in the main dialog. Every row stands for a specific service and is specified by three values for the service name, the vendor name, and the ontology URI that the service implements. In this example (due to text formatting limitations, there is an enforced linebreak - please ignore it):
+  rundir\confadmin\ui.dm
+For every user and every language, a separate configuration is given. The file ''main_menu_saied_de.txt'' (and ''main_menu_saied_en.txt'') is basically a list of services to be shown in the main dialog. Every row stands for a specific service and is specified by three values for the service name, the vendor name, and the ontology URI that the service implements. In this example:
 <pre>
- /Lighting UI Client|http://www.igd.fraunhofer.de|
- http://ontology.persona.ima.igd.fhg.de/Lighting.owl#Lighting
+ /Lighting UI Client|http://www.igd.fraunhofer.de|http://ontology.persona.ima.igd.fhg.de/Lighting.owl#Lighting
 </pre>
 <br>
 When the user selects a service from the main dialog the Dialog Manager sends a service request to the Service Bus. Thus, the Lighting UI Client needs to implement a ServiceCallee:
