@@ -38,13 +38,11 @@ First of all, you need software for talking to GIT repositories. You may want to
 <br>
 <br>
 == Getting the sources ==
-'''OBSOLETE: you can get the sources from http://github.com/universAAL'''
-
 Once you have access to the projects, the next step is to download all files from these repositories to your PC. This will allow you to work with the exemplary applications provided by the samples repository. The first thing you need to do now is to create the folders that will serve as your local mirrors of the online repositories. Do this by creating the folder ''c:\universAAL''. This folder will serve as your main universAAL folder, where everything related to universAAL will live on your PC. Next, create the sub-folder ''c:\universAAL\git'' within this folder. This is where all your local mirrors of universAAL's online GIT repositories will be.
 <br>
 <br>
 Now, we need to "clone" the repositories to your PC, which basically means that we will make a copy of the files there so that you have them locally available. To do this, navigate to ''c:\universAAL\git'' in your Windows Explorer and right click the folder. From the context-menu, select "GIT Clone..."
 <br>
 <br>
-In the popup window, you need to specify the online GIT repository that you want to clone (= download) to this local folder. For the samples project, the address is http://forge.universaal.org/git/samples/ (copy and paste this link to the text field labeled "URL"). Before you hit the OK button, make sure that the clone directory is correct (should be c:\universAAL\git\samples). After clicking OK, wait for the download to finish (this can take a while).
+In the popup window, you need to specify the online GIT repository that you want to clone (= download) to this local folder. For the samples project, the address is https://github.com/universAAL/samples (copy and paste this link to the text field labeled "URL"). Before you hit the OK button, make sure that the clone directory is correct (should be c:\universAAL\git\samples). After clicking OK, wait for the download to finish (this can take a while).
 <br>
