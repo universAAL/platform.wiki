@@ -40,9 +40,9 @@ The next window asks you to name the package for your Activator. Activators are 
 | mainpackage
 |-
 | class="uaal_table_highlight" bgcolor="#EEEEEE" | Middleware compliance
-| 2.0.0
+| latest version, e.g. 3.4.0
 |}
-<!-- Simply write "mainpackage" in the text box besides the label that says "Activator Package". For "Middleware compliance", select "1.3.0". -->Leave the rest of the options untouched for now and simply click "Finish" after you have compared your screen with figure 2.
+Leave the rest of the options untouched for now and simply click "Finish" after you have compared your screen with figure 2.
 <br>
 <br>
 [[https://raw.githubusercontent.com/wiki/universAAL/platform/RD_014.png|frame|border|center|Figure 2: Activator and Middleware compliance]]
