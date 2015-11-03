@@ -3,7 +3,7 @@ Javadoc is probably the most resourceful tool for developers when using universA
 
 Javadoc is compiled nightly as part of the [http://depot.universaal.org/hudson/ Hudson server] routine. This compilation also generates class diagrams (as long as the artifact's pom inherits from org.universAAL:uAAL.pom, or any of its offspring). For all projects configured in Hudson; all Javadoc is published, and accessible in the Hudson server.
 
-Since release 1.1.0, all releases have their Javadoc published in developer's depot website (see [http://depot.universaal.org/Resources/maven-site/1.1.0/apidocs/index.html Javadoc for 1.1.0 release], [http://depot.universaal.org/Resources/maven-site/1.2.0/apidocs/index.html Javadoc for 1.2.0 release]). As any universAAL publication Javadoc must meet the documentation quality standards, so make sure Javadoc is as readable, understandable and useful as our dear developers deserve!
+Since release 1.1.0, all releases have their Javadoc published in developer's depot website (see [http://depot.universaal.org/Resources/maven-site/latest/apidocs/index.html Javadoc for latest release]). As any universAAL publication Javadoc must meet the documentation quality standards, so make sure Javadoc is as readable, understandable and useful as our dear developers deserve!
 
 ==How?==
 Javadoc is any comment in the form of
@@ -31,10 +31,10 @@ or
 
 of course being html tags, these can be completed with as many attributes as you wish.
 
-Files saved in src/main/java/<pacakge_Hiearchy> will be included in the executable jar. This means that if you have a lot of files or images (hopefully you do), the final executable is going to be very big. The solution is to recreate the package hierarchy under src/main/javadoc, and move your doc-files folders in this hierarchy. The files will still be accessible and displayed in javadoc but they will not be included in the final executable.
+Files saved in src/main/java/&lt;pacakge_Hiearchy&gt; will be included in the executable jar. This means that if you have a lot of files or images (hopefully you do), the final executable is going to be very big. The solution is to recreate the package hierarchy under src/main/javadoc, and move your doc-files folders in this hierarchy. The files will still be accessible and displayed in javadoc but they will not be included in the final executable.
 
 ===Improving the class diagram===
-If you have already visited the Javadoc of any universAAL project, you will have found that a very rudimentary class path is generated. Usually only <extensions> and <implementations> of classes and interfaces are represented.
+If you have already visited the Javadoc of any universAAL project, you will have found that a very rudimentary class path is generated. Usually only &lt;extensions&gt; and &lt;implementations&gt; of classes and interfaces are represented.
 
 To generate this graph UMLGraph javadoc docklet is used. This docklet allows, through special javadoc tags, tweak the class diagram. 
 
@@ -49,10 +49,10 @@ By writing the following inside the class' javadoc you'll get an navigational as
  @navassoc <beginning> <middle> <end> <TargetClass>
 
 where:
-* <beginning> is the text that will appear next to the origin class. This text is usually the cardinality eg: "0..1", "*", "1..*" ... If there should be no text then use either - (minus sign) or "".
-* <middle> is the text that will appear in the middle of the line, usually this is the name of the association eg: "manages". If there should be no text then use either - (minus sign) or "".
-* <end> is the text that will appear next to the target class. This text is usually the cardinality eg: "0..1", "*", "1..*" ... If there should be no text then use either - (minus sign) or "".
-* <TargetClass> is the class that should be associated to the origin class.
+* &lt;beginning&gt; is the text that will appear next to the origin class. This text is usually the cardinality eg: "0..1", "*", "1..*" ... If there should be no text then use either - (minus sign) or "".
+* &lt;middle&gt; is the text that will appear in the middle of the line, usually this is the name of the association eg: "manages". If there should be no text then use either - (minus sign) or "".
+* &lt;end&gt; is the text that will appear next to the target class. This text is usually the cardinality eg: "0..1", "*", "1..*" ... If there should be no text then use either - (minus sign) or "".
+* &lt;TargetClass&gt; is the class that should be associated to the origin class.
 
 Examples:
  @navassoc - manages - User
@@ -75,10 +75,10 @@ Musts:
 * Complete summary and description for at least public attributes and methods, trying not to just state the obvious.
 ** remember to explain all of the parameters using @param tag, specially the state the method expects these inputs to be in. 
 ** remember to explain the detail of your return using the @return tag, specially explaining the cases when the returned value takes a null value. 
-* Use as much as possible javadoc tags such as <code>@see</code> or <code>{@link}</code>, and HTML tags such as <code><a></code> for useful external links.
+* Use as much as possible javadoc tags such as ''@see'' or ''{@link}'', and HTML tags such as ''&lt;a&gt;'' for useful external links.
 
 Other useful recommendations:
-* Provide usage and example code within the javadoc (not as normal comment) with <code><code></code> tag. This way it will be easier to locate and copy useful code, as it will be available in the javadoc web page.
+* Provide usage and example code within the javadoc (not as normal comment) with ''&lt;code&gt;'' tag. This way it will be easier to locate and copy useful code, as it will be available in the javadoc web page.
 * Provide Package Comments to give overview of the package and artifact.
 * Provide images where applicable.
 * Improve the generated Class diagram by providing hints to the UMLGraph docklet.
@@ -88,4 +88,4 @@ ALWAYS.
 
 Make sure when coding to also write, and update, Javadoc! Outdated documentation is worse than no documentation at all, so make sure the documentation is always in sync with your code. Whether it is new code or a patch the best way is to write documentation while coding it.
 
-To encourage Javadoc-umentation eclipse has a short cut: <code>shift+alt+j</code> (this combination should be worn out at the end of universAAL project).
+To encourage Javadoc-umentation eclipse has a short cut: ''shift+alt+j'' (this combination should be worn out at the end of universAAL project).
