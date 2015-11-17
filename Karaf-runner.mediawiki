@@ -14,7 +14,7 @@ Please note that we also support other way to run universAAL, refer to [[RD-Cont
 
 We recommend to use our pre-configured Karaf distribution for the universAAL project (namely the universAAL release). You can find [http://universaal.aaloa.org/| here] the universAAL releases available up to now.
 
-In the following, we will refer to the universAAL release 3.2.0 as the most recent one (at the time this page was written).
+In the following, we will refer to the universAAL release 3.2.0 as the most recent one (at the time this page was written), check the [https://github.com/universAAL/platform/wiki/RD-Release-History latest universAAL realase version] before you proceed.
 Below a list of useful links with extra documentation you might find interesting:
 * [[RD Instructions Release|How to prepare and run the universAAL release]]
 * [[RD Middleware|universAAL middleware configurations]]
@@ -53,7 +53,7 @@ Before running the Lighting example, it is required to start the universAAL rele
 
 The next steps will guide you in running the universAAL release.
 
-* Download the universAAL release for [http://universaal.aaloa.org/_media/universaal-3.2.0-on-karaf.zip| Linux] or [http://universaal.aaloa.org/_media/universaal-3.2.0-win.zip| Windows] OS.
+* Download the [https://github.com/universAAL/distro.karaf/archive/karaf2.2.9.zip universAAL preconfigured Karaf release]. This link will take you to the latest stable version of universAAL based on karaf 2.2.9 (find other versions [https://github.com/universAAL/distro.karaf here]).
 
 * Unzip the archive in you prefered location, as an example:
  universaal-3.2.0-on-karaf
@@ -92,11 +92,11 @@ The next steps will guide you in running the universAAL release.
  karaf@uAAL>
 
 
-So far so good! You run successfully the universAAL release, however you did not start yet the universAAL platform and the Lighting example.
+So far so good! You just runned successfully the universAAL release, however you did not start yet the universAAL platform and, later, the Lighting example.
 
 First of all let's install the universAAL platform on Karaf.
 
-Type the following command, to show the list of universAAL features ready to be installed:
+Type the following command, to show the list of universAAL features ready to be installed (actual version numbers may change):
  karaf@uAAL>features:list
  State         Version           Name                                            Repository                              Description
  [uninstalled] [3.2.0          ] uAAL-RI.RAPI                                    universAAL- RemoteInteroperability Remote API.
@@ -111,10 +111,10 @@ Type the following command, to show the list of universAAL features ready to be 
 
 The list of features is pretty long, but don't worry it is not necessary to understand all the available features. 
 
-You just need to understand the most important feature, namely '''uAAL-MW''' the universAAL middleware :
+You just need to understand the most important feature, namely '''uAAL-MW''' the universAAL middleware (actual version numbers may change):
  [uninstalled] [3.2.0          ] uAAL-MW                                         universAAL-3.2.0                   The universAAL runtime based on the Middleware 2.0
 
-The previous line shows that the the uAAL-MW feature is available and '''not''' installed. You need to install it before running the Lighting example:
+The previous line shows that the the uAAL-MW feature is available and '''not''' installed. You need to install it before running other applications, like for example the Lighting example:
  karaf@uAAL>features:install uAAL-MW
 
  -------------------------------------------------------------------
@@ -133,7 +133,7 @@ The previous line shows that the the uAAL-MW feature is available and '''not''' 
  GMS: address=89d9d2b2-ce62-4123-bb60-d4a5a11f1d54, cluster=mw.bus.service.osgi8888, physical address=X.X.X.X:42883
  -------------------------------------------------------------------
  karaf@uAAL>
-
+ 
 You can type again:
  karaf@uAAL>features:list
  State         Version           Name                                            Repository                         Description
@@ -168,15 +168,16 @@ Some explanations:
 
 Now we can run the Lighting example, but before you need to add some configurations to the universAAL release. 
 In particular:
-* append the following 2 variables:
+<!-- This is NOT REQUIRED !!--> 
+<!-- * append the following 2 variables:
  org.universAAL.middleware.peer.is_coordinator=true
  org.universAAL.middleware.peer.member_of=urn:org.universAAL.aal_space:test_env
 
 at the end of this configuration file
  universaal-3.2.0-on-karaf/etc/system.properties
-
-* configure the karaf feature containing the Lighting example:
- karaf@uAAL>features:addurl mvn:org.universAAL.samples/mw.karaf.feature.lighting-uAAL.osgi/3.1.1-SNAPSHOT/xml/features
+--> 
+* configure the karaf feature management so it finds the feature containing the Lighting example (You may need to adjust the version number, replace 3.2.0 with the universAAL version you are running):
+ karaf@uAAL>features:addurl mvn:org.universAAL.samples/mw.karaf.feature.lighting-uAAL.osgi/3.2.0/xml/features
 
 * install the Lighting example:
 
@@ -213,7 +214,7 @@ Follow these steps:
  universaal-3.2.0-on-karaf-C  [COORDINATOR]
  universaal-3.2.0-on-karaf-P  [PEER]
 
-* remove, if it already exists, the data folders
+* remove, if it already exists, the data folders (can also be done by adding the "clean" flag uppon starting karaf)
  universaal-3.2.0-on-karaf-C/data
  universaal-3.2.0-on-karaf-P/data
 
@@ -221,7 +222,7 @@ Follow these steps:
  universaal-3.2.0-on-karaf-C/etc/mw.managers.aalspace.osgi/peer.ids
  universaal-3.2.0-on-karaf-P/etc/mw.managers.aalspace.osgi/peer.ids
 
-* switch off the debug mode:
+*(optional) switch off the debug mode :
  export KARAF_DEBUG=OFF
 
 
