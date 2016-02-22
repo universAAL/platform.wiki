@@ -22,7 +22,7 @@
 ##User Interaction Forms
 ##User Interaction Callers
 ##User Interaction Handlers
-##Developing with universAAL in Android
+<!--##Developing with universAAL in Android-->
 <!--#[[DG An example and tutorial: lighting|An example and tutorial: lighting]]
 ##Lighting Ontology
 ##Lighting Server
