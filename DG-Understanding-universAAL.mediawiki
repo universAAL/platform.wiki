@@ -1,6 +1,6 @@
-==The Platform==
+<!--==The Platform==
 TBC
-
+-->
 ==Middleware==
 <!--[[File:DG_BasicMW1.jpg|thumb|right|200px|The Middleware delivers buses across multiple instances in different environments]]-->
 [[Basic-MW1.jpg]]
