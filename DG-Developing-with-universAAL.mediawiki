@@ -31,8 +31,8 @@ In every Space there is a single Coordinator node that takes care of creating it
 
 Communication across different Spaces is not possible except through a special Manager called AAL Space Gateway, which takes care of message exchanges and authorization between different Spaces. However it also takes care of connecting remote nodes that belong to the original Space, accomplishing a similar function to that of a VPN, when networked connection through Peering is not possible.
 
-==Creating an application==
-TBC
+<!--==Creating an application==
+TBC-->
 ==Ontologies==
 Knowledge is shared in uAAL in the form of Ontologies. It is its information model. Ontologies are a way to represent real-life information so it can be understood by computers. You can think of Ontologies as a network of concepts linked by properties. One tricky thing is that while we usually think in tree-view, Ontologies are meshes.
 
@@ -458,5 +458,5 @@ Despite coding UI Handlers is out of scope in this document, it may be interesti
    ...
  }
 
-==Developing with universAAL in Android==
-TBC
+<!--==Developing with universAAL in Android==
+TBC-->
