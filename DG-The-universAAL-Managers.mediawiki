@@ -1,3 +1,4 @@
+__NOTOC__
 A uAAL Application is the software part of an AAL Service, and is understood as a piece of software that communicates with others by making use of the uAAL Execution Platform. A Manager is an Application that is part of the platform itself and is necessary for its proper operation, or provides relevant basic services or events for other applications. Here is a list of some of the most relevant, but there are many other useful Managers, each hosted in the appropraite universAAL repository. Be sure to check their Wiki pages.
 
 ==[https://github.com/universAAL/remote/wiki/AAL-Space-Gateway Remote Gateway]==
