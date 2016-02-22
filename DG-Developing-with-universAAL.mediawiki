@@ -1,35 +1,45 @@
 ==Introduction to Middleware==
 The Middleware is the core part of uAAL platform and takes care that all uAAL nodes in a Space can cooperate one with each other. It establishes peer to peer communications between them so that they can share the different kinds of uAAL semantic communication: Context, Service and User Interaction, following the shared Ontological Model.
 
+[[Basic-MW1.jpg]]
+
 ===How middleware and platform are composed in layers===
-The Container is the part that lets the Middleware logic execute in different environments. There are different Containers so that the Middleware can run on devices with plain Java, computers or embedded systems running OSGi, or in Android smartphones, so far.
+The ''Container'' is the part that lets the Middleware logic execute in different environments. There are different Containers so that the Middleware can run on devices with plain Java, computers or embedded systems running OSGi, or in Android smartphones, so far.
 
 The Container determines how the components of uAAL and the applications that use it are coded and built. In OSGi they would be Bundles, in Android they would be APKs, and so on. Currently universAAL only officially supports these two.
 
-The Peering part is responsible for interconnecting and communicating the instances of the Middleware regardless of where they are running, using technologies such as jSLP and jGroups.
+The ''Peering'' part is responsible for interconnecting and communicating the instances of the Middleware regardless of where they are running, using technologies such as jSLP and jGroups.
 
 More technologies can be added modularly. A hypothetic UPnP connector (like earlier versions) could discover other nodes with this connector, and use bridging options for using multiple technologies.
 
-The Communication part is the one holding the ultimate logic of the Middleware that enables the flow of uAAL semantic information across peers, by defining specific-purposes Busses. These Busses is what applications connect to, and when they do so, they are in constant contact no matter the Device, Container or Peering technology they are running with. There is a bus for each type of communication (Context, Service and User Interaction), handling its own specific strategy, semantics, reasoning and match-making of participants.
+The ''Communication'' part is the one holding the ultimate logic of the Middleware that enables the flow of uAAL semantic information across peers, by defining specific-purposes Busses. These Busses is what applications connect to, and when they do so, they are in constant contact no matter the Device, Container or Peering technology they are running with. There is a bus for each type of communication (Context, Service and User Interaction), handling its own specific strategy, semantics, reasoning and match-making of participants.
 
 Each Bus builds on top of the common components of the Middleware. The communication model is the “skeleton” for the buses. The representation model defines how ontologies are handled. The serialization component encrypts and parses messages across nodes.
 
-The Managers build upon the Middleware. They can be considered low level applications. Together with the Middleware they form the uAAL execution platform, and are required for its proper operation. Some are tied to certain Buses, while others are more widely used. They usually also provide functional APIs to the above final applications.
+The ''Managers'' build upon the Middleware. They can be considered low level applications. Together with the Middleware they form the uAAL execution platform, and are required for its proper operation. Some are tied to certain Buses, while others are more widely used. They usually also provide functional APIs to the above final applications.
 
-Finally a uAAL Application is any piece of software that can run on the Container and that makes use of the uAAL Buses or Managers, whether by consuming them or providing into them, in order to provide an AAL Service or a part of it.
+[[Adv-MW2.jpg]]
+
+Finally a ''uAAL Application'' is any piece of software that can run on the Container and that makes use of the uAAL Buses or Managers, whether by consuming them or providing into them, in order to provide an AAL Service or a part of it.
 
 Regarding hardware sensor and actuator devices, these are connected through “exporters”, which are just like an application exporting the devices interfaces and information into uAAL platform. There would be a different exporter per technology (KNX, ZigBee...).
 
+[[Adv-MW3.jpg]]
+
 ===What is an AAL space===
-The uAAL platform defines the concept of AAL Space. An AAL Space is a logical environment in which all uAAL Applications can communicate to each other and the platform through the same buses, seamlessly, regardless of the node or container they run within and the physical network beneath. The AAL Services provided by these applications are oriented to a specific human user (the Assisted Person) or set of users.
+The uAAL platform defines the concept of ''AAL Space''. An AAL Space is a logical environment in which all uAAL Applications can communicate to each other and the platform through the same buses, seamlessly, regardless of the node or container they run within and the physical network beneath. The AAL Services provided by these applications are oriented to a specific human user (the Assisted Person) or set of users.
 
 The official definition of AAL Space by uAAL is “a smart environment centred on its human users in which a set of embedded networked artefacts, both hardware and software, collectively realize the paradigm of Ambient Intelligence, mainly by providing for context-awareness and personalization, reactivity, and pro-activity”.
 
+[[Adv-MW4.jpg]]
+
 The most typical Space is the Home of an Assisted Person, but other scenarios are possible in which an AAL Space can be set up in supermarkets, health care centres, hospitals, airports...
 
-In every Space there is a single Coordinator node that takes care of creating it for the first time, keeps track of its status and ID, and acts as entry point for new nodes.
+In every Space there is a single ''Coordinator'' node that takes care of creating it for the first time, keeps track of its status and ID, and acts as entry point for new nodes.
 
-Communication across different Spaces is not possible except through a special Manager called AAL Space Gateway, which takes care of message exchanges and authorization between different Spaces. However it also takes care of connecting remote nodes that belong to the original Space, accomplishing a similar function to that of a VPN, when networked connection through Peering is not possible.
+Communication across different Spaces is not possible except through a special Manager called ''AAL Space Gateway'', which takes care of message exchanges and authorization between different Spaces. However it also takes care of connecting remote nodes that belong to the original Space, accomplishing a similar function to that of a VPN, when networked connection through Peering is not possible.
+
+[[Adv-MW5.jpg]]
 
 <!--==Creating an application==
 TBC-->
@@ -41,7 +51,7 @@ Ontologies can be represented in some standard format such as serialized RDF, bu
 ===How to build an ontology===
 In the Middleware representation Ontologies are composed by an Ontology class that defines the whole Ontology, a Factory for serialization, and a collection of classes representing the concepts.
 
-Resources are how the concepts are represented. They are the nodes in the mesh. They are identified by a URI. They can inherit from other resources, and have properties that link to other resources or datatypes. In the Middleware representation a Resource is like a class. In addition to being defined in the Ontology class, there is a class representing it that can be instantiated to be used from the code, and contains constants that identify its URI and properties URI, and helper methods to handle it. All concept Resources that can be instantiated and handled from code extend from uAAL´s ManagedIndividual (or another super-class which will eventually extend ManagedIndividual), which extends from Resource. If the concept is not supposed to be instantiated it can be defined as abstract, despite this is not a feature of Ontologies.
+''Resources'' are how the concepts are represented. They are the nodes in the mesh. They are identified by a URI. They can inherit from other resources, and have properties that link to other resources or datatypes. In the Middleware representation a Resource is like a class. In addition to being defined in the Ontology class, there is a class representing it that can be instantiated to be used from the code, and contains constants that identify its URI and properties URI, and helper methods to handle it. All concept Resources that can be instantiated and handled from code extend from uAAL´s ManagedIndividual (or another super-class which will eventually extend ManagedIndividual), which extends from Resource. If the concept is not supposed to be instantiated it can be defined as abstract, despite this is not a feature of Ontologies.
  //Resource code that represents a light source concept//
  public class LightSource extends Device {
    // Resource URI start upper case, properties & instances lower
@@ -71,12 +81,12 @@ Resources are how the concepts are represented. They are the nodes in the mesh. 
       // ...new instances for each index used in Ontology class
  }  }  }
 
-Properties are links between the concepts. They are also identified by URIs and can also inherit from other properties. They can have restrictions upon them, like cardinality. For each property there usually are helper methods in its Resource class to get, set and possibly add a value, although it is always possible to use the generic method setProperty. It always checks that the value set satisfies the restrictions. When cardinality is greater than 1, multiple values can be set as a List.
+''Properties'' are links between the concepts. They are also identified by URIs and can also inherit from other properties. They can have restrictions upon them, like cardinality. For each property there usually are helper methods in its Resource class to get, set and possibly add a value, although it is always possible to use the generic method setProperty. It always checks that the value set satisfies the restrictions. When cardinality is greater than 1, multiple values can be set as a List.
 
-Datatypes are the native data formats, like Boolean, Integer and so on. They are always present by default and don´t have properties.
+''Datatypes'' are the native data formats, like Boolean, Integer and so on. They are always present by default and don´t have properties.
 These types are available through TypeMapper to obtain their URI.
 
-Enumerations are sets of instances of Resources, representing different specific values that a property can point to.
+''Enumerations'' are sets of instances of Resources, representing different specific values that a property can point to.
 They cannot be instantiated and therefore are created as abstract Ontological Resources, with convenient methods to initialize them in the Ontology class. They have a class representing them too, but it´s different from those representing normal Resources.
 
  //Ontology code that defines all concepts and their properties//
@@ -107,23 +117,26 @@ They cannot be instantiated and therefore are created as abstract Ontological Re
  OntologyManagement.getInstance().register(moduleContext, new LightOntology());
 
 ==Context Events==
-Context Events are the minimal unit of context information sharing and are built on the Ontological model of uAAL. The minimal context information that can be extracted from an Ontological model is a link of two concepts through a property, modelled as a triple with subject, predicate and object. This is known as a statement. That is the structure of a Context Event, along with metadata.
+''Context Events'' are the minimal unit of context information sharing and are built on the Ontological model of uAAL. The minimal context information that can be extracted from an Ontological model is a link of two concepts through a property, modelled as a triple with subject, predicate and object. This is known as a statement. That is the structure of a Context Event, along with metadata.
+
+[[Adv-Ctxt1.jpg]]
 
 One way to understand Context Events is to think of them as simple natural language sentences. “User is in Kitchen”, “Thermometer measures 25 ºC” or “Light is On” are typical examples of context information that can be shared in uAAL. This basic Subject-Predicate-Object triple, or SpO, is the core of the Context Event.
 
 ===What the context event is composed of===
-Subject is the concept the event is telling information about. It has to be an instance (an “individual”) of a concept of the Ontological Model.
-Predicate has to be one from all the properties that the Subject may have. It identifies the exact piece of information of interest about the Subject in this event, which value is the Object.
+''Subject'' is the concept the event is telling information about. It has to be an instance (an “individual”) of a concept of the Ontological Model.
 
-The Object is the value of the Subject´s property that works as Predicate. It is an instance (an “individual” or a “literal”) of the type of concept that can be found at that Subject´s property in the Ontological Model.
+''Predicate'' has to be one from all the properties that the Subject may have. It identifies the exact piece of information of interest about the Subject in this event, which value is the Object.
 
-The Timestamp of a Context Event is the metadata that marks the time at which an event was sent. It is a Long literal in UNIX format.
+The ''Object'' is the value of the Subject´s property that works as Predicate. It is an instance (an “individual” or a “literal”) of the type of concept that can be found at that Subject´s property in the Ontological Model.
 
-Context Provider is a piece of metadata that describes the application that generated the event. It is a concept contained in the default platform Ontological Model, with its own properties.
+The ''Timestamp'' of a Context Event is the metadata that marks the time at which an event was sent. It is a Long literal in UNIX format.
 
-Confidence metadata indicates how reliable the Provider is about the information represented by the Context Event. It is an Integer literal representing a percentage.
+''Context Provider'' is a piece of metadata that describes the application that generated the event. It is a concept contained in the default platform Ontological Model, with its own properties.
 
-Expiration Time metadata is a Long literal understood as milliseconds after which the information in the Event can be considered outdated.
+''Confidence'' metadata indicates how reliable the Provider is about the information represented by the Context Event. It is an Integer literal representing a percentage.
+
+''Expiration Time'' metadata is a Long literal understood as milliseconds after which the information in the Event can be considered outdated.
 
 ===Constructing a Context Event===
 The SpO triple is mandatory. Subject and Object must be instances of concepts validly connected by one of the Subject´s properties. More properties can be added to both Subject and Object instances but only the one designated as Predicate is guaranteed to be transmitted.
@@ -155,7 +168,7 @@ Timestamp metadata is also mandatory but is automatically added and cannot be se
  myevent.setExpirationTime(new Long(86400000));
 
 ==Context Publishers==
-Context Publishers are applications that are capable of sending Context Events. They build these events with the Ontological model and broadcast them.
+''Context Publishers'' are applications that are capable of sending Context Events. They build these events with the Ontological model and broadcast them.
 
 In fact the Publisher is the “part” of the application that sends context. An application may have many, but one is enough in most cases. Publishers define themselves and what kind of Events they intend to publish so that Context Bus can facilitate the matchmaking.
 
@@ -173,9 +186,9 @@ In fact the Publisher is the “part” of the application that sends context. A
 ===How to declare a publisher and send events===
 One way is to create an extension of ContextPublisher, but there is also a useful default implementation. Both need an instance of ContextProvider descriptor when constructed. It has two relevant properties to define.
 
-Provider Type depends on what the whole application will do with the context information: Gauge if it only publishes context information it creates. Actuator if not only it publishes it but also allows to change it. Reasoner if the context published is inferred from other info.
+''Provider Type'' depends on what the whole application will do with the context information: Gauge if it only publishes context information it creates. Actuator if not only it publishes it but also allows to change it. Reasoner if the context published is inferred from other info.
 
-Provided Events identify the type of events the publisher will send. They are described with Patterns, introduced in next section. If the application doesn´t know in advance what kind of events it will publish, it must use more loose Patterns, or even empty ones.
+''Provided Events'' identify the type of events the publisher will send. They are described with Patterns, introduced in next section. If the application doesn´t know in advance what kind of events it will publish, it must use more loose Patterns, or even empty ones.
 
  //Application code to create and register a context publisher and publish a context event
  // Instantiate the Context Provider info
@@ -197,7 +210,7 @@ Provided Events identify the type of events the publisher will send. They are de
 Once created, Publishers send Events by calling the publish method.
 
 ==Context Subscribers==
-Context Subscribers are any application interested in consuming Context Events. They define a filter to restrict which types of Events they are exactly interested in. Again, it is possible to have more than one Subscriber in an application.
+''Context Subscribers'' are any application interested in consuming Context Events. They define a filter to restrict which types of Events they are exactly interested in. Again, it is possible to have more than one Subscriber in an application.
 
  //Context Subscriber code with the method to receive context events
  // This class will be a Context Subscriber
@@ -212,7 +225,7 @@ Context Subscribers are any application interested in consuming Context Events. 
 ===How to register to receive events===
 It´s necessary to extend ContextSubscriber, there is no default implementation. When instantiated, it must be given the filter for events, as an array of Context Event Patterns. There are also methods in ContextSubscriber to dynamically change subscriptions afterwards. 
 
-Patterns are collections of restrictions over the fields of an Event, as if defining ontological restrictions over a Context Event concept. If one is received that complies with the restrictions, it´s passed to the Subscriber.
+''Patterns'' are collections of restrictions over the fields of an Event, as if defining ontological restrictions over a Context Event concept. If one is received that complies with the restrictions, it´s passed to the Subscriber.
 
 Restrictions in a Pattern work in an AND fashion, they all must be met to pass the event. But Patterns in the subscription array work in an OR fashion. An event will be received if it matches any of those Patterns.
 
@@ -240,6 +253,8 @@ Service Ontologies are usually included in the related ontology domain module, b
 ===Creating service ontologies===
 A Service Ontology is in fact just a single concept that connects to the Ontology Model of the domain it is going to handle, by one or more properties. It inherits from the concept Service included in the Service Bus. It should be linked to the most “root-like” concept(s) of domain ontologies, thus allowing providers to handle all possible combinations of the domain concepts. The property (or properties) linking to the domain is usually named MANAGES, CONTROLS or HANDLES.
 
+[[Basic-Serv1.jpg]]
+
  //Ontology concept code that represents the service ontology
  // This class represents the Lighting service concept
  public class Lighting extends Service {
@@ -258,9 +273,9 @@ Ontological restrictions can be defined over the Service Ontologies and therefor
  oci.addRestriction(MergedRestriction.getAllValuesRestriction(Lighting.PROP_CONTROLS, LightSource.MY_URI));
 
 ==Service Callees and Profiles==
-Service Callees are those applications that provide services of certain Service Ontology. They do so by registering Service Profiles.
+''Service Callees'' are those applications that provide services of certain Service Ontology. They do so by registering Service Profiles.
 
-Service Profiles are the equivalent to methods. They represent the operation to perform. Starting at the Service Ontology they describe arguments as a Path to a concept on which an Effect is expected.
+''Service Profiles'' are the equivalent to methods. They represent the operation to perform. Starting at the Service Ontology they describe arguments as a Path to a concept on which an Effect is expected.
 
 An application can actually have more than one Callee. Each Callee can answer to multiple Profiles. The Profiles are registered when the Callee is constructed. It is also possible to add more or remove later.
 
@@ -286,9 +301,9 @@ A Callee can use its own instance of a Service Ontology to define its own restri
 </code>
 
 ===What is necessary to create a service callee===
-A Provided Service class is the most usual way to define the provided services. On one hand, it can define the desired restrictions because it is an extension of the Service Ontology to be provided. On the other hand, it´s also used to define the Service Profiles that will be handled by the Callee, each identified by a URI. If no restrictions are needed  then it could also be possible not to have this Provided Service class and use the Service Ontology directly instead, declaring the Profiles elsewhere.
+A ''Provided Service'' class is the most usual way to define the provided services. On one hand, it can define the desired restrictions because it is an extension of the Service Ontology to be provided. On the other hand, it´s also used to define the Service Profiles that will be handled by the Callee, each identified by a URI. If no restrictions are needed  then it could also be possible not to have this Provided Service class and use the Service Ontology directly instead, declaring the Profiles elsewhere.
 
-Then there is the Service Callee itself. It is an extension of ServiceCallee from the Service Bus. When created, it must be passed the Service Profiles it will answer to. Whenever a call is received that matches one of the profiles, its method handleCall will be invoked, along with the call. The Callee must then identify which Service Profile was called by looking into the call´s requested URI. Then it can work with the call, extract the arguments it knows it has, do something with it and return a response (success, error, timeout...), along with outputs, if any.
+Then there is the ''Service Callee'' itself. It is an extension of ServiceCallee from the Service Bus. When created, it must be passed the Service Profiles it will answer to. Whenever a call is received that matches one of the profiles, its method handleCall will be invoked, along with the call. The Callee must then identify which Service Profile was called by looking into the call´s requested URI. Then it can work with the call, extract the arguments it knows it has, do something with it and return a response (success, error, timeout...), along with outputs, if any.
 
 ===Declaring services with the service profiles===
 A Profile is created by first defining which Service Ontology is being used as starting point. This is done by creating instances of the Provided Service. Then the arguments are added, as many as needed. The meaning of the operation is actually described by the combination of arguments and their restrictions.
@@ -323,14 +338,16 @@ A Profile is created by first defining which Service Ontology is being used as s
 
 Each argument is identified by a URI that can be later used by the Callee to handle arriving calls to the Profile. Each argument is described by a Path and an Effect.
 
-The Path leads to a concept in the Ontological Model, starting from the Service Ontology. It is represented as an array of the successive properties to follow from the Service Ontology to the desired concept.
+The ''Path'' leads to a concept in the Ontological Model, starting from the Service Ontology. It is represented as an array of the successive properties to follow from the Service Ontology to the desired concept.
 
-The Effect determines what is expected to happen with the concept at the end of the path. Possible effects are Add, Change, Remove, Filter and Output. These are set depending on the method of Service used to define the argument.
+The ''Effect'' determines what is expected to happen with the concept at the end of the path. Possible effects are Add, Change, Remove, Filter and Output. These are set depending on the method of Service used to define the argument.
+
+[[Adv-Serv2.jpg]]
 
 ==Service Callers and Requests==
-Service Callers are the applications that request the execution of a service. This is achieved by issuing Service Requests. The Requests are matched to registered Profiles and if they are ontologically equivalent, the Callee(s) that registered them will be called and will give an answer.
+''Service Callers'' are the applications that request the execution of a service. This is achieved by issuing Service Requests. The Requests are matched to registered Profiles and if they are ontologically equivalent, the Callee(s) that registered them will be called and will give an answer.
 
-Service Requests are the counterpart of Service Profiles, built the same way but declare what the Caller wants to execute.
+''Service Requests'' are the counterpart of Service Profiles, built the same way but declare what the Caller wants to execute.
 
 One Caller is enough for most applications, but there can be more. There is also a default implementation. Nothing is needed at construction.
 
@@ -347,6 +364,8 @@ The default implementation is enough to send requests and getting the response. 
 
 What is sent in the call is a Service Request, which is built the same way as the Service Profile it intends to call: First create it with the root Service Ontology, and then add arguments with paths and effects. But because services are semantic it doesn´t have to be identical to the Profile: just call what is needed. All services which Profiles match the Request will respond, which means that a response may have answers from many services. This is relevant if outputs are requested.
 
+[[Adv-Serv3.jpg]]
+
  //Application code to create a request, create a caller, send the request and get outputs
  // Create the caller, which doesn´t need extra info
  MyCaller caller = new MyCaller(moduleContext);
@@ -361,27 +380,28 @@ What is sent in the call is a Service Request, which is built the same way as th
  }
 
 ==User Interaction Forms==
-Forms are the ontological representation of the typical user interaction components, like textual inputs, multiple selections, buttons, and so on. Forms are created by UI Callers and sent to UI Handlers to be rendered, filled by user, and sent back to UI Callers to be processed.
+''Forms'' are the ontological representation of the typical user interaction components, like textual inputs, multiple selections, buttons, and so on. Forms are created by UI Callers and sent to UI Handlers to be rendered, filled by user, and sent back to UI Callers to be processed.
 Just like the other Ontological models, Forms can be extended, but the most usual interfacing options can be achieved with the default Forms.
 
 ===What the forms are built of===
-There are three groups in a Form. Controls is where common UI Elements are put, including trigger buttons. Submits is for common buttons that finish a Dialog and/or do something. And Standard Buttons is for system buttons, not usually changed by applications.
+There are three groups in a Form. ''Controls'' is where common UI Elements are put, including trigger buttons. ''Submits'' is for common buttons that finish a Dialog and/or do something. And ''Standard Buttons'' is for system buttons, not usually changed by applications.
 
-A Dialog is an interaction with a Form. There are 4 different types. Main Menu is for the main screen only, and is not used by applications. Standard Dialog is the normal Dialog. Subdialog is a Dialog triggered by a previous one, which comes back after the Subdialog finishes. Message is a popup that may appear regardless of current dialog, on top of it.
+A Dialog is an interaction with a Form. There are 4 different types. ''Main Menu'' is for the main screen only, and is not used by applications. ''Standard Dialog'' is the normal Dialog. ''Subdialog'' is a Dialog triggered by a previous one, which comes back after the Subdialog finishes. ''Message'' is a popup that may appear regardless of current dialog, on top of it.
 
 ===How to compose a user interaction form===
 The first thing is instantiating a Form depending on the type of Dialog that is intended, with the right method of Form class. An instance of an Ontological Resource can be used to later fill the fields of the Form with initial values, but it is not mandatory, and not necessary in most cases.
 
 UI Elements are added as they are created, to the group passed in their constructor. Most elements can optionally have a Label, an initial value and a Property Path. The Path is necessary for Input Elements: it is used to retrieve the value introduced by the user. It can also be used to link the Element value with the Resource used to build the Form, if any. If no Resource is used (or an empty one is) the Path can be arbitrary.
-Outputs are for displaying information to the user, without requesting any information. Property Paths are not mandatory for these. Multimedia outputs will be limited by the handler rendering the information.
 
-Inputs are Elements where a value is expected to be set by the user. There are Elements for free textual input or pre-set choices.
+''Outputs'' are for displaying information to the user, without requesting any information. Property Paths are not mandatory for these. Multimedia outputs will be limited by the handler rendering the information.
 
-Submits are for issuing actions. In graphical interfaces these are buttons, so Submits are often called buttons. They have an ID used to know which Submit was issued (“pressed”) by the user.
+''Inputs'' are Elements where a value is expected to be set by the user. There are Elements for free textual input or pre-set choices.
 
-Labels are identifiers of UI Elements and must not be mistaken for Outputs. They are only for the user to identify the different Elements.
+''Submits'' are for issuing actions. In graphical interfaces these are buttons, so Submits are often called buttons. They have an ID used to know which Submit was issued (“pressed”) by the user.
 
-Groups and Repeats are not Elements themselves but containers that can be used to place elements inside (Remember the Controls, Submits and Standard Buttons in the Form? Those are Groups). The Repeat is used for creating tables or lists of similar elements.
+''Labels'' are identifiers of UI Elements and must not be mistaken for Outputs. They are only for the user to identify the different Elements.
+
+''Groups'' and ''Repeats'' are not Elements themselves but containers that can be used to place elements inside (Remember the Controls, Submits and Standard Buttons in the Form? Those are Groups). The Repeat is used for creating tables or lists of similar elements.
 
  //Application code to create a form
  // Create a normal Dialog, and don´t use Resource (it´s empty)
@@ -397,7 +417,7 @@ Groups and Repeats are not Elements themselves but containers that can be used t
  new Submit(f.getSubmits(), new Label("Off", null),ID_SUBMIT_OFF);
 
 ==User Interaction Callers==
-User Interaction Callers are the applications that want to have some kind of direct interaction with the user. They build a Form that represents exactly what they want to show to the user and what they want in return.
+''User Interaction Callers'' are the applications that want to have some kind of direct interaction with the user. They build a Form that represents exactly what they want to show to the user and what they want in return.
 
  //UI Caller code with the method to handle responses
  public class MyUICaller extends UICaller {
@@ -416,7 +436,7 @@ User Interaction Callers are the applications that want to have some kind of dir
 There can be many UI Callers in an application, but one is usually enough. It is the only thing needed for both sending and receiving on UI Bus.
 
 ===Sending requests and handing responses with a caller===
-UI Requests ship the Forms to the UI Bus. To address the proper Handler, they are passed the target user, language, required privacy disclosure and priority level. Requests are sent with sendUIRequest method of the Caller.
+''UI Requests'' ship the Forms to the UI Bus. To address the proper Handler, they are passed the target user, language, required privacy disclosure and priority level. Requests are sent with sendUIRequest method of the Caller.
 
  //Application code to create a caller, create a ui request with a form and send the request
  // Create the caller, which does not need extra registration info
@@ -427,7 +447,7 @@ UI Requests ship the Forms to the UI Bus. To address the proper Handler, they ar
  // Send the UI request
  uicaller.sendUIRequest(out);
 
-Once the request is displayed and filled by the Handler, the UI Response returns to UI Caller through handleUIResponse. The Caller can analyse which Submit triggered the response, and can extract the filled inputs from within with the right Property Path. If no more Forms are sent from there, the system will automatically go back to the Main Menu.
+Once the request is displayed and filled by the Handler, the ''UI Response'' returns to UI Caller through handleUIResponse. The Caller can analyse which Submit triggered the response, and can extract the filled inputs from within with the right Property Path. If no more Forms are sent from there, the system will automatically go back to the Main Menu.
 
 Requests can be sent at any time but to allow a user to manually “launch” an application dialog this must be registered in Main Menu. This is done though Service bus. A special Service Profile must be registered and there must be a Service Callee that launches the application main dialog when the Profile is requested. The profile is called by the Dialog Manager Main Menu configuration files, adding a special line for each button.
 
@@ -440,9 +460,11 @@ Requests can be sent at any time but to allow a user to manually “launch” an
  /My App|http://mycompany.com|http://my.ont.org/MyApp.owl#MyMenu
 
 ==User Interaction Handlers==
-User Interaction Handlers are special types of applications in charge of translating the Forms sent by UI Callers to a physical rendering that a user can interact with, such as a GUI, a sound output or Web page. Then interpret the user responses to fill in the information requested by UI Callers into the Form and send it back. There can be several UI Handlers in different locations, with different modalities, and the UI Callers are oblivious to them, thus achieving multi-modal and multi-location interaction.
+''User Interaction Handlers'' are special types of applications in charge of translating the Forms sent by UI Callers to a physical rendering that a user can interact with, such as a GUI, a sound output or Web page. Then interpret the user responses to fill in the information requested by UI Callers into the Form and send it back. There can be several UI Handlers in different locations, with different modalities, and the UI Callers are oblivious to them, thus achieving multi-modal and multi-location interaction.
 
 UI Handlers are special applications that are considered Managers in the platform. Developers of everyday applications would never have to deal with UI Handler code, since the UI Bus makes these applications completely agnostic of these issues, unless a developer is interested in developing specifically a new UI Handler.
+
+[[Adv-UI4.jpg]]
 
 ===How user interaction handlers work===
 Despite coding UI Handlers is out of scope in this document, it may be interesting to know how they work. Every UI Request sent by UI Callers is added automatically some metadata about the addressed user. This is used by the UI Bus to find the most suitable Handler, because Handlers are registered with a set of adaptation parameters. The Handler with the most appropriate parameters is selected to render the Request, and then will have to send back the user input.
