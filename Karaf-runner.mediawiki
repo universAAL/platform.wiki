@@ -23,7 +23,7 @@ Below a list of useful links with extra documentation you might find interesting
 
 The universAAL release requires:
 * Java 1.6, please configure also the JAVA_HOME environment variable
- export JAVA_HOME=<PATH TO YOUR JAVA command, ie. usr/java/jdk1.5.0_07/bin/java>
+ export JAVA_HOME=<PATH TO YOUR JAVA command, eg. usr/java/jdk1.5.0_07/bin/java>
 '''PLEASE NOTE:''' that at this time, Java 8 is not supported by Karaf, hence the universAAL release does not work properly
 
 * [http://karaf.apache.org/index/community/download/archives.html#Karaf2.2.9| Apache Karaf 2.2.9]
