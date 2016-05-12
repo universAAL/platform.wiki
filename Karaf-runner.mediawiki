@@ -375,6 +375,8 @@ Ok, you have developed and tested the Hello World! application, hence you should
 
 [[https://raw.githubusercontent.com/wiki/universAAL/platform/RD_015.png|frame|border|center|Hello World!]]
 
+We will now see a small example on how to create your own feature. For a longer example [https://github.com/universAAL/applications/wiki/After-development#Testing_your_service_in_universAAL_Karafbased_distribution| see here].
+
 Our goal is to create a Karaf feature that:
 * it will install Hello World! on Karaf
 * it will check if the universAAL middleware is already installed and, in case, it installs automatically the universAAL middleware
