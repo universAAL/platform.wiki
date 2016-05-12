@@ -31,25 +31,7 @@ The universAAL release requires:
 The reader should have some basic knowledge of:
 * OSGi and Apache Karaf, we suggest to read the [http://karaf.apache.org/manual/latest/index.html|  Karaf manual] and in particular the [http://karaf.apache.org/manual/latest/users-guide/provisioning.html| Karaf feature mechanism]
 
-== Running the Lighting example with Karaf ==
-
-The Lighting example is a simple application developed to show how to use the universAAL platform. You can find [[RD-Lighting-Example-1| here]] a detailed description of the Lighting example.
-
-It is composed by 2 parts: the client side and the server side, both of them require the universAAL middleware in order to run.
-
-[[https://raw.githubusercontent.com/wiki/universAAL/platform/Screenshot_LightingSample.png|frame|border|center|Figure 3: Run Configuration of the lighting example]]
-
-In particular:
-* the server side shows a simple GUI with 4 lamps that can be turned on/off
-* the client side shows a simple GUI with some buttons to: retrieve the list of lamps, select one lamp, turn it on/off
-
-We will guide you in installing the Lighting example in 2 different scenarions:
-* run the client and server side on the same Karaf instance
-* run the client and the server on two distinct Karaf instances
-
-Before running the Lighting example, it is required to start the universAAL release.
-
-=== Running the universAAL release ===
+== Running the universAAL release ==
 
 The next steps will guide you in running the universAAL release.
 
@@ -187,7 +169,7 @@ which will output something like (actual versions, and IDs, might change):
 Some explanations:
 * by installing a Karaf feature, you are provisioning your Karaf installation with all the OSGi bundles associated with the feature it-self. In our case, you just downloaded dozen of OSGi bundles from the universAAL repositories and you installed them in the right order.
 
-* you are running the universAAL middleware, hence you've started a new node configured by default as COORDINATOR for the default [http://github.com/universAAL/middleware/wiki/Design-Decisions-from-Consolidation#AAL_Spaces| AAL Space]
+* you are running the universAAL middleware, hence you've started a new node configured by default as COORDINATOR for the default [Design-Decisions-from-Consolidation#AAL_Spaces| AAL Space]
 
 * your COORDINATOR created some communication channels, each of them is listening on a specific IP (X.X.X.X) and port (ex. 42883):
   -------------------------------------------------------------------
@@ -207,18 +189,46 @@ Some explanations:
 
 * Lastly, you can find [[RD Middleware| here]] some more information on how to configure the universAAL middleware (configure the communication channels, discovery connectors or how to run universAAL without networks)
 
+== Provisioning Applications ==
+There are several ways to provision applications, throug one or more bundles, in karaf.
+
+# If the application is listed already in the features (ie: by running the <code>features:list</code> command), you may install it directly by running <code>features:install {feature-name}</code> command.
+# If it is not listed in the features you may need to add a feature repository that contains the desired feature. To add a feature repository use the command <code>features:addurl {URL}</code> after which you should be able to install it.
+# Default feature repositories are listed in ''etc/org.apache.karaf.features.cfg'' file. You may even select there which features should the container install on boot (by adding the comma separated feature names to the ''featuresBoot'' property).
+# If your application is just a bundle you can copy the jar bundle to the ''deploy'' folder. In fact for any file created in this folder, karaf will automatically attempt to install it; if it is a bundle it will start it, if it is a library jar it will wrap it, if it is a feature xml it will install all features described in it.
+
+We recommend using features, see [#Preparing_Karaf_feature_for_Hello_World| an example of feature configuration].
+
+= Running the Lighting example with Karaf =
+
+The Lighting example is a simple application developed to show how to use the universAAL platform. You can find [[RD-Lighting-Example-1| here]] a detailed description of the Lighting example.
+
+It is composed by 2 parts: the client side and the server side, both of them require the universAAL middleware in order to run.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Screenshot_LightingSample.png|frame|border|center|Figure 3: Run Configuration of the lighting example]]
+
+In particular:
+* the server side shows a simple GUI with 4 lamps that can be turned on/off
+* the client side shows a simple GUI with some buttons to: retrieve the list of lamps, select one lamp, turn it on/off
+
+We will guide you in installing the Lighting example in 2 different scenarions:
+* run the client and server side on the same Karaf instance
+* run the client and the server on two distinct Karaf instances
+
+Before running the Lighting example, it is required to start the universAAL release (see [#Running_the_universAAL_release| previous section]).
+
 == Running the Lighting Example of one Karaf instance ==
 
 Now we can run the Lighting example, but before you need to add some configurations to the universAAL release. 
 In particular:
-<!-- This is NOT REQUIRED !!--> 
+<!-- This is NOT REQUIRED !!-->
 <!-- * append the following 2 variables:
  org.universAAL.middleware.peer.is_coordinator=true
  org.universAAL.middleware.peer.member_of=urn:org.universAAL.aal_space:test_env
 
 at the end of this configuration file
  universaal-3.2.0-on-karaf/etc/system.properties
---> 
+-->
 * configure the karaf feature management so it finds the feature containing the Lighting example (You may need to adjust the version number, replace 3.2.0 with the universAAL version you are running):
  karaf@uAAL>features:addurl mvn:org.universAAL.samples/mw.karaf.feature.lighting-uAAL.osgi/3.2.0/xml/features
 
@@ -360,7 +370,7 @@ This tutorial assume you developed you first universAAL application named [[RD-H
 This tutorial tells you how to implement a simple universAAL application by means of the AAL Studio, and it tells you also how to run it with Eclipse.
 You can read only the first part and follow this tutorial to learn how to run Hello World! on Karaf instead with Eclipse.
 
-=== Preparing Karaf feature for Hello World! ===
+== Preparing Karaf feature for Hello World! ==
 Ok, you have developed and tested the Hello World! application, hence you should have the following project in Eclipse
 
 [[https://raw.githubusercontent.com/wiki/universAAL/platform/RD_015.png|frame|border|center|Hello World!]]
@@ -524,7 +534,7 @@ Note that the url of a maven feature follows the following rule:
  karaf@uAAL>start 83
  Hello World!
 
-= How to debug your application with Karaf = 
+== How to debug your application with Karaf == 
 Of course, you can debug your application. karaf can be started by enabling the remote debug, in particular Karaf will open a socket on a specific port and ip. Eclipse can attach to karaf via socket at runtime.
 
 You need to:
