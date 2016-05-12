@@ -169,7 +169,7 @@ which will output something like (actual versions, and IDs, might change):
 Some explanations:
 * by installing a Karaf feature, you are provisioning your Karaf installation with all the OSGi bundles associated with the feature it-self. In our case, you just downloaded dozen of OSGi bundles from the universAAL repositories and you installed them in the right order.
 
-* you are running the universAAL middleware, hence you've started a new node configured by default as COORDINATOR for the default [Design-Decisions-from-Consolidation#AAL_Spaces| AAL Space]
+* you are running the universAAL middleware, hence you've started a new node configured by default as COORDINATOR for the default [[Design-Decisions-from-Consolidation#AAL_Spaces| AAL Space]]
 
 * your COORDINATOR created some communication channels, each of them is listening on a specific IP (X.X.X.X) and port (ex. 42883):
   -------------------------------------------------------------------
@@ -197,7 +197,7 @@ There are several ways to provision applications, throug one or more bundles, in
 # Default feature repositories are listed in ''etc/org.apache.karaf.features.cfg'' file. You may even select there which features should the container install on boot (by adding the comma separated feature names to the ''featuresBoot'' property).
 # If your application is just a bundle you can copy the jar bundle to the ''deploy'' folder. In fact for any file created in this folder, karaf will automatically attempt to install it; if it is a bundle it will start it, if it is a library jar it will wrap it, if it is a feature xml it will install all features described in it.
 
-We recommend using features, see [#Preparing_Karaf_feature_for_Hello_World| an example of feature configuration].
+We recommend using features, see [[#Preparing_Karaf_feature_for_Hello_World| an example of feature configuration]].
 
 = Running the Lighting example with Karaf =
 
@@ -215,7 +215,7 @@ We will guide you in installing the Lighting example in 2 different scenarions:
 * run the client and server side on the same Karaf instance
 * run the client and the server on two distinct Karaf instances
 
-Before running the Lighting example, it is required to start the universAAL release (see [#Running_the_universAAL_release| previous section]).
+Before running the Lighting example, it is required to start the universAAL release (see [[#Running_the_universAAL_release| previous section]]).
 
 == Running the Lighting Example of one Karaf instance ==
 
