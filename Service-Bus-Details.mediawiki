@@ -179,25 +179,25 @@ There are many helper methods available to create a profile or a request, and th
 | Create an instance of Service and provide it to constructor of ServiceRequest
 |-
 | filter
-| Service.addInstanceLevelRestriction
-Service.addFilteringInput
+| Service.addInstanceLevelRestriction<br>
+Service.addFilteringInput<br>
 Service.addFilteringType
-| Service.addInstanceLevelRestriction
-addValueFilter
+| Service.addInstanceLevelRestriction<br>
+addValueFilter<br>
 addTypeFilter
 |-
 | remove-effect
-| Service.addInputWithRemoveEffect
+| Service.addInputWithRemoveEffect<br>
 ServiceProfile.addRemoveEffect
 | addRemoveEffect
 |-
 | change-effect
-| Service.addInputWithChangeEffect
+| Service.addInputWithChangeEffect<br>
 ServiceProfile.addChangeEffect
 | addChangeEffect
 |-
 | add-effect
-| Service.addInputWithAddEffect,
+| Service.addInputWithAddEffect<br>
 ServiceProfile.addAddEffect
 | addAddEffect
 |-
