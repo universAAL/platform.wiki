@@ -1,5 +1,5 @@
 __NOTOC__
-[[https://raw.githubusercontent.com/wiki/universAAL/platform/Uaal_logo.jpg|300px]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/universAAL_logo.png|300px]]
 == Reference Documentation ==
 === Tutorials ===
 The basic tutorial comes in two flavours: the Developer Guide is a bit more compact and the Developer Handbook is more detailled.

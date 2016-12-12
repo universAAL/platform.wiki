@@ -1,6 +1,6 @@
 __NOTOC__
 
-[[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">The Lighting Example (Part 2)</font>
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/universAAL_logo.png|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">The Lighting Example (Part 2)</font>
 
 == Introduction ==
 The purpose of this chapter is to show you how to execute universAAL's Lighting Example. You should already be familiar with the concept of the Lighting Example from reading through the chapter on the [[RD Lighting Example 1 |first part]] of that example. Now, we will put your knowledge of how to compile and run universAAL-based applications - as acquired in the [[RD Hello World |previous chapter]] - to good use and actually make the Lighting Example run on your PC.

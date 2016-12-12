@@ -1,6 +1,6 @@
 __NOTOC__
 
-[[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">First Steps</font>
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/universAAL_logo.png|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">First Steps</font>
 
 == Introduction ==
 There are a few steps you should perform before you can actually start with setting up your development environment for universAAL ([[RD Development Environment |in the next chapter]]) and with writing your first application (which you will do [[RD Hello World |in this chapter]]). Please note that we will implicitly assume that you have a Windows system, although the system is also tested and runs on Linux. Also be aware that you will need to have administrator rights on your PC to be able to perform many of the steps as described below.

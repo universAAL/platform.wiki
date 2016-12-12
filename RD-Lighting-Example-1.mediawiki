@@ -1,6 +1,6 @@
 __NOTOC__
 
-[[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">The Lighting Example (Part 1)</font>
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/universAAL_logo.png|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">The Lighting Example (Part 1)</font>
 
 == Introduction ==
 The universAAL project provides a couple of exemplary applications that demonstrate the functionality of the universAAL platform and which can be used for training purposes. The most important of these is probably the so-called "Lighting Example". We will rely on this application (its actually a set of applications) throughout the entire Reference Documentation to explain various aspects of universAAL, whereby this initial chapter describes the Lighting Example's general concept without going into any details as to how this concept is realized technically (we'll get back to this later).  

@@ -10,7 +10,7 @@ page editor: [http://forge.universaal.org/gf/user/timdutz Tim Dutz] | latest com
 </div>
 <br>
 <br>
-[[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Core Tutorials I - Overview</font>
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/universAAL_logo.png|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Core Tutorials I - Overview</font>
 <br>
 <br>
 <br>

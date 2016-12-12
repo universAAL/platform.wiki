@@ -1,6 +1,6 @@
 __NOTOC__
 
-[[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Development Environment Setup</font>
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/universAAL_logo.png|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Development Environment Setup</font>
 
 == Introduction ==
 After you have [[RD First Steps |registered yourself]] to the universAAL project, now it's time to set up your development environment for the development of universAAL-based applications. This involves the installation of the Java JDK, the installation of the Eclipse IDE, and the installation of the universAAL AAL Suite.

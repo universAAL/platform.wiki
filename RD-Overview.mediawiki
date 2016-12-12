@@ -1,5 +1,5 @@
 __NOTOC__
-[[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL-logo-centered.jpg|165px|middle]]
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/universAAL_logo.png|165px|middle]]
 
 == Introduction & a bit of history ==
 Hi and welcome to the introductory chapter of the universAAL Reference Documentation. This first chapter is meant to provide you with the "big picture": what is the universAAL platform, what does it do, and how does it work? For this first chapter, we will try to remain as non-technical as possible.

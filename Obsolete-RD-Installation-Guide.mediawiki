@@ -2,7 +2,7 @@ page editor: [http://forge.universaal.org/gf/user/michele/ Michele Girolami] | l
 <hr>
 <br>
 <br>
-[[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Installing and running in Karaf</font>
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/universAAL_logo.png|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Installing and running in Karaf</font>
 <br>
 <br>
 <br>

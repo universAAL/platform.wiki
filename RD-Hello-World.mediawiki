@@ -1,6 +1,6 @@
 __NOTOC__
 
-[[https://raw.githubusercontent.com/wiki/universAAL/platform/UAAL-logo-centered.jpg|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Hello World!</font>
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/universAAL_logo.png|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Hello World!</font>
 
 == Introduction ==
 In this chapter, we will make use of the [[RD Development Environment |previously installed]] AAL Studio tools to create a first and very simple universAAL-based application. Honoring an age-old tradition, this first application will be a "Hello World"-ish application, which means that it will do little more than to print "Hello World" to your screen. 
