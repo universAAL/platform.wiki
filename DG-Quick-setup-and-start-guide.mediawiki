@@ -11,7 +11,7 @@ These instructions are for developers willing to build the uAAL source code them
 #**[http://depot.universaal.org/maven-repo/snapshots/ http://depot.universaal.org/maven-repo/snapshots/]
 #**[http://depot.universaal.org/maven-repo/thirdparty/ http://depot.universaal.org/maven-repo/thirdparty/]
 #**[http://depot.universaal.org/maven-repo/thirdparty-snapshots/ http://depot.universaal.org/maven-repo/thirdparty-snapshots/]
-#*You can find an example file in [https://github.com/universAAL/maven/tree/master/maven-repo-settings/settings.xml].
+#*You can find an example file to see how to do it (or copy it directly) in [https://github.com/universAAL/maven/tree/master/maven-repo-settings/settings.xml].
 #'''Install Eclipse IDE'''
 #*Any other Java IDE can be used as long as you can create OSGi bundles and handle Maven projects with it. UniversAAL recommends Eclipse IDE, and the instructions here refer to it. Download it from [https://eclipse.org/downloads/ https://eclipse.org/downloads/]
 #*'''If''' you plan to use the '''modeling and conversion tools from AAL Studio''', you will need specifically Eclipse version 3.7.2.
