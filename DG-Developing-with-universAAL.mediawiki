@@ -235,7 +235,7 @@ Restrictions in a Pattern work in an AND fashion, they all must be met to pass t
  // This first pattern is for events about Lights from Gauge Providers. Notice how ContextEvent is the root for Restrictions
  cep[0] = new ContextEventPattern();
  cep[0].addRestriction(MergedRestriction.getAllValuesRestriction(ContextEvent.PROP_RDF_SUBJECT, LightSource.MY_URI));
- cep[0].addRestriction(MergedRestriction.getFixedValueRestriction(ContextProvider.PROP_CONTEXT_PROVIDER_TYPE, ContextProviderType.reasoner).appendTo(
+ cep[0].addRestriction(MergedRestriction.getFixedValueRestriction(ContextProvider.PROP_CONTEXT_PROVIDER_TYPE, ContextProviderType.gauge).appendTo(
    MergedRestriction.getAllValuesRestriction(ContextEvent.PROP_CONTEXT_PROVIDER,ContextProvider.MY_URI),new String[] { ContextEvent.PROP_CONTEXT_PROVIDER,
    ContextProvider.PROP_CONTEXT_PROVIDER_TYPE }));
  // The second pattern is for events about any brightness change
