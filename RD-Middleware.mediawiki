@@ -105,7 +105,7 @@ and type
 
 * You need to add a special property before starting Karaf:
 On Linux export this variable from the console:
- export JAVA_OPTS='-Djava.net.preferIPv4Stack=true -Dnet.slp.port=5555 -Dnet.slp.intefaces=127.0.0.1'
+ export JAVA_OPTS='-Djava.net.preferIPv4Stack=true -Dnet.slp.port=5555 -Dnet.slp.interfaces=127.0.0.1'
 
 On Windows append thhe following property at the end of the configuration file:
  universaal-3.2.0-on-karaf/etc/system.properties
