@@ -107,13 +107,12 @@ and type
 On Linux export this variable from the console:
  export JAVA_OPTS='-Djava.net.preferIPv4Stack=true -Dnet.slp.port=5555 -Dnet.slp.interfaces=127.0.0.1'
 
-On Windows append thhe following property at the end of the configuration file:
- universaal-3.2.0-on-karaf/etc/system.properties
- -Dnet.slp.interfaces=127.0.0.1
+Alternatively, and on Windows, append the following property at the end of the configuration file ''universaal-3.2.0-on-karaf/etc/system.properties'' :
+ net.slp.interfaces=127.0.0.1
 
-* To [http://jgroups.org/tutorial/index.html#_using_jgroups_without_a_network  disable JGroups broadcasting] of messaging to the network you need to add these 2 properties:
+* To [http://jgroups.org/tutorial/index.html#_using_jgroups_without_a_network  disable JGroups broadcasting] of messaging to the network you need to add this property:
 
- -Djgroups.bind_addr=127.0.0.1 -Djava.net.preferIPv4Stack=true
+ jgroups.bind_addr=127.0.0.1
 
 * Run the [[Karaf-runner|universAAL release]]
 
