@@ -103,13 +103,17 @@ Usually you need to move to the pom directory,
 and type
  mvn install [optionally if tests fail, '''mvn -DskipTests install''']
 
-* You need to add a special property before starting Karaf:
+* To desable SLP, You need to add a special property before starting Karaf:
 On Linux export this variable from the console:
  export JAVA_OPTS='-Djava.net.preferIPv4Stack=true -Dnet.slp.port=5555 -Dnet.slp.interfaces=127.0.0.1'
 
 On Windows append thhe following property at the end of the configuration file:
  universaal-3.2.0-on-karaf/etc/system.properties
  -Dnet.slp.interfaces=127.0.0.1
+
+* To [http://jgroups.org/tutorial/index.html#_using_jgroups_without_a_network  disable JGroups broadcasting] of messaging to the network you need to add these 2 properties:
+
+ -Djgroups.bind_addr=127.0.0.1 -Djava.net.preferIPv4Stack=true
 
 * Run the [[Karaf-runner|universAAL release]]
 
