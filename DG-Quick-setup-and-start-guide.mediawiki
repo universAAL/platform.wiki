@@ -32,7 +32,7 @@ These instructions are for developers willing to build the uAAL source code them
 #*First configure Karaf and uAAL with the configuration files and folders in ''etc'' folder, but by default distros are properly set up for common usage.
 #*Open the Karaf distro folder, go to ''bin'' folder and execute the ''karaf'' script that fits your OS.
 #'''Install uAAL features'''
-#*The first time you run the Karaf distro it is empty. You have to install some uAAL features to run uAAL. Type ''features:list |grep AAL'' to get a list of uAAL features available.
+#*Depending on which distro you downloaded, it may be empty the first time you run it. To install uAAL, or additional features if it is already installed, type ''features:list |grep AAL'' to get a list of uAAL features available.
 #*Each feature installs everything it needs to run, i.e. if you choose an ontology feature, it will install all uAAL and all needed ontologies before it. The "uAAL-Basic.Coordinator" feature is the recommended core for typical basic runs.
 #'''Install your apps'''
 #*Once you have developed your apps, you can install them in the Karaf distro through different methods:
