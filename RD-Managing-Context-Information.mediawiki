@@ -186,8 +186,8 @@ You already know that Context Publishers need to specify the Context Events that
 7.20: }
 </pre>
 <br>
-'''Note:''' for understanding the theoretical basis of the design decisions, please refer to [http://forge.universaal.org/gf/project/uaal_context/docman/?action=DocmanFileEdit&id=11 this paper], especially the following sections are still very much valid for getting the big picture related to context management in universAAL, although the paper was written during the preceding project PERSONA:
+<!--'''Note:''' for understanding the theoretical basis of the design decisions, please refer to [http://forge.universaal.org/gf/project/uaal_context/docman/?action=DocmanFileEdit&id=11 this paper], especially the following sections are still very much valid for getting the big picture related to context management in universAAL, although the paper was written during the preceding project PERSONA:
 * High-level requirements: four bullets in the very end of section [http://forge.universaal.org/gf/download/docmanfileversion/14/525/CASF1.pdf 2 Related Work]
 * Section [http://forge.universaal.org/gf/download/docmanfileversion/15/526/CASF2.pdf 3.2 Basic Concepts]
 * Section [http://forge.universaal.org/gf/download/docmanfileversion/16/527/CASF3.pdf 3.3 The Role of the Middleware]
-* Section [http://forge.universaal.org/gf/download/docmanfileversion/17/528/CASF4.pdf 3.5 Special Components]
+* Section [http://forge.universaal.org/gf/download/docmanfileversion/17/528/CASF4.pdf 3.5 Special Components]-->
