@@ -1,2 +1,2 @@
 '''Found a problem?'''
-* Report missing, outdated or wrong documentation creating an [https://github.com/universAAL/platform/issues Issue] with the "documentation" tag
+* Report suggestions, missing, outdated or wrong documentation creating an [https://github.com/universAAL/platform/issues Issue] with "documentation" tag
