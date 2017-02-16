@@ -9,4 +9,5 @@
 * [http://depot.universaal.org/Resources/app-doc/latest/  JavaDoc for application developers]
 * [[RD Troubleshooting | Troubleshooting]]
 
-
+'''Found a problem?'''
+* Report missing, outdated or wrong documentation creating an [https://github.com/universAAL/platform/issues Issue] with the "documentation" tag
