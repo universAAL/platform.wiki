@@ -52,7 +52,7 @@ You already know that Context Publishers are applications that send a special ty
 1.06:       ContextProvider myContextProvider = new ContextProvider(
 1.07:          "http://ontology.universAAL.org/LightingServer.owl#LightingContextProvider");
 1.08:       myContextProvider.setType(ContextProviderType.controller);
-1.09:       myContextProvider.setProvidedEvents(new ContextEventPattern[]{});
+1.09:       myContextProvider.setProvidedEvents(new ContextEventPattern[]{new ContextEventPattern()});
 1.10:       myContextPublisher = new DefaultContextPublisher(context, myContextProvider);
 1.11:    }
 1.12: }
