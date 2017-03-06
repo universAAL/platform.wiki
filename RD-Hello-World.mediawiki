@@ -123,6 +123,9 @@ The process of compiling and running a universAAL-based application is, alas, a 
 
 To compile your application, right-click on your project in Package Explorer and select ''Run As -> 8 Maven install''; you will then see the message "BUILD SUCCESS" in the console. The building of your application may take a minute, or two.
 <br>
+
+'''We are currently updating the universAAL AAL Studio Build and Run tools. For deploying and running the "Hello World" in the next steps, please follow the instructions for [[DG-Quick-setup-and-start-guide#Setup_build_run_and_debug_in_OSGI|running and deploying in karaf]] (You can start from step 6 if you followed the Hello World instructions so far). To run the Hello World easily you just need to take the .jar file in the project's "target" folder and place it in Karaf's "deploy" folder.'''
+
 <br>
 == Copying configuration files ==
 Some configuration files are needed which you have to manually copy to the correct directory. The latest configuration files are in the distro.pax repository, branch ''[https://github.com/universAAL/distro.pax/tree/rundir rundir]''; just copy this whole folder to your workspace directory, i.e. the path of your current workspace should be ''c:\universAAL\workspaces\training'', so you have to copy the rundir to ''c:\universAAL\workspaces\training\rundir''. The path of the rundir can be changed, but the tool for creating Run Configurations (see next section) has this setting as default value.
