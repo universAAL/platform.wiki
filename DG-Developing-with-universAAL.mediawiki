@@ -316,13 +316,11 @@ A Profile is created by first defining which Service Ontology is being used as s
    static {
       // Extend Lighting without an Ontology class. Use uAAL context from Activator
       OntologyManagement.getInstance().register(Activator.moduleContext,
-		new SimpleOntology(MY_URI, Lighting.MY_URI,
-			new ResourceFactory() {
-			    public Resource createInstance(String classURI,
-				    String instanceURI, int factoryIndex) {
-				return new ProvidedLightingService(instanceURI);
-			    }
-			}));
+         new SimpleOntology(MY_URI, Lighting.MY_URI, new ResourceFactory() {
+         public Resource createInstance(String classURI,
+         String instanceURI, int factoryIndex) {
+         return new ProvidedLightingService(instanceURI);}
+         }));
       // Custom restriction to say it only controls light bulbs
       addRestriction(MergedRestriction.getFixedValueRestriction(LightSource.PROP_HAS_TYPE, ElectricLight.lightBulb),
          new String[] { Lighting.PROP_CONTROLS, LightSource.PROP_HAS_TYPE }, myRestrictions);
