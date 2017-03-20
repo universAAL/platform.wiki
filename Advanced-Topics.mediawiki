@@ -4,7 +4,7 @@ The section covers additional aspects and components of the platform that experi
 ** [[RD Core AAPI | Annotation-based API for Service Bus]]
 * Running in different [[RD Container|Container]]s
 ** [[Karaf-runner|Apache Karaf]]
-** [[External Runners|Pax Runner]]
+** [https://github.com/universAAL/distro.pax/wiki Pax Runner]
 ** [http://github.com/universAAL/nativeandroid Native Android]
 * Configuration
 ** [[RD Configuration FW| Configuration Framework]]
