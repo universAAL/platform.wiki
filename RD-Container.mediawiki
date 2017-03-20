@@ -10,7 +10,7 @@ As universAAL uses a modular design approach with the ability to add, remove, an
 ** Apache Felix in Eclipse: using Felix is the easiest way as it is directly integrated into Eclipse. universAAL provides some tools that integrate in Eclipse Run Configurations as additional tabs to ease the usage in Eclipse; this was described already in previous chapters (see also [[RD AAL Studio Runtime Support|Runtime Support]] tool description):
 *** The "Pax Runner"-tab (introduced in the [[RD Lighting Example 2|The Lighting Example (Part 2) ]] section) provides a comfortable way to create the list of bundles to run. All bundles need to be provided in the list.
 *** The "uAAL Runner"-tab (introduced in the [[RD Hello World|Hello World]] section) is a universAAL-specific modification of the Pax Runner. You only need to select the projects in your Eclipse workspace and the middleware version to use and the tool resolves all dependencies.
-** [[External Runners|External Runner]]: can be used to run universAAL outside of Eclipse.
+** [https://github.com/universAAL/distro.pax/wiki External Runner]: can be used to run universAAL outside of Eclipse.
 ** [[Karaf-runner|Apache Karaf]]: Karaf is a branch of Felix and provides some additional features. It is used in universAAL, e.g., to realize the deployment of new bundles. It is not integrated in Eclipse but was selected as the target container for universAAL.
 * Android<br>There are two versions available:
 ** [http://forge.universaal.org/gf/project/android/ OSGi over Android]: provides an OSGi container on top of Android. OSGi bundles can be used directly. This is mostly for development and testing purposes only. The final execution in Android will use the Native version:
