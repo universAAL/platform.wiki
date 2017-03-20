@@ -1,5 +1,0 @@
-The tool uses the Pax Runner specifications and runtime to start an OSGi application and it is dedicated to the special needs of universAAL.
-
-The video-tutorial below will guide you through the process of using the tool.
-
-[http://forge.universaal.org/mediawiki/images/player.swf?file=uaal_pax_runner_v2.flv Video]

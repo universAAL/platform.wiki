@@ -1,9 +1,0 @@
-This AAL Studio tool makes it easy to create new universAAL-compliant projects by providing a skeleton project with all the files you need and initial content to make the project work in universAAL.
-
-The tool provides wizards for creating universAAL resources in the Eclipse workspace. The Project wizard would generate a blank new universAAL  project in the workspace, ready to develop universAAL applications or components upon it.  
-
-The video-tutorial below will guide you through the process of using Project and Item wizard.
-
-<b>Note: the example names used in the examples below are inspired by the Lighting example or other examples. To avoid any conflicts with the existing ontologies and examples, please select your own unique identifiers for group id and/or artefact id when creating new ontologies and services.</b>
-
-[http://forge.universaal.org/mediawiki/images/player.swf?file=project_item_wizard_v2.flv Video]

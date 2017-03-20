@@ -1,9 +1,0 @@
-The conformance tools provide all necessary to guarantee that the code adhere to some constraints:
-* Naming convention check: Provide support to check convention infringement in naming definition, i.e. long names or abbreviations.
-* Programming style check: Support to adopt specific convention in coding, i.e. correct use of brackets, white spaces or indent.
-* Programming problems: Support to find dead code, incorrect logical statements, duplicate code or tenuous code.
-
-The video-tutorial below will guide you through the process of using the tool.
-
-<br>
-[http://forge.universaal.org/mediawiki/images/player.swf?file=conformance_v2.flv Video]

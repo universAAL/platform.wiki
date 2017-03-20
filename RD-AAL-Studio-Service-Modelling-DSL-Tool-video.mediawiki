@@ -1,7 +1,0 @@
-The Service Modelling DSL tool allows the creation of Service Profiles and basic supporting java files. The service model is defined based on a UML ontology model created using the Ontology Modelling Tool.
-
-The video-tutorial below will guide you through the process of using the tool.
-
-<b>Note: the example names used in the examples below are inspired by the Lighting example or other examples. To avoid any conflicts with the existing ontologies and examples, please select your own unique identifiers for group id and/or artefact id when creating new ontologies and services.</b>
-
-[http://forge.universaal.org/mediawiki/images/player.swf?file=service_modelling_dsl_v2.flv Video]

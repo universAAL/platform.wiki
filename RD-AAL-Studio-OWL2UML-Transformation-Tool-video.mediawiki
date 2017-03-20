@@ -1,5 +1,0 @@
-This AAL Studio tool is intended to simplify the usage of ontologies while developing uAAL services, applications and/or platform components. The tool offers the ability to transform any OWL ontology file in RDF/XML format into UML2 file (without the UML graphical representation part).
-
-The video-tutorial below will guide you through the process of using the tool.
-
-[http://forge.universaal.org/mediawiki/images/player.swf?file=owl2uml_transformation_v2.flv Video]
