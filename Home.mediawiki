@@ -34,8 +34,8 @@ This is a quick reference guide for the most relevant wikis in our repositories 
 *[https://github.com/universAAL/service/wiki SERVICE]: Details on how [https://github.com/universAAL/service/wiki/Service-Management service matchmaking] works in universAAL middleware, and how it can be used to [https://github.com/universAAL/service/wiki/Service-Orchestration orchestrate] services (legacy documentation).
 *[https://github.com/universAAL/ui/wiki UI]: the [https://github.com/universAAL/ui/wiki/UI-Framework User Interface Framework] that allows defining custom application UI and [https://github.com/universAAL/ui/wiki/Implementing-gui.swing-LAF-Packages custom renderers] for it.
 *[https://github.com/universAAL/security/wiki SECURITY]: How to implement security mechanisms in your universAAL applications using [https://github.com/universAAL/security/wiki/Multi-Factor-Authentication Multi-factor Authentication] and [https://github.com/universAAL/security/wiki/User-Authentication-and-Session-Management Session Management].
-*[https://github.com/universAAL/tools.eclipse-plugins/wiki ECLIPSE-TOOLS]: List and instructions for the universAAL Developer Tools available in the AAL Studio plugin for Eclipse
-*[https://github.com/universAAL/tools/wiki TOOLS]: List and instructions for the universAAL Developer Tools available in to be run with the middleware
+*[https://github.com/universAAL/tools.eclipse-plugins/wiki ECLIPSE TOOLS]: List and instructions for the universAAL Developer Tools available in the AAL Studio plugin for Eclipse
+*[https://github.com/universAAL/tools/wiki RUNTIME TOOLS]: List and instructions for the universAAL Developer Tools available in to be run with the middleware
 *There are other additional repositories mostly used internally or referenced when needed, like the uAAL-specific Maven build tools ([https://github.com/universAAL/maven/wiki MAVEN]) or the simplified programming API ([https://github.com/universAAL/utilities/wiki UITILITIES]).
 
 <!--=== General FAQ ===
