@@ -1,5 +1,0 @@
-The purpose of the Log Monitor tool is to make it possible for the developer of AAL applications to monitor important events when debugging or running an application. In particular, it will make it possible to view the messages that are exchanged on the busses of the middleware.
-
-The video-tutorial below will guide you through the process of using the tool.
-
-[http://forge.universaal.org/mediawiki/images/player.swf?file=log_monitor_v2.flv Video]
