@@ -6,7 +6,6 @@ The basic tutorial comes in two flavours: the Developer Guide is a bit more comp
 * [[Developer Guide|Developer Guide]] <!--(by Alvaro)-->
 * [[Developer Handbook|Advanced Developer Handbook]] <!--(by Tim et.al.)-->
 * [[Advanced Topics|Advanced Topics & Managers]]
-* [[Lifecycle|Lifecycle & Tools]]
 
 === Links ===
 The section contains mostly links to additional resources such as forums, bug trackers and the like. 
