@@ -2,7 +2,6 @@
 * [[Developer Guide|Developer Guide]]
 * [[Developer Handbook|Developer Handbook]]
 * [[Advanced Topics|Advanced Topics & Managers]]
-* [[Lifecycle|Lifecycle & Tools]]
 
 '''Support:'''
 * [[RD Release History | Release History]] and [[Transfer | Transfer Instructions]]
