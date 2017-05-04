@@ -94,7 +94,7 @@ What you should remember from this first lesson on universAAL is that it is the 
 * [[Developer Handbook 11 draft|Chapter 11 - Context History Entrepôt]]
 * [[Developer Handbook 12 draft|Chapter 12 - Situation Reasoner]]
 * [[Developer Handbook 13 draft|Chapter 13 - AAL Space Orchestrator]]
-* [[Developer Handbook 14 draft|Chapter 14 - AAL Space Gateway]]
+* [[Developer Handbook 14 draft|Chapter 14 - uSpace Gateway]]
 * [[Developer Handbook 15 draft|Chapter 15 - Space Admin Gateway]]
 '''''Part Three - Advanced Topics'''''
 * [[Developer Handbook 16 draft|Chapter 16 - Advanced Ontologies]]
