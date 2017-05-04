@@ -2,7 +2,7 @@ __NOTOC__
 A uAAL Application is the software part of an AAL Service, and is understood as a piece of software that communicates with others by making use of the uAAL Execution Platform. A Manager is an Application that is part of the platform itself and is necessary for its proper operation, or provides relevant basic services or events for other applications. Here is a list of some of the most relevant, but there are many other useful Managers, each hosted in the appropraite universAAL repository. Be sure to check their Wiki pages.
 
 ==[https://github.com/universAAL/remote/wiki/AAL-Space-Gateway Remote Gateway]==
-A Gateway Manager that connects nodes in different networks so they belong to the same AAL Space, or connects different independent AAL Spaces to a centralized AAL Space in a server. This enables the deployment of cloud-based solutions by introducing multi-tenancy support.
+A Gateway Manager that connects nodes in different networks so they belong to the same uSpace, or connects different independent uSpaces to a centralized uSpace in a server. This enables the deployment of cloud-based solutions by introducing multi-tenancy support.
 
 ==[https://github.com/universAAL/remote/wiki/Remote-API Remote API]==
 The Remote API allows to access an instance of universAAL running in a server, by calling the basic functionality of the buses through a HTTP-accessible API.
@@ -17,4 +17,4 @@ The Manager in charge of the persistent storage of Context information and histo
 A generic purpose reasoner (gets some basic context information and elaborates new information out of it). Applications can use it to set up their own reasoning rules.
 
 ==[https://github.com/universAAL/context/wiki/Profiling-Server Profiling] and [https://github.com/universAAL/context/wiki/AAL-Space-Server Space Servers]==
-The Profiling Server is a Manager that helps applications deal with profile-related information stored in the Context History Entrepot, including users, their information and their profiles. The Space Server is the same but deals with information about the AAL Space and its environment rather than the user.
+The Profiling Server is a Manager that helps applications deal with profile-related information stored in the Context History Entrepot, including users, their information and their profiles. The Space Server is the same but deals with information about the uSpace and its environment rather than the user.

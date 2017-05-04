@@ -95,9 +95,9 @@ In the Karaf shell you should see this:
 
 So far so good. You have successfully installed the core universAAL features in particular your Karaf distro did the following steps:
 * downloading all the OSGi bundles needed by the uAAL-SingleNode.Development features 
-* discovering already existing AAL Spaces matching with the default AAL Space configuration. The default configuration file is placed here:
+* discovering already existing uSpaces matching with the default uSpace configuration. The default configuration file is placed here:
  support-release/etc/Home.space
-* creating a new AAL Space and creating the required IPv4-based communication channels.
+* creating a new uSpace and creating the required IPv4-based communication channels.
 
 You can double-check that the universAAL feature is correctly installed by issuing the following command on the karaf console
  karaf@uAAL>features:list
@@ -141,7 +141,7 @@ Ontologies (responsible Álvaro Fides Valero @Alfiva ):
 Remote interoperability (responsible Álvaro Fides Valero @Alfiva ):
 
  karaf@uAAL>features:list -i | grep uAAL-RI.Service
- [installed  ] [3.2.0 ] uAAL-RI.Service.Gateway  universAAL-RemoteInteroperability  AALSpace to\from web services.
+ [installed  ] [3.2.0 ] uAAL-RI.Service.Gateway  universAAL-RemoteInteroperability  uSpace to\from web services.
 
 User interface (responsible Alejandro Medrano @amedreanogil )
 

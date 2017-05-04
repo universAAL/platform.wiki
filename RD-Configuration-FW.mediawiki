@@ -6,13 +6,13 @@ The universAAL configuration Framework has two features that no other configurat
 *'''Distribution''': The ability of sharing and managing configuration In a distributed environment i.e: exchanging configuration information between nodes in the same network.
 *'''Semantic''': The units of configuration can be described, in fact is mandatory for all to provide a human readable description, and in the case of parameters their type can be specified.
 
-An AALSpace is a universAAL concept, it contains one or more instances of universAAL middleware (or nodes) each instance can contain many modules that can interact which each other, and not restricted to the modules residing in the same instance but, thanks to the middleware, any module in the AALSpace.
+An uSpace is a universAAL concept, it contains one or more instances of universAAL middleware (or nodes) each instance can contain many modules that can interact which each other, and not restricted to the modules residing in the same instance but, thanks to the middleware, any module in the uSpace.
 
-The basic approach for configuration in universAAL is that each of the instances in the AALSpace will contain a special module, the Configuration Manager which, as its name implies it will manage the configuration of each instance, and collaboratively the configuration of the whole AALSpce. 
+The basic approach for configuration in universAAL is that each of the instances in the uSpace will contain a special module, the Configuration Manager which, as its name implies it will manage the configuration of each instance, and collaboratively the configuration of the whole AALSpce. 
 
 Modules that require configuration register the configuration they need in the Configuration Manager of their Instance. The Configuration Manager will have all the configuration entities that any of the modules in its instance may require stored; so when a module registers it can query this storage and provide the latest configuration (using a callback notification type mechanism). If there is no information, it will try to provide the default configuration (if the registering module provides it) and also store it as current configuration.
 
-Configuration Modules will distribute the configuration, enabling on one hand that certain types of configuration to be redundantly stored across all Configuration Managers in the AALSpace; and on the other Configuration Managers to change configuration remotely of other Configuration Managers.
+Configuration Modules will distribute the configuration, enabling on one hand that certain types of configuration to be redundantly stored across all Configuration Managers in the uSpace; and on the other Configuration Managers to change configuration remotely of other Configuration Managers.
 Configuration Managers offer an interface for Configuration Interfaces for human users to check and change configuration. Every time a user changes a configuration entity it is distributed, stored and the affected modules are notified with the change.
 
 ==Basic Application Developer Manual==
@@ -35,8 +35,8 @@ To uniquely identify each entity the Scope class is provided. Every Scope contai
 
 [[https://raw.githubusercontent.com/wiki/universAAL/platform/Scopes.png|center|thumb|600px|Figure 2: Scope definition overview]]
 
-*'''AALSpaceScope''': modules defining or consuming DEs from this scope are all over the AALSpace. The configuration described by this scope may apply to the AALSpace itself, in this case take care not confuse configuration with possible profiling definitions of the AALSpace itself. AALSpace scope can be seen as a global placeholder for configurations that apply all over the AALSpace.
-*'''ApplicationScope''': When configurations apply only for an application this scope should be used. The scope still applies to the whole AALSpace (it is distributed along all the instances). Application id is provided per application, this way two different applications can use the same scope id without interfering with each other, as long as their appId is different.
+*'''AALSpaceScope''': modules defining or consuming DEs from this scope are all over the uSpace. The configuration described by this scope may apply to the uSpace itself, in this case take care not confuse configuration with possible profiling definitions of the uSpace itself. uSpace scope can be seen as a global placeholder for configurations that apply all over the uSpace.
+*'''ApplicationScope''': When configurations apply only for an application this scope should be used. The scope still applies to the whole uSpace (it is distributed along all the instances). Application id is provided per application, this way two different applications can use the same scope id without interfering with each other, as long as their appId is different.
 *'''InstanceScope''': This scope is restricted to the instance itself. Therefore it will not be distributed (although it still can be queried and changed remotely). Modules inside the same instance can share the instance scope configurations. These configurations may configure the instance itself.
 *'''ApplicationPartScope''': The same as ApplicationScope, but one level of granularity finer, i.e: a part within an application can define its own scope, so it is not interfered by other parts’ configuration.
 *'''ModuleScope''': same as instance scope, but on a module level. This is the framework equivalent to OSGi configuration service, in the sense of a single module having a locally managed configuration space.

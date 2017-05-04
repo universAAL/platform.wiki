@@ -46,7 +46,7 @@ The universAAL middleware (see figure below) is a set of software arifacts that 
 The middleware provides:
 * Communication capabilities: AAL-aware nodes can send/receive messages across the network
 * Discovery capabilities: AAL-aware nodes can discover other nodes.
-* AAL-Space architecture: every AAL-aware node must join an AAL Space. An AAL-space is a set of AAL-aware nodes sharing some configurations, such configurations allow a node to interact with other nodes deployed in the same network. You can find here [http://forge.universaal.org/wiki/middleware:Design_Decisions_from_Consolidation]  more information about the AAL Space idea. 
+* uSpace architecture: every AAL-aware node must join an uSpace. An uSpace is a set of AAL-aware nodes sharing some configurations, such configurations allow a node to interact with other nodes deployed in the same network. You can find here [http://forge.universaal.org/wiki/middleware:Design_Decisions_from_Consolidation]  more information about the uSpace idea. 
 
 The architecture of the MW2.0 is modular, we distinguish among connectors, modules, broker and managers. Read this for more information about the architecture of the MW [http://forge.universaal.org/wiki/middleware:Design_Decisions_from_Consolidation].
 
@@ -106,22 +106,22 @@ As you can see this Karaf distro already contains the universAAL MW2.0, the LDDI
 *Now you can install and run the MW2.0 feature. From the Karaf console type:
  karaf@root> features:install uAAL-MW  
 
-At this point all the OSGi bundles that are configured in the MW2.0 feature are downloaded from the universAAL nexus repository '''OR''' fetched from you .m2 local directory. After few seconds you should see the creation of the AAL Space. See below:
+At this point all the OSGi bundles that are configured in the MW2.0 feature are downloaded from the universAAL nexus repository '''OR''' fetched from you .m2 local directory. After few seconds you should see the creation of the uSpace. See below:
 
 [[https://raw.githubusercontent.com/wiki/universAAL/platform/Run-MW.png|500px]]
 
-'''Browse the AAL Space'''
-* You can now browse the AAL Space by typing 
+'''Browse the uSpace'''
+* You can now browse the uSpace by typing 
  
  karaf@uAAL>universaal:spaces
 
-The output should be the list of AAL Spaces that the MW has discovered:
+The output should be the list of uSpaces that the MW has discovered:
 
 [[https://raw.githubusercontent.com/wiki/universAAL/platform/Spaces.png|500px]]
 
-The character '*' item menas that you join to this AAL Space 
+The character '*' item menas that you join to this uSpace 
 
-* You can list the Peers that join to the same AAL Space by typing
+* You can list the Peers that join to the same uSpace by typing
 
 [[https://raw.githubusercontent.com/wiki/universAAL/platform/Peers.png|500px]]
 
@@ -181,7 +181,7 @@ At this point you should see the creation of the channels:
 karaf@root> features:install uAAL-MW
 
  -------------------------------------------------------------------
- GMS: address=3d0d1d96-c6f9-4808-814d-462527dcd127, cluster=mw.modules.aalspacemodule.osgi, physical address=X.X.X.X:46566
+ GMS: address=3d0d1d96-c6f9-4808-814d-462527dcd127, cluster=mw.modules.uSpacemodule.osgi, physical address=X.X.X.X:46566
  -------------------------------------------------------------------
  -------------------------------------------------------------------
  GMS: address=3d0d1d96-c6f9-4808-814d-462527dcd127, cluster=mw.brokers.control.osgi, physical address=X.X.X.X:53846

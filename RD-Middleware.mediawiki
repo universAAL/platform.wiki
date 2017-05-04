@@ -11,7 +11,7 @@ The universAAL middleware relies on the following configuration files (universaa
 * Communication connector, it allows nodes to exchange messages over the network. The default communication connector is based on jGroups:
  universaal-3.2.0-on-karaf/etc/mw.connectors.communication.jgroups.core.cfg
 
-* Discovery connector, it allows node to discover and announce an AAL Space, the default discovery connector is based on SLP protocol:
+* Discovery connector, it allows node to discover and announce an uSpace, the default discovery connector is based on SLP protocol:
  universaal-3.2.0-on-karaf/etc/mw.connectors.discovery.slp.core.cfg
 
 * AAL Space manager, it controls and manages the creation or join/leave to/from an AAL Space
@@ -24,7 +24,7 @@ Note the following properties:
 * Deploy manager, it controls the installation and un-installation of AAL application in the MW (it is controlled by the uCC component)
  universaal-3.2.0-on-karaf/etc/mw.managers.deploy.core.cfg
 
-* AAL Space module
+* uSpace module
  universaal-3.2.0-on-karaf/etc/mw.modules.aalspace.core.cfg
 
 Moreover, the etc folder contains some directory containing some configuration file. In particular
@@ -63,7 +63,7 @@ You will see a huge list of features
  universaal-3.2.0-on-karaf/etc/system.properties
 
 In particular we added
-* the default SLP port used to announce and to discover AAL Spaces
+* the default SLP port used to announce and to discover uSpaces
  net.slp.port=5555
 * the default timeout for SLP
  net.slp.multicastTimeouts=500,750
@@ -162,7 +162,7 @@ At this point you should see the creation of the channels:
 karaf@root> features:install uAAL-MW
 
  -------------------------------------------------------------------
- GMS: address=3d0d1d96-c6f9-4808-814d-462527dcd127, cluster=mw.modules.aalspacemodule.osgi, physical address=X.X.X.X:46566
+ GMS: address=3d0d1d96-c6f9-4808-814d-462527dcd127, cluster=mw.modules.uSpacemodule.osgi, physical address=X.X.X.X:46566
  -------------------------------------------------------------------
  -------------------------------------------------------------------
  GMS: address=3d0d1d96-c6f9-4808-814d-462527dcd127, cluster=mw.brokers.control.osgi, physical address=X.X.X.X:53846
@@ -175,14 +175,14 @@ karaf@root> features:install uAAL-MW
  -------------------------------------------------------------------
 
 You can type the following universAAL OSGi commands.
-* List the AAL spaces:
+* List the uSpaces:
  karaf@root> universaal:spaces
  Found: 1 AAL Spaces
  ----------------------------------------
  * myHome3 - Super Domestic Home - 8888 - 3d0d1d96-c6f9-4808-814d-462527dcd127 - mw.modules.aalspacemodule.osgi - http://aaloa.isti.cnr.it/udp.xml
 In this case there exists just one AALSpace called : Super Domestic Home
  
-* List the remote or local peers that join to the same AALSpace
+* List the remote or local peers that join to the same uSpace
  karaf@root> universaal:peers
 
  karaf@root> universaal:peers 
@@ -218,32 +218,32 @@ in order to point to '''rundir''' folder different from the first instance
 === Isolating multiple universAAL instances ===
 For creating several instance of universAAL that DO NOT SHARE the same environment you need only to modify the file Home.space by changing the '''spaceId''' tag.
 
-Nevertheless, the current communication protocol will send data to all the AALSpace that are on the same network, so for isolating each AALSpace even at communication level (thus reducing the protocol overhead for discarding unneeded messages) you have to set either the property
+Nevertheless, the current communication protocol will send data to all the uSpace that are on the same network, so for isolating each uSpace even at communication level (thus reducing the protocol overhead for discarding unneeded messages) you have to set either the property
  jgroups.udp.mcast_port -> Identifies the destination port for multicast packet
 or
  jgroups.udp.mcast_addr -> Identifies the destination addres for multicast packet
 to a custom value. 
 
-'''IMPORTANT''': All the nodes that belong to the same AALSpace MUST share the same value of both the properties jgroups.udp.mcast_port and jgroups.udp.mcast_addr.
+'''IMPORTANT''': All the nodes that belong to the same uSpace MUST share the same value of both the properties jgroups.udp.mcast_port and jgroups.udp.mcast_addr.
 For example, on Linux you can start karaf with the following command:
  JAVA_OPTS="-Djgroups.udp.mcast_port=4521" bin/karaf
 
 
 === Discovery Connectors ===
 The discovery connector is responsible for:
-* announcing new AALSpace
-* queryng for an existing AALSpace
-* be notified about the existence of a new AALSpace
+* announcing new uSpace
+* queryng for an existing uSpace
+* be notified about the existence of a new uSpace
 
-The universAAL platform currently provides 3 AALSpace discovery connectors:
+The universAAL platform currently provides 3 uSpace discovery connectors:
 * SLP discovery connector: default one.
 * Fake discovery connector: it simulates the discovery process by using the Home.space configuration file.
-* jGroups discovery connector: it implements the discovery phase of the AALSpace by means of the jGroups protocol.
+* jGroups discovery connector: it implements the discovery phase of the uSpace by means of the jGroups protocol.
 
 ''' Configure Fake Discovery Connector (TO BE RELEASED)'''
-The Fake discovery connectors allows peers to join to the AALSpace configured statically in the Home.space configuration file.
+The Fake discovery connectors allows peers to join to the uSpace configured statically in the Home.space configuration file.
 In order to use it it's required to:
-* Know in advance if ID of the AALSpace coordinator: you can look at the file
+* Know in advance if ID of the uSpace coordinator: you can look at the file
  /etc/mw.managers.aalspace.osgi/peer.ids 
 placed in the Coordinator folder.
 * Add the following element to the Home.space configuration file of every Peer (in the Home.space file of the coordinator you are free to add or not the following spaceCoordinator element):

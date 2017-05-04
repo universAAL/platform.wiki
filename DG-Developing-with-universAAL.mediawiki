@@ -26,18 +26,18 @@ Regarding hardware sensor and actuator devices, these are connected through “e
 
 [[Adv-MW3.jpg]]
 
-===What is an AAL space===
-The uAAL platform defines the concept of ''AAL Space''. An AAL Space is a logical environment in which all uAAL Applications can communicate to each other and the platform through the same buses, seamlessly, regardless of the node or container they run within and the physical network beneath. The AAL Services provided by these applications are oriented to a specific human user (the Assisted Person) or set of users.
+===What is an uSpace===
+The uAAL platform defines the concept of ''uSpace''. An uSpace is a logical environment in which all uAAL Applications can communicate to each other and the platform through the same buses, seamlessly, regardless of the node or container they run within and the physical network beneath. The AAL Services provided by these applications are oriented to a specific human user (the Assisted Person) or set of users.
 
-The official definition of AAL Space by uAAL is “a smart environment centred on its human users in which a set of embedded networked artefacts, both hardware and software, collectively realize the paradigm of Ambient Intelligence, mainly by providing for context-awareness and personalization, reactivity, and pro-activity”.
+The official definition of uSpace by uAAL is “a smart environment centred on its human users in which a set of embedded networked artefacts, both hardware and software, collectively realize the paradigm of Ambient Intelligence, mainly by providing for context-awareness and personalization, reactivity, and pro-activity”.
 
 [[Adv-MW4.jpg]]
 
-The most typical Space is the Home of an Assisted Person, but other scenarios are possible in which an AAL Space can be set up in supermarkets, health care centres, hospitals, airports...
+The most typical Space is the Home of an Assisted Person, but other scenarios are possible in which an uSpace can be set up in supermarkets, health care centres, hospitals, airports...
 
 In every Space there is a single ''Coordinator'' node that takes care of creating it for the first time, keeps track of its status and ID, and acts as entry point for new nodes.
 
-Communication across different Spaces is not possible except through a special Manager called ''AAL Space Gateway'', which takes care of message exchanges and authorization between different Spaces. However it also takes care of connecting remote nodes that belong to the original Space, accomplishing a similar function to that of a VPN, when networked connection through Peering is not possible.
+Communication across different Spaces is not possible except through a special Manager called ''uSpace Gateway'', which takes care of message exchanges and authorization between different Spaces. However it also takes care of connecting remote nodes that belong to the original Space, accomplishing a similar function to that of a VPN, when networked connection through Peering is not possible.
 
 [[Adv-MW5.jpg]]
 

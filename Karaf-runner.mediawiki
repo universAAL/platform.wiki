@@ -169,7 +169,7 @@ which will output something like (actual versions, and IDs, might change):
 Some explanations:
 * by installing a Karaf feature, you are provisioning your Karaf installation with all the OSGi bundles associated with the feature it-self. In our case, you just downloaded dozen of OSGi bundles from the universAAL repositories and you installed them in the right order.
 
-* you are running the universAAL middleware, hence you've started a new node configured by default as COORDINATOR for the default [https://github.com/universAAL/middleware/wiki/Design-Decisions-from-Consolidation#AAL_Spaces| AAL Space]
+* you are running the universAAL middleware, hence you've started a new node configured by default as COORDINATOR for the default [https://github.com/universAAL/middleware/wiki/Design-Decisions-from-Consolidation#uSpaces| AAL Space]
 
 * your COORDINATOR created some communication channels, each of them is listening on a specific IP (X.X.X.X) and port (ex. 42883):
   -------------------------------------------------------------------

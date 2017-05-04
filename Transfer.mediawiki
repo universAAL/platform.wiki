@@ -220,7 +220,7 @@ If your code already used the old profiling ontology, when migrating to the new 
 * The concept '''ElderlyUser''' is now '''AssistedPerson'''
 * User and its siblings still have a '''hasProfile''' property. Take a look at the [https://github.com/universAAL/ontology/wiki/Profile new documentation] however, to see the details.
 * Profiles have sub-profiles, which are intended to hold application or domain-specific parameter data.
-* There are concepts for '''AALSpace''' and '''AALService''', but just like the '''User'''s they are '''''empty'''''. They have no parameters properties. These still have to be defined by their respective taskforces.
+* There are concepts for '''uSpace''' and '''AALService''', but just like the '''User'''s they are '''''empty'''''. They have no parameters properties. These still have to be defined by their respective taskforces.
 * Profiles don´t have parameter properties yet either. This means that all the parameters that used to be in the old profile ontology (like impairments for instance) are no longer available.
 * If you used a parameter that no longer exists, consider one of the following:
 ** If the parameters was application or domain-specific, consider creating a new sub-profile with the needed parameters, and then extend the profiling ontology.

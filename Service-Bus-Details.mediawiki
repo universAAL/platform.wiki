@@ -407,7 +407,7 @@ However, as these resource and values relate to each other through the property 
 This is an example for a ''complex output binding''.
 
 ===Running in distributed environments===
-The service bus in its current implementation (status: version 3.4.0) needs a coordinator, i.e. exactly one node in the AAL space must be configured as coordinator and all other nodes are non-coordinators. The coordinator takes over the role of a service registry. All registered profiles are managed at the coordinator and the matchmaking is done there.
+The service bus in its current implementation (status: version 3.4.0) needs a coordinator, i.e. exactly one node in the uSpace must be configured as coordinator and all other nodes are non-coordinators. The coordinator takes over the role of a service registry. All registered profiles are managed at the coordinator and the matchmaking is done there.
 
 By default, a node is a coordinator to simplify the setup for a development environment with only one node. All other nodes need to specify an environment variable (“org.universAAL.middleware.peer.is_coordinator”) that is set to false. You can specify this setting on command line via
  -Dorg.universAAL.middleware.peer.is_coordinator=false
