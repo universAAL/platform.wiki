@@ -14,7 +14,7 @@ The universAAL middleware relies on the following configuration files (universaa
 * Discovery connector, it allows node to discover and announce an uSpace, the default discovery connector is based on SLP protocol:
  universaal-3.2.0-on-karaf/etc/mw.connectors.discovery.slp.core.cfg
 
-* AAL Space manager, it controls and manages the creation or join/leave to/from an AAL Space
+* uSpace Manager, it controls and manages the creation or join/leave to/from an AAL Space
  universaal-3.2.0-on-karaf/etc/mw.managers.aalspace.core.cfg
 
 Note the following properties:
