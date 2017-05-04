@@ -199,7 +199,7 @@ You can type the following universAAL OSGi commands.
  Found: 1 AAL Spaces
  ----------------------------------------
  * myHome3 - Super Domestic Home - 8888 - 3d0d1d96-c6f9-4808-814d-462527dcd127 - mw.modules.aalspacemodule.osgi - http://aaloa.isti.cnr.it/udp.xml
-In this case there exists just one AALSpace called : Super Domestic Home
+In this case there exists just one uSpace called : Super Domestic Home
  
 * List the remote or local peers that join to the same AALSpace
  karaf@root> universaal:peers
