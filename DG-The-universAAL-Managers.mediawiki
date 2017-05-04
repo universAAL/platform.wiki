@@ -16,5 +16,5 @@ The Manager in charge of the persistent storage of Context information and histo
 ==[https://github.com/universAAL/context/wiki/Situation-Reasoner Situation Reasoner]==
 A generic purpose reasoner (gets some basic context information and elaborates new information out of it). Applications can use it to set up their own reasoning rules.
 
-==[https://github.com/universAAL/context/wiki/Profiling-Server Profiling] and [https://github.com/universAAL/context/wiki/AAL-Space-Server Space Servers]==
+==[https://github.com/universAAL/context/wiki/Profiling-Server Profiling] and [https://github.com/universAAL/context/wiki/uSpace-Server Space Servers]==
 The Profiling Server is a Manager that helps applications deal with profile-related information stored in the Context History Entrepot, including users, their information and their profiles. The Space Server is the same but deals with information about the uSpace and its environment rather than the user.
