@@ -137,6 +137,7 @@ Browse the [http://depot.universaal.org/Resources/maven-site/3.2.0/ project repo
 * Bug Fix #430 Bus Model Thread does not stop when closing
 * Bug Fix #393 Service Responses with multiple outputs may fail with >1 instances
 * Bug Fix #155 A problem with a message serialization
+* New Feature: Added Scoped Resources to support Multitenancy
 
 === Security ===
 === LDDI ===
