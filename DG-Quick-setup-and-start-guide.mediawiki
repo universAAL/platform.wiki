@@ -3,7 +3,7 @@ These instructions are for developers willing to build the uAAL source code them
 
 #'''Install Java JDK'''
 #*Download Java JDK (not JRE) from [http://www.oracle.com/technetwork/es/java/javase/downloads/index.html http://www.oracle.com/technetwork/es/java/javase/downloads/index.html]
-#*Versions: Currently Java 8 is not supported. The middleware is compatible with Java 1.5 and above, but different managers may require higher versions.
+#*Versions: The middleware is compatible with Java 1.5 and above, but different managers may require higher versions.
 #'''Install Maven'''
 #*If Maven is not included in your IDE, you can install it standalone from [http://maven.apache.org/download.cgi http://maven.apache.org/download.cgi]
 #*Once installed edit your settings.xml (typically in folder ''.m2'' in your user folder) and add uAAL repositories to the ''<nowiki><profile><repositories></nowiki>'' section:
