@@ -17,3 +17,119 @@
 | utilities  | [![Build Status](https://travis-ci.org/universAAL/utilities.svg?branch=master)](https://travis-ci.org/universAAL/utilities) [![codecov](https://codecov.io/gh/universAAL/utilities/branch/master/graph/badge.svg)](https://codecov.io/gh/universAAL/utilities) [![Coverage Status](https://coveralls.io/repos/github/universAAL/utilities/badge.svg?branch=master)](https://coveralls.io/github/universAAL/utilities?branch=master) |
 
 Note: the coverage status may not be correct, we are workin on it..
+
+
+# context
+![](http://depot.universaal.org/ci/ctxt.pom_coverage.png)
+![](http://depot.universaal.org/ci/ctxt.pom_cpd.png)
+![](http://depot.universaal.org/ci/ctxt.pom_findbugs.png)
+![](http://depot.universaal.org/ci/ctxt.pom_pmd.png)
+![](http://depot.universaal.org/ci/ctxt.pom_surefire.png)
+![](http://depot.universaal.org/ci/ctxt.pom_taglist.png)
+
+# itests
+![](http://depot.universaal.org/ci/itests.pom_checkstyle.png)
+![](http://depot.universaal.org/ci/itests.pom_coverage.png)
+![](http://depot.universaal.org/ci/itests.pom_cpd.png)
+![](http://depot.universaal.org/ci/itests.pom_findbugs.png)
+![](http://depot.universaal.org/ci/itests.pom_pmd.png)
+![](http://depot.universaal.org/ci/itests.pom_surefire.png)
+![](http://depot.universaal.org/ci/itests.pom_taglist.png)
+
+# lddi
+![](http://depot.universaal.org/ci/lddi.pom_checkstyle.png)
+![](http://depot.universaal.org/ci/lddi.pom_coverage.png)
+![](http://depot.universaal.org/ci/lddi.pom_cpd.png)
+![](http://depot.universaal.org/ci/lddi.pom_findbugs.png)
+![](http://depot.universaal.org/ci/lddi.pom_pmd.png)
+![](http://depot.universaal.org/ci/lddi.pom_surefire.png)
+![](http://depot.universaal.org/ci/lddi.pom_taglist.png)
+
+# maven
+![](http://depot.universaal.org/ci/maven.pom_checkstyle.png)
+![](http://depot.universaal.org/ci/maven.pom_cpd.png)
+![](http://depot.universaal.org/ci/maven.pom_findbugs.png)
+![](http://depot.universaal.org/ci/maven.pom_pmd.png)
+![](http://depot.universaal.org/ci/maven.pom_surefire.png)
+![](http://depot.universaal.org/ci/maven.pom_taglist.png)
+
+# middleware
+![](http://depot.universaal.org/ci/mw.pom_checkstyle.png)
+![](http://depot.universaal.org/ci/mw.pom_coverage.png)
+![](http://depot.universaal.org/ci/mw.pom_cpd.png)
+![](http://depot.universaal.org/ci/mw.pom_findbugs.png)
+![](http://depot.universaal.org/ci/mw.pom_pmd.png)
+![](http://depot.universaal.org/ci/mw.pom_surefire.png)
+![](http://depot.universaal.org/ci/mw.pom_taglist.png)
+
+# ontology
+![](http://depot.universaal.org/ci/ont.pom_checkstyle.png)
+![](http://depot.universaal.org/ci/ont.pom_coverage.png)
+![](http://depot.universaal.org/ci/ont.pom_cpd.png)
+![](http://depot.universaal.org/ci/ont.pom_findbugs.png)
+![](http://depot.universaal.org/ci/ont.pom_pmd.png)
+![](http://depot.universaal.org/ci/ont.pom_surefire.png)
+![](http://depot.universaal.org/ci/ont.pom_taglist.png)
+
+# remote
+![](http://depot.universaal.org/ci/ri.pom_checkstyle.png)
+![](http://depot.universaal.org/ci/ri.pom_coverage.png)
+![](http://depot.universaal.org/ci/ri.pom_cpd.png)
+![](http://depot.universaal.org/ci/ri.pom_findbugs.png)
+![](http://depot.universaal.org/ci/ri.pom_pmd.png)
+![](http://depot.universaal.org/ci/ri.pom_surefire.png)
+![](http://depot.universaal.org/ci/ri.pom_taglist.png)
+
+# samples
+![](http://depot.universaal.org/ci/samples.pom_checkstyle.png)
+![](http://depot.universaal.org/ci/samples.pom_coverage.png)
+![](http://depot.universaal.org/ci/samples.pom_cpd.png)
+![](http://depot.universaal.org/ci/samples.pom_findbugs.png)
+![](http://depot.universaal.org/ci/samples.pom_pmd.png)
+![](http://depot.universaal.org/ci/samples.pom_surefire.png)
+![](http://depot.universaal.org/ci/samples.pom_taglist.png)
+
+# security
+![](http://depot.universaal.org/ci/security.pom_checkstyle.png)
+![](http://depot.universaal.org/ci/security.pom_coverage.png)
+![](http://depot.universaal.org/ci/security.pom_cpd.png)
+![](http://depot.universaal.org/ci/security.pom_findbugs.png)
+![](http://depot.universaal.org/ci/security.pom_pmd.png)
+![](http://depot.universaal.org/ci/security.pom_surefire.png)
+![](http://depot.universaal.org/ci/security.pom_taglist.png)
+
+# service
+![](http://depot.universaal.org/ci/srvc.pom_checkstyle.png)
+![](http://depot.universaal.org/ci/srvc.pom_coverage.png)
+![](http://depot.universaal.org/ci/srvc.pom_cpd.png)
+![](http://depot.universaal.org/ci/srvc.pom_findbugs.png)
+![](http://depot.universaal.org/ci/srvc.pom_pmd.png)
+![](http://depot.universaal.org/ci/srvc.pom_surefire.png)
+![](http://depot.universaal.org/ci/srvc.pom_taglist.png)
+
+# tools.runtime
+![](http://depot.universaal.org/ci/tools.pom_checkstyle.png)
+![](http://depot.universaal.org/ci/tools.pom_coverage.png)
+![](http://depot.universaal.org/ci/tools.pom_cpd.png)
+![](http://depot.universaal.org/ci/tools.pom_findbugs.png)
+![](http://depot.universaal.org/ci/tools.pom_pmd.png)
+![](http://depot.universaal.org/ci/tools.pom_surefire.png)
+![](http://depot.universaal.org/ci/tools.pom_taglist.png)
+
+# ui
+![](http://depot.universaal.org/ci/ui.pom_checkstyle.png)
+![](http://depot.universaal.org/ci/ui.pom_coverage.png)
+![](http://depot.universaal.org/ci/ui.pom_cpd.png)
+![](http://depot.universaal.org/ci/ui.pom_findbugs.png)
+![](http://depot.universaal.org/ci/ui.pom_pmd.png)
+![](http://depot.universaal.org/ci/ui.pom_surefire.png)
+![](http://depot.universaal.org/ci/ui.pom_taglist.png)
+
+# utilities
+![](http://depot.universaal.org/ci/utilities.pom_checkstyle.png)
+![](http://depot.universaal.org/ci/utilities.pom_coverage.png)
+![](http://depot.universaal.org/ci/utilities.pom_cpd.png)
+![](http://depot.universaal.org/ci/utilities.pom_findbugs.png)
+![](http://depot.universaal.org/ci/utilities.pom_pmd.png)
+![](http://depot.universaal.org/ci/utilities.pom_surefire.png)
+![](http://depot.universaal.org/ci/utilities.pom_taglist.png)
