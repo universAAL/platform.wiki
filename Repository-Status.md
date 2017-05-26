@@ -20,6 +20,7 @@ Note: the coverage status may not be correct, we are workin on it..
 
 
 # context
+![](http://depot.universaal.org/ci/get_img.php?img=ctxt.pom_checkstyle.png)
 ![](http://depot.universaal.org/ci/get_img.php?img=ctxt.pom_coverage.png)
 ![](http://depot.universaal.org/ci/get_img.php?img=ctxt.pom_cpd.png)
 ![](http://depot.universaal.org/ci/get_img.php?img=ctxt.pom_findbugs.png)
