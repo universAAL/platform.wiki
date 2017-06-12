@@ -1,4 +1,4 @@
 '''Found a problem?'''
 * Report suggestions, missing, outdated or wrong documentation creating an [https://github.com/universAAL/platform/issues Issue] with "documentation" tag
 
-[[https://ga-beacon.appspot.com/UA-68649301-2/platform.png?useReferer]]
+[[https://ga-beacon.appspot.com/UA-68649301-2/platform?useReferer&useless.png|15px]]
