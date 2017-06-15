@@ -2,7 +2,7 @@
 These instructions are for developers willing to implement their own applications over universAAL. It describes the steps necessary to develop with universAAL running on OSGi. There is also a port to Android available, which is described in the [https://github.com/universAAL/nativeandroid/wiki Native Android] wiki pages.
 
 #'''Install Java JDK'''
-#*Download Java JDK (not JRE) from [http://www.oracle.com/technetwork/es/java/javase/downloads/index.html http://www.oracle.com/technetwork/es/java/javase/downloads/index.html]<br>Java 8 is recommended.
+#*Download Java JDK (not JRE) from [http://www.oracle.com/technetwork/java/javase/downloads/index.html http://www.oracle.com/technetwork/java/javase/downloads/index.html]<br>Java 8 is recommended.
 #*Versions: The middleware is compatible with Java 1.5 and above, but different managers may require higher versions.
 
 #'''Install Maven''' (optional, but highly recommended)
