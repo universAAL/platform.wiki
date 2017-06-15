@@ -3,7 +3,7 @@
 == Introduction ==
 Now it's time to set up your development environment for the development of universAAL-based applications. This involves the installation of Java JDK, Eclipse IDE, and the universAAL Suite.
 
-Some parts of this page are done with special tools, e.g. cloning the recommended repository sources. It is recommended that you follow the steps of the [[Development environment setup (Quick)|Quick setup]] and refeer to this page only if something is unclear.
+Some parts of this page are done with special tools, e.g. cloning the recommended repository sources. It is recommended that you follow the steps of the [[Development environment setup (Quick)|Quick setup]] and refer to this page only if something is unclear.
 
 == Installing Java == 
 The universAAL platform is based on the programming language Java. Consequently we need to install the Java programming libraries to your system, so that you can work with these (the so-called Java Development Kit, or JDK for short). Please go to [http://www.oracle.com/technetwork/java/javase/downloads/index.html http://www.oracle.com/technetwork/java/javase/downloads/index.html] and download the Java JDK 8 to your system. Please make sure that you really get the JDK (and not accidentally just the JRE). If you are not sure whether to download the 32-bit version or the 64-bit version of the JDK, just choose the one for 32-bit systems.
