@@ -355,3 +355,6 @@ Note that the url of a maven feature follows the following rule:
  start 83
  karaf@uAAL>start 83
  Hello World!
+
+== Further reading ==
+More information about Karaf can be found in the [https://github.com/universAAL/distro.karaf/wiki distro.karaf] wiki page.
