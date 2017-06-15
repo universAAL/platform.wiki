@@ -1,7 +1,3 @@
-
-[[https://raw.githubusercontent.com/wiki/universAAL/platform/universAAL_logo.png|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Core Tutorials III - The Service Bus</font>
-
-__TOC__
 == Introduction ==
 In the [[RD Managing Context Information |previous chapter]], we have investigated the first of the three communication channels of the universAAL platform, the Context Bus. The Context Bus is responsible for transferring "contextual information" between running applications, which basically means that the Context Bus is used for sharing knowledge within an universAAL-based system. This chapter is dedicated to another one of the Middleware buses, the Service Bus. The Service Bus passes so-called "Service Requests" from one application to another, in which the requesting application specifies a functionality that it would like another application to perform, unbeknownst of whether such a service is actually available at the time of its request. In this regard, the Service Bus is used for sharing functionality among a distributed system's nodes. Because the requester of a service usually needs to know, whether the requested service has been performed or not, the Service Bus is a call-based communication channel, which makes it a bit more complicated to work with than the event-based, "fire and forget"-natured Context Bus.
 <br>
