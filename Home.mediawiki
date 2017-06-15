@@ -17,17 +17,17 @@ __NOTOC__
 === Introduction ===
 * [[Introduction|Introduction to universAAL]]
 * [[Understanding universAAL|Understanding how universAAL works]]
-* Development environment setup [[Development environment setup (Quick)|Quick]], [[Development environment setup (Details)|Details]]
+* Development environment setup - [[Development environment setup (Quick)|Quick]], [[Development environment setup (Details)|Details]]
 * [[Hello World|Creating a "Hello World!" example]]
-** Running with Apache Karaf [[Running with Apache Karaf (Quick)|Quick]], [[Running with Apache Karaf (Details)|Details]]
-** Running with Eclipse and Pax Runner [[Running with Eclipse and Pax Runner (Quick)|Quick]], [[Running with Eclipse and Pax Runner (Details)|Details]]
+** Running with Apache Karaf - [[Running with Apache Karaf (Quick)|Quick]], [[Running with Apache Karaf (Details)|Details]]
+** Running with Eclipse and Pax Runner - [[Running with Eclipse and Pax Runner (Quick)|Quick]], [[Running with Eclipse and Pax Runner (Details)|Details]]
 * [[Running the lighting sample|Running the lighting sample]]
 
 === Core Tutorials ===
-* Ontologies in universAAL [[Ontologies (Quick)|Quick]], [[Ontologies (Details)|Details]], [[Ontologies  (Advanced)|Advanced]]
-* The Context Bus [[Context Bus (Quick)|Quick]], [[Context Bus (Details)|Details]]
-* The Service Bus [[Service Bus (Quick)|Quick]], [[Service Bus (Details)|Details]], [[Service Bus (Advanced)|Advanced]]
-* The UI Bus [[UI Bus (Quick)|Quick]], [[UI Bus (Details)|Details]]
+* Ontologies in universAAL - [[Ontologies (Quick)|Quick]], [[Ontologies (Details)|Details]], [[Ontologies  (Advanced)|Advanced]]
+* The Context Bus - [[Context Bus (Quick)|Quick]], [[Context Bus (Details)|Details]]
+* The Service Bus - [[Service Bus (Quick)|Quick]], [[Service Bus (Details)|Details]], [[Service Bus (Advanced)|Advanced]]
+* The UI Bus - [[UI Bus (Quick)|Quick]], [[UI Bus (Details)|Details]]
 * [[Lighting Sample Walkthrough|Lighting Sample Walkthrough]]
 
 
