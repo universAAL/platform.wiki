@@ -61,5 +61,5 @@ In the popup window, you need to specify the online GIT repository that you want
 
 Repeat the last step for the repositories
 * distro.karaf
-* distro.pax
+* distro.pax (branch ''rundir'')
 and clone them directly into your Eclipse workspace.
