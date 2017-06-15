@@ -3,6 +3,8 @@
 == Introduction ==
 Now it's time to set up your development environment for the development of universAAL-based applications. This involves the installation of Java JDK, Eclipse IDE, and the universAAL Suite.
 
+Some parts of this page are done with special tools, e.g. cloning the recommended repository sources. It is recommended that you follow the steps of the [[Development environment setup (Quick)|Quick setup]] and refeer to this page only if something is unclear.
+
 == Installing Java == 
 The universAAL platform is based on the programming language Java. Consequently we need to install the Java programming libraries to your system, so that you can work with these (the so-called Java Development Kit, or JDK for short). Please go to [http://www.oracle.com/technetwork/java/javase/downloads/index.html http://www.oracle.com/technetwork/java/javase/downloads/index.html] and download the Java JDK 8 to your system. Please make sure that you really get the JDK (and not accidentally just the JRE). If you are not sure whether to download the 32-bit version or the 64-bit version of the JDK, just choose the one for 32-bit systems.
 
@@ -44,3 +46,20 @@ This completes the set up of your development environment for universAAL. As a n
 
 == Maven ==
 Maven is a build management tool that is used to manage dependencies and compile the projects that run in universAAL. So far you do not need to know much or even anything about Maven yet, it is even included as a plugin already in Eclipse. But if for whatever reason you are having trouble compiling universAAL projects, it may help to at least configure Maven properly. To do so, just get the file '''settings.xml''' from http://github.com/universAAL/maven/tree/master/maven-repo-settings and place it in the '''.m2''' folder located in your user folder (e.g. C:\Users\yourname in Windows). Then go to ''Eclipse > Window > Preferences > Maven > Installations'' and set the "Global settings" to point to this new file.
+
+== Installing a GIT client ==
+When multiple programmers work on a software project, it is always a good idea to have a revision control system in place that tracks changes to shared documents (such as the source code files) and which allows to coordinate parallel editing, to resolve possible conflicts, or even to revert a document to a former version if that should become necessary. One of the most widespread revision control systems is certainly [https://git-scm.com/ GIT] which allows a team to create shared repositories of files on a server, from which programmers can "pull" a file to have its latest version locally available, manipulate it, and then "push" the updated file back to the repository to make it available to the rest of the team. Each of the universAAL project's expert groups has its own GIT repositories. From these repositories, application developers (such as yourself) can pull the source code files to have them locally available. One way of doing this is via a GIT-client, which we will install now. Alternatively, you can directly download the sources from [https://github.com/universAAL GitHub] as a zip file, but then you cannot simply update the source to the latest version.
+
+First of all, you need software for talking to GIT repositories. You may want to use one that comes with a graphical user interface, such as [http://tortoisegit.org TortoiseGIT]. Go to [http://tortoisegit.org/downloads.html http://tortoisegit.org/downloads.html] and download the TortoiseGIT installer (a thing you obviously do not need to do if you already have TortoiseGIT installed on your system). The great thing about TortoiseGIT is that it hooks itself up to your Windows explorer, which means a right click on a folder will give you the additional option of matching it against a certain online repository (thus checking for updated files within both your local folder and the online repository). Once its downloaded, just double click the installer and follow the instructions to install TortoiseGIT to its default path. You will then be asked to restart the system, which you should do.
+
+== Getting the sources ==
+Once you have access to the projects, the next step is to download all files from these repositories to your PC. This will allow you to work with the exemplary applications provided by the samples repository. The first thing you need to do now is to create the folders that will serve as your local mirrors of the online repositories. Do this by creating the folder ''c:\universAAL''. This folder will serve as your main universAAL folder, where everything related to universAAL will live on your PC. Next, create the sub-folder ''c:\universAAL\git'' within this folder. This is where all your local mirrors of universAAL's online GIT repositories will be.
+
+Now, we need to "clone" the repositories to your PC, which basically means that we will make a copy of the files there so that you have them locally available. To do this, navigate to ''c:\universAAL\git'' in your Windows Explorer and right click the folder. From the context-menu, select "GIT Clone..."
+
+In the popup window, you need to specify the online GIT repository that you want to clone (= download) to this local folder. For the samples project, the address is https://github.com/universAAL/samples (copy and paste this link to the text field labeled "URL"). Before you hit the OK button, make sure that the clone directory is correct (should be c:\universAAL\git\samples). After clicking OK, wait for the download to finish (this can take a while).
+
+Repeat the last step for the repositories
+* distro.karaf
+* distro.pax
+and clone them directly into your Eclipse workspace.
