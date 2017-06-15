@@ -24,7 +24,7 @@ __NOTOC__
 * [[Running the lighting sample|Running the lighting sample]]
 
 === Core Tutorials ===
-* Ontologies in universAAL - [[Ontologies (Quick)|Quick]], [[Ontologies (Details)|Details]], [[Ontologies  (Advanced)|Advanced]]
+* Ontologies in universAAL - [[Ontologies (Quick)|Quick]], [[Ontologies (Details)|Details]], [[Ontologies (Advanced)|Advanced]]
 * The Context Bus - [[Context Bus (Quick)|Quick]], [[Context Bus (Details)|Details]]
 * The Service Bus - [[Service Bus (Quick)|Quick]], [[Service Bus (Details)|Details]], [[Service Bus (Advanced)|Advanced]]
 * The UI Bus - [[UI Bus (Quick)|Quick]], [[UI Bus (Details)|Details]]
