@@ -1,5 +1,5 @@
 == Creating a Run Configuration ==
-As mentioned before, universAAL consists of a lot of different bundles; the set of bundles and the order in which to start those bundles is defined in a so-called "Run Configuration" in Eclipse. Such a Run Configuration effectively lists all of the components that belong to a single program - in our case, it's the core bundles of universAAL and your own application bundle "myhelloworld", which can only be started once universAAL is up and running. To create a new Run Configuration for one of your applications, go to top menu of Eclipse, select "AAL Studio" and then "Create a new uAAL Run Config" from the list (see following figure).  
+As mentioned before, universAAL consists of a lot of different bundles; the set of bundles and the order in which to start those bundles is defined in a so-called "Run Configuration" in Eclipse. Such a Run Configuration effectively lists all of the components that belong to a single program - in our case, it's the core bundles of universAAL and your own application bundle "myhelloworld", which can only be started once universAAL is up and running. To create a new Run Configuration for one of your applications, go to top menu of Eclipse, select "universAAL" and then "Create a new uAAL Run Config" from the list (see following figure).  
 
 [[RD_017.png|Figure 5: Creating a new Run Configuration]]
 
@@ -13,7 +13,7 @@ There are a few steps that we need to perform on this tab in order to make our a
 
 [[RD_020.png|Figure 7: Adding your bundle to the list of relevant bundles]]
 
-Noticed how the level entry of your bundle changed when you moved it to the right sided list? This is because the Run Configuration manager determined that your bundle requires some of the bundles in the list below in order to start, and so it automatically moved it to a position where this requirement is fulfilled. Now, switch to the tab labeled "Bundles". Find the pulldown-menu next to the "Framework:"-label in the upper part of the window and change the entry to "Felix 2.0.1 via Pax Runner" (see following figure). Make sure that none of the bundles below is selected. Click the "Apply"-button in the lower right.
+Noticed how the level entry of your bundle changed when you moved it to the right sided list? This is because the Run Configuration manager determined that your bundle requires some of the bundles in the list below in order to start, and so it automatically moved it to a position where this requirement is fulfilled. Now, switch to the tab labeled "Bundles". Find the pulldown-menu next to the "Framework:"-label in the upper part of the window and change the entry to "Felix 2.0.1 via Pax Runner" (see following figure, you can also select a different version of Felix that ends with 'via Pax Runner'). Make sure that none of the bundles below is selected. Click the "Apply"-button in the lower right.
 
 [[RD_022.png|Figure 8: Picking the right OSGi container]]
 
