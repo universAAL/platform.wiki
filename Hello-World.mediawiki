@@ -112,3 +112,11 @@ Now that we have our code ready, it's time to start universAAL for the first tim
 The process of compiling and running a universAAL-based application is, alas, a bit more complicated than to simply click a single button and to then wait for your program's GUI to appear on the screen. This is because universAAL is a complex construct which consists of dozens of OSGi bundles. Those core bundles have dependencies to other, third party bundles, which may have dependencies on their own, and so on. All of these parts have to be downloaded from the Internet (at least once) and started, before your own application is ready to start. Luckily, the universAAL project team has created a variety of software tools that will take most of the hassle from you, but nevertheless, some effort (and waiting time) is always required until you can enjoy the results of your work. 
 
 To compile your application, right-click on your project in Package Explorer and select ''Run As -> 8 Maven install''; you will then see the message "BUILD SUCCESS" in the console. The building of your application may take a minute, or two.
+
+== Running your application ==
+There are different ways to run your application in OSGi. universAAL recommends to use one of the following two possibilities:
+* [[Running with Apache Karaf|Running with Apache Karaf]]
+* [[Running with Eclipse and Pax Runner|Running with Eclipse and Pax Runner]]
+The Pax Runner is integrated into Eclipse and may make some steps easier. However, it is not as stable as Karaf. Therefore, at least in production environments, it is recommended to use Karaf.
+
+You can freely switch between the two possibilites at any time (you may need to copy some config files between Karaf and Pax).
