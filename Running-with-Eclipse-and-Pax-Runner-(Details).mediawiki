@@ -31,3 +31,9 @@ Congratulations! Not only have you just started the universAAL platform for the 
 The termination of your "Hello World" application concludes this section.
 
 In the Run Configurations window you may have noticed the two tabs "uAAL Runner" and "Pax Runner". The former one, that we have used in this chapter, mainly targets release versions of the universAAL platform. It is very simple but you may encounter problems when using it with the latest development version of universAAL. The latter one, "Pax Runner", allows for a more detailed selection of the bundles to start. It is a bit more complicated but can be used with the latest development version. We will see in the next chapter how this tab can be used. In the next chapter, we will get back to the Lighting Example. Now that you have learned how to build and run universAAL-based applications, it's time to actually start the Lighting Example ourselves and take a first look at a "real" universAAL-based application.
+
+== Further reading ==
+More information about
+* [https://github.com/universAAL/tools.eclipse-plugins/wiki/Pax-Runner Pax Runner]
+* [https://github.com/universAAL/tools.eclipse-plugins/wiki/uAAL-Pax-Runner uAAL Pax Runner]
+can be found in the [https://github.com/universAAL/tools.eclipse-plugins/wiki tools.eclipse-plugins] wiki page.
