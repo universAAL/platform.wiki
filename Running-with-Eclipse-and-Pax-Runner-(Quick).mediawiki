@@ -1,0 +1,11 @@
+To run an application (or a set of application), like the "Hello World" example, in Eclipse - Pax Runner:
+
+* Select "universAAL" - "Create a new uAAL Run Config".
+* Enter a name for your Run Configuration, e.g. "myHelloWorld". The Run Configuration Manager window opens.
+* Select the tab that says "uAAL Runner".
+* Select a "Middleware version". Go for the latest release version, i.e. a version that does not end with SNAPSHOT, e.g. 3.4.0.
+* Select all bundles you want to start from the left sided list of "Workspace projects" (e.g. the single entry named "myhelloworld") and add it to the right sided list of bundles by using the corresponding button.
+* Click the button "Run" in the lower right.
+
+* If there are problems during start:
+** Switch to the tab labeled "Bundles". Find the pulldown-menu next to the "Framework:"-label in the upper part of the window and change the entry to "Felix 2.0.1 via Pax Runner" (you can also select a different version of Felix that ends with 'via Pax Runner'). Make sure that none of the bundles below is selected.
