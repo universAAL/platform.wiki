@@ -19,8 +19,8 @@ __NOTOC__
 * [[Understanding universAAL|Understanding how universAAL works]]
 * Development environment setup [[Development environment setup (Quick)|Quick]], [[Development environment setup (Details)|Details]]
 * [[Hello World|Creating a "Hello World!" example]]
-** [[Running with Apache Karaf|Running with Apache Karaf]]
-** [[Running with Eclipse and Pax Runner|Running with Eclipse and Pax Runner]]
+** Running with Apache Karaf [[Running with Apache Karaf (Quick)|Quick]], [[Running with Apache Karaf (Details)|Details]]
+** Running with Eclipse and Pax Runner [[Running with Eclipse and Pax Runner (Quick)|Quick]], [[Running with Eclipse and Pax Runner (Details)|Details]]
 
 === Tutorials ===
 The basic tutorial comes in two flavours: the Developer Guide is a bit more compact and the Developer Handbook is more detailled.
