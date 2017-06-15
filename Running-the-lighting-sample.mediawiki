@@ -12,3 +12,12 @@ The Lighting Example is a set of universAAL-based applications that simulate the
 
 [[RD_016.png|Figure 1: Lighting example application]]
 
+== Running ==
+The lighting sample consists of two bundles: ''smp.lighting.server.osgi'' and ''smp.lighting.client.osgi''. They are located in the samples repository.
+
+Once it is up and running, you should see a few windows that look like the ones in the following figure. Go ahead and try for yourself and keep an eye on the OSGi console (or the log monitor, if started) while you do, as it displays the messages processed by the platform whenever you are initiating requests to switch the virtual lights on and/or off.
+
+Please note, that the server in this case is not capable of dimming, therefore the requests to scale the brightness only work for values of 0 and 100 (given as percent). The Log Monitor provides a tab called "Service Matchmaking" which listens to trace log messages from the service bus to analyze to which service profiles a service request matches. If a service profile does not match the request, it displays ''why'' it does not match. More on service matchmaking can be found in the [[RD Using Services|Service Bus chapter]].
+
+[[Screenshot_LightingSample.png|Figure 4: Screenshot of the lighting example]]
+
