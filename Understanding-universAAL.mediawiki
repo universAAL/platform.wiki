@@ -1,18 +1,47 @@
-<!--==The Platform==
-TBC
--->
+
 ==Middleware==
 <!--[[File:DG_BasicMW1.jpg|thumb|right|200px|The Middleware delivers buses across multiple instances in different environments]]-->
 The Middleware is the core part of uAAL platform and takes care that all uAAL nodes in a Space can cooperate one with each other. It establishes peer to peer communications between them so that they can share the different kinds of uAAL semantic communication: Context, Service and User Interaction, following the shared Ontological Model.
 
 [[Basic-MW1.jpg]]
 
-===What the middleware is composed of===
+===How middleware and platform are composed in layers===
 The ''Container'' is the part that lets the Middleware logic execute in different environments. There are different Containers so that the Middleware can run on devices with plain Java, computers or embedded systems running OSGi, or in Android smartphones, so far.
+
+The Container determines how the components of uAAL and the applications that use it are coded and built. In OSGi they would be Bundles, in Android they would be APKs, and so on. Currently universAAL only officially supports these two.
 
 The ''Peering'' part is responsible for interconnecting and communicating the instances of the Middleware regardless of where they are running, using technologies such as jSLP and jGroups.
 
+More technologies can be added modularly. A hypothetic UPnP connector (like earlier versions) could discover other nodes with this connector, and use bridging options for using multiple technologies.
+
 The ''Communication'' part is the one holding the ultimate logic of the Middleware that enables the flow of uAAL semantic information across peers, by defining specific-purposes Buses. These Buses is what applications connect to, and when they do so, they are in constant contact no matter the Device, Container or Peering technology they are running with. There is a bus for each type of communication (Context, Service and User Interaction), handling its own specific strategy, semantics, reasoning and match-making of participants.}}
+
+Each Bus builds on top of the common components of the Middleware. The communication model is the “skeleton” for the buses. The representation model defines how ontologies are handled. The serialization component encrypts and parses messages across nodes.
+
+The ''Managers'' build upon the Middleware. They can be considered low level applications. Together with the Middleware they form the uAAL execution platform, and are required for its proper operation. Some are tied to certain Buses, while others are more widely used. They usually also provide functional APIs to the above final applications.
+
+[[Adv-MW2.jpg]]
+
+Finally a ''uAAL Application'' is any piece of software that can run on the Container and that makes use of the uAAL Buses or Managers, whether by consuming them or providing into them, in order to provide an AAL Service or a part of it.
+
+Regarding hardware sensor and actuator devices, these are connected through “exporters”, which are just like an application exporting the devices interfaces and information into uAAL platform. There would be a different exporter per technology (KNX, ZigBee...).
+
+[[Adv-MW3.jpg]]
+
+===What is an uSpace===
+The uAAL platform defines the concept of ''uSpace''. An uSpace is a logical environment in which all uAAL Applications can communicate to each other and the platform through the same buses, seamlessly, regardless of the node or container they run within and the physical network beneath. The AAL Services provided by these applications are oriented to a specific human user (the Assisted Person) or set of users.
+
+The official definition of uSpace by uAAL is “a smart environment centred on its human users in which a set of embedded networked artefacts, both hardware and software, collectively realize the paradigm of Ambient Intelligence, mainly by providing for context-awareness and personalization, reactivity, and pro-activity”.
+
+[[Adv-MW4.jpg]]
+
+The most typical Space is the Home of an Assisted Person, but other scenarios are possible in which an uSpace can be set up in supermarkets, health care centres, hospitals, airports...
+
+In every Space there is a single ''Coordinator'' node that takes care of creating it for the first time, keeps track of its status and ID, and acts as entry point for new nodes.
+
+Communication across different Spaces is not possible except through a special Manager called ''uSpace Gateway'', which takes care of message exchanges and authorization between different Spaces. However it also takes care of connecting remote nodes that belong to the original Space, accomplishing a similar function to that of a VPN, when networked connection through Peering is not possible.
+
+[[Adv-MW5.jpg]]
 
 ==Ontological Model==
 <!--[[File:Basic-Ont.jpg|thumb|right|200px|Ontologies link resources through properties]]-->
