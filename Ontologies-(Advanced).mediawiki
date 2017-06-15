@@ -1,13 +1,4 @@
-<span style="font-size: small">[[Developer Handbook 8|<< prev]] </span> <span style="font-size: medium"> || [[Developer Handbook 0|0]] | [[Developer Handbook 1|1]] [[Developer Handbook 2|2]] [[Developer Handbook 3|3]] [[Developer Handbook 4|4]] [[Developer Handbook 5|5]] [[Developer Handbook 6|6]] [[Developer Handbook 7|7]] [[Developer Handbook 8|8]] | ['''9''']  [[Developer Handbook 10|10]] [[Developer Handbook 11|11]] | [[Developer Handbook 12|12]] [[Developer Handbook 13|13]] || </span> <span style="font-size: small"> [[Developer Handbook 10|next >>]] </span>
-
-
-
-<font size="6">Advanced Ontologies</font>
-
-
-
 == Introduction ==
-
 The universAAL platform enables interoperability in open distributed systems without limiting the scope of the system. This is possible because of shifting all specifics to plug-able units called ontologies. For this reason, a certain level of familiarity with ontologies is required when you start to develop on top of the universAAL platform.
 
 The term ''Ontology'' is derived from the Greek words "onta" (of being, existence or reality) and "logos" (science, study, theory). Before the wide-spread usage in computer science, ''ontology'' was mostly classified as a philosophical term with its original meaning (the theory of being). In information technology, however, it is used to refer to an explicit specification of a set of concepts and their relationships from a domain in a formal language that is developed with the goal to be shared by humans and machines as a shared understanding of the domain. Some important discussion points that we would like to highlight in conjunction with ontologies, are (you can skip the following enumeration if you are less interested in a general-purpose technology analysis):
@@ -315,27 +306,6 @@ More complex is the next class ('''LightSource''' in lines 2.25 - 2.51) which is
 The ontology is registered at the ontology management as described in the previous section (just replace ''MyOntology'' with ''LightingOntology'').
 
 == Short summary of this chapter ==
-
 We have learned about ontologies and URIs and how to use RDF and OWL to represent them in a way that machine and human can interpret them. After that you have seen how universAAL has realized its data representation model to enable it to work in a compatible way to RDF/OWL. Maybe the most important is the Lighting example where we take a short part out of the provided ontology to explain some general concepts of how to write classes for universAAL ontology. In particular keep in mind to define the properties and their restrictions.
 
-A special tutorial based on example code with focus only on the ontology is also available within the ontology project on SVN at http://forge.universaal.org/svn/ontologies/trunk/tutorial. Here you can get a more detailed overview on how to model ontologies in general.
-
-== Chapters ==
-
-* [[Developer Handbook 0|Start Page]]
-'''''Part One - Understanding the Basics'''''
-* [[Developer Handbook 1|Chapter 1 - Platform Architecture Overview]]
-* [[Developer Handbook 2|Chapter 2 - Development Environment Setup]]
-* [[Developer Handbook 3|Chapter 3 - Running the Platform]] 
-* [[Developer Handbook 4|Chapter 4 - Starting a New Project]] 
-* [[Developer Handbook 5|Chapter 5 - Introduction to Ontologies]]
-* [[Developer Handbook 6|Chapter 6 - Server Programming]]
-* [[Developer Handbook 7|Chapter 7 - Client Programming]] 
-* [[Developer Handbook 8|Chapter 8 - UI Bus Programming]]
-'''''Part Two - Working with Platform Components'''''
-* [[Developer Handbook 9|Chapter 9 - Advanced Ontologies]]
-* [[Developer Handbook 10|Chapter 10 - Implementing UI Handlers]]
-* [[Developer Handbook 11|Chapter 11 - The Situation Reasoner]]
-'''''Part Three - Advanced Topics'''''
-* [[Developer Handbook 12|Chapter 12 - Configuration Parameters]]
-* [[Developer Handbook 13|Chapter 13 - Platform Development]]
+A special tutorial based on example code with focus only on the ontology is also available within the ontology project on GIT at https://github.com/universAAL/samples/tree/master/ont.tutorial. Here you can get a more detailed overview on how to model ontologies in general.
