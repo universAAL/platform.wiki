@@ -1,7 +1,3 @@
-
-[[https://raw.githubusercontent.com/wiki/universAAL/platform/universAAL_logo.png|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Core Tutorials I - Understanding Ontologies</font>
-
-__TOC__
 == Introduction ==
 The universAAL platform makes extensive use of ontologies and of the related standards RDF and OWL. The whole topic is quite comprehensive and we will thus try to limit the details to those basic concepts that are needed to understand and use the platform components as described in the following chapters. Still, this chapter is a bit on the theoretical side, so bear with us: real source code writing action awaits just around the corner.
 <br>
