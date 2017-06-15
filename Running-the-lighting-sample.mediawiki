@@ -21,9 +21,27 @@ Please note, that the server in this case is not capable of dimming, therefore t
 
 [[Screenshot_LightingSample.png|Figure 4: Screenshot of the lighting example]]
 
-
 == Running with Apache Karaf ==
+Before running the lighting sample, you need to add some configurations to the universAAL release. 
+In particular:
+* configure the karaf feature management so it finds the feature containing the Lighting example (You may need to adjust the version number, replace 3.2.0 with the universAAL version you are running):
+ karaf@uAAL>features:addurl mvn:org.universAAL.samples/mw.karaf.feature.lighting-uAAL.osgi/3.2.0/xml/features
+* install the Lighting example:
+ karaf@uAAL>features:install Lighting-uAAL
 
+Now you downloaded the bundles associated to the Lighting example. Ok, now run '''first''' the Lighting server side and then the Lighting client side:
+ start 86
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Server.png|frame|border|center|Lighting Server side]]
+ start 87
+[[https://raw.githubusercontent.com/wiki/universAAL/platform/Client.png|frame|border|center|Lighting Client side]]
+
+Where 86 and 87 are the IDs of the bundles Lighting Server and Lighting client. You can check that such IDs match with your configuration by typing:
+ list
+
+Now you can play with the GUI:
+# retrieves the Lamps (click on the client button '''Get Lamps''')
+# select one lamp (select one of the four items on the text box)
+# switch on/off (click '''ON''' or '''OFF''' buttons)
 
 == Running with Eclipse and Pax Runner ==
 Open the Run Configurations manager (select the entry "Run" from the top menu and then go for "Run Configurations..."). You will see a fairly large list of available Run Configurations on the left side of the window. Select the Run Configuration named "Example-Lighting-LATEST_Complete" (see following figure). When opening it you might see a dialog named "Resolve composites"; select "No". The dialog comes from the "uAAL Runner"-tab which mainly targets release versions and simplifies its usage. As the version in trunk is the latest development version, there can be problems when using it. Instead, we use the "Pax Runner"-tab where you can manually create the list of all bundles to start in the OSGi container. In this case, the list contains a so-called ''composite'' (the entry for ''smp.lighting.server.osgi''). Composites are automatically generated for each universAAL project during the build and basically comprise a list of the bundle itself as well as all the dependencies. Together with the appropriate client the run configuration is complete with all the dependencies. The additional entry for ''tools.log_mon'' can be removed, if necessary; it starts a a tool called "Log Monitor" which listens to log messages and provides further information.
