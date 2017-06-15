@@ -1,7 +1,3 @@
-
-[[https://raw.githubusercontent.com/wiki/universAAL/platform/universAAL_logo.png|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Core Tutorials II - The Context Bus</font>
-
-__TOC__
 == Introduction ==
 You have already learned a little something about universAAL's Middleware and the three communication buses of the platform. This chapter is dedicated to one of them, the so-called Context Bus. The Context Bus is responsible for transferring contextual information between all running applications. "Contextual information" is information about the state of the assistive system and its environment (i.e., what the system's user is currently doing). Because of its straightforward "fire and forget" philosophy, the Context Bus is the easiest of the three buses to work with and that's also why it's being introduced first.  
 <br>
