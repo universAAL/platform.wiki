@@ -18,3 +18,6 @@ A generic purpose reasoner (gets some basic context information and elaborates n
 
 ==[https://github.com/universAAL/context/wiki/Profiling-Server Profiling] and [https://github.com/universAAL/context/wiki/uSpace-Server Space Servers]==
 The Profiling Server is a Manager that helps applications deal with profile-related information stored in the Context History Entrepot, including users, their information and their profiles. The Space Server is the same but deals with information about the uSpace and its environment rather than the user.
+
+==[https://github.com/universAAL/service/wiki/Service-Orchestration Space Orchestrator]==
+Provides a scripting language to interact with the buses.
