@@ -1,7 +1,3 @@
-__NOTOC__
-
-[[https://raw.githubusercontent.com/wiki/universAAL/platform/universAAL_logo.png|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">Configuration Framework</font>
-
 The universAAL configuration Framework has two features that no other configuration framework possesses:
 *'''Distribution''': The ability of sharing and managing configuration In a distributed environment i.e: exchanging configuration information between nodes in the same network.
 *'''Semantic''': The units of configuration can be described, in fact is mandatory for all to provide a human readable description, and in the case of parameters their type can be specified.
