@@ -43,6 +43,7 @@ __NOTOC__
 ** [[Security Overview|Overview]]
 ** [[Functional Manifests|Space-level Security with Functional Manifests]]
 * [[UI Handlers|How to write UI Handlers]]
+* [https://github.com/universAAL/tools.eclipse-plugins/wiki Development Tools]]
 
 
 ==  ==
