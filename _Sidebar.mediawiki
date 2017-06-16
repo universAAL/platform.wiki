@@ -4,7 +4,7 @@
 * [[Advanced Topics|Advanced Topics & Managers]]-->
 
 '''Support:'''
-* [[Release History | Release History]] and [[Release Transfer Instructions| Transfer Instructions]]
+* [[Release History | Release History]] and <br>[[Release Transfer Instructions| Transfer Instructions]]
 * [http://depot.universaal.org/Resources/app-doc/latest/  JavaDoc for application developers]
 * [[Troubleshooting | Troubleshooting]]
 
