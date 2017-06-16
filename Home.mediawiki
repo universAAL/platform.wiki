@@ -15,7 +15,7 @@ __NOTOC__
 
 == Reference Documentation ==
 === Introduction ===
-* [[Introduction|Introduction to universAAL]]
+* [[About universAAL|About universAAL]]
 * [[Understanding universAAL|Understanding how universAAL works]]
 * Development environment setup - [[Development environment setup (Quick)|Quick]] / [[Development environment setup (Details)|Details]]
 * [[Hello World|Creating a "Hello World!" example]]
