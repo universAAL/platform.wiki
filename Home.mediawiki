@@ -53,38 +53,18 @@ __NOTOC__
 ** [[Repository Status|Repository Status]]
 * Source code
 ** [[Building from Source|Building from Source]]
-** [[Javadoc|Javadoc]]
+** [[Javadoc Instructions|Tips'n Tricks on Javadoc writing]]
+** [[License|License]]
 * Releases
 ** [[Release Procedure|Release Procedure]]
 ** [[Release Versions|Release Versions]]
+** [[Release History|Release History]]
+** [[Release Transfer Instructions|Release Transfer Instructions]]
+* [[Troubleshooting|Troubleshooting]]
 
-
-
-
-==  ==
-=== Tutorials ===
-The basic tutorial comes in two flavours: the Developer Guide is a bit more compact and the Developer Handbook is more detailled.
-* [[Developer Guide|Developer Guide]] <!--(by Alvaro)-->
-* [[Developer Handbook|Advanced Developer Handbook]] <!--(by Tim et.al.)-->
-* [[Advanced Topics|Advanced Topics & Managers]]
-
-=== Links ===
+== Misc ==
 The section contains mostly links to additional resources such as forums, bug trackers and the like. 
 *[http://www.universaal.info universAAL Homepage]
-*[[RD Release History | Release History]] and [[Transfer | Transfer Instructions]]
-*[[RD Licenses | Licenses]]
 *[http://depot.universaal.org/Resources/app-doc/latest/ JavaDoc]
 *[http://depot.universaal.org/maven-repo Maven Bundle Repository]
-*[[RD Troubleshooting | Troubleshooting ]]
 *[http://depot.universaal.org universAAL Developer Depot: Legacy Links]
-
-
-=== Misc ===
-* [[Building-from-Source| Build from source]]
-* [[RD Instructions Release | Instructions to create a release]]
-* [[Structure of Expert Group Wiki Pages| Structure of Expert Group Wiki Pages]]
-* [[Javadoc| Tips'n Tricks on Javadoc writing]]
-<!--** [[Transfer|Instructions to transfer to new version of the platform]]-->
-<!--* Running the platform
-** [[External Runners|Instructions to create External Runners configurations]]
-** [[RD Installation Guide| Setting up running environment]]-->
