@@ -43,7 +43,22 @@ __NOTOC__
 ** [[Security Overview|Overview]]
 ** [[Functional Manifests|Space-level Security with Functional Manifests]]
 * [[UI Handler|How to write UI Handlers]]
-* [https://github.com/universAAL/tools.eclipse-plugins/wiki Development Tools]]
+* [https://github.com/universAAL/tools.eclipse-plugins/wiki Development Tools]
+
+== Community ==
+* [[Join the platform developer community|Join the platform developer community]]
+* Repositories
+** [[Repository Overview|Repository Overview]]
+** [[Repository Structure|Repository Structure]]
+** [[Repository Status|Repository Status]]
+* Source code
+** [[Building from Source|Building from Source]]
+** [[Javadoc|Javadoc]]
+* Releases
+** [[Release Procedure|Release Procedure]]
+** [[Release Versions|Release Versions]]
+
+
 
 
 ==  ==
@@ -63,20 +78,6 @@ The section contains mostly links to additional resources such as forums, bug tr
 *[[RD Troubleshooting | Troubleshooting ]]
 *[http://depot.universaal.org universAAL Developer Depot: Legacy Links]
 
-=== Wikis ===
-This is a quick reference guide for the most relevant wikis in our repositories and what they contain.
-*[https://github.com/universAAL/middleware/wiki MIDDLEWARE]: The modules that build up the core of the universAAL platform, divided in [https://github.com/universAAL/middleware/wiki/Container Container], [https://github.com/universAAL/middleware/wiki/Discovery-and-Peering Discovery & Peering], [https://github.com/universAAL/middleware/wiki/Communication Communication] and [https://github.com/universAAL/middleware/wiki/Data-Representation Data Representation].
-*[https://github.com/universAAL/ontology/wiki ONTOLOGY]: A collection of all of universAAL's own "official" ontologies so far.
-*[https://github.com/universAAL/lddi/wiki LDDI]: Exporters that connect to different sensor and actuator technologies: [https://github.com/universAAL/lddi/wiki/KNX-Integration KNX], [https://github.com/universAAL/lddi/wiki/ZigBee-Integration ZigBee], [https://github.com/universAAL/lddi/wiki/ZWave-Integration ZWave], [https://github.com/universAAL/lddi/wiki/Eclipse-Smarthome-Integration Eclipse SmartHome (OpenHAB2)], [https://github.com/universAAL/lddi/wiki/FS20-Integration FS20], [https://github.com/universAAL/lddi/wiki/Continua-Integration Continua (limited support)].
-*[https://github.com/universAAL/remote/wiki REMOTE]: Connects in a multi-tenant way AAL Spaces through [https://github.com/universAAL/remote/wiki/uSpace-Gateway gateways]; and with the world outside thorugh [https://github.com/universAAL/remote/wiki/Remote-API POST] and [https://github.com/universAAL/remote/wiki/REST-API REST] APIs. Also defines [https://github.com/universAAL/remote/wiki/Keep-Alive keep-alive] signals and support for [https://github.com/universAAL/remote/wiki/Remote-Deployment remote deployment with Apache Ace].
-*[https://github.com/universAAL/nativeandroid/wiki NATIVE ANDROID]: A version of the middleware that runs [https://github.com/universAAL/nativeandroid/wiki/Design-of-the-uAAL-Android-App as an Android app], with instructions on [https://github.com/universAAL/nativeandroid/wiki/Running-uAAL-in-Android how to run it] and [https://github.com/universAAL/nativeandroid/wiki/Adapting-or-developing-your-app-for-uAAL develop apps for it].
-*[https://github.com/universAAL/context/wiki CONTEXT]: Context-awareness modules: a [https://github.com/universAAL/context/wiki/Context-History-Entrepot semantic data and history store], providers of [https://github.com/universAAL/context/wiki/Profiling-Server user profiles] and [https://github.com/universAAL/context/wiki/uSpace-Server uSpace profiles], and one [https://github.com/universAAL/context/wiki/Situation-Reasoner generic] and one [https://github.com/universAAL/context/wiki/Reliability-Reasoner specific] context reasoner.
-*[https://github.com/universAAL/service/wiki SERVICE]: Details on how [https://github.com/universAAL/service/wiki/Service-Management service matchmaking] works in universAAL middleware, and how it can be used to [https://github.com/universAAL/service/wiki/Service-Orchestration orchestrate] services.
-*[https://github.com/universAAL/ui/wiki UI]: the [https://github.com/universAAL/ui/wiki/UI-Framework User Interface Framework] that allows defining custom application UI and [https://github.com/universAAL/ui/wiki/Implementing-gui.swing-LAF-Packages custom renderers] for it.
-*[https://github.com/universAAL/security/wiki SECURITY]: How to implement security mechanisms in your universAAL applications using [https://github.com/universAAL/security/wiki/Multi-Factor-Authentication Multi-factor Authentication] and [https://github.com/universAAL/security/wiki/User-Authentication-and-Session-Management Session Management].
-*[https://github.com/universAAL/tools.eclipse-plugins/wiki ECLIPSE TOOLS]: List and instructions for the universAAL Developer Tools available in the AAL Studio plugin for Eclipse
-*[https://github.com/universAAL/tools.runtime/wiki RUNTIME TOOLS]: List and instructions for the universAAL Developer Tools available in to be run with the middleware
-*There are other additional repositories mostly used internally or referenced when needed, like the uAAL-specific Maven build tools ([https://github.com/universAAL/maven/wiki MAVEN]) or the simplified programming API ([https://github.com/universAAL/utilities/wiki UITILITIES]).
 
 === Misc ===
 * [[Building-from-Source| Build from source]]
