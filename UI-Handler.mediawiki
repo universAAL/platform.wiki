@@ -183,23 +183,3 @@ The most important method in the class is ''handleUICall()''. It gets called by 
 Moving on to the method ''cutDialog()'', this method is required for aborting a dialog which is currently in progress (in other words a dialog that has been started but that has not yet received all the required input from the user). There is two things that need to be done here: we need to tell our renderer to stop its rendering work (line 2.73) and also need to preserve any data the user may have already provided (lines 2.74 to 2.76).
 
 The method ''adaptationParametersChanged()'' is originally called by the Dialog Manager component when it notices that relevant parameters for a running dialog have changed. The Dialog Manager then informs the UI Bus about this, which has either the option of notifying the responsible UI Handler, calling this method, or of selecting another UI Handler instead, aborting the running dialog (using the ''cutDialog()'' method) and forwarding the acquired data from the aborted dialog to the new one.
-
-== Chapters ==
-
-* [[Developer Handbook 0|Start Page]]
-'''''Part One - Understanding the Basics'''''
-* [[Developer Handbook 1|Chapter 1 - Platform Architecture Overview]]
-* [[Developer Handbook 2|Chapter 2 - Development Environment Setup]]
-* [[Developer Handbook 3|Chapter 3 - Running the Platform]] 
-* [[Developer Handbook 4|Chapter 4 - Starting a New Project]] 
-* [[Developer Handbook 5|Chapter 5 - Introduction to Ontologies]]
-* [[Developer Handbook 6|Chapter 6 - Server Programming]]
-* [[Developer Handbook 7|Chapter 7 - Client Programming]] 
-* [[Developer Handbook 8|Chapter 8 - UI Bus Programming]]
-'''''Part Two - Working with Platform Components'''''
-* [[Developer Handbook 9|Chapter 9 - Advanced Ontologies]]
-* [[Developer Handbook 10|Chapter 10 - Implementing UI Handlers]]
-* [[Developer Handbook 11|Chapter 11 - The Situation Reasoner]]
-'''''Part Three - Advanced Topics'''''
-* [[Developer Handbook 12|Chapter 12 - Configuration Parameters]]
-* [[Developer Handbook 13|Chapter 13 - Platform Development]]
