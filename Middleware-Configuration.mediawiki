@@ -1,4 +1,3 @@
-= Advanced Topics =
 This section provides more detailed information about how to configure the universAAL middleware.
 
 == Configuration Files ==
