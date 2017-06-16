@@ -1,4 +1,4 @@
-This page contains a short list of changes for each release of the runtime platform. More Detailed information about how to transfer your working code from one release to the next can be found in the [[Transfer|Transfer Instructions]].
+This page contains a short list of changes for each release of the runtime platform. More Detailed information about how to transfer your working code from one release to the next can be found in the [[Version Upgrade Instructions|Version Upgrade Instructions]].
 
 <!--
 {{TOClimit|2}}
