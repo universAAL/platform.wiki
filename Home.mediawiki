@@ -63,7 +63,6 @@ __NOTOC__
 * [[Troubleshooting|Troubleshooting]]
 
 == Misc ==
-The section contains mostly links to additional resources such as forums, bug trackers and the like. 
 *[http://www.universaal.info universAAL Homepage]
 *[http://depot.universaal.org/Resources/app-doc/latest/ JavaDoc]
 *[http://depot.universaal.org/maven-repo Maven Bundle Repository]
