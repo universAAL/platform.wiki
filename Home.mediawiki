@@ -47,7 +47,7 @@ __NOTOC__
 * [https://github.com/universAAL/tools.eclipse-plugins/wiki Development Tools]
 
 == Community ==
-* [[Join the platform developer community|Join the platform developer community]]
+* [[Join the Community|Join the Community]]
 * Repositories
 ** [[Repository Overview|Repository Overview]]
 ** [[Repository Structure|Repository Structure]]
@@ -63,7 +63,7 @@ __NOTOC__
 ** [[Release Transfer Instructions|Release Transfer Instructions]]
 * [[Troubleshooting|Troubleshooting]]
 
-== Misc ==
+== Links ==
 *[http://www.universaal.info universAAL Homepage]
 *[http://depot.universaal.org/Resources/app-doc/latest/ JavaDoc]
 *[http://depot.universaal.org/maven-repo Maven Bundle Repository]
