@@ -31,7 +31,7 @@ __NOTOC__
 * [[Lighting Sample Walkthrough|Lighting Sample Walkthrough]]
 
 === Advanced Topics & Managers ===
-* [[Manager|The universAAL Managers]]
+* [[Managers|The universAAL Managers]]
 * [[Container|Running in different Containers]]
 * [[Configuration Framework|Configuration Framework]]
 
