@@ -4,9 +4,9 @@
 * [[Advanced Topics|Advanced Topics & Managers]]
 
 '''Support:'''
-* [[RD Release History | Release History]] and [[Transfer | Transfer Instructions]]
+* [[Release History | Release History]] and [[Release Transfer Instructions| Transfer Instructions]]
 * [http://depot.universaal.org/Resources/app-doc/latest/  JavaDoc for application developers]
-* [[RD Troubleshooting | Troubleshooting]]
+* [[Troubleshooting | Troubleshooting]]
 
 '''Found a problem?'''
 * Report suggestions, missing, outdated or wrong documentation creating an [https://github.com/universAAL/platform/issues Issue] with "documentation" tag
