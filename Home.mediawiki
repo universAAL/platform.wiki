@@ -21,7 +21,7 @@ __NOTOC__
 * [[Hello World|Creating a "Hello World!" example]]
 ** Running with Apache Karaf - [[Running with Apache Karaf (Quick)|Quick]], [[Running with Apache Karaf (Details)|Details]]
 ** Running with Eclipse and Pax Runner - [[Running with Eclipse and Pax Runner (Quick)|Quick]], [[Running with Eclipse and Pax Runner (Details)|Details]]
-* [[Running the lighting sample|Running the lighting sample]]
+* [[Running the lighting sample|Running the Lighting Sample]]
 
 === Core Tutorials ===
 * Ontologies in universAAL - [[Ontologies (Quick)|Quick]], [[Ontologies (Details)|Details]], [[Ontologies (Advanced)|Advanced]]
@@ -29,6 +29,12 @@ __NOTOC__
 * The Service Bus - [[Service Bus (Quick)|Quick]], [[Service Bus (Details)|Details]], [[Service Bus (Advanced)|Advanced]]
 * The UI Bus - [[UI Bus (Quick)|Quick]], [[UI Bus (Details)|Details]]
 * [[Lighting Sample Walkthrough|Lighting Sample Walkthrough]]
+
+=== Advanced Topics & Managers ===
+* [[Manager|The universAAL Managers]]
+* [[Container|Running in different Containers]]
+* [[Configuration Framework|Configuration Framework]]
+
 
 
 ==  ==
