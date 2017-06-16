@@ -1,7 +1,7 @@
-'''Tutorials:'''
+<!--'''Tutorials:'''
 * [[Developer Guide|Developer Guide]]
 * [[Developer Handbook|Developer Handbook]]
-* [[Advanced Topics|Advanced Topics & Managers]]
+* [[Advanced Topics|Advanced Topics & Managers]]-->
 
 '''Support:'''
 * [[Release History | Release History]] and [[Release Transfer Instructions| Transfer Instructions]]
