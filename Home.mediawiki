@@ -60,7 +60,7 @@ __NOTOC__
 ** [[Release Procedure|Release Procedure]]
 ** [[Release Versions|Release Versions]]
 ** [[Release History|Release History]]
-** [[Release Transfer Instructions|Release Transfer Instructions]]
+** [[Version Upgrade Instructions|Version Upgrade Instructions]]
 * [[Troubleshooting|Troubleshooting]]
 
 == Links ==
