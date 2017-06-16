@@ -33,8 +33,16 @@ __NOTOC__
 === Advanced Topics & Managers ===
 * [[Managers|The universAAL Managers]]
 * [[Container|Running in different Containers]]
-* [[Configuration Framework|Configuration Framework]]
-
+* Configuration 
+** [[Configuration Framework|Configuration Framework]]
+** [[Middleware Configuration|Middleware Configuration]]
+* Simplification of Bus APIs
+** [https://github.com/universAAL/utilities/wiki/Utility-API Utility API]
+** [[Annotated API| Annotation-based API for Service Bus]]
+* Security &amp; Privacy
+** [[Security Overview|Overview]]
+** [[Functional Manifests|Space-level Security with Functional Manifests]]
+* [[UI Handlers|How to write UI Handlers]]
 
 
 ==  ==
