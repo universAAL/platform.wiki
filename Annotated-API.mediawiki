@@ -1,9 +1,4 @@
-__NOTOC__
-
-[[https://raw.githubusercontent.com/wiki/universAAL/platform/universAAL_logo.png|165px|middle]]&nbsp;&nbsp;&nbsp;&nbsp;<font size="6">The Annotation-based API</font>
-
 == Introduction ==
-
 This page presents an approach for the usage of middleware Service Bus in a simplified manner in the universAAL project. In order to do so, we had realized an Annotation-based API which could be used instead of an ordinary low-level service bus API. All examples are presented in case of Lighting Example and are tested with the use of OSGi Integration Testing Framework implemented also in the universAAL project. 
 
 The main idea of creating such alternative approach was to simplify the implementation of AAL Services. In the regular approach, in order to create AAL Application the developer has to perform following steps:
