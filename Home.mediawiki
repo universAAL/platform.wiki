@@ -37,7 +37,7 @@ __NOTOC__
 * Configuration 
 ** [[Configuration Framework|Configuration Framework]]
 ** [[Middleware Configuration|Middleware Configuration]]
-* Simplification of Bus APIs
+* Alternative Bus APIs
 ** [https://github.com/universAAL/utilities/wiki/Utility-API Utility API]
 ** [[Annotated API| Annotation-based API for Service Bus]]
 * Security &amp; Privacy
