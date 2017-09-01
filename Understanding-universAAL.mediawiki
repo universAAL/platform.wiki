@@ -33,7 +33,7 @@ The uAAL platform defines the concept of ''uSpace''. An uSpace is a logical envi
 
 The official definition of uSpace by uAAL is “a smart environment centred on its human users in which a set of embedded networked artefacts, both hardware and software, collectively realize the paradigm of Ambient Intelligence, mainly by providing for context-awareness and personalization, reactivity, and pro-activity”.
 
-[[Adv-MW4.jpg]]
+[[Adv-MW4.png]]
 
 The most typical Space is the Home of an Assisted Person, but other scenarios are possible in which an uSpace can be set up in supermarkets, health care centres, hospitals, airports...
 
@@ -41,7 +41,7 @@ In every Space there is a single ''Coordinator'' node that takes care of creatin
 
 Communication across different Spaces is not possible except through a special Manager called ''uSpace Gateway'', which takes care of message exchanges and authorization between different Spaces. However it also takes care of connecting remote nodes that belong to the original Space, accomplishing a similar function to that of a VPN, when networked connection through Peering is not possible.
 
-[[Adv-MW5.jpg]]
+[[Adv-MW5.png]]
 
 ==Ontological Model==
 <!--[[File:Basic-Ont.jpg|thumb|right|200px|Ontologies link resources through properties]]-->
