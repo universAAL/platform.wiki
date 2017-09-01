@@ -47,7 +47,7 @@ Please wait a few moments until the application stub has been completely created
 
 == Modifying your application ==
 The source code in the following listing should correspond with the code of the Activator class on your screen.  
-<pre>
+```Java
 1.01: package mainpackage;
 1.02:
 1.03: import org.osgi.framework.BundleActivator;
@@ -70,7 +70,7 @@ The source code in the following listing should correspond with the code of the 
 1.20:   public void stop(BundleContext arg0) throws Exception {
 1.21:   }
 1.22: }
-</pre>
+```
 Note that the Activator class has two methods, a start()-method, and a stop()-method. As stated before, the start()-method is automatically called when this "application" (the correct term as used in the OSGi world is "bundle") is being started, so it should be used to initialize all of it's other parts (which translates to: instantiate the other classes and call the relevant methods). Analogously, the stop()-method is called when the bundle stops its execution, so this is where you should perform all clean up tasks for this specific bundle.
 
 While the stop()-method is currently empty, the start()-method already has some code inside. OSGi bundles, such as the one you have just created, are being executed in so-called OSGi containers. A container is a runtime environment for bundles that is constantly running in the background and which enables the starting, execution, and stopping of one or multiple OSGi bundles (much like the Java Virtual Machine, which is a runtime environment for Java applications running on top of it). Because the OSGi container is always active once started (and until stopped, of course), individual parts of a program that consists of multiple bundles can be started and stopped, while the other parts of the program are still running (!). This effectively allows developers to modify a program during its execution time. 
@@ -78,7 +78,7 @@ While the stop()-method is currently empty, the start()-method already has some 
 In order to communicate with the underlying container, bundles need some type of handle, the so-called "BundleContext". The BundleContext allows an OSGi bundle to access the OSGi container, it's runtime environment, and, for example, to get information about other bundles that are currently being executed within this container, besides itself. In line 1.15, we set the BundleContext for our bundle. However, as universAAL tries to remain technology-neutral, we actually wrap this OSGi BundleContext to another, universAAL-specific type which we call the "ModuleContext". Just like the BundleContext, the ModuleContext gives an application access to its underlying runtime environment, but in contrast to the BundleContext, the ModuleContext is non-OSGi-specific. By using this custom handle type instead of the original OSGi specific handle, we, the universAAL development team, can easily port universAAL to other container technologies in the future. For now, however, all of this should not concern you. Just leave the existing lines of this application stub unmodified when writing your own applications and remember that the start()-method is automatically called when your bundle is being executed. Consequently, this is where you want to add additional code, for instance code that instantiates additional classes.
 
 In this case, as we are planning to write a "Hello World!" application, we will only add a single line of code to the start()-method. "Hello World!" applications are usually the first applications that developers get to write in new programming languages, as many programming handbooks start with teaching this type of application. All it does is to print "Hello World!" to the screen - after all, a friendly greeting is always a good start to any kind of relationship! When you start an universAAL-based application using the corresponding tool (see below), then this automatically starts the required OSGi container for you. You can then use the OSGi container console window to print out status reports and error messages regarding the running program. Simply add the line ''System.out.println("Hello World!")'' to the start()-method beneath the moduleContext-related code to have our universAAL-based application print out "Hello World!" to the OSGi console window for you. If required, you can see the following listing for details.    
-<pre>
+```Java
 1.01: package mainpackage;
 1.02:
 1.03: import org.osgi.framework.BundleActivator;
@@ -98,13 +98,12 @@ In this case, as we are planning to write a "Hello World!" application, we will 
 1.18:           .registerModule(new Object[] { bcontext });
 1.19:       
 1.20:       System.out.println("Hello World!");
-1.21:       
-1.22:   }
-1.23:
-1.24:   public void stop(BundleContext arg0) throws Exception {
-1.25:   }
-1.26: }
-</pre>
+1.21:   }
+1.22:
+1.23:   public void stop(BundleContext arg0) throws Exception {
+1.24:   }
+1.25: }
+```
 
 Now that we have our code ready, it's time to start universAAL for the first time. Ready? 
 
@@ -115,8 +114,8 @@ To compile your application, right-click on your project in Package Explorer and
 
 == Running your application ==
 There are different ways to run your application in OSGi. universAAL recommends to use one of the following two possibilities:
-* [[Running with Apache Karaf|Running with Apache Karaf]]
-* [[Running with Eclipse and Pax Runner|Running with Eclipse and Pax Runner]]
+* Running with Apache Karaf - [[Running with Apache Karaf (Quick)|Quick]] / [[Running with Apache Karaf (Details)|Details]]
+* Running with Eclipse and Pax Runner - [[Running with Eclipse and Pax Runner (Quick)|Quick]] / [[Running with Eclipse and Pax Runner (Details)|Details]]
 The Pax Runner is integrated into Eclipse and may make some steps easier. However, it is not as stable as Karaf. Therefore, at least in production environments, it is recommended to use Karaf.
 
 You can freely switch between the two possibilites at any time (you may need to copy some config files between Karaf and Pax).

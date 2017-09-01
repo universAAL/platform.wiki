@@ -37,7 +37,7 @@ __NOTOC__
 * Configuration 
 ** [[Configuration Framework|Configuration Framework]]
 ** [[Middleware Configuration|Middleware Configuration]]
-* Simplification of Bus APIs
+* Alternative Bus APIs
 ** [https://github.com/universAAL/utilities/wiki/Utility-API Utility API]
 ** [[Annotated API| Annotation-based API for Service Bus]]
 * Security &amp; Privacy
@@ -47,7 +47,7 @@ __NOTOC__
 * [https://github.com/universAAL/tools.eclipse-plugins/wiki Development Tools]
 
 == Community ==
-* [[Join the platform developer community|Join the platform developer community]]
+* [[Join the Community|Join the Community]]
 * Repositories
 ** [[Repository Overview|Repository Overview]]
 ** [[Repository Structure|Repository Structure]]
@@ -60,10 +60,10 @@ __NOTOC__
 ** [[Release Procedure|Release Procedure]]
 ** [[Release Versions|Release Versions]]
 ** [[Release History|Release History]]
-** [[Release Transfer Instructions|Release Transfer Instructions]]
+** [[Version Upgrade Instructions|Version Upgrade Instructions]]
 * [[Troubleshooting|Troubleshooting]]
 
-== Misc ==
+== Links ==
 *[http://www.universaal.info universAAL Homepage]
 *[http://depot.universaal.org/Resources/app-doc/latest/ JavaDoc]
 *[http://depot.universaal.org/maven-repo Maven Bundle Repository]

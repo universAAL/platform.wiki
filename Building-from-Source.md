@@ -1,4 +1,5 @@
-#Building from source#
+# Building from source
+
 1.Prerequisites:
   * [Java Development Kit](http://www.oracle.com/technetwork/java/javase/downloads/index.html) 1.5+
   * [Maven](http://maven.apache.org/) 2.2.0 +
@@ -33,7 +34,8 @@ mvn install -N
 mvn install
 ```
 Then repeat installation of uAAL.pom
-###Tips###
+
+### Tips
 If you wish to build a stable version, then do this after step 2:
 ```
 git checkout <version>
@@ -46,7 +48,7 @@ git merge remotes/origin/ssh_access
 ```
 (if you also wish to build a stable version do the version checkout before the merging)
 
-#Getting source for Platform development#
+# Getting source for Platform development
 To get the latest source development for each repository, checkout master branch for each of the submodules:
 ```
 git submodule foreach git checkout master
