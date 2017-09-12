@@ -70,9 +70,9 @@ So far so good! You just runned successfully the universAAL release, however you
 First of all let's install the universAAL platform on Karaf.
 
 Type the following command:
- features:list
-This command will show the list of all features, including universAAL features, ready to be installed (actual version numbers may change):
- karaf@uAAL>features:list
+ feature:list
+''(In previous versions of Karaf the command prefix is '''features''' instead)'' This command will show the list of all features, including universAAL features, ready to be installed (actual version numbers may change):
+ karaf@uAAL>feature:list
  State         Version           Name                                            Repository                              Description
  [uninstalled] [3.2.0          ] uAAL-RI.RAPI                                    universAAL- RemoteInteroperability Remote API.
  [uninstalled] [3.2.0          ] uAAL-RI.Gateway.Multitenant                     universAAL- RemoteInteroperability AALSpace to AALSpace multitenant communicator.
@@ -90,9 +90,9 @@ You just need to understand the most important feature, namely '''uAAL-MW''' the
  [uninstalled] [3.2.0          ] uAAL-MW                                         universAAL-3.2.0                   The universAAL runtime based on the Middleware 2.0
 
 The previous line shows that the the uAAL-MW feature is available and '''not''' installed. You need to install it before running other applications (like for example the Lighting example), to do this enter the following command:
- features:install uAAL-MW
+ feature:install uAAL-MW
 Note the results should look like this:
- karaf@uAAL>features:install uAAL-MW
+ karaf@uAAL>feature:install uAAL-MW
 
  -------------------------------------------------------------------
  GMS: address=89d9d2b2-ce62-4123-bb60-d4a5a11f1d54, cluster=mw.modules.aalspace.osgi8888, physical  address=X.X.X.X:36056
@@ -112,7 +112,7 @@ Note the results should look like this:
  karaf@uAAL>
  
 To check the feature is installed, you may list the features again:
- karaf@uAAL>features:list
+ karaf@uAAL>feature:list
  State         Version           Name                                            Repository                         Description
  [installed  ] [3.2.0          ] uAAL-MW                                         universAAL-3.2.0                    The universAAL runtime based on the Middleware 2.0
 
@@ -183,8 +183,8 @@ Some explanations:
 == Provisioning Applications ==
 There are several ways to provision applications, throug one or more bundles, in karaf.
 
-# If the application is listed already in the features (ie: by running the <code>features:list</code> command), you may install it directly by running <code>features:install {feature-name}</code> command.
-# If it is not listed in the features you may need to add a feature repository that contains the desired feature. To add a feature repository use the command <code>features:addurl {URL}</code> after which you should be able to install it.
+# If the application is listed already in the features (ie: by running the <code>feature:list</code> command), you may install it directly by running <code>feature:install {feature-name}</code> command.
+# If it is not listed in the features you may need to add a feature repository that contains the desired feature. To add a feature repository use the command <code>feature:addurl {URL}</code> after which you should be able to install it.
 # Default feature repositories are listed in ''etc/org.apache.karaf.features.cfg'' file. You may even select there which features should the container install on boot (by adding the comma separated feature names to the ''featuresBoot'' property).
 # If your application is just a bundle you can copy the jar bundle to the ''deploy'' folder. In fact for any file created in this folder, karaf will automatically attempt to install it; if it is a bundle it will start it, if it is a library jar it will wrap it, if it is a feature xml it will install all features described in it.
 
@@ -335,8 +335,8 @@ The previous code defines the Karaf feature named '''myHelloWorld-feature''' tha
 
 
 * Add the feature and install it
- features:addurl mvn:org.myuniversaaltraining/myhelloworld.feature.osgi/1.0.0/xml/features
- features:install myHelloWorld-feature
+ feature:addurl mvn:org.myuniversaaltraining/myhelloworld.feature.osgi/1.0.0/xml/features
+ feature:install myHelloWorld-feature
 
 Note that the url of a maven feature follows the following rule:
  mvn:<group id of the feature>/<name of the bundle containing the feature>/<version>/xml/features
