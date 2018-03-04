@@ -22,7 +22,7 @@ Please note, that the server in this case is not capable of dimming, therefore t
 [[Screenshot_LightingSample.png|Figure 4: Screenshot of the lighting example]]
 
 == Running with Apache Karaf ==
-Before running the lighting sample, you need to add some configurations to the universAAL release. 
+Before running the lighting sample, you need to add some configurations to the [https://github.com/universAAL/distro.karaf/wiki universAAL karaf release]. 
 In particular:
 * configure the karaf feature management so it finds the feature containing the Lighting example (You may need to adjust the version number, replace 3.2.0 with the universAAL version you are running):
  karaf@uAAL>features:addurl mvn:org.universAAL.samples/mw.karaf.feature.lighting-uAAL.osgi/3.2.0/xml/features
@@ -37,6 +37,8 @@ Now you downloaded the bundles associated to the Lighting example. Ok, now run '
 
 Where 86 and 87 are the IDs of the bundles Lighting Server and Lighting client. You can check that such IDs match with your configuration by typing:
  list
+
+see full how to manual on how to run the Lightning sample [https://github.com/universAAL/distro.karaf/wiki/Lightning-example here].
 
 Now you can play with the GUI:
 # retrieves the Lamps (click on the client button '''Get Lamps''')

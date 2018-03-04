@@ -114,7 +114,7 @@ To compile your application, right-click on your project in Package Explorer and
 
 == Running your application ==
 There are different ways to run your application in OSGi. universAAL recommends to use one of the following two possibilities:
-* Running with Apache Karaf - [[Running with Apache Karaf (Quick)|Quick]] / [[Running with Apache Karaf (Details)|Details]]
+* Running with Apache Karaf - [https://github.com/universAAL/distro.karaf/wiki Quick] / [https://github.com/universAAL/distro.karaf/wiki/Running-universAAL-in-Karaf Details]
 * Running with Eclipse and Pax Runner - [[Running with Eclipse and Pax Runner (Quick)|Quick]] / [[Running with Eclipse and Pax Runner (Details)|Details]]
 The Pax Runner is integrated into Eclipse and may make some steps easier. However, it is not as stable as Karaf. Therefore, at least in production environments, it is recommended to use Karaf.
 
