@@ -31,9 +31,7 @@ In particular:
 
 Now you downloaded the bundles associated to the Lighting example. Ok, now run '''first''' the Lighting server side and then the Lighting client side:
  start 86
-[[Server.png|frame|border|center|Lighting Server side]]
  start 87
-[[Client.png|frame|border|center|Lighting Client side]]
 
 Where 86 and 87 are the IDs of the bundles Lighting Server and Lighting client. You can check that such IDs match with your configuration by typing:
  list
