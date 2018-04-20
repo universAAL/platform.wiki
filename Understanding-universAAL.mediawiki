@@ -22,14 +22,14 @@ The ''Managers'' build upon the Middleware. They can be considered low level app
 
 [[Adv-MW2.jpg]]
 
-Finally a universAAL ''Application'' is any piece of software that can run on the Container and that makes use of the universAAL Buses or Managers, whether by consuming them or providing into them, in order to provide an AAL Service or a part of it.
+Finally a universAAL ''Application'' is any piece of software that can run on the Container and that makes use of the universAAL Buses or Managers, whether by consuming them or providing into them, in order to provide a Service or a part of it.
 
 Regarding hardware sensor and actuator devices, these are connected through “exporters”, which are just like an application exporting the devices interfaces and information into universAAL platform. There would be a different exporter per technology (KNX, ZigBee...).
 
 [[Adv-MW3.jpg]]
 
 ===What is an uSpace===
-The universAAL platform defines the concept of ''uSpace''. An uSpace is a logical environment in which all universAAL Applications can communicate to each other and the platform through the same buses, seamlessly, regardless of the node or container they run within and the physical network beneath. The AAL Services provided by these applications are oriented to a specific human user (the Assisted Person) or set of users.
+The universAAL platform defines the concept of ''uSpace''. An uSpace is a logical environment in which all universAAL Applications can communicate to each other and the platform through the same buses, seamlessly, regardless of the node or container they run within and the physical network beneath. The Services provided by these applications are oriented to a specific human user (the Assisted Person) or set of users.
 
 The official definition of uSpace by universAAL is “a smart environment centred on its human users in which a set of embedded networked artefacts, both hardware and software, collectively realize the paradigm of Ambient Intelligence, mainly by providing for context-awareness and personalization, reactivity, and pro-activity”.
 
@@ -109,7 +109,7 @@ Direct User Interaction is achieved by universAAL applications in a decoupled fa
 
 ==Applications and Managers==
 <!--[[File:DG_BasicAPP1.jpg|thumb|right|200px|An Application running in the container connects to the buses using its own wrappers]]-->
-A universAAL Application is the software part of an AAL Service, and is understood as a piece of software that communicates with others by making use of the universAAL Execution Platform. A Manager is an Application that is part of the platform itself and is necessary for its proper operation, or provides relevant basic services or events for other applications.
+A universAAL Application is the software part of a Service, and is understood as a piece of software that communicates with others by making use of the universAAL Execution Platform. A Manager is an Application that is part of the platform itself and is necessary for its proper operation, or provides relevant basic services or events for other applications.
 
 ===What parts an application is made of===
 An application, in addition to its own business logic, and regardless of its structure, needs one or more of the universAAL “wrappers” presented until now: Context Publisher, Context Subscriber, Service Caller, Service Callee and User Interaction Caller.
