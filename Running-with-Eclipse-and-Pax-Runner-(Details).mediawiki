@@ -13,7 +13,7 @@ There are a few steps that we need to perform on this tab in order to make our a
 
 [[RD_020.png|Figure 7: Adding your bundle to the list of relevant bundles]]
 
-Noticed how the level entry of your bundle changed when you moved it to the right sided list? This is because the Run Configuration manager determined that your bundle requires some of the bundles in the list below in order to start, and so it automatically moved it to a position where this requirement is fulfilled. Now, switch to the tab labeled "Bundles". Find the pulldown-menu next to the "Framework:"-label in the upper part of the window and change the entry to "Felix 2.0.1 via Pax Runner" (see following figure, you can also select a different version of Felix that ends with 'via Pax Runner'). Make sure that none of the bundles below is selected. Click the "Apply"-button in the lower right.
+Noticed how the level entry of your bundle changed when you moved it to the right sided list? This is because the Run Configuration manager determined that your bundle requires some of the bundles in the list below in order to start, and so it automatically moved it to a position where this requirement is fulfilled. Now, switch to the tab labeled "Bundles". Find the pulldown-menu next to the "Framework:"-label in the upper part of the window and change the entry to "Felix 4.6.1 via Pax Runner" (see following figure, you can also select a different version of Felix that ends with 'via Pax Runner'). Make sure that none of the bundles below is selected. Click the "Apply"-button in the lower right.
 
 [[RD_022.png|Figure 8: Picking the right OSGi container]]
 
