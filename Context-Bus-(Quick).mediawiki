@@ -1,9 +1,9 @@
 ==Context Events==
-''Context Events'' are the minimal unit of context information sharing and are built on the Ontological model of uAAL. The minimal context information that can be extracted from an Ontological model is a link of two concepts through a property, modelled as a triple with subject, predicate and object. This is known as a statement. That is the structure of a Context Event, along with metadata.
+''Context Events'' are the minimal unit of context information sharing and are built on the Ontological model of universAAL. The minimal context information that can be extracted from an Ontological model is a link of two concepts through a property, modelled as a triple with subject, predicate and object. This is known as a statement. That is the structure of a Context Event, along with metadata.
 
 [[Adv-Ctxt1.jpg]]
 
-One way to understand Context Events is to think of them as simple natural language sentences. “User is in Kitchen”, “Thermometer measures 25 ºC” or “Light is On” are typical examples of context information that can be shared in uAAL. This basic Subject-Predicate-Object triple, or SpO, is the core of the Context Event.
+One way to understand Context Events is to think of them as simple natural language sentences. “User is in Kitchen”, “Thermometer measures 25 ºC” or “Light is On” are typical examples of context information that can be shared in universAAL. This basic Subject-Predicate-Object triple, or SpO, is the core of the Context Event.
 
 ===What the context event is composed of===
 ''Subject'' is the concept the event is telling information about. It has to be an instance (an “individual”) of a concept of the Ontological Model.
@@ -23,7 +23,7 @@ The ''Timestamp'' of a Context Event is the metadata that marks the time at whic
 ===Constructing a Context Event===
 The SpO triple is mandatory. Subject and Object must be instances of concepts validly connected by one of the Subject´s properties. More properties can be added to both Subject and Object instances but only the one designated as Predicate is guaranteed to be transmitted.
 The Context Provider metadata is mandatory as well. If not manually set, it´s set automatically with the Publisher registration info. To do it manually, it has to be an instance of ContextProvider. To reduce Event size, set the Provider in the event manually without Provided Events (they are only needed in the Publisher constructor – see next section). 
-
+```java
  //Application code to create a context event based on existing ontological instances
  // Create an instance of the subject
  LightSource light = new LightSource(MY_LIGHT_URI);
@@ -31,13 +31,14 @@ The Context Provider metadata is mandatory as well. If not manually set, it´s s
  light.setBrightness(100);
  // Create event with subject and predicate. Object is auto-set
  ContextEvent ev = new ContextEvent(light, LightSource.PROP_SOURCE_BRIGHTNESS);
-
+```
+```java
  //Application code to create a context event directly
  // Create the event directly
  ContextEvent myevent=ContextEvent.constructSimpleEvent(MY_LIGHT_URI, LightSource.MY_URI, LightSource.PROP_SOURCE_BRIGHTNESS, new Integer(100));
-
+```
 Timestamp metadata is also mandatory but is automatically added and cannot be set manually. Confidence and Expiration Time are optional.
-
+```java
  //Application code to set metadata in a context event
  //   Instantiate the Context Provider info as a Gauge
  ContextProvider myprov = new ContextProvider(MY_PROVIDER_URI);
@@ -48,12 +49,12 @@ Timestamp metadata is also mandatory but is automatically added and cannot be se
  myevent.setConfidence(new Integer(75));
  //   Set the expiration time to 1 day
  myevent.setExpirationTime(new Long(86400000));
-
+```
 ==Context Publishers==
 ''Context Publishers'' are applications that are capable of sending Context Events. They build these events with the Ontological model and broadcast them.
 
 In fact the Publisher is the “part” of the application that sends context. An application may have many, but one is enough in most cases. Publishers define themselves and what kind of Events they intend to publish so that Context Bus can facilitate the matchmaking.
-
+```java
  //Context Publisher code showing only the typical constructor
  public class MyPublisher extends ContextPublisher {
    ...
@@ -64,14 +65,14 @@ In fact the Publisher is the “part” of the application that sends context. A
    }
    ...
  }
-
+```
 ===How to declare a publisher and send events===
 One way is to create an extension of ContextPublisher, but there is also a useful default implementation. Both need an instance of ContextProvider descriptor when constructed. It has two relevant properties to define.
 
 ''Provider Type'' depends on what the whole application will do with the context information: Gauge if it only publishes context information it creates. Actuator if not only it publishes it but also allows to change it. Reasoner if the context published is inferred from other info.
 
 ''Provided Events'' identify the type of events the publisher will send. They are described with Patterns, introduced in next section. If the application doesn´t know in advance what kind of events it will publish, it must use more loose Patterns, or even empty ones.
-
+```java
  //Application code to create and register a context publisher and publish a context event
  // Instantiate the Context Provider info
  ContextProvider myprov = new ContextProvider(MY_PROVIDER_URI);
@@ -88,12 +89,12 @@ One way is to create an extension of ContextPublisher, but there is also a usefu
  //Application code to create a default context publisher provided by the platform
  // Create (and register) a Default Context Publisher. It simply let´s you send events, which is enough in most cases
  ContextPublisher publisher = new DefaultContextPublisher(moduleContext, myprov);
-
+```
 Once created, Publishers send Events by calling the publish method.
 
 ==Context Subscribers==
 ''Context Subscribers'' are any application interested in consuming Context Events. They define a filter to restrict which types of Events they are exactly interested in. Again, it is possible to have more than one Subscriber in an application.
-
+```java
  //Context Subscriber code with the method to receive context events
  // This class will be a Context Subscriber
  public class MySubscriber extends ContextSubscriber {
@@ -103,14 +104,14 @@ Once created, Publishers send Events by calling the publish method.
    }
    ...
  }
-
+```
 ===How to register to receive events===
 It´s necessary to extend ContextSubscriber, there is no default implementation. When instantiated, it must be given the filter for events, as an array of Context Event Patterns. There are also methods in ContextSubscriber to dynamically change subscriptions afterwards. 
 
 ''Patterns'' are collections of restrictions over the fields of an Event, as if defining ontological restrictions over a Context Event concept. If one is received that complies with the restrictions, it´s passed to the Subscriber.
 
 Restrictions in a Pattern work in an AND fashion, they all must be met to pass the event. But Patterns in the subscription array work in an OR fashion. An event will be received if it matches any of those Patterns.
-
+```java
  //Application code to create filter patterns and create and register a subscriber
  // This defines two patterns. If any of them are met by an event, it will be passed to handleContextEvent(event)
  ContextEventPattern[] cep = new ContextEventPattern[2];
@@ -124,5 +125,5 @@ Restrictions in a Pattern work in an AND fashion, they all must be met to pass t
  cep[1].addRestriction(MergedRestriction.getAllValuesRestriction(ContextEvent.PROP_RDF_PREDICATE, LightSource.PROP_SOURCE_BRIGHTNESS));
  // Create (and register) the Context Subscriber
  MySubscriber subscriber = new MySubscriber(moduleContext, cep);
-
+```
 Whenever an Event passes the filter used in the subscription, the handleContextEvent method of the Subscriber that defined it is called with that Event. The Event is guaranteed to contain the mandatory fields commented before: SpO, Timestamp and Provider. Other metadata may not be present unless required in the filtering Pattern.
