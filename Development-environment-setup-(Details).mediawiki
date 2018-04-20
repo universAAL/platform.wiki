@@ -38,7 +38,7 @@ In the window that appears, enter the following address in the upper text box: '
 
 [[RD_011.png|Figure 6: Update Site]]
 
-Click through the next few windows and accept the license agreement to start the installation of the tools. You can ignore the "security warning" that informs you about "unsigned content", just click "Ok". Once the installation of the tools is complete, you will be asked whether you want to restart Eclipse. Do so. If the installation was successful, you should see both a new category in the top menu named "AAL Studio" and a few additional icons in the upper toolbar (see following figure).
+Click through the next few windows and accept the license agreement to start the installation of the tools. You can ignore the "security warning" that informs you about "unsigned content", just click "Ok". Once the installation of the tools is complete, you will be asked whether you want to restart Eclipse. Do so. If the installation was successful, you should see both a new category in the top menu named "universAAL"<!-- and a few additional icons in the upper toolbar--> (see following figure).
 
 [[RD_012.png|Figure 7: universAAL Studio]]
 
