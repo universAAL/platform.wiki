@@ -22,7 +22,7 @@ __NOTOC__
 ** Running with Apache Karaf - [https://github.com/universAAL/distro.karaf/wiki Quick] / [https://github.com/universAAL/distro.karaf/wiki/Running-universAAL-in-Karaf Details]
 ** Running with Eclipse and Pax Runner - [[Running with Eclipse and Pax Runner (Quick)|Quick]] / [[Running with Eclipse and Pax Runner (Details)|Details]]
 * [[Running the lighting sample|Running the Lighting Sample]]
-* [[Reference: Quick setup and start guide|Reference: Quick setup and start guide]]
+* [[Reference - Quick setup and start guide|Reference: Quick setup and start guide]]
 
 === Core Tutorials ===
 * Ontologies in universAAL - [[Ontologies (Quick)|Quick]] / [[Ontologies (Details)|Details]] / [[Ontologies (Advanced)|Advanced]]
