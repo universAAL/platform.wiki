@@ -14,10 +14,8 @@ These instructions are for developers willing to build the universAAL source cod
 #*You can find an example file to see how to do it (or copy it directly) in [https://github.com/universAAL/maven/tree/master/maven-repo-settings/settings.xml].
 #'''Install Eclipse IDE'''
 #*Any other Java IDE can be used as long as you can create OSGi bundles and handle Maven projects with it. universAAL recommends Eclipse IDE, and the instructions here refer to it. Download it from [https://eclipse.org/downloads/ https://eclipse.org/downloads/]
-#*'''If''' you plan to use the '''modeling and conversion tools from universAAL Studio''', you will need specifically Eclipse version 3.7.2.
-##Install Eclipse Plugins (optional)
-##*For building Maven projects, Maven integration in Eclipse is helpful. Latest versions of Eclipse usually already include this plugin. Plugin install site: [http://download.eclipse.org/technology/m2e/releases http://download.eclipse.org/technology/m2e/releases] .
-##*The universAAL Studio is a set of universAAL-specific plugins. Plugin install site: [http://depot.universaal.org/eclipse-update/ http://depot.universaal.org/eclipse-update/] If you want the modelling tools, remember they require Eclipse 3.7.2.
+#*'''If''' you plan to use the '''modeling and conversion tools from universAAL Studio''', you will need specifically Eclipse version 4.6 (Neon).
+##Install Eclipse Plugins (optional)<br>The universAAL Studio is a set of universAAL-specific plugins. Plugin install site: [http://depot.universaal.org/eclipse-update/4.6 http://depot.universaal.org/eclipse-update/4.6] If you want the modelling tools, remember they require Eclipse 4.6.
 #'''Download source code'''
 #*Clone a repository or check it out from [https://github.com/universAAL].
 #*Each repository usually contains several projects. Regular universAAL projects are Maven projects. Import them into Eclipse with: ''File > Import > Maven > Existing Maven Projects.''
