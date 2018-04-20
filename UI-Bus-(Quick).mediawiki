@@ -21,7 +21,7 @@ UI Elements are added as they are created, to the group passed in their construc
 ''Labels'' are identifiers of UI Elements and must not be mistaken for Outputs. They are only for the user to identify the different Elements.
 
 ''Groups'' and ''Repeats'' are not Elements themselves but containers that can be used to place elements inside (Remember the Controls, Submits and Standard Buttons in the Form? Those are Groups). The Repeat is used for creating tables or lists of similar elements.
-
+```java
  //Application code to create a form
  // Create a normal Dialog, and don´t use Resource (it´s empty)
  Form f = Form.newDialog("Title of the Dialog", new Resource());
@@ -34,10 +34,10 @@ UI Elements are added as they are created, to the group passed in their construc
  // Buttons to turn on and off
  new Submit(f.getSubmits(), new Label("On", null), ID_SUBMIT_ON);
  new Submit(f.getSubmits(), new Label("Off", null),ID_SUBMIT_OFF);
-
+```
 ==User Interaction Callers==
 ''User Interaction Callers'' are the applications that want to have some kind of direct interaction with the user. They build a Form that represents exactly what they want to show to the user and what they want in return.
-
+```java
  //UI Caller code with the method to handle responses
  public class MyUICaller extends UICaller {
    // This is called when the response to a UI request arrives
@@ -51,12 +51,12 @@ UI Elements are added as they are created, to the group passed in their construc
       ...
       // If no more Forms are sent here, system returns to menu
 }
-
+```
 There can be many UI Callers in an application, but one is usually enough. It is the only thing needed for both sending and receiving on UI Bus.
 
 ===Sending requests and handing responses with a caller===
 ''UI Requests'' ship the Forms to the UI Bus. To address the proper Handler, they are passed the target user, language, required privacy disclosure and priority level. Requests are sent with sendUIRequest method of the Caller.
-
+```java
  //Application code to create a caller, create a ui request with a form and send the request
  // Create the caller, which does not need extra registration info
  MyUICaller uicaller = new MyUICaller(moduleContext);
@@ -65,11 +65,11 @@ There can be many UI Callers in an application, but one is usually enough. It is
    LevelRating.middle, Locale.ENGLISH, PrivacyLevel.insensible);
  // Send the UI request
  uicaller.sendUIRequest(out);
-
+```
 Once the request is displayed and filled by the Handler, the ''UI Response'' returns to UI Caller through handleUIResponse. The Caller can analyse which Submit triggered the response, and can extract the filled inputs from within with the right Property Path. If no more Forms are sent from there, the system will automatically go back to the Main Menu.
 
 Requests can be sent at any time but to allow a user to manually “launch” an application dialog this must be registered in Main Menu. This is done though Service bus. A special Service Profile must be registered and there must be a Service Callee that launches the application main dialog when the Profile is requested. The profile is called by the Dialog Manager Main Menu configuration files, adding a special line for each button.
-
+```java
  //Provided Service code including a new profile to start app main dialog
  // Profile that starts the app UI. Service Callee must handle it and send UI request with app dialog when PROF_STARTUI is called
  ServiceProfile prof = InitialServiceDialog.createInitialDialogProfile(
@@ -77,7 +77,7 @@ Requests can be sent at any time but to allow a user to manually “launch” an
 
  //Main Menu txt file line that will display a button that will call the above profile
  /My App|http://mycompany.com|http://my.ont.org/MyApp.owl#MyMenu
-
+```
 ==User Interaction Handlers==
 ''User Interaction Handlers'' are special types of applications in charge of translating the Forms sent by UI Callers to a physical rendering that a user can interact with, such as a GUI, a sound output or Web page. Then interpret the user responses to fill in the information requested by UI Callers into the Form and send it back. There can be several UI Handlers in different locations, with different modalities, and the UI Callers are oblivious to them, thus achieving multi-modal and multi-location interaction.
 
@@ -87,7 +87,7 @@ UI Handlers are special applications that are considered Managers in the platfor
 
 ===How user interaction handlers work===
 Despite coding UI Handlers is out of scope in this document, it may be interesting to know how they work. Every UI Request sent by UI Callers is added automatically some metadata about the addressed user. This is used by the UI Bus to find the most suitable Handler, because Handlers are registered with a set of adaptation parameters. The Handler with the most appropriate parameters is selected to render the Request, and then will have to send back the user input.
-
+```java
  //UI Handler code with the required methods only
  public class MyUIHandler extends UIHandler {
    // Called when a request is sent to this Handler. It must render the Form it carries and put the user input inside
@@ -98,3 +98,4 @@ Despite coding UI Handlers is out of scope in this document, it may be interesti
    public Resource cutDialog(String dialogID) { ... }
    ...
  }
+```
