@@ -8,4 +8,4 @@ To run an application (or a set of application), like the "Hello World" example,
 * Click the button "Run" in the lower right.
 
 * If there are problems during start:
-** Switch to the tab labeled "Bundles". Find the pulldown-menu next to the "Framework:"-label in the upper part of the window and change the entry to "Felix 2.0.1 via Pax Runner" (you can also select a different version of Felix that ends with 'via Pax Runner'). Make sure that none of the bundles below is selected.
+** Switch to the tab labeled "Bundles". Find the pulldown-menu next to the "Framework:"-label in the upper part of the window and change the entry to "Felix 4.6.1 via Pax Runner" (you can also select a different version of Felix that ends with 'via Pax Runner', but not all of them will work). Make sure that none of the bundles below is selected.
