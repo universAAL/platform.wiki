@@ -7,6 +7,7 @@ Ontologies can be represented in some standard format such as serialized RDF, bu
 In the Middleware representation Ontologies are composed by an Ontology class that defines the whole Ontology, a Factory for serialization, and a collection of classes representing the concepts.
 
 ''Resources'' are how the concepts are represented. They are the nodes in the mesh. They are identified by a URI. They can inherit from other resources, and have properties that link to other resources or datatypes. In the Middleware representation a Resource is like a class. In addition to being defined in the Ontology class, there is a class representing it that can be instantiated to be used from the code, and contains constants that identify its URI and properties URI, and helper methods to handle it. All concept Resources that can be instantiated and handled from code extend from universAAL´s ManagedIndividual (or another super-class which will eventually extend ManagedIndividual), which extends from Resource. If the concept is not supposed to be instantiated it can be defined as abstract, despite this is not a feature of Ontologies.
+```java
  //Resource code that represents a light source concept//
  public class LightSource extends Device {
    // Resource URI start upper case, properties & instances lower
@@ -27,7 +28,8 @@ In the Middleware representation Ontologies are composed by an Ontology class th
    }
    ...
  }
-
+```
+```java
  //Factory code for serialization purposes//
  public class LightingFactory extends ResourceFactoryImpl {
    public Resource createInstance(String classURI, String instanceURI, int factoryIndex) {
@@ -35,7 +37,7 @@ In the Middleware representation Ontologies are composed by an Ontology class th
       case 0: return new LightSource(instanceURI);
       // ...new instances for each index used in Ontology class
  }  }  }
-
+```
 ''Properties'' are links between the concepts. They are also identified by URIs and can also inherit from other properties. They can have restrictions upon them, like cardinality. For each property there usually are helper methods in its Resource class to get, set and possibly add a value, although it is always possible to use the generic method setProperty. It always checks that the value set satisfies the restrictions. When cardinality is greater than 1, multiple values can be set as a List.
 
 ''Datatypes'' are the native data formats, like Boolean, Integer and so on. They are always present by default and don´t have properties.
@@ -43,7 +45,7 @@ These types are available through TypeMapper to obtain their URI.
 
 ''Enumerations'' are sets of instances of Resources, representing different specific values that a property can point to.
 They cannot be instantiated and therefore are created as abstract Ontological Resources, with convenient methods to initialize them in the Ontology class. They have a class representing them too, but it´s different from those representing normal Resources.
-
+```java
  //Ontology code that defines all concepts and their properties//
  public final class LightOntology extends Ontology {
    private static LightingFactory fact = new LightingFactory();
@@ -70,3 +72,4 @@ They cannot be instantiated and therefore are created as abstract Ontological Re
 
  //Application code to register the ontology at startup
  OntologyManagement.getInstance().register(moduleContext, new LightOntology());
+```
