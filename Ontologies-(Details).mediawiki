@@ -115,16 +115,16 @@ If you want all light sources (i.e. all individuals of LightSource) that have th
 == How to create your own Ontology ==
 We will now explain, how you can manually create your own ontologies in case none of the provided ones suits your needs. Note that this section is a bit more advanced than the previous ones - if you are new to the universAAL world, chances are that you won't have to create a custom ontology for quite a bit. But if you do, keep in mind that the universAAL project also has tools available that can support you in the process - see [https://github.com/universAAL/tools.eclipse-plugins/wiki/Transformation-OWL-UML-Java Transformation Tool] for the details.
 
-All classes from the ontology are implemented in Java by creating a subclass of ManagedIndividual (an example is given for the class LightSoure in the code snippet shown above). It does not necessarily have to be a direct subclass, so you can decide from which class you actually derive. You should keep in mind that in OWL, multiple inheritance is possible; in universAAL this is handled by managing the inheritance information separately, i.e., for each class you have to specify manually its super class. So, what about ontologies? The overall picture looks like this: the class Ontology corresponds to the concept of an OWL ontology and contains all ontological information of one ontology (OWL classes, properties, special individuals, ...). You have to create a subclass of "Ontology" and add all these information. Ontologies are then registered at the OntologyManagement (that follows the Singleton Design Pattern) which provides a global view on all ontologies and all ontological information of the system, i.e., on the information of all ontologies. If multiple ontologies provide information about the same concept, e.g., a concept is defined in one ontology and refined in another ontology, then the ontology management provides a combined view on these two ontologies. This is important for ontology alignment and mapping.
+All classes from the ontology are implemented in Java by creating a subclass of '''ManagedIndividual''' (an example is given for the class '''LightSoure''' in the code snippet shown above). It does not necessarily have to be a direct subclass, so you can decide from which class you actually derive. You should keep in mind that in OWL, ''multiple inheritance'' is possible; in universAAL this is handled by managing the inheritance information separately, i.e., for each class you have to specify manually its super class. So, what about ontologies? The overall picture looks like this: the class '''Ontology''' corresponds to the concept of an OWL ontology and contains all ontological information of one ontology (OWL classes, properties, special individuals, ...). You have to create a subclass of '''Ontology''' and add all these information. Ontologies are then registered at the '''OntologyManagement''' (that follows the Singleton Design Pattern) which provides a global view on all ontologies and all ontological information of the system, i.e., on the information of all ontologies. If multiple ontologies provide information about the same concept, e.g., a concept is defined in one ontology and refined in another ontology, then the ontology management provides a combined view on these two ontologies. This is important for ontology alignment and mapping.
 
-To create an ontology, you have to create a subclass of "Ontology" and overwrite its "create()" method where you provide some general information about the ontology itself (like comment, label, and the set of URIs of the imported ontologies) and about its elements (classes, properties, ..). As mentioned above, there is a corresponding instance of OntClassInfo for each ontological class. The class Ontology provides four protected methods to create such an information class:
+To create an ontology, you have to create a subclass of '''Ontology''' and overwrite its ''create()'' method where you provide some general information about the ontology itself (like comment, label, and the set of URIs of the imported ontologies) and about its elements (classes, properties, ..). As mentioned above, there is a corresponding instance of '''OntClassInfo''' for each ontological class. The class '''Ontology''' provides four protected methods to create such an information class:
 ```java
  createNewAbstractOntClassInfo(String classURI)
  createNewOntClassInfo(String classURI, ResourceFactory fac)
  createNewOntClassInfo(String classURI, ResourceFactory fac, int factoryIndex)
  extendExistingOntClassInfo(String classURI)
 ```
-The first three methods are meant to define a new ontological class. For de-/serialization of these classes, a factory (according to the factory design pattern) is used and an additional index can be provided to ease the selection of the class that needs to be created. So, you can use the same factory to create instances of different classes according to the index specified here. If you do not provide a factory for a class, then this class is treated as an abstract class. A factory can look like this:
+The first three methods are meant to define a ''new'' ontological class. For de-/serialization of these classes, a factory (according to the factory design pattern) is used and an additional index can be provided to ease the selection of the class that needs to be created. So, you can use the same factory to create instances of different classes according to the index specified here. If you do not provide a factory for a class, then this class is treated as an ''abstract'' class. A factory can look like this:
 ```java
  public class MyOntologyFactory extends ResourceFactoryImpl {
     public Resource createInstance(String classURI, String instanceURI, int factoryIndex) {
@@ -138,7 +138,11 @@ The first three methods are meant to define a new ontological class. For de-/ser
     }
  }
 ```
-The fourth and last method is extendExistingOntClassInfo, which does not define a new class, but is intended to provide additional information about an existing ontological class (e.g. for ontology mapping). Normally, an ontological class is defined exactly once but can be extended multiple times. The return value of these four methods is the interface OntClassInfoSetup which offers a variety of different setter methods, e.g. to specifiy the super class by giving its URI, or to specify properties and their restrictions. When all information are provided, the ontology needs to be registered at the ontology management. This is typically done at starting time of the module (and, of course, it is unregistered when the module is stopped), so for OSGi:
+The fourth and last method is ''extendExistingOntClassInfo'', which does not define a new class, but is intended to provide additional information about an existing ontological class (e.g. for ontology mapping). Normally, an ontological class is defined exactly once but can be extended multiple times.
+
+The return value of these four methods is the interface '''OntClassInfoSetup''' which offers a variety of different setter methods, e.g. to specifiy the super class by giving its URI, or to specify properties and their restrictions.
+
+When all information are provided, the ontology needs to be registered at the ontology management. This is typically done at starting time of the module (and, of course, it is unregistered when the module is stopped), so for OSGi:
 ```java
  public class Activator implements BundleActivator {
     MyOntology ont = new MyOntology();
@@ -153,12 +157,14 @@ The fourth and last method is extendExistingOntClassInfo, which does not define 
  }
 ```
 Thus, for one OWL class you typically have in universAAL:
-* One class derived from ManagedIndividual (which is a subclass of Resource) which basically defines URIs for itself and its properties and offers getter and setter methods for its properties. This class is mainly used by other components.
+* One class derived from '''ManagedIndividual''' (which is a subclass of '''Resource''') which basically defines URIs for itself and its properties and offers getter and setter methods for its properties. This class is mainly used by other components.
 * A factory, or an entry in an existing factory, which is used to create new instances of this class, i.e., for deserialisation.
-* An instance of "OntClassInfo" (and for the creator: "OntClassInfoSetup") which provides all ontological information about an OWL class.
+* An instance of '''OntClassInfo''' (and for the creator: '''OntClassInfoSetup''') which provides all ontological information about an OWL class.
 
 == An Ontology for the Lighting Application ==
-The source code of the class "LightSource" has already been described before. Accordingly, all other classes of the lighting ontology are created: by specifying URIs of the class itself and for its properties, and by overwriting the method getClassURI(). Actually, this method is the only method necessary to have, all other methods are just getter and setter methods for the properties for convinience of the developer who uses it. Accordingly, all ontological classes are implemented that way. To enable deserialisation of instances of these classes, a factory is used:
+The source code of the class '''LightSource''' has already been described before. Accordingly, all other classes of the lighting ontology are created: by specifying URIs of the class itself and for its properties, and by overwriting the method ''getClassURI()''. Actually, this method is the only method necessary to have, all other methods are just getter and setter methods for the properties for convinience of the developer who uses it. Accordingly, all ontological classes are implemented that way.
+
+To enable deserialisation of instances of these classes, a factory is used:
 ```java
 1.01: public class LightingFactory extends ResourceFactoryImpl {
 1.02:     public Resource createInstance(String classURI, String instanceURI, int factoryIndex) {
@@ -173,9 +179,9 @@ The source code of the class "LightSource" has already been described before. Ac
 1.11:     }
 1.12:  }
 ```
-The most important part is the ontology. For every ontology a subclass of "Ontology" is created as shown in the code snippet below. A namespace is defined in line 2.02 which is used by the ontological classes like LightSource, and the factory as described above is instanciated. The constructor provides the namespace to its super class which removes the trailing '#' (if existent) and uses this as the URI of the ontology. From line 2.09 on the overwritten method create() provides all ontological information about the ontology and its elements. First, some general information about the ontology is specified in the lines 2.10 to 2.15; this will build up the ontology header in a serialised output. The code snippet shows the definition of two classes. The first one (LightType in lines 2.20 - 2.22) is very simple, since this is an abstract class and cannot be instanciated. So, it does not have a factory. Additionally, it has no properties that need to be described.
+The most important part is the ontology. For every ontology a subclass of '''Ontology''' is created as shown in the code snippet below. A namespace is defined in line 2.02 which is used by the ontological classes like '''LightSource''', and the factory as described above is instanciated. The constructor provides the namespace to its super class which removes the trailing '#' (if existent) and uses this as the URI of the ontology. From line 2.09 on the overwritten method ''create()'' provides all ontological information about the ontology and its elements. First, some general information about the ontology is specified in the lines 2.10 to 2.15; this will build up the ontology header in a serialised output. The code snippet shows the definition of two classes. The first one ('''LightType''' in lines 2.20 - 2.22) is very simple, since this is an abstract class and cannot be instanciated. So, it does not have a factory. Additionally, it has no properties that need to be described.
 
-More complex is the next class (LightSource in lines 2.25 - 2.49) which is not an abstract class and, thus, provides the factory created in line 2.03. The index given here corresponds to the index in the factory at line 1.04 and 1.05. Furthermore, LightSource is a subclass of Device and this information is given in line 2.28. In the remaining lines, four properties are defined and restrictions for them are specified. The other classes of the ontology are specified the same way but this is not shown here.
+More complex is the next class ('''LightSource''' in lines 2.25 - 2.49) which is not an abstract class and, thus, provides the factory created in line 2.03. The index given here corresponds to the index in the factory at line 1.04 and 1.05. Furthermore, '''LightSource''' is a subclass of '''Device''' and this information is given in line 2.28. In the remaining lines, four properties are defined and restrictions for them are specified. The other classes of the ontology are specified the same way but this is not shown here.
 ```java
 2.01: public final class LightingOntology extends Ontology {
 2.02:     public static final String NAMESPACE = "http://ontology.universaal.org/Lighting.owl#";
@@ -230,4 +236,9 @@ More complex is the next class (LightSource in lines 2.25 - 2.49) which is not a
 2.51:     }
 2.52: }
 ```
-The ontology is registered at the ontology management as described in the previous paragraph (just replace MyOntology with LightingOntology).
+The ontology is registered at the ontology management as described in the previous paragraph (just replace ''MyOntology'' with ''LightingOntology'').
+
+== Short summary of this chapter ==
+We have learned about ontologies and URIs and how to use RDF and OWL to represent them in a way that machine and human can interpret them. After that you have seen how universAAL has realized its [[https://github.com/universAAL/middleware/wiki/Data-Representation data representation model]] to enable it to work in a compatible way to RDF/OWL. Maybe the most important is the Lighting example where we take a short part out of the provided ontology to explain some general concepts of how to write classes for universAAL ontology. In particular keep in mind to define the properties and their restrictions.
+
+A special tutorial based on example code with focus only on the ontology is also available within the ontology project on GIT at https://github.com/universAAL/samples/tree/master/ont.tutorial. Here you can get a more detailed overview on how to model ontologies in general.
