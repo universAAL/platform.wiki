@@ -11,9 +11,9 @@ In the Middleware representation Ontologies are composed by an Ontology class th
  //Resource code that represents a light source concept//
  public class LightSource extends Device {
    // Resource URI start upper case, properties & instances lower
-   public static final String MY_URI = LightingOntology.NAMESPACE + "LightSource";
-   public static final String PROP_HAS_TYPE = LightingOntology.NAMESPACE + "hasType";
-   public static final String PROP_SOURCE_BRIGHTNESS = LightingOntology.NAMESPACE + "srcBrightness";
+   public static final String MY_URI = DeviceOntology.NAMESPACE + "LightSource";
+   public static final String PROP_HAS_TYPE = DeviceOntology.NAMESPACE + "hasType";
+   public static final String PROP_SOURCE_BRIGHTNESS = DeviceOntology.NAMESPACE + "srcBrightness";
    public LightSource() {super();}
    public LightSource(String uri) {super(uri);}
    // A concept resource class must comply with certain methods:
@@ -31,7 +31,7 @@ In the Middleware representation Ontologies are composed by an Ontology class th
 ```
 ```java
  //Factory code for serialization purposes//
- public class LightingFactory extends ResourceFactoryImpl {
+ public class DeviceFactory extends ResourceFactoryImpl {
    public Resource createInstance(String classURI, String instanceURI, int factoryIndex) {
       switch (factoryIndex) {
       case 0: return new LightSource(instanceURI);
@@ -46,15 +46,15 @@ These types are available through TypeMapper to obtain their URI.
 ''Enumerations'' are sets of instances of Resources, representing different specific values that a property can point to.
 They cannot be instantiated and therefore are created as abstract Ontological Resources, with convenient methods to initialize them in the Ontology class. They have a class representing them too, but it´s different from those representing normal Resources.
 ```java
- //Ontology code that defines all concepts and their properties//
- public final class LightOntology extends Ontology {
-   private static LightingFactory fact = new LightingFactory();
-   public static final String NAMESPACE = "http://ontology.universaal.org/Lighting.owl#";
-   public LightingOntology() {super(NAMESPACE);}
+ // Ontology code that defines all concepts and their properties//
+ public final class DeviceOntology extends Ontology {
+   private static DeviceFactory fact = new DeviceFactory();
+   public static final String NAMESPACE = "http://ontology.universaal.org/Device.owl#";
+   public DeviceOntology() {super(NAMESPACE);}
    public void create() {
       Resource r = getInfo();
       r	.setResourceComment("Descriptive comment...");
-      r.setResourceLabel("Lighting");
+      r.setResourceLabel("Device");
       addImport(DataRepOntology.NAMESPACE);
       // ... add imports for every other used ontology
       // Create Light Source concept resource
@@ -69,7 +69,8 @@ They cannot be instantiated and therefore are created as abstract Ontological Re
          new Integer(0), true, new Integer(100), true), 1, 1));
       ''// ... create the rest of concepts''
  } }
-
+```
+```java
  //Application code to register the ontology at startup
  OntologyManagement.getInstance().register(moduleContext, new LightOntology());
 ```
