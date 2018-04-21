@@ -31,15 +31,15 @@ The universAAL platform is based on the ontological framework of the Semantic We
 
 Now, it's time to have a look at common topics by example (using the Turtle syntax that is also used in universAAL) so that we get ready for the more practical things in the next chapters. The examples are all from the domain of normal office working places in a simplified form with entities like ''Employee''s and ''Manager''s. 
 
-=== URIs of class and property names ===
+== URIs of class and property names ==
 Obviously, ''Employee'' and ''Manager'' are names with almost the same abstract meaning for all humans that have some understanding of these English words. When representing them in the virtual realm as reusable concepts, however, we need a unique identifier for them. As stated above, URIs / IRIs are used in the Semantic Web as the unique identifier. A URL dedicated to one distinct thing (and not used for different purposes) is an example of such URIs / IRIs. The most frequently used form for URIs / IRIs of abstract names representing concepts (such as type names and the names of properties) is to reserve a URL to uniquely represent a corresponding namespace and then append the concrete names to the URL of that namespace in order to build a unique identifier for each of those names. As a convention, the URLs of namespaces end with a "<tt>#</tt>" so that each name appended to it appears as a locally unique fragment, just in accordance with one of the wide-spread conventions in the Web.
 
 Let us reserve the URL <tt><nowiki>http://www.example.org/ontologies/office#</nowiki></tt> to point to our office namespace. The URIs of the above names can then be built by appending them to this URL, which would result in (we have added a third concept, namely ''Staff'' as generalization of the other two concepts)
-<pre>
+```xml
 <http://www.example.org/ontologies/office#Employee>
 <http://www.example.org/ontologies/office#Manager>
 <http://www.example.org/ontologies/office#Staff>
-</pre>
+```
 Let us also assume that employees usually report to managers; "reports to" is defining an asymmetric relationship between employees and managers. As we know from above, one of the functions of properties in the Semantic Web is to represent relationships between resources (see ''owl:ObjectProperty'' above). Hence, with <tt><nowiki>http://www.example.org/ontologies/office#reportsTo</nowiki></tt> we can also create an example of the URI of a property in our office namespace. As another example, let us define a datatype property for specifying a staff's name and call it ''hasName'' resulting in the URI <tt><nowiki>http://www.example.org/ontologies/office#hasName</nowiki></tt>.
 
 In order to avoid repeating such long URIs each time we want to refer to a name, the Semantic Web standards follow the specification of [http://www.w3.org/TR/xml-names/ XML namespaces] and often make use of an abbreviated form defined in that specification. The abbreviated form consists of a so-called prefix (a short string ending with a "<tt>:</tt>" that represents the URI of the namespace) followed by the local names. In the above introductions to RDF, RDFS, and OWL, we have already made use of this form. For example, <tt>rdfs:subClassOf</tt> is the abbreviated form of <tt><nowiki>http://www.w3.org/2000/01/rdf-schema#subClassOf</nowiki></tt>; that is, the RDFS namespace has the URL <tt><nowiki>http://www.w3.org/2000/01/rdf-schema#</nowiki></tt>, which is normally associated with the prefix "<tt>rdfs:</tt>". The URL of the RDF namespace is <tt><nowiki>http://www.w3.org/1999/02/22-rdf-syntax-ns#</nowiki></tt> (usually substituted by the prefix "<tt>rdf:</tt>"). The OWL namespace (<tt><nowiki>http://www.w3.org/2002/07/owl#</nowiki></tt>) is normally abbreviated as "<tt>owl:</tt>".
@@ -56,7 +56,7 @@ All names that have no prefix belong to a default namespace. In Turtle, names fr
 ```
 In some of the examples below, we assume that the above four namespace declarations are proceeding the corresponding Turtle segment as header and might avoid repeating them.
 
-=== Subtypes of <tt>rdfs:Literal</tt> ===
+== Subtypes of <tt>rdfs:Literal</tt> ==
 In RDF, you can concretize the type of a literal by specifying a concrete datatype. For the basic datatypes, RDF reuses the primitive datatypes defined by [http://www.w3.org/XML/Schema#dev XML Schema]. Assuming the following prefix declaration
 ```turtle
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -65,7 +65,7 @@ some of the imported datatypes can be referred to as <tt>xsd:string</tt>, <tt>xs
 
 In Turtle, literal values are represented in quotation marks. If you want to provide a hint about the concrete type, you may optionally add "<tt>^^</tt>" followed by the URI of the datatype, e.g., <tt>"true"^^xsd:boolean</tt> or <tt>"2011-04-30T21:29:48"^^xsd:dateTime</tt>. For some types of literal values, (for example integers, floats, doubles, and booleans), the Turtle parser is expected to recognize the values when they are not in quotation marks; that is, <tt>true</tt> is equivalent to <tt>"true"^^xsd:boolean</tt> in Turtle.
 
-=== Interpreting RDF statements in Turtle ===
+== Interpreting RDF statements in Turtle ==
 Dependent on the log level you have configured, some RDF graphs may be logged and are available for further analysis and debugging purposes. Thus, this section gives an overview on how to write/interpret RDF statements that are serialized in Turtle format. You certainly remember that statements comprise a subject, a predicate, and an object. Writing a single statement in Turtle is very straightforward; you must only use the syntactical element "<tt>.</tt>" to finish a statement:
 <pre>
 subject predicate object .
@@ -115,13 +115,13 @@ resource-1 a resource-2 .
 </pre>
 In the next sections, you will see concrete usage of this notation.
 
-=== URIs of individuals === 
+== URIs of individuals ==
 
 As stated above, all resources that are neither classes nor properties are classified as individuals. Individuals might be known or anonymous. Known individuals must be referred to using their URIs / IRIs. These URIs might follow the convention mentioned for names or be formed in other ways, or even use schemes other than "http:" (e.g., "urn:" or "mailto:"). Let's assume that in our example office, all URIs of the staff start with <tt><nowiki>http://www.example.org/staff/</nowiki></tt> and end with the full name of the concrete staff without spaces, but with a capital letter in the beginning of each word. Then, Alice Muster can be identified by <tt><nowiki>http://www.example.org/staff/AliceMuster</nowiki></tt> and Bob Pattern by <tt><nowiki>http://www.example.org/staff/BobPattern</nowiki></tt>.
 
 The representation of anonymous individuals might differ in different syntaxes. In Turtle, "<tt>[]</tt>" is used to indicate an anonymous individual. If you know some properties of an anonymous individual, you can directly write the corresponding statements within the brackets (see the example of three anonymous instances of <tt>owl:Restriction</tt> below). If you need to refer to the same anonymous resource more than just once, then you can associate it with a pseudo-URI from the "namespace" of anonymous resources denoted as "<tt>_:</tt>" followed by a string that is unique in your Turtle segment, e.g. "<tt>_:anon001</tt>".
 
-=== The office ontology ===
+== The office ontology ==
 Now, let's formulate all of the implicit assumptions in our example so far as well as statements made in natural language explicitly in a formal way. We trust that you can interpret the following correctly when you compare the statements with what you have read so far.
 ```turtle
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -152,7 +152,7 @@ You might ask why we have avoided the following more exhaustive way of defining 
 ```
 It was not because of waiting for the classes <tt>:Staff</tt>, <tt>:Employee</tt>, and <tt>:Manager</tt> to be defined (forward-referencing is allowed anyhow), but the point is that by using the restriction form with <tt>owl:allValuesFrom</tt> we reach the desired effect while letting it open that the same properties are used in the context of other classes differently.
 
-=== Exchange of data based on an ontology ===
+== Exchange of data based on an ontology ==
 Now that we have already defined our ontology, let's write some RDF statements based on this ontology, e.g., that Alice Muster is a manager to whom the employee named Bob Pattern reports:
 
 ```turtle
