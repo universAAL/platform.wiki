@@ -16,8 +16,8 @@ The term ''Ontology'' is derived from the Greek words "onta" (of being, existenc
 ** especially, names represented by URIs / IRIs must be globally unique - a part of which usually "points to" a namespace and the rest of which is a local name within that namespace (cf. [http://www.w3.org/TR/xml-names/ XML namespaces])
 
 The universAAL platform is based on the ontological framework of the Semantic Web, especially the following four specifications:
-# A meta model for data representation called the [http://www.w3.org/RDF/ Resource Description Framework (RDF)]. RDF provides a standard model for representing data that is independent from the data itself (all sorts of data can be serialized in terms of RDF). The most popular syntaxes for RDF serialization are (1) the original [http://www.w3.org/TR/2004/REC-rdf-syntax-grammar-20040210/ XML syntax], (2) the [http://www.w3.org/DesignIssues/Notation3 N3 Notation] that was developed by Tim Berners-Lee specifically for the RDF model, and (3) a simplified version of N3 called [http://www.w3.org/2010/01/Turtle/ Turtle] that is currently the most wide-spread syntax for RDF. The universAAL platform also uses the Turtle syntax. The RDF model basically says that data can be represented either as a <u>literal</u> or as a <u>resource</u>. Resources can be identified by URIs / IRIs and can be described based on their <u>properties</u>. The types of resources and the names of their properties are also resources, and as such, must be identified by URIs / IRIs. The names of resource types and resource properties follow the rule formulated in the last bullet of the previous enumeration. To describe a resource, <u>statements</u> must be built. A statement comprises a <u>subject</u> (the resource to be described), a <u>predicate</u> (a distinct property of that resource), and an <u>object</u> (the value of that property, which might be a literal or a resource).
-# A first-level schema definition language for explicit specification of data models called [http://www.w3.org/TR/2004/REC-rdf-schema-20040210/ RDF Schema (RDFS)]. RDFS extends the language constructs so that not only data but also data models can be represented in terms of RDF model. The most important language keywords added by RDFS are: <u>rdfs:Class</u> (the class of all classes), <u>rdfs:Datatype</u> (the type of all datatypes), <u>rdfs:Resource</u> (the root class for all resources), <u>rdfs:Literal</u> (the root datatype), <u>rdfs:domain</u> and <u>rdfs:range</u> that can be used for specifying certain relationships between a property (an instance of <u>rdf:Property</u>) and classes or datatypes, namely the domain and range of properties, <u>rdfs:subClassOf</u> that can be used for specifying hierarchical relationships between classes, and <u>rdfs:subPropertyOf</u> (similarly for specifying hierarchical relationships between properties).
+# A meta model for data representation called the [http://www.w3.org/RDF/ Resource Description Framework (RDF)]. RDF provides a standard model for representing data that is independent from the data itself (all sorts of data can be serialized in terms of RDF). The most popular syntaxes for RDF serialization are (1) the original [https://www.w3.org/TR/rdf-syntax-grammar/ XML syntax], (2) the [http://www.w3.org/DesignIssues/Notation3 N3 Notation] that was developed by Tim Berners-Lee specifically for the RDF model, and (3) a simplified version of N3 called [http://www.w3.org/2010/01/Turtle/ Turtle] that is currently the most wide-spread syntax for RDF. The universAAL platform also uses the Turtle syntax. The RDF model basically says that data can be represented either as a <u>literal</u> or as a <u>resource</u>. Resources can be identified by URIs / IRIs and can be described based on their <u>properties</u>. The types of resources and the names of their properties are also resources, and as such, must be identified by URIs / IRIs. The names of resource types and resource properties follow the rule formulated in the last bullet of the previous enumeration. To describe a resource, <u>statements</u> must be built. A statement comprises a <u>subject</u> (the resource to be described), a <u>predicate</u> (a distinct property of that resource), and an <u>object</u> (the value of that property, which might be a literal or a resource).
+# A first-level schema definition language for explicit specification of data models called [https://www.w3.org/TR/rdf-schema/ RDF Schema (RDFS)]. RDFS extends the language constructs so that not only data but also data models can be represented in terms of RDF model. The most important language keywords added by RDFS are: <u>rdfs:Class</u> (the class of all classes), <u>rdfs:Datatype</u> (the type of all datatypes), <u>rdfs:Resource</u> (the root class for all resources), <u>rdfs:Literal</u> (the root datatype), <u>rdfs:domain</u> and <u>rdfs:range</u> that can be used for specifying certain relationships between a property (an instance of <u>rdf:Property</u>) and classes or datatypes, namely the domain and range of properties, <u>rdfs:subClassOf</u> that can be used for specifying hierarchical relationships between classes, and <u>rdfs:subPropertyOf</u> (similarly for specifying hierarchical relationships between properties).
 # The [http://www.w3.org/2001/sw/wiki/OWL Web Ontology Language (OWL)] which builds on top of RDFS and introduces a set of new language constructs that provide us with the power of [http://dl.kr.org/ Description Logic (DL)] for definition of ontologies. OWL divides ''rdfs:Resource'' into four <u>disjoint</u> subclasses, namely <u>owl:Class</u> (the class of all abstract classes), <u>owl:Thing</u> (the class of all individuals), <u>owl:ObjectProperty</u> (the class of properties that only accept individuals as value) and <u>owl:DatatypeProperty</u> (the class of properties that only accept literal values). It additionally defines (among others):
 #* <u>owl:FunctionalProperty</u> as the class of all properties &ndash; no matter if an object property or a datatype property &ndash; that are not multi-valued and accept at most one value
 #* <u>owl:SymmetricProperty</u>, <u>owl:TransitiveProperty</u>, and <u>owl:InverseFunctionalProperty</u> as subclasses of ''owl:ObjectProperty'' and equivalent to their counterparts in the theory of functions / relations in mathematics
@@ -44,23 +44,23 @@ Let us also assume that employees usually report to managers; "reports to" is de
 
 In order to avoid repeating such long URIs each time we want to refer to a name, the Semantic Web standards follow the specification of [http://www.w3.org/TR/xml-names/ XML namespaces] and often make use of an abbreviated form defined in that specification. The abbreviated form consists of a so-called prefix (a short string ending with a "<tt>:</tt>" that represents the URI of the namespace) followed by the local names. In the above introductions to RDF, RDFS, and OWL, we have already made use of this form. For example, <tt>rdfs:subClassOf</tt> is the abbreviated form of <tt><nowiki>http://www.w3.org/2000/01/rdf-schema#subClassOf</nowiki></tt>; that is, the RDFS namespace has the URL <tt><nowiki>http://www.w3.org/2000/01/rdf-schema#</nowiki></tt>, which is normally associated with the prefix "<tt>rdfs:</tt>". The URL of the RDF namespace is <tt><nowiki>http://www.w3.org/1999/02/22-rdf-syntax-ns#</nowiki></tt> (usually substituted by the prefix "<tt>rdf:</tt>"). The OWL namespace (<tt><nowiki>http://www.w3.org/2002/07/owl#</nowiki></tt>) is normally abbreviated as "<tt>owl:</tt>".
 
-Each of the syntaxes used for the serialization of RDF provides means for defining the namespace prefixes. In Turtle, this is done for the above three examples the following way (as you can see in this example, complete URIs are written in Turtle in a pair of <tt>&lt;&gt;</tt>):
-<pre>
+Each of the syntaxes used for the serialization of RDF provides means for defining the namespace prefixes. In Turtle, this is done for the above three examples the following way (as you can see in this example, complete URIs are written in Turtle in a pair of <tt><></tt>):
+```turtle
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
-</pre>
+```
 All names that have no prefix belong to a default namespace. In Turtle, names from the default namespace start with a "<tt>:</tt>" provided that such an empty prefix is previously defined in the corresponding Turtle segment. For example, with  the following, we can define our office namespace as the default namespace:
-<pre>
+```turtle
 @prefix : <http://www.example.org/ontologies/office#> .
-</pre>
+```
 In some of the examples below, we assume that the above four namespace declarations are proceeding the corresponding Turtle segment as header and might avoid repeating them.
 
 === Subtypes of <tt>rdfs:Literal</tt> ===
 In RDF, you can concretize the type of a literal by specifying a concrete datatype. For the basic datatypes, RDF reuses the primitive datatypes defined by [http://www.w3.org/XML/Schema#dev XML Schema]. Assuming the following prefix declaration
-<pre>
+```turtle
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-</pre>
+```
 some of the imported datatypes can be referred to as <tt>xsd:string</tt>, <tt>xsd:int</tt>, <tt>xsd:float</tt>, <tt>xsd:double</tt>, <tt>xsd:boolean</tt>, <tt>xsd:dateTime</tt>, <tt>xsd:duration</tt>, and <tt>xsd:anyURI</tt>.
 
 In Turtle, literal values are represented in quotation marks. If you want to provide a hint about the concrete type, you may optionally add "<tt>^^</tt>" followed by the URI of the datatype, e.g., <tt>"true"^^xsd:boolean</tt> or <tt>"2011-04-30T21:29:48"^^xsd:dateTime</tt>. For some types of literal values, (for example integers, floats, doubles, and booleans), the Turtle parser is expected to recognize the values when they are not in quotation marks; that is, <tt>true</tt> is equivalent to <tt>"true"^^xsd:boolean</tt> in Turtle.
@@ -123,7 +123,7 @@ The representation of anonymous individuals might differ in different syntaxes. 
 
 === The office ontology ===
 Now, let's formulate all of the implicit assumptions in our example so far as well as statements made in natural language explicitly in a formal way. We trust that you can interpret the following correctly when you compare the statements with what you have read so far.
-<pre>
+```turtle
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -140,22 +140,22 @@ Now, let's formulate all of the implicit assumptions in our example so far as we
           rdfs:subClassOf :Staff ;
           owl:disjointWith :Manager ;
           rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :reportsTo ; owl:allValuesFrom :Manager ] .
-</pre>
+```
 You might ask why we have avoided the following more exhaustive way of defining our properties:
-<pre>
+```turtle
 :hasName a owl:DatatypeProperty ;
          rdfs:domain :Staff ;
          rdfs:range xsd:string .
 :reportsTo a owl:ObjectProperty ;
            rdfs:domain :Employee ;
            rdfs:range :Manager .
-</pre>
+```
 It was not because of waiting for the classes <tt>:Staff</tt>, <tt>:Employee</tt>, and <tt>:Manager</tt> to be defined (forward-referencing is allowed anyhow), but the point is that by using the restriction form with <tt>owl:allValuesFrom</tt> we reach the desired effect while letting it open that the same properties are used in the context of other classes differently.
 
 === Exchange of data based on an ontology ===
 Now that we have already defined our ontology, let's write some RDF statements based on this ontology, e.g., that Alice Muster is a manager to whom the employee named Bob Pattern reports:
 
-<pre>
+```turtle
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix : <http://www.example.org/ontologies/office#> .
 <http://www.example.org/staff/AliceMuster> a :Manager ;
@@ -163,7 +163,7 @@ Now that we have already defined our ontology, let's write some RDF statements b
 <http://www.example.org/staff/BobPattern> a :Employee ;
                                           :hasName "Bob Pattern"^^xsd:string ;
                                           :reportsTo <http://www.example.org/staff/AliceMuster> .
-</pre>
+```
 
 For the purposes of this overview, this first impression of RDF and OWL should be enough. More information can be taken from the official primers at the W3C homepage ([http://www.w3.org/TR/rdf-primer/ RDF] and [http://www.w3.org/TR/owl2-primer/ OWL]).
 
@@ -175,7 +175,7 @@ While the previous section gives a general introduction into ontolgies, this sec
 
 As already mentioned it is possible to transform between OWL and e.g. Java classes. Fig. 9.1 shows an overview about the implementation of OWL in universAAL, the ''Basic Data Representation Model'' (BDRM).
 
-[[https://raw.githubusercontent.com/wiki/universAAL/platform/OWLuniversAAL.png|973px|thumb|center|Fig. 9.1: The universAAL OWL representation]]
+[[OWLuniversAAL.png|973px|thumb|center|Fig. 9.1: The universAAL OWL representation]]
 
 The base class of everything is the class '''Resource''' which corresponds to the concept of a resource in RDF and is therefore more or less in universAAL what the Object class is for pure Java. The elements shown in the middle are exactly the class expressions already described in [[Developer Handbook 5 draft|chapter 5]]. The class '''ManagedIndividual''' on the right side is the base class of all ontology classes. For example the class '''LightSource''' from the lighting ontology is a subclass of ManagedIndividual. An ontological class does not need to be derived ''directly'' from ManagedIndividual. The BDRM provides some basic concepts that can be used in all modules that are building on the BDRM, e.g. '''AbsLocation''' (short for ''abstract location'') represents a very basic notion of the concept '''Location''' that can be specialized in sub classes (there is actually a class '''Location''' in the physical world ontology).
 
@@ -192,11 +192,14 @@ So, what about ontologies? The overall picture looks like this:
 The class '''Ontology''' corresponds to the concept of an OWL ontology and contains all ontological information of one ontology (OWL classes, properties, special individuals, ...). You have to create a subclass of '''Ontology''' and add all these information. Ontologies are then registered at the '''OntologyManagement''' (that follows the Singleton Design Pattern) which provides a global view on all ontologies and all ontological information of the system, i.e. on the information of all ontologies. If multiple ontologies provide informationen about the same concept, e.g. a concept is defined in one ontology and refined in another ontology, then the ontology management provides a combined view on these two ontologies. This is important for ontology alignment and mapping.
 
 To create an ontology, you have to create a subclass of '''Ontology''' and overwrite its ''create()'' method where you provide some general information about the ontology itself (like comment, label, and the set of URIs of the imported ontologies) and about its elements (classes, properties, ..). As mentioned above, there is a corresponding instance of OntClassInfo for each ontological class. The class Ontology provides four protected methods to create such an information class:
+```java
  createNewAbstractOntClassInfo(String classURI)
  createNewOntClassInfo(String classURI, ResourceFactory fac)
  createNewOntClassInfo(String classURI, ResourceFactory fac, int factoryIndex)
  extendExistingOntClassInfo(String classURI)
+```
 The first three methods are meant to define a ''new'' ontological class. For de-/serialization of these classes, a factory (according to the factory design pattern) is used and an additional index can be provided to ease the selection of the class that needs to be created. So, you can use the same factory to create instances of different classes according to the index specified here. If you do not provide a factory for a class, then this class is treated as an ''abstract'' class. A factory can look like this:
+```java
  public class MyOntologyFactory extends ResourceFactoryImpl {
     public Resource createInstance(String classURI, String instanceURI, int factoryIndex) {
        switch (factoryIndex) {
@@ -208,11 +211,13 @@ The first three methods are meant to define a ''new'' ontological class. For de-
        }
     }
  }
+```
 The fourth and last method is ''extendExistingOntClassInfo'' which does not define a new class, but is intended to provide additional information about an existing ontological class (e.g. for ontology mapping). Normally, an ontological class is defined exactly once but can be extended multiple times.
 
 The return value of these four methods is the interface '''OntClassInfoSetup''' which offers a variety of different setter methods, e.g. to specifiy the super class by giving its URI, or to specify properties and their restrictions.
 
 When all information are provided, the ontology needs to be registered at the ontology management. This is typically done at starting time of the module (and, of course, it is unregistered when the module is stopped), so for OSGi:
+```java
  public class Activator implements BundleActivator {
     MyOntology ont = new MyOntology();
     
@@ -224,6 +229,7 @@ When all information are provided, the ontology needs to be registered at the on
        OntologyManagement.getInstance().unregister(ont);
     }
  }
+```
 Thus, for one OWL class you have in universAAL:
 * One class derived from Resource which basically defines URIs for itself and its properties and offers getter and setter methods for its properties. This class is mainly used by other components.
 * A factory, or an entry in an existing factory, which is used to create new instances of this class, i.e. for deserialisation.
@@ -234,6 +240,7 @@ Thus, for one OWL class you have in universAAL:
 After this very general section, in this section we will apply this knowledge and describe how the lighting ontology is created. The source code of the class '''LightSource''' has aready been described in [[Developer Handbook 5 draft|chapter 5]]. Accordingly, all other classes of the lighting ontology are created: by specifying URIs of the class itself and for its properties, and by overwriting the method ''getClassURI()''. Actually, this method is the only method necessary to have, all other methods are just getter and setter methods for the properties for convinience of the developer who uses it. Accordingly, all ontological classes are implemented that way.
 
 To enable deserialisation of instances of these classes, a factory is used:
+```java
  1.1 : public class LightingFactory extends ResourceFactoryImpl {
  1.2 :     public Resource createInstance(String classURI, String instanceURI, int factoryIndex) {
  1.3 :        switch (factoryIndex) {
@@ -246,9 +253,11 @@ To enable deserialisation of instances of these classes, a factory is used:
  1.10:        }
  1.11:     }
  1.12:  }
+```
 The most important part is the ontology. For every ontology a subclass of '''Ontology''' is created as shown in the code snippet below. A namespace is defined in line 2.2 which is used by the ontological classes like '''LightSource''', and the factory as described above is instanciated. The constructor provides the namespace to its super class which removes the trailing '#' (if existent) and uses this as the URI of the ontology. From line 2.9 on the overwritten method ''create()'' provides all ontological information about the ontology and its elements. First, some general information about the ontology is specified in the lines 2.10 to 2.15; this will build up the ontology header in a serialised output. The code snippet shows the definition of two classes. The first one ('''LightType''' in lines 2.20 - 2.22) is very simple, since this is an abstract class and cannot be instanciated. So, it does not have a factory. Additionally, it has no properties that need to be described.
 
 More complex is the next class ('''LightSource''' in lines 2.25 - 2.51) which is not an abstract class and, thus, provides the factory created in line 2.3. The index given here corresponds to the index in the factory at line 1.4 and 1.5. Furthermore, '''LightSource''' is a subclass of '''Device''' and this information is given in line 2.28. In the remaining lines, four properties are defined and restrictions for them are specified. The other classes of the ontology are specified the same way but this is not shown here.
+```java
  2.1 : public final class LightingOntology extends Ontology {
  2.2 :     public static final String NAMESPACE = "http://ontology.universaal.org/Lighting.owl#";
  2.3 :     private static LightingFactory factory = new LightingFactory();;
@@ -303,6 +312,7 @@ More complex is the next class ('''LightSource''' in lines 2.25 - 2.51) which is
  2.52:         ...
  2.53:     }
  2.54: }
+```
 The ontology is registered at the ontology management as described in the previous section (just replace ''MyOntology'' with ''LightingOntology'').
 
 == Short summary of this chapter ==
