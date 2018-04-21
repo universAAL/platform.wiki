@@ -65,13 +65,14 @@ Another way to assume the availability of instances is the viewpoint of a distri
 Equivalently to the viewpoint of OOP, the client perceives only one combined table even if the content of this table is maintained by different servers. Hence, it can be seen as a ''distributed database''.
 
 The service request then becomes an SQL-like query. There is actually an SQL-like language for RDF stores called SPARQL (SPARQL Protocol And RDF Query Language) and there is a strong relationship between a service request and a SPARQL query. A query to retrieve all lamps that are turned on (= brightness is 100) could look like this:
+```sparql
   SELECT ?lamp
   FROM LampService
   WHERE {
     ?x controls ?lamp .
     ?lamp hasBrightness 100 .
   }
-
+```
 ==Workflow==
 ===Bus, Client, Server===
 All communication regarding services are done through the service bus. That way, the distribution is hidden to the application; if it is needed to transfer a message to another node, then the transmission is performed by the bus.
@@ -528,4 +529,4 @@ This interface can be defined in the ontology itself or in a separate bundle bec
 
 There are three levels of annotated API, the third level is most similar to usual procedural methods and the first level realizes the full ontological API. Therefore, the first level is compatible with regular universAAL services; you can use AAPI for the client and regular API for the server and vice versa.
 
-More information can be found in a [[RD Core AAPI | separate tutorial]].
+More information can be found in a [[Annotated-API | separate tutorial]].
