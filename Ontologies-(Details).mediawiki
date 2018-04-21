@@ -112,7 +112,7 @@ If you want all light sources (i.e. all individuals of LightSource) that have th
           TypeURI(Room.MY_URI),
           HasValueRestriction(adjacentTo, "LivingRoom") ) ) )
 
-Type Expressions are explained in more detail in the [[https://github.com/universAAL/middleware/wiki/Data-Representation data representation model]] of the middleware.
+Type Expressions are explained in more detail in the [https://github.com/universAAL/middleware/wiki/Data-Representation data representation model] of the middleware.
 
 == How to create your own Ontology ==
 We will now explain, how you can manually create your own ontologies in case none of the provided ones suits your needs. Note that this section is a bit more advanced than the previous ones - if you are new to the universAAL world, chances are that you won't have to create a custom ontology for quite a bit. But if you do, keep in mind that the universAAL project also has tools available that can support you in the process - see [https://github.com/universAAL/tools.eclipse-plugins/wiki/Transformation-OWL-UML-Java Transformation Tool] for the details.
@@ -243,6 +243,6 @@ More complex is the next class ('''LightSource''' in lines 2.25 - 2.49) which is
 The ontology is registered at the ontology management as described in the previous paragraph (just replace ''MyOntology'' with ''LightingOntology'').
 
 == Short summary of this chapter ==
-We have learned about ontologies and URIs and how to use RDF and OWL to represent them in a way that machine and human can interpret them. After that you have seen how universAAL has realized its [[https://github.com/universAAL/middleware/wiki/Data-Representation data representation model]] to enable it to work in a compatible way to RDF/OWL. Maybe the most important is the Lighting example where we take a short part out of the provided ontology to explain some general concepts of how to write classes for universAAL ontology. In particular keep in mind to define the properties and their restrictions.
+We have learned about ontologies and URIs and how to use RDF and OWL to represent them in a way that machine and human can interpret them. After that you have seen how universAAL has realized its [https://github.com/universAAL/middleware/wiki/Data-Representation data representation model] to enable it to work in a compatible way to RDF/OWL. Maybe the most important is the Lighting example where we take a short part out of the provided ontology to explain some general concepts of how to write classes for universAAL ontology. In particular keep in mind to define the properties and their restrictions.
 
 A special tutorial based on example code with focus only on the ontology is also available within the ontology project on GIT at https://github.com/universAAL/samples/tree/master/ont.tutorial. Here you can get a more detailed overview on how to model ontologies in general.
