@@ -72,5 +72,5 @@ They cannot be instantiated and therefore are created as abstract Ontological Re
 ```
 ```java
  //Application code to register the ontology at startup
- OntologyManagement.getInstance().register(moduleContext, new LightOntology());
+ OntologyManagement.getInstance().register(moduleContext, new DeviceOntology());
 ```
