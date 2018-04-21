@@ -4,6 +4,11 @@ Now we are going to implement the Server and the Client project on top of the [[
 
 <b>Note: the example names used in the examples below are inspired by the Lighting example or other examples. To avoid any conflicts with the existing ontologies and examples, please select your own unique identifiers for group id and/or artefact id when creating new ontologies and services.</b>
 
+== The Lighting ontology ==
+The lighting sample uses its own ontology that also defines a LightSource like the device ontology, but defines some additional classes, e.g. LightType and its subclasses, that are used to show some of the feature of the matchmaking process and that can be used to experiment with the parameters.
+
+[[DevBook_LightingOnt.png|frame|border|center|Figure 1: The Lighting Ontology. Classes are brown, data types are yellow, properties are shown as arrows]]
+
 == The Server Project ==
 If you have finished the steps like given in the [[RD AAL Studio Project and Item Wizard | chapter about the Project Wizard]], all classes we need in the ''smp.lighting.server'' project are already created. We will fill out the classes step by step like given by the caption of every sub-chapter. The class ''Activator'' can remain like it is at this point. 
 
