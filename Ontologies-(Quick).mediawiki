@@ -31,7 +31,7 @@ In the Middleware representation Ontologies are composed by an Ontology class th
 ```
 ```java
  //Factory code for serialization purposes//
- public class DeviceFactory extends ResourceFactoryImpl {
+ public class DeviceFactory implements ResourceFactory {
    public Resource createInstance(String classURI, String instanceURI, int factoryIndex) {
       switch (factoryIndex) {
       case 0: return new LightSource(instanceURI);
