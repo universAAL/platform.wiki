@@ -146,16 +146,16 @@ The fourth and last method is ''extendExistingOntClassInfo'', which does not def
 
 The return value of these four methods is the interface '''OntClassInfoSetup''' which offers a variety of different setter methods, e.g. to specifiy the super class by giving its URI, or to specify properties and their restrictions.
 
-When all information are provided, the ontology needs to be registered at the ontology management. This is typically done at starting time of the module (and, of course, it is unregistered when the module is stopped), so for OSGi:
+When all information are provided, the ontology needs to be registered at the ontology management. This is typically done at starting time of the module (and, of course, it is unregistered when the module is stopped), so:
 ```java
- public class Activator implements BundleActivator {
+ public class Activator implements ModuleActivator {
     MyOntology ont = new MyOntology();
     
-    public void start(BundleContext context) throws Exception {
+    public void start(ModuleContext context) throws Exception {
        OntologyManagement.getInstance().register(context, ont);
     }
     
-    public void stop(BundleContext context) throws Exception {
+    public void stop(ModuleContext context) throws Exception {
        OntologyManagement.getInstance().unregister(context, ont);
     }
  }
