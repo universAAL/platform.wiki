@@ -242,9 +242,13 @@ More complex is the next class ('''LightSource''' in lines 2.25 - 2.49) which is
 ```
 The ontology is registered at the ontology management as described in the previous paragraph (just replace ''MyOntology'' with ''LightingOntology'').
 
-== Short summary of this chapter ==
+== Short summary and further reading ==
 We have learned about ontologies and URIs and how to use RDF and OWL to represent them in a way that machine and human can interpret them. After that you have seen how universAAL has realized its [https://github.com/universAAL/middleware/wiki/Data-Representation data representation model] to enable it to work in a compatible way to RDF/OWL. Maybe the most important is the Lighting example where we take a short part out of the provided ontology to explain some general concepts of how to write classes for universAAL ontology. In particular keep in mind to define the properties and their restrictions.
 
 A special tutorial based on example code with focus only on the ontology is also available within the ontology project on GIT at https://github.com/universAAL/samples/tree/master/ont.tutorial. Here you can get a more detailed overview on how to model ontologies in general.
 
 The ontologies defined in universAAL are described in [https://github.com/universAAL/ontology/wiki ontologies repository].
+
+The following chapters may use a different ontology to model light sources (or light actuators) as shown in the following Figure that shows a part of the device ontology and its interrelation to some other ontologies (PhThing and Location).
+
+[[LightActuator.png  | height = 450px ]]
