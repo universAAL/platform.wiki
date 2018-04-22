@@ -130,7 +130,7 @@ To create an ontology, you have to create a subclass of '''Ontology''' and overw
 ```
 The first three methods are meant to define a ''new'' ontological class. For de-/serialization of these classes, a factory (according to the factory design pattern) is used and an additional index can be provided to ease the selection of the class that needs to be created. So, you can use the same factory to create instances of different classes according to the index specified here. If you do not provide a factory for a class, then this class is treated as an ''abstract'' class. A factory can look like this:
 ```java
- public class MyOntologyFactory extends ResourceFactoryImpl {
+ public class MyOntologyFactory implements ResourceFactory {
     public Resource createInstance(String classURI, String instanceURI, int factoryIndex) {
        switch (factoryIndex) {
           case 1:
