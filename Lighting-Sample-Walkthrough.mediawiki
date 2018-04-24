@@ -87,23 +87,25 @@ Now we can define our needed services:
     Lighting turnOn= new Lighting(SERVICE_TURN_OFF);
     turnOn.addFilteringInput(INPUT_LAMP_URI, LightSource.MY_URI, 1, 1, ppControls);
     turnOn.getProfile().addChangeEffect(ppBrightness, new Integer(100));
-    profiles[1] = turnOn.getProfile();
+    profiles[2] = turnOn.getProfile();
     ...
 ```
 
-First we are going to create the service to get the controlled lamps of the server. Therefore we create a new instance of ''SCalleeProvidedService'' by passing the URI we want to use for the service (SERVICE_GET_CONTROLLED_LAMPS). The only thing this service has is an output which we define by using ''addOutput'' from the class ''Service''. Here we need pass the URI of the output (parameter 1) first. With parameter 3 and 4 (max./min. cardinality) we specify that the service delivers an indefinite number of LightSource (parameter 2) objects that are controlled by this class of services (parameter 5). Both following definitions are quite similar, but have different values (on=100, off=0) to be set for the source brightness. First we create for both a new instance of ''SCalleeProvidedService'' by passing the URI of the service we want to create (SERVICE_TURN_ON or SERVICE_TURN_OFF). Next is to indicate that we need an input for this service. This can be done by using ''addFilteringInput''. Here this adds a filter to the path ''ppControls'' which let only passes one device that is of type ''LightSource''. Finally we use the provided method ''addChangeEffect'' (''myProfile'' is a public attribute of type ''ServiceProfile'' and is part of the base class ''Service'') to indicate the property we are want to change and the value to set (could be also done by an appropriate additional input).
-Maybe you ask yourself at this point "Why do I need to have this profiles defined in this way?". Here we have one main features using the semantic middleware universAAL. Later, when services are requested, we do not need to give the concrete Name of a profile (and therefore a special function to perform). To a request we will only add the inputs we want to give and the outputs we expect and the middleware use the profile (from e.g. all available services based on ''Lighting'') that best fits to our needs. This allows us to decouple caller and callee completely.<br/> 
-Last thing to do is to save the profile in the array ''profiles'' and if not already done please add also the missing
+First we are going to create the service to get the controlled lamps of the server. Therefore we create a new instance of ''Lighting'' by passing the URI we want to use for the service (SERVICE_GET_CONTROLLED_LAMPS). The only thing this service has is an output which we define by using ''addOutput'' from the class ''Service''. Here we need pass the URI of the output (parameter 1) first. With parameter 3 and 4 (max./min. cardinality) we specify that the service delivers an indefinite number of LightSource (parameter 2) objects that are controlled by this class of services (parameter 5). 
 
- }
+Both following definitions are quite similar, but have different values (on=100, off=0) to be set for the source brightness. First we create for both a new instance of ''Lighting'' by passing the URI of the service we want to create (SERVICE_TURN_ON or SERVICE_TURN_OFF). Next is to indicate that we need an input for this service. This can be done by using ''addFilteringInput''. Here this adds a filter to the path ''ppControls'' which let only passes one device that is of type ''LightSource''. Finally we use the provided method ''addChangeEffect'' (''getProfile()'' is a public method with return value of type ''ServiceProfile'' and is part of the base class ''Service'') to indicate the property we are want to change and the value to set (could be also done by an appropriate additional input).
 
-of the static block.
+Maybe you ask yourself at this point "Why do I need to have this profiles defined in this way?". Here we have one main features using the semantic middleware universAAL. Later, when services are requested, we do not need to give the concrete Name of a profile (and therefore a special function to perform). To a request we will only add the inputs we want to give and the outputs we expect and the middleware use the profile (from e.g. all available services based on ''Lighting'') that best fits to our needs. This allows us to decouple caller and callee completely.
+ 
+Last thing to do is to save the profiles in the array ''profiles''.
 
-=== The class "SCallee" ===
+=== The class "LightingProvider" ===
 
-Now we have created the services with its needed profiles and it is up to provide them on the Service-Bus what we will done in the class ''SCallee''. Like you can see there the class is based on ''ServiceCallee''.
+Now we have created the services with its needed profiles and it is up to provide them on the Service-Bus what we will done in the class ''LightingProvider''. Like you can see there the class is based on ''ServiceCallee''.
 
- public class SCallee extends ServiceCallee {
+```java
+ public class LightingProvider extends ServiceCallee {
+```
 
 ServiceCallee is the base for all classes that want to provide services. To handle everything up to best practice we define a URI prefix for the lamps we want to control:
 
