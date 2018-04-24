@@ -70,85 +70,55 @@ When you don't need to send any more context events, you need to close the publi
 ```
 
 == Context Subscribers and Restrictions ==
-Context Subscribers are the counterparts of Context Publishers. They register so-called Context Event Patters at the Context Bus in which they specify, what types of Context Events they are interested in. The Context Bus matches all Context Events it receives against the registered Context Event Patterns and forwards copies of the Context Events to those Context Subscribers, that have registered themselves for this type of Context Event. The following code snippet shows a stub for a Context Subscriber class. Simple enough, all Context Subscribers must inherit from the class ContextSubscriber (package org.universAAL.middleware.context).
-<br>
-<pre>
-4.01: public class LampStateSubscriber extends ContextSubscriber {
-4.02:   
-4.03:    protected LampStateSubscriber(ModuleContext context) {
-4.04:       super(context, getPermanentSubscriptions());      
-4.05:    }
-4.06:  
-4.07:    private static ContextEventPattern[] getPermanentSubscriptions() {
-4.08:       // TODO
-4.09:    }
-4.10:  
-4.11:    public void handleContextEvent(ContextEvent event) {
-4.12:       // TODO
-4.13:    }
-4.14:
-4.15:    public void communicationChannelBroken() {
-4.16:       // empty    
-4.17:    }
-4.18: }
-</pre>
-<br>
-In addition to the constructor (lines 4.03 to 4.05), the stub has three methods: getPermanentSubscriptions() (lines 4.07 to 4.09), handleContextEvent() (lines 4.11 to 4.13) and communicationChannelBroken() (lines 4.15 to 4.17). The communicationChannelBroken()-method gets called when our Context Subscriber object loses its connection to the Context Bus. We will leave it blank here, but you may obviously want to consider adding some error handling code for your own applications. The constructor method takes a single argument of the type ModuleContext (again, just passing it on). All the constructor does is to call the constructor of its parent class (ContextSubscriber) and to forward to it the Context Event Patterns as defined within our getPermanentSubscriptions()-method. This frees us from the hassle of having to register the Context Event Patterns ourselves at the Context Bus - we just need to define them. There is one other method that we must implement, and that's the handleContextEvent()-method. This method gets called when a Context Event comes along the Context Bus that matches our subscription. In this case, the Context Bus forwards a copy of the respective Context Event as an argument to this method, and it's up to us, what to do with it.  
-<br>
-<br> 
-How to specify what types of Context Events we would like to receive from the Context Bus? We do this by constructing Context Event Patterns within the getPermanentSubscription()-method using so-called "restrictions", that's yet another term originating from the RDF/OWL-world. In a nutshell, these are used to reduce larger set of elements to smaller ones, as every element that fails to meet the restriction is being sorted out. If we apply no restrictions at all, our Context Subscriber class will receive each and every Context Event that comes along the Context Bus. Although this may actually be intended for some applications (most prominently the Context History Entrepot), for the majority of Context Subscriber applications we will only be interested in very specific Context Events - for instance, as in this case, all Context Events that have to do with light sources. We will thus want to "restrict" the set of all available Context Events to those few, that we really need to receive.
-<br>
-<pre>
-5.01: private static ContextEventPattern[] getPermanentSubscriptions() {
-5.02:    ContextEventPattern cep = new ContextEventPattern();
-5.03:    cep.addRestriction(MergedRestriction.getAllValuesRestriction(
-5.04:       ContextEvent.PROP_RDF_SUBJECT, LightSource.MY_URI));
-5.05:    return new ContextEventPattern[] {cep};
-5.06: }
-</pre>
-<br>
-The code for the getPermanentSubscription()-method is as follows: in line 5.02, we create a new ContextEventPattern object. In line 5.03, we add an actual restriction to the Context Event Pattern. Remember that we want to restrict the set of all available Context Events to those few, that we would like to receive. As Context Events are triples that consists of a subject, a predicate, and an object, we can apply restrictions to any of these three (including to none, or to all of them). In this case, however, we only restrict the subjects of the Context Events. This specific restriction ensures that we will receive all those Context Events (and only those), whose subject is an object of the type "LighSource", meaning that we will only receive contextual information that has something to do with light sources, such as lamps. In addition to this subject restriction, we could, for example, also add a restriction stating that the predicate of the Context Events needs to be "LightSource.PROP_BRIGHTNESS", thus narrowing down the set of Context Events that we are interested in even further. In line 5.05, we finally create a new array of Context Event Patterns, add to it the one we created, and return the whole array as the method's return value.
-<br>
-<br>
-After having defined the subset of Context Events that we would like to receive, it is time to decide what to do with those. The handleContextEvent()-method gets called by the Context Bus when it finds that a Context Event meets our subscription, forwarding us a copy of it. In our example, we simply print the values of the Context Event to the screen (line 6.02). Naturally, you probably want to do something more meaningful here when you write your own applications. For instance, upon the receival of a specific Context Event (such as "movement in the living room") you could request the execution of a service from another application, using the Service Bus (such as "activate floor lights in the living room"). You will learn how to do that in the [[RD Using Services|next chapter]].
-<br>
-<pre>
-6.01: public void handleContextEvent(ContextEvent event) {
-6.02:    System.out.println("Received a Context Event with subject " + event.getSubjectURI()
-6.03:       + " and the predicate " + event.getRDFPredicate());
-6.04: }
-</pre>
-<br>
-Before we can conclude this chapter, we need to finish our Context Publisher application - we still need to define a Context Event Pattern for it.
-<br>
-<br>
+Context Subscribers are the counterparts of Context Publishers. They register so-called Context Event Patters at the Context Bus in which they specify, what types of Context Events they are interested in. The Context Bus matches all Context Events it receives against the registered Context Event Patterns and forwards copies of the Context Events to those Context Subscribers, that have registered themselves for this type of Context Event. The following code snippet shows a stub for a Context Subscriber class. Simple enough, all Context Subscribers must inherit from the class ContextSubscriber.
 
-== Context Event Patterns for Context Publishers ==
-You already know that Context Publishers need to specify the Context Events that they intend to send to the Context Bus by using Context Event Patterns. The concept is pretty much the same as it is for Context Subscribers, with the one difference that the specification made by Context Publishers should be broader. As an example, a Context Publisher that publishes the brightness values of a lamp to the Context Bus would just say that its Context Events are related to "LightSource". On the other hand, Context Subscribers will usually ask more specifically for a certain type of Context Events, such as for all Context Events that are related to "LightSource", whose property "PROP_SOURCE_BRIGHTNESS" is "0". In the code below, we have added a Context Event Pattern for our Context Publisher application (lines 7.08 to 7.10). Don't forget to set the Context Event Pattern for your Context Publisher (line 7.12). 
-<br>
-<pre>
-7.01: public class LampStatePublisher {
-7.02: 
-7.03:    private ContextPublisher myContextPublisher;
-7.04: 
-7.05:    protected LampStatePublisher(ModuleContext context) {   
-7.06:       ContextProvider myContextProvider = new ContextProvider(
-7.07:          "http://ontology.universAAL.org/LightingServer.owl#LightingContextProvider");
-7.08:       ContextEventPattern myContextEventPattern = new ContextEventPattern();
-7.09:       myContextEventPattern.addRestriction(MergedRestriction.getAllValuesRestriction(
-7.10:          ContextEvent.PROP_RDF_SUBJECT, LightSource.MY_URI));
-7.11:       myContextProvider.setType(ContextProviderType.controller);
-7.12:       myContextProvider.setProvidedEvents(myContextEventPattern);
-7.13:       myContextPublisher = new DefaultContextPublisher(context, myContextProvider);
-7.14:    }
-7.15: 
-7.16:    public void publishContextEvent(LightSource myLightSource) {
-7.17:       ContextEvent myContextEvent = new ContextEvent(myLightSource, LightSource.PROP_BRIGHTNESS);
-7.18:       myContextPublisher.publish(myContextEvent);
-7.19:    }
-7.20: }
-</pre>
-<br>
+```java
+public class MyContextSubscriber extends ContextSubscriber {
+  
+   protected MyContextSubscriber(ModuleContext context) {
+      super(context, getContextSubscriptionParams());      
+   }
+ 
+   private static ContextEventPattern[] getContextSubscriptionParams() {
+   }
+ 
+   public void handleContextEvent(ContextEvent event) {
+   }
+
+   public void communicationChannelBroken() {
+   }
+}
+```
+
+In addition to the constructor, the stub has three methods: getContextSubscriptionParams(), handleContextEvent() and communicationChannelBroken(). The communicationChannelBroken()-method gets called when our Context Subscriber object loses its connection to the Context Bus. We will leave it blank here, but you may obviously want to consider adding some error handling code for your own applications. The constructor method takes a single argument of the type ModuleContext (again, just passing it on). All the constructor does is to call the constructor of its parent class (ContextSubscriber) and to forward to it the Context Event Patterns as defined within our getContextSubscriptionParams()-method. This frees us from the hassle of having to register the Context Event Patterns ourselves at the Context Bus - we just need to define them. There is one other method that we must implement, and that's the handleContextEvent()-method. This method gets called when a Context Event comes along the Context Bus that matches our subscription. In this case, the Context Bus forwards a copy of the respective Context Event as an argument to this method, and it's up to us, what to do with it.  
+
+How to specify what types of Context Events we would like to receive from the Context Bus? We do this by constructing Context Event Patterns within the getContextSubscriptionParams()-method using so-called "restrictions", that's yet another term originating from the RDF/OWL-world. In a nutshell, these are used to reduce larger set of elements to smaller ones, as every element that fails to meet the restriction is being sorted out. If we apply no restrictions at all, our Context Subscriber class will receive each and every Context Event that comes along the Context Bus. Although this may actually be intended for some applications (most prominently the Context History Entrepot), for the majority of Context Subscriber applications we will only be interested in very specific Context Events - for instance, as in this case, all Context Events that have to do with light actuators. We will thus want to "restrict" the set of all available Context Events to those few, that we really need to receive.
+
+```java
+public static ContextEventPattern[] getContextSubscriptionParams() {
+   ContextEventPattern cep = new ContextEventPattern();
+   cep.addRestriction(MergedRestriction.getAllValuesRestriction(ContextEvent.PROP_RDF_SUBJECT, LightActuator.MY_URI));
+   cep.addRestriction(MergedRestriction.getFixedValueRestriction(ContextEvent.PROP_RDF_PREDICATE, ValueDevice.PROP_HAS_VALUE));
+    return new ContextEventPattern[] { cep };
+}
+```
+
+The code for the getContextSubscriptionParams()-method is as follows: in the first line, we create a new ContextEventPattern object. In the next line, we add an actual restriction to the Context Event Pattern. Remember that we want to restrict the set of all available Context Events to those few, that we would like to receive. As Context Events are triples that consists of a subject, a predicate, and an object, we can apply restrictions to any of these three (including to none, or to all of them). In this case, we first restrict the subjects of the Context Events. This specific restriction ensures that we will receive all those Context Events (and only those), whose subject is an object of the type "LightActuator", meaning that we will only receive contextual information that has something to do with light sources, such as lamps. In addition to this subject restriction, we also add a restriction stating that the predicate of the Context Events needs to be "ValueDevice.PROP_HAS_VALUE", thus narrowing down the set of Context Events that we are interested in even further. In the last line, we finally create a new array of Context Event Patterns, add to it the one we created, and return the whole array as the method's return value.
+
+After having defined the subset of Context Events that we would like to receive, it is time to decide what to do with those. The handleContextEvent()-method gets called by the Context Bus when it finds that a Context Event meets our subscription, forwarding us a copy of it. In our example, we simply print the values of the Context Event to the screen. Naturally, you probably want to do something more meaningful here when you write your own applications. For instance, upon the receival of a specific Context Event (such as "movement in the living room") you could request the execution of a service from another application, using the Service Bus (such as "activate floor lights in the living room").
+
+```java
+public void handleContextEvent(ContextEvent event) {
+   System.out.println("Received a Context Event with subject "
+      + event.getSubjectURI() + " and predicate " + event.getRDFPredicate());
+}
+```
+
+== Tryout ==
+
+
+
+
 <!--'''Note:''' for understanding the theoretical basis of the design decisions, please refer to [http://forge.universaal.org/gf/project/uaal_context/docman/?action=DocmanFileEdit&id=11 this paper], especially the following sections are still very much valid for getting the big picture related to context management in universAAL, although the paper was written during the preceding project PERSONA:
 * High-level requirements: four bullets in the very end of section [http://forge.universaal.org/gf/download/docmanfileversion/14/525/CASF1.pdf 2 Related Work]
 * Section [http://forge.universaal.org/gf/download/docmanfileversion/15/526/CASF2.pdf 3.2 Basic Concepts]
