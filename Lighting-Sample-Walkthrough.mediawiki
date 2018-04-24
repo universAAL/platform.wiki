@@ -208,7 +208,7 @@ At this point the server-project is finished and you can build it. If the build 
 After we have valid project to manage light sources we now need to have a client that is able to get connected to the server (locally or remote). This client will provide a small Swing-GUI to select a light and switch its status. By subscribing to the context-bus we also support to have several clients which status is always up to date.
 
 === The class "LightingConsumer" ===
-The ''LightingConsumer'' subscribes to context events, thus it is a subclass of ''ContextSubscriber'':
+The ''LightingConsumer'' subscribes to context events:
 
 ```java
  public class LightingConsumer extends ContextSubscriber {
@@ -224,8 +224,10 @@ Since we want to receive context events in this class we take ''org.universAAL.m
 Next we define again two needed URI's:
 
 ```java
-    private static final String LIGHTING_CONSUMER_NAMESPACE = "http://sample.universAAL.org/LightingConsumer.owl#";
-    private static final String OUTPUT_LIST_OF_LAMPS = LIGHTING_CONSUMER_NAMESPACE + "controlledLamps";
+    private static final String LIGHTING_CONSUMER_NAMESPACE
+       = "http://sample.universAAL.org/LightingConsumer.owl#";
+    private static final String OUTPUT_LIST_OF_LAMPS
+       = LIGHTING_CONSUMER_NAMESPACE + "controlledLamps";
 ```
 
 First is the namespace of the client and second one the URI for the output of a request for the controlled lamps. Now we will add method to create the needed request to receive the available light sources in the system:
@@ -233,7 +235,8 @@ First is the namespace of the client and second one the URI for the output of a 
 ```java
     public ServiceRequest getAllLampsRequest() {
        ServiceRequest getAllLamps = new ServiceRequest(new Lighting(), null);
-       getAllLamps.addRequiredOutput(OUTPUT_LIST_OF_LAMPS, new String[] { Lighting.PROP_LIGHT_SOURCE});
+       getAllLamps.addRequiredOutput(OUTPUT_LIST_OF_LAMPS,
+          new String[] { Lighting.PROP_LIGHT_SOURCE});
        return getAllLamps;
     }
 ```
@@ -268,35 +271,55 @@ One more service request is needed to control the different lamps after we recei
 
     public static ServiceRequest turnOnRequest(String lampURI) {
        ServiceRequest turnOn = new ServiceRequest(new Lighting(), null);
-       turnOn.addValueFilter(new String[] { Lighting.PROP_CONTROLS }, new LightSource(lampURI));
-       turnOn.addChangeEffect(new String[] { Lighting.PROP_CONTROLS, LightSource.PROP_SOURCE_BRIGHTNESS }, new Integer(100));
+       turnOn.addValueFilter(
+          new String[] { Lighting.PROP_CONTROLS },
+          new LightSource(lampURI));
+       turnOn.addChangeEffect(
+          new String[] { Lighting.PROP_CONTROLS, LightSource.PROP_SOURCE_BRIGHTNESS },
+          new Integer(100));
        return turnOn;
     }
 ```
 
-Lets first have a look at ''switchLamp''. Here we again pass a ServiceRequest object to the call method of ServiceCaller and return if the operation has been a success or not. A little bit more complicated is ''getLampValueRequest''. The creation of the ServiceRequest object is similar to the one in ''getAllLampsRequest''. But then we have no output put need to define an input value. First we use ''addValueFilter'' to filter the affected elements of the request to be a part of Lighting.PROP_LIGHT_SOURCE and a light-source with ''lampURI''. The we add the change-effect wit ''addChangeEffect'' and passes the path to the property to change and the value to set the light-source to.<br/>
-This was all about the call of services, but still open is the handling of the context-subscription. Therefore we first need to create appropriate patterns in the already given method ''getPermanentSubscriptions'':
+Lets first have a look at the method ''turnOn''. Here we again pass a ServiceRequest object to the call method of ServiceCaller and return if the operation has been a success or not. A little bit more complicated is ''turnOnRequest''. The creation of the ServiceRequest object is similar to the one in ''getAllLampsRequest''. But then we have no output but need to define an input value. First we use ''addValueFilter'' to filter the affected elements of the request to be a part of Lighting.PROP_LIGHT_SOURCE and a light source with ''lampURI''. Then we add the change effect wit ''addChangeEffect'' and pass the path to the property to change and the value to set the light source to. This means that, starting from the Lighting class of the ontology
+# at property path ''controls'' needs to be the value ''lampURI''
+# the value at property path ''controls - brightness'' needs to be changed to 100.
+Accordingly, the methods to turn off a light source is realized, but the change effect takes the value '0' (turning off is equivalent to setting the brightness to 0).
 
-     private static ContextEventPattern[] getPermanentSubscriptions() {
+
+This was all about the call of services, but still open is the handling of the context subscription. Therefore we first need to create appropriate patterns in the method ''getContextSubscriptionParams'':
+
+```java
+     private static ContextEventPattern[] getContextSubscriptionParams() {
         ContextEventPattern cep = new ContextEventPattern();
-        cep.addRestriction(MergedRestriction.'''getAllValuesRestriction'''(ContextEvent.PROP_RDF_SUBJECT, LightSource.MY_URI));
+        cep.addRestriction(MergedRestriction.getAllValuesRestriction(
+           ContextEvent.PROP_RDF_SUBJECT, LightSource.MY_URI));
         return new ContextEventPattern[] {cep};
      }
+```
 
-We take use of the provided class ''org.universAAL.middleware.context.ContextEventPattern'' and create a new instance of it. Then we add a ''org.universAAL.middleware.owl.MergedRestriction'' to the pattern like already done in the server-project (in the static-part of ''SCalleeProvidedService''). Here we use ''Restriction.getAllValuesRestriction'' to restrict the passed events to all these where the subject (ContextEvent.PROP_RDF_SUBJECT) is (an instance of) a light-source (LightSource.MY_URI). We give it back as array so that we can directly pass it to the parent constructor (first of the two automatically created constructors can be deleted):
+We take use of the provided class ''org.universAAL.middleware.context.ContextEventPattern'' and create a new instance of it. Then we add a ''MergedRestriction.getAllValuesRestriction'' to restrict the passed events to all those where the subject (ContextEvent.PROP_RDF_SUBJECT) is (an instance of) a light source (LightSource.MY_URI). This will make the subscribe receive all events with a light source as subject. You could further restrict it to receive only changes of the brightness property by adding another restriction to the predicate (ContextEvent.PROP_RDF_PREDICATE).
 
-    protected CSubscriber(ModuleContext context) {
-       super(context, ''getPermanentSubscriptions()'');
-       caller = new DefaultServiceCaller(context);
+We give the pattern back as array so that we can directly pass it to the parent constructor:
+
+```java
+    public LightingConsumer(ModuleContext context) {
+       super(context, getContextSubscriptionParams());
+       ...
     }
+```
 
-Only surprising thing here is the construction of the ''org.universAAL.middleware.service.DefaultServiceCaller'', but it need to have only the provided Module-Context as parameter. All context-events that passes the filter then are handled in the method ''handleContextEvent'':
+All context-events that passes the filter are then handled in the method ''handleContextEvent'':
 
+```java
     public void handleContextEvent(ContextEvent event) {
-       System.out.println("Received a context-event with subject " + event.getSubjectURI() + " and predicate " + event.getRDFPredicate());
+       System.out.println("Received a context-event with subject "
+          + event.getSubjectURI() + " and predicate "
+          + event.getRDFPredicate());
     }
+```
 
-Here we only make a small text out about the incoming events. In principle you can put here everything you want to do handle the new context information.
+Here we only make a small text out about the incoming events. In principle you can put here everything you want to do to handle the new context information.
 
 === Lighting GUI ===
 To really control the lamps we need to have a small user-interface. Please create a new class in your smp.lighting.client project (same package like the other one, right-click this, select "New -> Class" and use ''LightingGUI'' as name) and fill it like this:
