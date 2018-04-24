@@ -57,7 +57,7 @@ In the ontologies chapter, you have learned about ontologies and the RDF format.
 
 Remember that we are writing a Context Publisher that notifies the rest of the system about the state of a specific light source. It does this by sending Context Events to the Context Bus. Context Events are triples of information pieces, and the first part of the triple is always the "subject" of the message - the entity that the contextual information is about. Conveniently, someone else has already created this specific ontological class for us and indeed, you will often find that the ontological classes you need are already available. If none of the available ontological classes seem to fit as subject, however, you will have to create your own ontological class (or, more specifically, a class that's derived from the ontological top class "ManagedIndividual", which in turn inherits from the "Resouce" class). Because LightActuators are resources, they need a URI and that's why we pass a qualified String to the LightActuator constructor.
 
-The structure of a context event is shown in the following Figure. The triple (lamp1, brightness, 0) is represented in the event as subject, predicate, and object.
+The structure of a context event is shown in the following Figure. The triple (KitchenLight, hasValue, 100) that we want to publish is represented in the event as subject, predicate, and object.
 
 [[RD_ContextEvent.png]]
 
