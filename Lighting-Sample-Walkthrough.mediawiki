@@ -137,32 +137,35 @@ The constructor is given like in the following:
 ```java
     protected LightingProvider(ModuleContext context) {
        super(context, ProvidedLightingService.profiles);
-       ContextProvider info =  new ContextProvider(SCalleeProvidedService.LIGHTING_SERVER_NAMESPACE + "LightingContextProvider");
-       info.setType(ContextProviderType.controller);             // every ContextProvider have a type that give a first idea of its background
-       cp = new DefaultContextPublisher(context, info);          // create the default Context-Publisher
+       ContextProvider info =  new ContextProvider(ProvidedLightingService.LIGHTING_SERVER_NAMESPACE + "LightingContextProvider");
+       // every ContextProvider has a type that give a first idea of its background
+       info.setType(ContextProviderType.controller);
+       // create the default Context-Publisher
+       cp = new DefaultContextPublisher(context, info);
        ...
     }
 ```
-The normal case is that we are going to use the profiles we have previous defined in ProvidedLightingServicelike done in the first constructor. In case we get them passed we can use the second one. As Context-Publisher we are going to create here a ''org.universAAL.middleware.context.DefaultContextPublisher''. This means that you can delete the class ''CPublisher'' from the server-project. Every Context-Publisher is part of an ''org.universAAL.middleware.context.owl.ContextProvider''. We create this by passing a well suited URI, add the type of it (''info.setType'' and passing a ''org.universAAL.middleware.context.owl.ContextProviderType'') and use it to create the DefaultContextPublisher. At last step in the constructor we create our lamps (''org.universAAL.ontology.lighting.LightSource'') like created in our ontology (''org.universAAL.ontology.lighting'' project) and add them to the list of ''controlledLamps''. Every lamp URI is a combination of the LAMP_URI_PREFIX and its index in the array and is switch off at the beginning (Source-Brithnes is set to zero).<br/>
-Now we come to the "core-method" of every service-callee:
+Every Context-Publisher is part of an ''org.universAAL.middleware.context.owl.ContextProvider''. We create this by passing a well suited URI, add the type of it (''info.setType'' and passing a ''org.universAAL.middleware.context.owl.ContextProviderType'') and use it to create the DefaultContextPublisher.
 
+Now we come to the "core-method" of every service-callee:
+```java
     public ServiceResponse handleCall(ServiceCall call) {
        String operation = call.getProcessURI();
  
-       if (operation.startsWith(SCalleeProvidedService.SERVICE_GET_CONTROLLED_LAMPS))
+       if (operation.startsWith(ProvidedLightingService.SERVICE_GET_CONTROLLED_LAMPS))
           return getControlledLamps();
  
-       Object input = call.getInputValue(SCalleeProvidedService.INPUT_LAMP_URI);
+       Object input = call.getInputValue(ProvidedLightingService.INPUT_LAMP_URI);
  
-       if (operation.startsWith(SCalleeProvidedService.SERVICE_TURN_OFF))
+       if (operation.startsWith(ProvidedLightingService.SERVICE_TURN_OFF))
           return setLampBrightness(input.toString(), 0);
  
-       if (operation.startsWith(SCalleeProvidedService.SERVICE_TURN_ON))
+       if (operation.startsWith(ProvidedLightingService.SERVICE_TURN_ON))
           return setLampBrightness(input.toString(), 100);
  
        return null;
    }
-
+```
 To ''handleCall'' every valid request at the service-bus that matches to one of our services is passed from the middleware. Here we use the defined URIs of the services to determine the needed request. With ''call.getProcessURI()'' we get the URI of the profile that had best fit to the original request passed from the service-bus (if there was any similarities) to the local node. First the class ''ServiceCall'' provides the function ''getProcessURI'', which is at least in the prefix similar to the Service-URIs. Therefore we simply have to show if it corresponds to our defined profiles and create/return an appropriate request (the individual methods are handled below). For SERVICE_GET_CONTROLLED_LAMPS we do not have any input, but for the other both services. To get the input we can use ''getInputValue'' and passing the URI of the input we want to have. Now lets have a look on how we are going to create a ServiceResponse in the ''getControlledLamps'' method:
 
     private ServiceResponse getControlledLamps() {
