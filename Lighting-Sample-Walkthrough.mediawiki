@@ -111,40 +111,39 @@ Now we have created the services with its needed profiles and it is up to provid
 ```
 
 ServiceCallee is the base for all classes that want to provide services. To handle everything up to best practice we define a URI prefix for the lamps we want to control:
-
-    static final String LAMP_URI_PREFIX = SCalleeProvidedService.LIGHTING_SERVER_NAMESPACE + "controlledLamp";
-
-Also we create a list that hold our "virtual lamps":
-
-    private ArrayList controlledLamps = new ArrayList(); // will be filled in the constructor  
-
-Where ''ArrayList'' is the standard implementation from ''java.util''. At next we are going to add an universAAL specific attribute:
-
+```java
+    static final String LAMP_URI_PREFIX = ProvidedLightingService.LIGHTING_SERVER_NAMESPACE + "controlledLamp";
+```
+Also we create an instance of MyLighting that holds our "virtual lamps":
+```java
+    private MyLighting theServer = new MyLighting();;
+```
+At next we are going to add a universAAL specific attribute:
+```java
     private ContextPublisher cp; // will be created in the constructor
+```
+The ''ContextPublisher'' is located in ''org.universAAL.middleware.context''. After a value of a lamp has changed by handling an appropriate service-call, we want to publish this change an the context-bus. Therefore we will need a ''ContextPublisher'' for further use.
 
-The ''ContextPublisher'' is located in ''org.universAAL.middleware.context''. After a value of a lamp has changed by handling an appropriate service-call, we want to publish this change an the context-bus. Therefore we will need a ''ContextPublisher'' for further use. To every service call there is an appropriate response. In case the call succeeds it contains the requested outputs and is marked as successful. If there is some error in handling of the call (e.g. a wrong or missing input) we need to response with an error message. Here we are using a standard response:
-
+To every service call there is an appropriate response. In case the call succeeds it contains the requested outputs and is marked as successful. If there is some error in handling of the call (e.g. a wrong or missing input) we need to response with an error message. Here we are using a standard response:
+```java
     private static final ServiceResponse invalidInput = new ServiceResponse(CallStatus.serviceSpecificFailure);
     static {
           invalidInput.addOutput(new ProcessOutput(ServiceResponse.PROP_SERVICE_SPECIFIC_ERROR,"Invalid input!"));
     } 
+```
+''ServiceResponse'' is a provided class of the middleware also like ''org.universAAL.middleware.service.CallStatus''. In the static part we are add an output to the result including a short message ("Invalid input") by using function ''addOutput'' provided by ''ServiceResponse''. This needs to have a ''org.universAAL.middleware.service.owls.process.ProcessOutput'' as input. Will see this again later so here it is enough to see that we handle a standard value (''ServiceResponse.PROP_SERVICE_SPECIFIC_ERROR'') and a message ("Invalid input!").
 
-''ServiceResponse'' is a provided class of the middleware also like ''org.universAAL.middleware.service.CallStatus''. In the static part we are add an output to the result including a short message ("Invalid input") by using function ''addOutput'' provided by ''ServiceResponse''. This needs to have a ''org.universAAL.middleware.service.owls.process.ProcessOutput'' as input. Will see this again later so here it is enough to see that we handle a standard value (''ServiceResponse.PROP_SERVICE_SPECIFIC_ERROR'') and a message ("Invalid input!").<br/>
-The skeletal structure of the needed constructors is already given. We can delete the first one and filling the second like in the following:
-
-    protected SCallee(ModuleContext context) {
-       super(context, SCalleeProvidedService.profiles);
+The constructor is given like in the following:
+```java
+    protected LightingProvider(ModuleContext context) {
+       super(context, ProvidedLightingService.profiles);
        ContextProvider info =  new ContextProvider(SCalleeProvidedService.LIGHTING_SERVER_NAMESPACE + "LightingContextProvider");
        info.setType(ContextProviderType.controller);             // every ContextProvider have a type that give a first idea of its background
        cp = new DefaultContextPublisher(context, info);          // create the default Context-Publisher
-       for (int i=0; i<4; i++) {
-           LightSource light = new LightSource(LAMP_URI_PREFIX + i);
-           light.setBrightness(0);
-           controlledLamps.add(light);
-       }
+       ...
     }
-
-The normal case is that we are going to use the profiles we have previous defined in SCalleeProvidedService like done in the first constructor. In case we get them passed we can use the second one. As Context-Publisher we are going to create here a ''org.universAAL.middleware.context.DefaultContextPublisher''. This means that you can delete the class ''CPublisher'' from the server-project. Every Context-Publisher is part of an ''org.universAAL.middleware.context.owl.ContextProvider''. We create this by passing a well suited URI, add the type of it (''info.setType'' and passing a ''org.universAAL.middleware.context.owl.ContextProviderType'') and use it to create the DefaultContextPublisher. At last step in the constructor we create our lamps (''org.universAAL.ontology.lighting.LightSource'') like created in our ontology (''org.universAAL.ontology.lighting'' project) and add them to the list of ''controlledLamps''. Every lamp URI is a combination of the LAMP_URI_PREFIX and its index in the array and is switch off at the beginning (Source-Brithnes is set to zero).<br/>
+```
+The normal case is that we are going to use the profiles we have previous defined in ProvidedLightingServicelike done in the first constructor. In case we get them passed we can use the second one. As Context-Publisher we are going to create here a ''org.universAAL.middleware.context.DefaultContextPublisher''. This means that you can delete the class ''CPublisher'' from the server-project. Every Context-Publisher is part of an ''org.universAAL.middleware.context.owl.ContextProvider''. We create this by passing a well suited URI, add the type of it (''info.setType'' and passing a ''org.universAAL.middleware.context.owl.ContextProviderType'') and use it to create the DefaultContextPublisher. At last step in the constructor we create our lamps (''org.universAAL.ontology.lighting.LightSource'') like created in our ontology (''org.universAAL.ontology.lighting'' project) and add them to the list of ''controlledLamps''. Every lamp URI is a combination of the LAMP_URI_PREFIX and its index in the array and is switch off at the beginning (Source-Brithnes is set to zero).<br/>
 Now we come to the "core-method" of every service-callee:
 
     public ServiceResponse handleCall(ServiceCall call) {
