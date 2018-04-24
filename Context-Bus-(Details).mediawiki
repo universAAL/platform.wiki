@@ -59,7 +59,7 @@ Remember that we are writing a Context Publisher that notifies the rest of the s
 
 The structure of a context event is shown in the following Figure. The triple (lamp1, brightness, 0) is represented in the event as subject, predicate, and object.
 
-[RD_ContextEvent.png|center|thumb|600px|Figure 2: A context event representing the fact that 'lamp1' was turned off.]
+[[RD_ContextEvent.png|center|thumb|600px|Figure 2: A context event representing the fact that 'lamp1' was turned off.]]
 
 Once the Context Event is created, publishing it to the Context Bus is child's play: simply call the publish()-method (already implemented by the class ContextPublisher) and pass it the Context Event.
 
