@@ -322,7 +322,9 @@ All context-events that passes the filter are then handled in the method ''handl
 Here we only make a small text out about the incoming events. In principle you can put here everything you want to do to handle the new context information.
 
 === Lighting GUI ===
-To really control the lamps we need to have a small user-interface. Please create a new class in your smp.lighting.client project (same package like the other one, right-click this, select "New -> Class" and use ''LightingGUI'' as name) and fill it like this:
+To really control the lamps we need to have a small user interface. This GUI is in the class ''LightClient'' 
+
+Please create a new class in your smp.lighting.client project (same package like the other one, right-click this, select "New -> Class" and use ''LightingGUI'' as name) and fill it like this:
 
  package org.universAAL.tools.samples.lighting.client;
  
