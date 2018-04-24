@@ -19,6 +19,8 @@ The integration of the lighting ontology is done by adding the following ''&lt;d
  </dependency>
 ```
 
+Please note that client and server have no direct dependency to each other. They only communicate via the lighting ontology.
+
 == The Server Project ==
 The project ''smp.lighting.server.osgi'' manages a set of four virtual light sources. The classes in the main package ''org.universAAL.samples.lighting.server'' implement the interaction with the universAAL buses whereas the classes in the package ''org.universAAL.samples.lighting.server.unit_impl'' are meant to implement the interaction with a low-level protocol (like KNX, Z-Wave..) to control the actual physical light sources. In this example, the light sources are only virtual and their current state (of/off) is shown in a GUI. However, you can use this example to attach your own binding of a low-level protocol to universAAL.
 
@@ -203,45 +205,46 @@ The internal MyLighting server (in package ..unit_impl) is implemented in a way 
 At this point the server-project is finished and you can build it. If the build succeed you can process with the client.
 
 == The Client Project ==
-After we have valid project to control light-sources we now need to have a client that is able to get connected to the server (locally or remote). This client will provide a small Swing-Gui to select a light and switch its status. By subscribing to the context-bus we also support to have several clients which status is always up to date.
+After we have valid project to manage light sources we now need to have a client that is able to get connected to the server (locally or remote). This client will provide a small Swing-GUI to select a light and switch its status. By subscribing to the context-bus we also support to have several clients which status is always up to date.
 
-=== The class "CSubscriber" ===
+=== The class "LightingConsumer" ===
+The ''LightingConsumer'' subscribes to context events, thus it is a subclass of ''ContextSubscriber'':
 
-First thing we need to do is to add some additional dependency to the pom.xml of the ''smp.lighting.client'' (same as for the server):
-
-<code>
- <dependency>
-        <groupId>org.universAAL.tools.samples</groupId>
-        <artifactId>org.universAAL.tools.samples.lightingontology</artifactId>
-        <version>0.1.0-SNAPSHOT</version>
- </dependency>
-</code>
-
-Save the file and we can start to fill the CSubscriber with code:
-
- public class CSubscriber extends ContextSubscriber {
+```java
+ public class LightingConsumer extends ContextSubscriber {
     private static ServiceCaller caller;
+```
 
-Since we want to publish context-events in this class we take ''org.universAAL.middleware.context.ContextSubscriber'' as a base (like generated). To make this example as easy as possible we will also make our needed server-calls in this class and use a standard implementation of the ''org.universAAL.middleware.service.ServiceCaller''. This mean that the class ''SCaller'' should be deleted (together with according lines in the Constructor and the server Activator class). Next we define again two needed URI's:
+Since we want to receive context events in this class we take ''org.universAAL.middleware.context.ContextSubscriber'' as a base. To make this example as easy as possible we will also make our needed server calls in this class and use a standard implementation of the ''org.universAAL.middleware.service.ServiceCaller''. We create the default service caller in the constuctor of the client:
 
+```java
+      caller = new DefaultServiceCaller(context);
+```
+
+Next we define again two needed URI's:
+
+```java
     private static final String LIGHTING_CONSUMER_NAMESPACE = "http://sample.universAAL.org/LightingConsumer.owl#";
-    
     private static final String OUTPUT_LIST_OF_LAMPS = LIGHTING_CONSUMER_NAMESPACE + "controlledLamps";
+```
 
-First is the namespace of the client and second one the URI for the output of a request for the controlled lamps. Now we will add method to create the needed request to receive the available light-sources in the system somewhere in the class:
+First is the namespace of the client and second one the URI for the output of a request for the controlled lamps. Now we will add method to create the needed request to receive the available light sources in the system:
 
+```java
     public ServiceRequest getAllLampsRequest() {
        ServiceRequest getAllLamps = new ServiceRequest(new Lighting(), null);
        getAllLamps.addRequiredOutput(OUTPUT_LIST_OF_LAMPS, new String[] { Lighting.PROP_LIGHT_SOURCE});
        return getAllLamps;
     }
+```
 
-''org.universAAL.middleware.service.ServiceRequest'' is also a by the middleware provided class. What we pass to its constructor is the shared base from the server like created in the ''smp.lighting.ont'' project, the ''org.universAAL.tools.samples.lighting.ont.owl.Lighting'' class, to indicate the type of services we are searching for. The second parameter offers to provide a user that is involved in the process, but we can still leave it used. What we need is a call to ''addRequiredOutput''. This to indicate that we expect to get an output ''OUTPUT_LIST_OF_LAMPS'' from the path ''Lighting.PROP_LIGHT_SOURCE''. OUTPUT_LIST_OF_LAMPS do not have to be similar with the output-property in the server-project! This is only to identify the output later in the request like is done in the following method:
+We pass to the constructor of the ServiceRequest the class ''org.universAAL.tools.samples.lighting.ont.owl.Lighting'', to indicate the type of services we are searching for. The second parameter offers to provide a user that is involved in the process, but we can still leave it used. What we need is a call to ''addRequiredOutput''. This to indicate that we expect to get an output at the path ''Lighting.PROP_LIGHT_SOURCE''. This output is identified by the URI ''OUTPUT_LIST_OF_LAMPS''. This URI does not have to be similar with the output URI in the server-project! This is only to identify the output later in the request like is done in the following method:
 
+```java
     public String[] getControlledLamps() {
        ServiceResponse sr = caller.call(getAllLampsRequest());
  
-       if (sr.getCallStatus() == CallStatus.succeeded){
+       if (sr.getCallStatus() == CallStatus.succeeded) {
           List<LightSource> lampList = sr.getOutput(OUTPUT_LIST_OF_LAMPS, true);
           String[] lamps = new String[lampList.size()];
           for (int i=0; i<lamps.length; i++)
@@ -251,26 +254,27 @@ First is the namespace of the client and second one the URI for the output of a 
  
        return null;
     }
+```
 
-Here we use ''getAllLampsRequest'' to create a request that we pass to the call method of the ServiceCaller (created below in the constructor). As feedback we get back a ''org.universAAL.middleware.service.ServiceResponse'' object, like we already seen for the ''invalid_input'' attribute from the server. From where we got the result we do not know (without further steps) and all this is completely up to the system. If the call-status of the request is not ''CallStatus.succeeded'' (''org.universAAL.middleware.service.CallStatus'') it has been failed and we have to return ''null''. Otherwise we have a look at the requested output by passing the URI of the output to the method ''getOutput'' from ServiceResponse. Like we defined in the server this is a list with LightSources. We iterate the list, extract the URI's and return the result.<br/>
-One more service-request is needed to control the different lamps after we received them. This is done with the following methods:
+Here we use ''getAllLampsRequest'' to create a request that we pass to the call method of the ServiceCaller. As return value we get a ''org.universAAL.middleware.service.ServiceResponse'' object, like we already seen for the ''invalid_input'' attribute from the server. From where we got the result we do not know (without further steps) and all this is completely up to the system. If the call status of the request is not ''CallStatus.succeeded'' it has been failed and we have to return ''null''. Otherwise we have a look at the requested output by passing the URI of the output to the method ''getOutput'' from ServiceResponse. Like we defined in the server this is a list with LightSources. We iterate the list, extract the URI's and return the result.
 
-    private ServiceRequest getLampValueRequest(String lampURI, int value) {
-       ServiceRequest request = new ServiceRequest( new Lighting(), null);
-       request.addValueFilter(new String[] { Lighting.PROP_LIGHT_SOURCE}, new LightSource(lampURI));    
-       request.addChangeEffect(
-          new String[] {Lighting.PROP_LIGHT_SOURCE, LightSource.PROP_BRIGHTNESS},
-          new Integer(value)
-       );
-       return request;
-    }
- 
-    public boolean switchLamp(String lampURI, boolean on){
-       ServiceResponse sr = caller.call(getLampValueRequest(lampURI, on ? 100 : 0));    
-       return sr.getCallStatus() == CallStatus.succeeded;
+One more service request is needed to control the different lamps after we received them. This is done with the following methods:
+
+```java
+    public static boolean turnOn(String lampURI) {
+       ServiceResponse sr = caller.call(turnOnRequest(lampURI));
+       return sr.getCallStatus() == CallStatus.succeeded
     }
 
-Lets first have a look at ''switchLamp''. Here we again pass a ServiceRequest object to the call-method of ServiceCaller and return if the operation has been a success or not. A little bit more complicated is ''getLampValueRequest''. The creation of the ServiceRequest object is similar to the one in ''getAllLampsRequest''. But then we have no output put need to define an input value. First we use ''addValueFilter'' to filter the affected elements of the request to be a part of Lighting.PROP_LIGHT_SOURCE and a light-source with ''lampURI''. The we add the change-effect wit ''addChangeEffect'' and passes the path to the property to change and the value to set the light-source to.<br/>
+    public static ServiceRequest turnOnRequest(String lampURI) {
+       ServiceRequest turnOn = new ServiceRequest(new Lighting(), null);
+       turnOn.addValueFilter(new String[] { Lighting.PROP_CONTROLS }, new LightSource(lampURI));
+       turnOn.addChangeEffect(new String[] { Lighting.PROP_CONTROLS, LightSource.PROP_SOURCE_BRIGHTNESS }, new Integer(100));
+       return turnOn;
+    }
+```
+
+Lets first have a look at ''switchLamp''. Here we again pass a ServiceRequest object to the call method of ServiceCaller and return if the operation has been a success or not. A little bit more complicated is ''getLampValueRequest''. The creation of the ServiceRequest object is similar to the one in ''getAllLampsRequest''. But then we have no output put need to define an input value. First we use ''addValueFilter'' to filter the affected elements of the request to be a part of Lighting.PROP_LIGHT_SOURCE and a light-source with ''lampURI''. The we add the change-effect wit ''addChangeEffect'' and passes the path to the property to change and the value to set the light-source to.<br/>
 This was all about the call of services, but still open is the handling of the context-subscription. Therefore we first need to create appropriate patterns in the already given method ''getPermanentSubscriptions'':
 
      private static ContextEventPattern[] getPermanentSubscriptions() {
