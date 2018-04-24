@@ -26,43 +26,35 @@ The following list details the communication flow between three exemplary applic
 [[RD_ContextBusMatchmaking.png|center|thumb|600px|Figure 1: Context bus matchmaking]]
 
 == Context Publishers and Context Events ==
-You already know that Context Publishers are applications that send a special type of message, the so-called Context Events, to the Context Bus. The bus takes it from there and distributes the messages to all applications that need to receive it. We will now show you how to implement a Context Publisher that observes the status of a (virtual) lamp and publishes this information to the Context Bus. Note that the general procedure is the same for all Context Publishers, however, and that it's probably a good idea to try implementing your own Context Publisher once you have worked through this section (for example, a Context Publisher that periodically sends the current time to the Context Bus). Let's start with a simple stub. This stub is going to be pretty much the same for all of you custom Context Publisher classes (besides its name, the URI in line 1.06/1.07, and the type definition in line 1.08). You can actually create those stubs automatically by using the corresponding [[RD AAL Studio |AAL studio tools]].
-<br>
-<pre>
-1.01: public class LampStatePublisher {
-1.02:
-1.03:    private ContextPublisher myContextPublisher;
-1.04:
-1.05:    protected LampStatePublisher(ModuleContext context) {   
-1.06:       ContextProvider myContextProvider = new ContextProvider(
-1.07:          "http://ontology.universAAL.org/LightingServer.owl#LightingContextProvider");
-1.08:       myContextProvider.setType(ContextProviderType.controller);
-1.09:       myContextProvider.setProvidedEvents(new ContextEventPattern[]{new ContextEventPattern()});
-1.10:       myContextPublisher = new DefaultContextPublisher(context, myContextProvider);
-1.11:    }
-1.12: }
-</pre>
-<br>
-Note that the constructor (lines 1.05 to 1.11) takes an instance of the class ModuleContext (org.universAAL.middleware.container.ModuleContext) as its parameter. This is required by the runtime environment and we will usually just pass it on, so don't worry too much about it. The first line of the constructor (line 1.06) is used for creating a new object of the type ContextProvider (package org.universAAL.middleware.context.owl.ContextProvider). Context Providers are a reference to the actual supplier of the information that this specific Context Publisher is going to send to the Context Bus. Because Context Providers are defined to be resources (in the sense that they can be uniquely identified as described in the [[RD Understanding Ontologies |previous chapter]]), they need to have an URI. We pass this URI as a String to the constructor of the Context Provider (in this case it's "http://ontology.universAAL.org/LightingServer.owl#LightingContextProvider"). Note that the URI needs to be unique for each resource you (and anyone else around the world) define(s), as explained in the previous chapter.
-<br>
-<br>
-There are three types of Context Providers, and we have already listed them. First, there are the Controllers. These are aware of the operational state of a device that is connected to the system and they publish this state to the Context Bus. For instance, one such Controller might observe, whether the TV is being switched on or off and when a change of state occurs, it sends an appropriate Context Event to the bus. The second type of Context Providers are the so-called Gauges, that's basically just another name for a sensor. Gauges determine values by measuring them. The third type of Context Providers are Reasoners, applications that combine multiple pieces of contextual information with the intention of inferring new information from these. 
-<br>
-<br>
-At the second line of the constructor (line 1.08), we state that this specific Context Provider is a Controller (because it will observe the status of a lamp). At the third line (line 1.09), we state the Context Event Pattern for this Context Publisher that says, what kind of Context Events this Context Publisher is going to send. Because we haven't yet learned how to define Context Events, we have passed an empty Context Event Pattern as a parameter. We will get back to this line once we learned how Context Event Patterns work in the next section. On the final line of the constructor (line 1.10), we create a new object of the type DefaultContextPublisher (package org.universAAL.middleware.context.DefaultContextPublisher) and forward to it both our ModuleContext object, and our ContextProvider object. You may be wondering, why we created an object of the type DefaultContextPublisher, and not rather a "normal" ContextPublisher object (package org.universAAL.middleware.context.ContextPublisher). The DefaultContextPublisher class is simply a convenience class that implements an additional method (the communicationChannelBroken()-method which is called when our Context Publisher application loses connection to the bus). Now that we have our Context Publisher stub, it's time to provide the means for sending messages (Context Events) to the Context Bus. We do this by adding another method to the class (lines 2.01 to 2.06).
-<br>
-<pre>
-2.01: public void publishContextEvent() {
-2.02:    LightSource ls = new LightSource("http://ontology.universAAL.org/LightingServer.owl#lamp1");
-2.03:    ls.setBrightness(0);
-2.04:    ContextEvent myContextEvent = new ContextEvent(ls, LightSource.PROP_BRIGHTNESS);
-2.05:    myContextPublisher.publish(myContextEvent);
-2.06: }
-</pre>
-<br>
-Note that we create an object of the type LightSource (from the package org.universaal.ontology.lightingontology.owl.LightSource) in the first line of the publishContextEvent()-method (line 2.02). In the [[RD Understanding Ontologies |previous chapter]], you have learned about ontologies and the RDF format. The structure of Context Events is heavily based on the latter, meaning that, just as RDF-statements, each Context Event has a subject, a predicate, and an object. And just as with RDF-statements, the subject of a Context Event needs to be a "resource". Practically this means that all subjects need to be derived from the superclass ManagedIndividual (from the package org.universAAL.middleware.owl.ManagedIndividual), which in turn is derived from the class Resource (from the package org.universAAL.middleware.rdf.Resource). This is also the case for the class LightSource, which derives from the superclass Device (package org.universAAL.ontology.phThing.Device), which derives from PhysicalThing (package org.universAAL.ontology.phThing.PhysicalThing), which derives from ManagedIndividual, thus ultimately making LightSource a "resource". But why create a LightSource object in the first place?
-<br>
-<br>
+You already know that Context Publishers are applications that send a special type of message, the so-called Context Events, to the Context Bus. The bus takes it from there and distributes the messages to all applications that need to receive it. We will now show you how to implement a Context Publisher that observes the status of a (virtual) light source and publishes this information to the Context Bus. Note that the general procedure is the same for all Context Publishers, however, and that it's probably a good idea to try implementing your own Context Publisher once you have worked through this section (for example, a Context Publisher that periodically sends the current time to the Context Bus). Let's start with a simple stub. This stub is going to be pretty much the same for all of you custom Context Publisher classes (besides its name, the URI in line 1.06/1.07, and the type definition in line 1.08). You can actually create those stubs automatically by using the corresponding [https://github.com/universAAL/tools.eclipse-plugins/wiki/Project-and-Item-Wizards universAAL Studio Tools].
+
+```java
+   ContextProvider provInfo = new ContextProvider("urn:org.universAAL.tutorial:tut.provider");
+   provInfo.setType(ContextProviderType.controller);
+   ContextPublisher cp = new DefaultContextPublisher(mc, provInfo);
+```
+
+Note that the constructor of DefaultContextPublisher takes an instance of the class ModuleContext as its parameter. This is required by the runtime environment and we will usually just pass it on, so don't worry too much about it. The first line of the constructor is used for creating a new object of the type ContextProvider. Context Providers are a reference to the actual supplier of the information that this specific Context Publisher is going to send to the Context Bus. Because Context Providers are defined to be resources (in the sense that they can be uniquely identified as described in the [[Ontologies-(Details) |ontologies chapter]]), they need to have a URI. We pass this URI as a String to the constructor of the Context Provider (in this case it's "urn:org.universAAL.tutorial:tut.provider"). Note that the URI needs to be unique for each resource you (and anyone else around the world) define(s), as explained in the previous chapter.
+
+There are three types of Context Providers, and we have already listed them:
+* Controllers: these are aware of the operational state of a device that is connected to the system and they publish this state to the Context Bus. For instance, one such Controller might observe, whether the TV is being switched on or off and when a change of state occurs, it sends an appropriate Context Event to the bus.
+* Gauges: that's basically just another name for a sensor. Gauges determine values by measuring them.
+* Reasoners: those are applications that combine multiple pieces of contextual information with the intention of inferring new information from these. 
+
+At the second line, we state that this specific Context Provider is a Controller (because it will observe the status of a light source). At the third line, we create a new object of the type DefaultContextPublisher and forward to it both our ModuleContext object, and our ContextProvider object. You may be wondering, why we created an object of the type DefaultContextPublisher, and not rather a "normal" ContextPublisher object. The DefaultContextPublisher class is simply a convenience class that implements an additional method (the communicationChannelBroken()-method which is called when our Context Publisher application loses connection to the bus).
+
+Now that we have our Context Publisher stub, it's time to provide the means for sending messages (Context Events) to the Context Bus:
+
+```java
+   ContextEvent evt = new ContextEvent(
+      new LightActuator("urn:org.universAAL.space:KitchenLight"),
+      ValueDevice.PROP_HAS_VALUE,
+      100);
+   cp.publish(evt);
+```
+
+In the ontologies chapter, you have learned about ontologies and the RDF format. The structure of Context Events is heavily based on the latter, meaning that, just as RDF-statements, each Context Event has a subject, a predicate, and an object. And just as with RDF-statements, the subject of a Context Event needs to be a "resource". Practically this means that all subjects need to be derived from the superclass ManagedIndividual, which in turn is derived from the class Resource. This is also the case for the class LightActuator, which derives from the superclass Device, which derives from PhysicalThing, which derives from ManagedIndividual, thus ultimately making LightActuator a "resource". But why create a LightActuator object in the first place?
+
 Remember that we are writing a Context Publisher that notifies the rest of the system about the state of a specific lamp. It does this by sending Context Events to the Context Bus. Context Events are triples of information pieces, and the first part of the triple is always the "subject" of the message - the entity that the contextual information is about. Lamps are light sources, so picking the type "LightSource" for our ContextEvents' subjects seems close enough. Conveniently, someone else has already created this specific ontological class for us and indeed, you will often find that the ontological classes you need are already available. If none of the available ontological classes seem to fit as subject, however, you will have to create your own ontological class (or, more specifically, a class that's derived from the ontological top class "ManagedIndividual", which in turn inherits from the "Resouce" class). Again, check the [[RD Understanding Ontologies |previous chapter]] for instructions on how to do that.
 <br>
 <br>
