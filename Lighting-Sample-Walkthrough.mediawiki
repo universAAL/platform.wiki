@@ -33,10 +33,13 @@ The class '''ProvidedLightingService''' is used to define the Service Profiles o
 First thing we need to do is to define a URI for the namespace of the server. Therefore we add following attribute to the class:
 
 ```java
- public static final String LIGHTING_SERVER_NAMESPACE = "http://sample.universAAL.org/LightingServer.owl#";
+ public static final String LIGHTING_SERVER_NAMESPACE = System.getProperty(
+    "org.universAAL.middleware.samples.lighting.server.namespace",
+    "http://sample.universAAL.org/LightingServer.owl#");
 ```
 
-As long as the namespace is a valid URI prefix there are no futher restrictions about the naming.
+As long as the namespace is a valid URI prefix there are no futher restrictions about the naming. In this example, we allow for the namespace to be configurable by the system property ''org.universAAL.middleware.samples.lighting.server.namespace''. That way, you can start up different lighting servers in different instances of the middleware.
+
 Next we need three additional URIs, one for every function we want to provide in our service. So we will add the following attributes to ProvidedLightingService:
 
 ```java
@@ -96,12 +99,12 @@ First we are going to create the service to get the controlled lamps of the serv
 Both following definitions are quite similar, but have different values (on=100, off=0) to be set for the source brightness. First we create for both a new instance of ''Lighting'' by passing the URI of the service we want to create (SERVICE_TURN_ON or SERVICE_TURN_OFF). Next is to indicate that we need an input for this service. This can be done by using ''addFilteringInput''. Here this adds a filter to the path ''ppControls'' which let only passes one device that is of type ''LightSource''. Finally we use the provided method ''addChangeEffect'' (''getProfile()'' is a public method with return value of type ''ServiceProfile'' and is part of the base class ''Service'') to indicate the property we are want to change and the value to set (could be also done by an appropriate additional input).
 
 Maybe you ask yourself at this point "Why do I need to have this profiles defined in this way?". Here we have one main features using the semantic middleware universAAL. Later, when services are requested, we do not need to give the concrete Name of a profile (and therefore a special function to perform). To a request we will only add the inputs we want to give and the outputs we expect and the middleware use the profile (from e.g. all available services based on ''Lighting'') that best fits to our needs. This allows us to decouple caller and callee completely.
- 
+
 Last thing to do is to save the profiles in the array ''profiles''.
 
 === The class "LightingProvider" ===
 
-Now we have created the services with its needed profiles and it is up to provide them on the Service-Bus what we will done in the class ''LightingProvider''. Like you can see there the class is based on ''ServiceCallee''.
+Now we have created the services with its needed profiles and it is up to provide them on the Service-Bus what we will do in the class ''LightingProvider''. Like you can see there the class is based on ''ServiceCallee''.
 
 ```java
  public class LightingProvider extends ServiceCallee {
