@@ -158,47 +158,49 @@ Now we come to the "core-method" of every service-callee:
        Object input = call.getInputValue(ProvidedLightingService.INPUT_LAMP_URI);
  
        if (operation.startsWith(ProvidedLightingService.SERVICE_TURN_OFF))
-          return setLampBrightness(input.toString(), 0);
+          return turnOff(input.toString());
  
        if (operation.startsWith(ProvidedLightingService.SERVICE_TURN_ON))
-          return setLampBrightness(input.toString(), 100);
+          return turnOn(input.toString());
  
        return null;
    }
 ```
 To ''handleCall'' every valid request at the service-bus that matches to one of our services is passed from the middleware. Here we use the defined URIs of the services to determine the needed request. With ''call.getProcessURI()'' we get the URI of the profile that had best fit to the original request passed from the service-bus (if there was any similarities) to the local node. First the class ''ServiceCall'' provides the function ''getProcessURI'', which is at least in the prefix similar to the Service-URIs. Therefore we simply have to show if it corresponds to our defined profiles and create/return an appropriate request (the individual methods are handled below). For SERVICE_GET_CONTROLLED_LAMPS we do not have any input, but for the other both services. To get the input we can use ''getInputValue'' and passing the URI of the input we want to have. Now lets have a look on how we are going to create a ServiceResponse in the ''getControlledLamps'' method:
+```java
+   private ServiceResponse getControlledLamps() {
+      ServiceResponse sr = new ServiceResponse(CallStatus.succeeded);
+      sr.addOutput(new ProcessOutput(SCalleeProvidedService.OUTPUT_CONTROLLED_LAMPS,
+         controlledLamps));
+      return sr;
+   }
+```
+As you can see we are first creating a ''ServiceResponse'' object with status "succeeded". To add the output we create a ''ProcessOutput'' where we pass the URI of the output and the list of controlled lamps (must be a list, not an array!). The handling of the lamp switch request is also quite simple:
+```java
+   private ServiceResponse turnOn(String lampURI) {
+      try {
+         theServer.turnOn(extractLocalIDfromLampURI(lampURI));
+         return new ServiceResponse(CallStatus.succeeded);
+      } catch (Exception e) {
+         return invalidInput;
+      }
+   }
+```
+First we are parsing the index of the lamp from the passed URI and then change the value of the appropriate lamp. If you want to connect real light-source (e.g. via KNX) here is the place to add calls to native libs or whatever. In case the last letter of the URI is not a number we return the previous defined error-response ''invalidInput''.
 
-    private ServiceResponse getControlledLamps() {
-       ServiceResponse sr = new ServiceResponse(CallStatus.succeeded);
-       sr.addOutput(new ProcessOutput(SCalleeProvidedService.OUTPUT_CONTROLLED_LAMPS, controlledLamps));
-       return sr;
-    }
-
-As you can see we are first creating a ''ServiceResponse'' object with status "succeeded". To add the output we simply create a ''ProcessOutput'' where we passing the URI of the output and the list of controlled lamps (must be a list, not an array!). The handling of the lamp switch request is also quite simple:
-
-    private ServiceResponse setLampBrightness(String lampURI, int value) {
-       try {
-          int lampIndex = Integer.parseInt(lampURI.substring(LAMP_URI_PREFIX.length()));
-          LightSource light = (LightSource)controlledLamps.get(lampIndex);
-          // add methods to control real-lights here
-          light.setBrightness(value);
-          cp.publish(new ContextEvent(light, LightSource.PROP_BRIGHTNESS));
-          return new ServiceResponse(CallStatus.succeeded);
-       } catch (Exception e) {
-          return invalidInput;
-       }
-    }
-
-First we are parsing the index of the lamp from the passed URI and then change the value of the appropriate lamp. If you want to connect real light-source (e.g. via Connex) here is the place to add calls to native libs or whatever. In case the last letter of the URI is not a number we return the previous defined error-response ''invalidInput''. Now we use the context-publisher method ''publish'' to distribute a ''org.universAAL.middleware.context.ContextEvent''. Every context-event consists mainly of two parts: A subject and a predicate. The subject is always a resource (this means an instance of a class based on ''org.universAAL.middleware.rdf.Resource'') and in this case a LightSource. We select the lamp given by lampID and indicate by the context-events predicate which property is affected (''LightSource.PROP_BRIGHTNESS''). Finally we return a ''CallStatus.succeeded'' standard service-request (since we have no output here).
-
-<br/>
-All that left open now is the method ''communicationChannelBroken'', but here we will not have to do something at this point. Finally do not forget the enclosing bracket of the class:
-
- }
-
+The internal MyLighting server (in package ..unit_impl) is implemented in a way that changes in a light source brightness will cause a call of the method ''lampStateChanged'',  and calling ''theServer.turnOn(..)'' will also trigger such a notification. This is the place to publish an appropriate context event:
+```java
+   public void lampStateChanged(int lampID, String loc, boolean isOn) {
+      // Create an object that defines a specific lamp
+      LightSource ls = new LightSource(constructLampURIfromLocalID(lampID));
+      // Set the properties of the light (location and brightness)
+      ls.setBrightness(isOn ? 100 : 0);
+      // create a context event and publish it with the light source
+      // as subject and the property that changed as predicate
+      cp.publish(new ContextEvent(ls, LightSource.PROP_SOURCE_BRIGHTNESS));
+   }
+```
 At this point the server-project is finished and you can build it. If the build succeed you can process with the client.
-
-[[ServerProjectBuildSuccess.png|center|border|frame|Sucessfull build of the server project]]
 
 == The Client Project ==
 After we have valid project to control light-sources we now need to have a client that is able to get connected to the server (locally or remote). This client will provide a small Swing-Gui to select a light and switch its status. By subscribing to the context-bus we also support to have several clients which status is always up to date.
