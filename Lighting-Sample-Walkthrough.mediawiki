@@ -9,8 +9,18 @@ The lighting sample uses the lighting ontology.
 
 [[DevBook_LightingOnt.png]]
 
+The integration of the lighting ontology is done by adding the following ''&lt;dependency&gt;'' to the maven ''pom.xml'' (you may need to adapt the version number to the version you are using):
+
+```xml
+ <dependency>
+        <groupId>org.universAAL.ontology</groupId>
+        <artifactId>ont.lighting</artifactId>
+        <version>3.4.0</version>
+ </dependency>
+```
+
 == The Server Project ==
-If you have finished the steps like given in the [[RD AAL Studio Project and Item Wizard | chapter about the Project Wizard]], all classes we need in the ''smp.lighting.server'' project are already created. We will fill out the classes step by step like given by the caption of every sub-chapter. The class ''Activator'' can remain like it is at this point. 
+The project ''smp.lighting.server.osgi'' manages a set of four virtual light sources. The classes in the main package ''org.universAAL.samples.lighting.server'' implement the interaction with the universAAL buses whereas the classes in the package ''org.universAAL.samples.lighting.server.unit_impl'' are meant to implement the interaction with a low-level protocol (like KNX, Z-Wave..) to control the actual physical light sources. In this example, the light sources are only virtual and their current state (of/off) is shown in a GUI. However, you can use this example to attach your own binding of a low-level protocol to universAAL.
 
 === The class "SCalleeProvidedService" ===
 First thing we want to lay hand on is the created class ''SCalleeProvidedService''. This class is used to extend the provided service of an ontology by the special needs of the application (for sure you can also implement a new service or directly use the one of the ontology). Including a first small extension it should look like this:
