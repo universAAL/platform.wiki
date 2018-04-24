@@ -22,55 +22,46 @@ The integration of the lighting ontology is done by adding the following ''&lt;d
 == The Server Project ==
 The project ''smp.lighting.server.osgi'' manages a set of four virtual light sources. The classes in the main package ''org.universAAL.samples.lighting.server'' implement the interaction with the universAAL buses whereas the classes in the package ''org.universAAL.samples.lighting.server.unit_impl'' are meant to implement the interaction with a low-level protocol (like KNX, Z-Wave..) to control the actual physical light sources. In this example, the light sources are only virtual and their current state (of/off) is shown in a GUI. However, you can use this example to attach your own binding of a low-level protocol to universAAL.
 
-=== The class "SCalleeProvidedService" ===
-First thing we want to lay hand on is the created class ''SCalleeProvidedService''. This class is used to extend the provided service of an ontology by the special needs of the application (for sure you can also implement a new service or directly use the one of the ontology). Including a first small extension it should look like this:
+=== The class "ProvidedLightingService" ===
+The class '''ProvidedLightingService''' is used to define the Service Profiles of the lighting server. Using such a helper class for the definition of our Service Profiles allows us to classes small. Note that this is not a must, though. If you prefer, you can define the Service Profiles for your Service Callee application in the same class and this is perfectly fine.
 
- public class SCalleeProvidedService {
-    public static ServiceProfile[] profiles = new ServiceProfile[3]; // " = new ServiceProfile[3]" is manually added
-    private static Hashtable serverLevelRestrictions = new Hashtable();
- }
+```java
+ public class ProvidedLightingService {
+    public static final ServiceProfile[] profiles = new ServiceProfile[4];
+```
 
-First thing we need to do is to define an URI for the namespace of the server and give the server itself an URI. Therefore we add following two attributes to the class:
+First thing we need to do is to define a URI for the namespace of the server. Therefore we add following attribute to the class:
 
+```java
  public static final String LIGHTING_SERVER_NAMESPACE = "http://sample.universAAL.org/LightingServer.owl#";
- public static final String MY_URI = LIGHTING_SERVER_NAMESPACE + "LightingService";
+```
 
-As long as the namespace is a valid URI prefix there are no futher restrictions about the naming. The attribute ''MY_URI'' is mandatory and must be included in every class that is based on a class from the universAAL middleware. Therefore our next step is to extend here the service-class ''Lighting'' of the [[RD AAL Studio Transformations | previous created ontology]]. This means to change the class definition as follows:
+As long as the namespace is a valid URI prefix there are no futher restrictions about the naming.
+Next we need three additional URIs, one for every function we want to provide in our service. So we will add the following attributes to ProvidedLightingService:
 
- public class SCalleeProvidedService extends Lighting {
-    ... 
- }
-
-The three dots here and in the following are used to indicates skipped code. At this point the project does not know about the "Lighting" class and therefore we need to add the corresponding dependency to the project. To do so we open the ''pom.xml'' file in the project root of ''smp.lighting.server'' and add the following to the ''&lt;dependency&gt;'' tag:
-
-<pre>
- <dependency>
-        <groupId>org.universAAL.tools.samples</groupId>
-        <artifactId>org.universAAL.tools.samples.lightingontology</artifactId>
-        <version>0.1.0-SNAPSHOT</version>
- </dependency>
-</pre>
-
-This allows us to use the previously created ontology in our project. Now save the file and after the automatic build of the workspace we can add the ''import org.universAAL.ontology.lighting.Lighting;'' to SCalleeProvidedService and the class should compile without errors (the ontology project need do be build like shown in the [[RD AAL Studio Build Support | Build Tool chapter]]). Next we need three additional URIs, one for every function we want to provide in our service. So we will add the following attributes to SCalleeProvidedService:
-
-    static final String SERVICE_GET_CONTROLLED_LAMPS = LIGHTING_SERVER_NAMESPACE + "getControlledLamps"; // allows return of controlled lamps
-    static final String SERVICE_TURN_OFF = LIGHTING_SERVER_NAMESPACE + "turnOff"; // allow to switch off a light
-    static final String SERVICE_TURN_ON = LIGHTING_SERVER_NAMESPACE + "turnOn"; // allow to switch on a light
+```java
+    // allows return of controlled lamps
+    static final String SERVICE_GET_CONTROLLED_LAMPS = LIGHTING_SERVER_NAMESPACE + "getControlledLamps";
+    // allows return of information about the controlled lamps
+    static final String SERVICE_GET_LAMP_INFO = LIGHTING_SERVER_NAMESPACE + "getLampInfo";
+    // allow to switch off a light
+    static final String SERVICE_TURN_OFF = LIGHTING_SERVER_NAMESPACE + "turnOff";
+    // allow to switch on a light
+    static final String SERVICE_TURN_ON = LIGHTING_SERVER_NAMESPACE + "turnOn";
+```
 
 There are no restrictions for the name of this attributes except of best practice like shown above (e.g. capital letters for the static variables, meaningful names, ...) and that the values must begin with the previously defined namespace (LIGHTING_SERVER_NAMESPACE). For every function like ''turnOff'' we will later create a so called ''ServiceProfile'' (respective its own instance of a service-based class). This profile is a well defined description what a service can handle and what outputs we can expect. In this very simple version of the lighting example we only want to provide services to switch on/off the lamps or get the lamps controlled by the server. But for the profiles to switch on/off the lamps we will later need an input that indicated which lamp we want to change and we need an output for the controlled lamps. Also for this in-/outputs we need to define URI's and therefore new attributes:
 
+```java
  static final String INPUT_LAMP_URI = LIGHTING_SERVER_NAMESPACE + "lampURI";
  static final String OUTPUT_CONTROLLED_LAMPS = LIGHTING_SERVER_NAMESPACE + "controlledLamps";
+```
 
-As last preparation before we are going to define the provided functionality is to implement a basic constructor for our derived service-class:
+Now we will implement step by step the static part of the class. First we start the static block somewhere in the class (best after the static attributes)
 
- private SCalleeProvidedService(String uri) {
-    super(uri);
- }
-
-The constructor should be private, because we will create the services for switching the lamps on/off in the class itself and need it nowhere else. Now we will implement step by step the static part of the class. First we start the static block somewhere in the class (best after the static attributes)
-
+```java
  static {
+```
 
 Now we register the SCalleeProvidedService to the universAAL middleware:
 
