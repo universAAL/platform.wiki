@@ -63,60 +63,33 @@ Now we will implement step by step the static part of the class. First we start 
  static {
 ```
 
-Now we register the SCalleeProvidedService to the universAAL middleware:
+At next we define two variables that will simplify the later code:
 
-    OntologyManagement.getInstance().register(null,
-       new SimpleOntology(MY_URI, Lighting.MY_URI,
-          new ResourceFactoryImpl() {
-             @Override
-             public Resource createInstance(String classURI,
-                String instanceURI, int factoryIndex) {
-                return new SCalleeProvidedService(instanceURI);
-             }
-          }));
-
-Every class that is a part of an ontology managed by universAAL needs to be registered by the ontology-management. In the org.universAAL.ontology.lighting project according classes have been created automatically. But since SCalleeProvidedService is a new sibling of the ontology class Lighting we need to register it also. For the simple case like here that we have only one new class to register we can take use of the ''SimpleOntology''. All we need here ist to pass the URI of the class to be registered (SCalleeProvidedService.MY_URI), the URI of its super-class and a new instance of ''ResourceFactoryImpl''. Here we have simply to return an instance of SCalleeProvidedService with the given ''instanceURI''. All this need to be done to allow (de-)serialization of classes that are a part of the ontology (transform them to text and back to classes). More help about this topic you can get from the [[RD Understanding Ontologies | ontologies chapter]]. At next we define two variables that will simplify the later code:
-
+```java
     String[] ppControls = new String[] { Lighting.PROP_LIGHT_SOURCE};
     String[] ppBrightness = new String[] { Lighting.PROP_LIGHT_SOURCE, LightSource.PROP_BRIGHTNESS};  
+```
 
-The "pp" at the beginning of the local variables is a short for ''Property-Path''. If we are later going to access properties (reading, changing, ...) a Property-Path denotes the path in the RDF-Graph. So ''ppControls'' indicates the path to the controlled lamps from the server. ''ppBrightness'' indicates the property ''PROP_BRIGHTNESS'' from the controlled lamps. If ppBrithness would be a object-property we could continue this list. Next we want to do is to define ''Restrictions''. A Restriction are a well known concept of OWL and they are the basic possibility to associate properties (that are currently nothing more then a alphanumeric value) with a concrete description (like the type). First thing we want to do is to copy the restriction given to the derived property ''Lighting.PROP_LIGHT_SOURCE''. If you have a look at the [[RD AAL Studio Transformations | example in the Transformation chapter]], this property has been automatically created by the transformation tool as an interpretation of the association from ''Lighting'' to ''LightSource''. Copying the restriction is quite easy:
+The "pp" at the beginning of the local variables is a short for ''Property-Path''. If we are later going to access properties (reading, changing, ...) a Property-Path denotes the path in the RDF-Graph. So ''ppControls'' indicates the path to the controlled lamps from the server. ''ppBrightness'' indicates the property ''PROP_BRIGHTNESS'' from the controlled lamps. If ppBrigthness would be a object-property we could continue this list.
 
-    addRestriction(
-       (MergedRestriction) Lighting
-          .getClassRestrictionsOnProperty(Lighting.MY_URI, Lighting.PROP_LIGHT_SOURCE).copy(), // copy derived restriction
-         ppControls,                                                                           // Property-Path of the Restriction (since we are at root it is equal to the property)
-         serverLevelRestrictions                                                               // HashMap to add the restriction
-    );
+Now we can define our needed services:
 
-''addRestriction'' is a by the class Service provided method (''org.universAAL.middleware.owl.MergedRestriction'' need to be imported). The first parameter is the restriction we want to add. ''getClassRestrictionsOnProperty'' is part of every class in the ontology. It returns the restriction given to the passed property. Since we want to access the controlled lamps we adapt here the restrictions for this. Second parameter is the Property-Path and the last one a static Hash-Map where the restrictions are saved (already created by the Transformation Tool). Next Restriction is about the brightness of the lamps. We want to ensure that this is an Integer value that is either zero or 100 (no dimming). Therefore we are going to add following:
-
-    addRestriction(
-       MergedRestriction.getAllValuesRestrictionWithCardinality(
-          LightSource.PROP_BRIGHTNESS,                                         // URI of the property
-          new Enumeration(new Integer[] { new Integer(0), new Integer(100) }), // Type
-          1,                                                                   // max. cardinality
-          1                                                                    // min. cardinality
-       ),
-       ppBrightness,
-       serverLevelRestrictions
-    );
-
-Here we create the first restriction by our own. For this there are some static methods provided by the class ''MergedRestriction'''. Here we are using ''getAllValuesRestrictionWithCardinality'' to indicate that the property ''LightSource.PROP_BRIGHTNESS'' is a single value (cardinality min. 1 and max. also 1) that have to be an Integer that is either 0 or 100. The Property-Path is here ''ppBrightness'' that indicated that we set the given property from a controlled light-source. The used ''Enumeration'' class is a part of the middleware and you need to add ''import org.universAAL.middleware.owl.Enumeration''. Now we can define our needed three services:
-
-    SCalleeProvidedService getControlledLamps = new SCalleeProvidedService(SERVICE_GET_CONTROLLED_LAMPS);
+```java
+    Lighting getControlledLamps = new Lighting(SERVICE_GET_CONTROLLED_LAMPS);
     getControlledLamps.addOutput(OUTPUT_CONTROLLED_LAMPS, LightSource.MY_URI, 0, 0, ppControls);
-    profiles[0] = getControlledLamps.myProfile;
+    profiles[0] = getControlledLamps.getProfile();
 
-    SCalleeProvidedService turnOff = new SCalleeProvidedService(SERVICE_TURN_OFF);
+    Lighting turnOff = new Lighting(SERVICE_TURN_OFF);
     turnOff.addFilteringInput(INPUT_LAMP_URI, LightSource.MY_URI, 1, 1, ppControls);
-    turnOff.myProfile.addChangeEffect(ppBrightness, new Integer(0));
-    profiles[1] = turnOff.myProfile;
+    turnOff.getProfile().addChangeEffect(ppBrightness, new Integer(0));
+    profiles[1] = turnOff.getProfile();
 
-    SCalleeProvidedService turnOn = new SCalleeProvidedService(SERVICE_TURN_ON);
+    Lighting turnOn= new Lighting(SERVICE_TURN_OFF);
     turnOn.addFilteringInput(INPUT_LAMP_URI, LightSource.MY_URI, 1, 1, ppControls);
-    turnOn.myProfile.addChangeEffect(ppBrightness, new Integer(100));
-    profiles[2] = turnOn.myProfile;
+    turnOn.getProfile().addChangeEffect(ppBrightness, new Integer(100));
+    profiles[1] = turnOn.getProfile();
+    ...
+```
 
 First we are going to create the service to get the controlled lamps of the server. Therefore we create a new instance of ''SCalleeProvidedService'' by passing the URI we want to use for the service (SERVICE_GET_CONTROLLED_LAMPS). The only thing this service has is an output which we define by using ''addOutput'' from the class ''Service''. Here we need pass the URI of the output (parameter 1) first. With parameter 3 and 4 (max./min. cardinality) we specify that the service delivers an indefinite number of LightSource (parameter 2) objects that are controlled by this class of services (parameter 5). Both following definitions are quite similar, but have different values (on=100, off=0) to be set for the source brightness. First we create for both a new instance of ''SCalleeProvidedService'' by passing the URI of the service we want to create (SERVICE_TURN_ON or SERVICE_TURN_OFF). Next is to indicate that we need an input for this service. This can be done by using ''addFilteringInput''. Here this adds a filter to the path ''ppControls'' which let only passes one device that is of type ''LightSource''. Finally we use the provided method ''addChangeEffect'' (''myProfile'' is a public attribute of type ''ServiceProfile'' and is part of the base class ''Service'') to indicate the property we are want to change and the value to set (could be also done by an appropriate additional input).
 Maybe you ask yourself at this point "Why do I need to have this profiles defined in this way?". Here we have one main features using the semantic middleware universAAL. Later, when services are requested, we do not need to give the concrete Name of a profile (and therefore a special function to perform). To a request we will only add the inputs we want to give and the outputs we expect and the middleware use the profile (from e.g. all available services based on ''Lighting'') that best fits to our needs. This allows us to decouple caller and callee completely.<br/> 
