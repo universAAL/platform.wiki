@@ -1,24 +1,18 @@
 == Introduction ==
-In the [[RD Managing Context Information |previous chapter]], we have investigated the first of the three communication channels of the universAAL platform, the Context Bus. The Context Bus is responsible for transferring "contextual information" between running applications, which basically means that the Context Bus is used for sharing knowledge within an universAAL-based system. This chapter is dedicated to another one of the Middleware buses, the Service Bus. The Service Bus passes so-called "Service Requests" from one application to another, in which the requesting application specifies a functionality that it would like another application to perform, unbeknownst of whether such a service is actually available at the time of its request. In this regard, the Service Bus is used for sharing functionality among a distributed system's nodes. Because the requester of a service usually needs to know, whether the requested service has been performed or not, the Service Bus is a call-based communication channel, which makes it a bit more complicated to work with than the event-based, "fire and forget"-natured Context Bus.
-<br>
-<br>
+In a previous previous chapter, we have investigated the first of the three communication channels of the universAAL platform, the Context Bus. The Context Bus is responsible for transferring "contextual information" between running applications, which basically means that the Context Bus is used for sharing knowledge within an universAAL-based system. This chapter is dedicated to another one of the Middleware buses, the Service Bus. The Service Bus passes so-called "Service Requests" from one application to another, in which the requesting application specifies a functionality that it would like another application to perform, unbeknownst of whether such a service is actually available at the time of its request. In this regard, the Service Bus is used for sharing functionality among a distributed system's nodes. Because the requester of a service usually needs to know, whether the requested service has been performed or not, the Service Bus is a call-based communication channel, which makes it a bit more complicated to work with than the event-based, "fire and forget"-natured Context Bus.
+
 == So, that's what you call service? ==
 Before we begin to talk about applications that request or offer services (Service Callers and Service Callees, respectively), we should probably try to find a mutual understanding of the term "service" first. Alas, the term is a bit hard to grasp, though. In the following, when we use the term "service" (note the small s), we will mean a process in which somebody is performing something for somebody else. When we refer to a "Service" (with a leading capital S), however, we will refer to specific ontology class (from the package org.universAAL.middleware.service.owl), which is going to be the root class of all the custom services that we will define for our applications. In other words: whenever we write a service class in universAAL, it will inherit from this superclass (directly or indirectly).
-<br>
-<br>
-This already implies that we will rely on ontologies not just for the sharing of knowledge, but also for the specification of functionalities. More specifically: we will use an ontological model to be able to unambiguously define, what an application can do for other applications - and what it can't do. The approach has various benefits and there's a specific one that we want to highlight at this point (but we will get back to the others in a bit). Think of a TV and think of the services that such a device could have to offer. First of all, a TV can be turned on and off. It also has a volume control (which means that its volume can be turned up, down, and off) and a TV is (most likely) capable of showing various TV channels (which means you can switch channels). So far, so obvious. Imagine that our TV is located in the bedroom of an apartment and that an application sends a request over the Service Bus, asking that positively all light sources in the bedroom must be switched off (possibly because the user stated that she suffers from a migraine attack). Because our ontological models specifies, that the TV has a backlit screen (the ontology class "TV" has a property that refers to another ontology class, "BacklitScreen"), and because this backlit screen qualifies as a light source (it inherits from the ontology class "LightSource"), the Service Bus determines that besides the lamps, the TV also generates brightness - and that it needs to be turned off, too, if the user wants positively no light sources at all. This built-in reasoning ability of the Service Bus is one of the benefits that come with using an ontological model to describe a device's capabilties, rather than relying on classical syntactic interfaces.       
-<br>
-<br>
+
+This already implies that we will rely on ontologies not just for the sharing of knowledge, but also for the specification of functionalities. More specifically: we will use an ontological model to be able to unambiguously define, what an application can do for other applications - and what it can't do. The approach has various benefits and there's a specific one that we want to highlight at this point (but we will get back to the others in a bit). Think of a TV and think of the services that such a device could have to offer. First of all, a TV can be turned on and off. It also has a volume control (which means that its volume can be turned up, down, and off) and a TV is (most likely) capable of showing various TV channels (which means you can switch channels). So far, so obvious. Imagine that our TV is located in the bedroom of an apartment and that an application sends a request over the Service Bus, asking that positively all light sources in the bedroom must be switched off (possibly because the user stated that she suffers from a migraine attack). Because our ontological models specifies, that the TV has a backlit screen (the ontology class "TV" has a property that refers to another ontology class, "BacklitScreen"), and because this backlit screen qualifies as a light source (it inherits from the ontology class "LightSource"), the Service Bus determines that besides the lamps, the TV also generates brightness - and that it needs to be turned off, too, if the user wants positively no light sources at all. This built-in reasoning ability of the Service Bus is one of the benefits that come with using an ontological model to describe a device's capabilties, rather than relying on classical syntactic interfaces.
 
 == How the Service Bus works ==
 Just as with the Context Bus, there are two types of applications that communicate with the Service Bus. The so-called "Service Callees" are those applications that are willing to provide services to other applications. On the other hand, there are the "Service Callers" applications that would like one or more applications to perform a service on their behalf. To this end, they send an appropriate "Service Request" to the Service Bus in which they define the functionality they require. The Service Bus then checks the available "Service Profiles" that the Service Callees have registered in order to find all those among them, that are capable of performing the requested service. If the Service Bus finds one or more candidates, it forwards copies of the Service Request to them. Normally, the Service Bus then waits for all of the Service Callees to perform the requested service and to send an appropriate reply back to the bus. Once all replies have been returned, the Service Bus sends the lot of them back to the Service Caller.
-<br>
-<br> 
+
 In a way, the Service Bus works similar to a broker on a stock exchange. There are those who want to buy, the Service Callers, and there are those that want to sell, the Service Callees. Because the market situation is too complex for an individual buyer or seller to find all possible trading partners and to efficiently determine the best option, they turn to a broker, who gathers all buying and selling proposals. The broker then decides for the best way how to match buying and selling proposals such that the highest possible amount of them can be settled. This is exactly, what the Service Bus does: it arranges "deals" between buyers, the Service Callers, and sellers, the Service Callees.       
-<br>
-<br>
-The following list shows the individual steps of the communication process (see also Figure 1). The two Service Callee applications E1 and E2 offer services and the Service Caller application R1 requests the performance of a service by sending an appropriate Service Request to the Service Bus. 
-<br>
+
+The following list shows the individual steps of the communication process (see also Figure 1). The two Service Callee applications E1 and E2 offer services and the Service Caller application R1 requests the performance of a service by sending an appropriate Service Request to the Service Bus.
+
 * The two Service Callees E1 and E2 register Service Profiles at the Service Bus. They use these to specify to the bus, which services they intend to offer (1).
 * The Service Caller application R1 sends a Service Request to the Service Bus in which it states, what kind of service it requires another application to perform (2).
 * The Service Bus checks the Service Request from Service Caller R1 against all Service Profiles that have been registered by Service Callees. It finds that both Service Callee E1 and E2 are capable of performing the requested service (3) and thus forwards copies of the Service Request send by Service Caller R1 to both of them. At this stage it is no longer a "request" as some real services have been found and will be explicitely called. Hence, the object they receive is not an instance of the class ServiceRequest, but of the class ServiceCall (4).
@@ -26,14 +20,12 @@ The following list shows the individual steps of the communication process (see 
 * Service Callee E2 fails to perform the requested service within the available timeframe (possibly because the application terminated) (marked by a red cross).
 * The Service Bus aggregates the service responses from all services it has called, in this case only from Service Callee E1 (6).
 * The Service Bus sends the aggregated Service Response back to Service Caller R1 and also notifies it that another Service Callee failed to respond to the request in time (7).
-<br>
-[[https://raw.githubusercontent.com/wiki/universAAL/platform/RD_ServiceBusMatchmaking.png|center|thumb|500px|Figure 1: Service bus matchmaking]]
-<br>
-<br>
+
+[[RD_ServiceBusMatchmaking.png|center|thumb|500px|Figure 1: Service bus matchmaking]]
 
 == Service Callees and Service Profiles ==
 Service Callees are applications that offer services to other applications. They do this by registering appropriate Service Profiles at the Service Bus. These Service Profiles define, what services a specific Service Callee is capable of performing. All Service Callees must inherit (directly or indirectly) from the parent class ServiceCallee (package org.universAAL.middleware.service). Let's start with a simple Service Callee stub. By changing the name, you can reuse this stub for all of your custom Service Callee applications.
-<br>
+
 <pre>
 public class SCallee extends ServiceCallee {
 
@@ -54,12 +46,11 @@ public class SCallee extends ServiceCallee {
   }
 }
 </pre>
-<br>
+
 Pretty straightforward code, thus far. Our class inherits from ServiceCallee, has two constructors and two mandatory methods. You have already encountered one of them, that's the communicationChannelBroken()-method. It has the same functionality as it has in for the Context Subscriber classes (check the [[RD Managing Context Information |previous chapter]]), meaning that it gets called automatically when our class loses connection to the bus. We will leave it blank again, but you definitely want to put some error handling here for your own applications (which, for example, could try to reestablish the connection or just log the error). The second mandatory method is handleCall(). This method gets called by the Service Bus when a Service Request matches the Service Profile that our Service Callee registered at the bus. In other words: this is where we need to trigger the execution of the service that we offered. We will get back to this method in a bit.
-<br>
-<br>
+
 Note that both constructors do nothing but to simply call the constructor of the parent class, handing it both a ModuleContext object (just passing it on) and an array of the type ServiceProfiles (package org.universAAL.middleware.service.owls.profile). The two-arg constructor gets this ServiceProfile array as its second argument while the one-arg constructor, retrieves it from the static method of another class, in the case of our example called "SCalleeProvidedServices". Using such a helper class for the definition of our Service Profiles allows us to classes small. Note that this is not a must, though. If you prefer, you can define the Service Profiles for your Service Callee application in the same class and this is perfectly fine. Let's take a look at the stub for our helper class.
-<br>
+
 <pre>
 public class SCalleeProvidedService {
 
@@ -68,31 +59,29 @@ public class SCalleeProvidedService {
 
 }
 </pre>
-<br>
+
 We define and instantiate a Hashtable (you will see why, in a minute) and a static array of the type ServiceProfile, which we can access from our main Callee class. You have probably already guessed that the number of elements in the array needs to match the number of services that our Service Callee class is going to offer. In our case, it's going to be three of them, so that's why we created an array with three slots. Sticking to our lamp example from chapters [[RD Understanding Ontologies |one]] and [[RD Managing Context Information |two]], we want to implement a Service Callee that controls a light source, maybe a lamp in the living room. We will go with a simple lamp here, one that can only be turned on and off, so that's already two services we would want to offer to other applications (namely, to turn the lamp that our application controls on or off). We should also add the means for other applications to determine, what types of devices our Service Callee application is controlling, or, put differently, ''what'' can be turned on and off using the two services we intend to offer. We will thus add a third service, which sends the corresponding list of device types back to the Service Bus (which in turn forwards this list to the requesting application). 
-<br>
-<br>
+
 The next thing we need to do is to define an URI for the namespace of the Callee and give the Callee itself an URI. Therefore we are going to add the following two attributes to the class:
-<br>
+
 <pre>
 public static final String LIGHTING_CALLEE_NAMESPACE
    = "http://ontology.universAAL.org/LightingCallee.owl#";
 public static final String MY_URI
    = LIGHTING_CALLEE_NAMESPACE + "LightingService";
 </pre>
-<br>
+
 As long as the namespace is a valid URI prefix there are no further restrictions to it. Note that the attribute ''MY_URI'' is mandatory and must be included in every class that is based on a class from the universAAL middleware. Therefore our next step is to extend here the service-class ''Lighting'' of the [https://github.com/universAAL/ontology/wiki/Lighting Lighting Ontology]. This means to change the class definition as follows:
-<br>
+
 <pre>
 public class SCalleeProvidedService extends Lighting {
    // ... 
 }
 </pre>
-<br>
-Next we need three additional URIs, one for service we plan to provide. So we will add the following attributes to the class SCalleeProvidedService:
-<br>
-<pre>
 
+Next we need three additional URIs, one for service we plan to provide. So we will add the following attributes to the class SCalleeProvidedService:
+
+<pre>
 // a service for determining the device type
 static final String SERVICE_GET_CONTROLLED_LAMPS
    = LIGHTING_SERVER_NAMESPACE + "getControlledLamps";
@@ -105,30 +94,30 @@ static final String SERVICE_TURN_OFF
 static final String SERVICE_TURN_ON
    = LIGHTING_SERVER_NAMESPACE + "turnOn";
 </pre>
-<br>
+
 There are no restrictions for these names except that the Strings should start with the previously defined namespace (LIGHTING_SERVER_NAMESPACE). For every function like ''turnOff'' we will later create an appropriate Service Profile (respective its own instance of a service-based class). This profile is a well defined description what a service can handle and what outputs we can expect. In this simple example, we only want to provide to switch on/off the lamps or get the lamps controlled by the server. But for the profiles to switch on/off the lamps we will later need an input that indicated which lamp we want to change and we need an output for the controlled lamps. Also for this in-/outputs we need to define URIs and therefore new attributes:
-<br>
+
 <pre>
 static final String INPUT_LAMP_URI = LIGHTING_SERVER_NAMESPACE + "lampURI";
 static final String OUTPUT_CONTROLLED_LAMPS = LIGHTING_SERVER_NAMESPACE + "controlledLamps";
 </pre>
-<br>
+
 A last preparation before we are going to define the provided functionality is to implement a basic constructor for our derived service-class:
-<br>
+
 <pre>
 private SCalleeProvidedService(String uri) {
    super(uri);
 }
 </pre>
-<br>
+
 The constructor should be private, because we will create the services for switching the lamps on/off in the class itself and need it nowhere else. Now we are going to implement step by step the static part of the class. First we start the static block somewhere in the class (best after the static attributes)
-<br>
+
 <pre>
 static {
 </pre>
-<br>
+
 Now we are going to register the SCalleeProvidedService to the universAAL middleware:
-<br>
+
 <pre>
 OntologyManagement.getInstance().register(myModuleContext,
    new SimpleOntology(MY_URI, Lighting.MY_URI,
@@ -140,16 +129,16 @@ OntologyManagement.getInstance().register(myModuleContext,
             }
        }));
 </pre>
-<br>
+
 Every class that is a part of an ontology managed by universAAL needs to be registered to the ontology management. In the ont.lighting ontology project, according classes have been created automatically. But since SCalleeProvidedService is a new sibling of the ontology class Lighting, we need to register it also. For the simple case like here that we have only one new class to register we can take use of the ''SimpleOntology''. All we need here ist to pass the URI of the class to be registered (SCalleeProvidedService.MY_URI), the URI of its super-class and a new instance of ''ResourceFactory''. Here we have simply to return an instance of SCalleeProvidedService with the given ''instanceURI''. All this needs to be done to allow (de-)serialization of classes that are a part of the ontology (transform them to text and back to classes). Check the [[RD Understanding Ontologies | ontologies chapter]] for more information. As a next step we define two variables that will simplify the following code:
-<br>
+
 <pre>
 String[] ppControls = new String[] { Lighting.PROP_LIGHT_SOURCE};
 String[] ppBrightness = new String[] { Lighting.PROP_LIGHT_SOURCE, LightSource.PROP_BRIGHTNESS};  
 </pre>
-<br>
+
 The "pp" at the beginning of the local variables is an abbreviation for ''Property-Path''. If we are later going to access properties (reading, changing, ...) a Property-Path denotes the path in the RDF-Graph. So ''ppControls'' indicates the path to the controlled lamps from the server. ''ppBrightness'' indicates the property ''PROP_BRIGHTNESS'' from the controlled lamps. If ppBrithness would be a object-property we could continue this list. Next we want to do is to define ''Restrictions''. A Restriction are a well known concept of OWL and they are the basic possibility to associate properties (that are currently nothing more then a alphanumeric value) with a concrete description (like the type). First thing we want to do is to copy the restriction given to the derived property ''Lighting.PROP_LIGHT_SOURCE''. If you have a look at the [[RD AAL Studio Transformations | example in the Transformation chapter]], this property has been automatically created by the transformation tool as an interpretation of the association from ''Lighting'' to ''LightSource''. Copy the restriction is quite easy:
-<br>
+
 <pre>
 addRestriction(
     MergedRestriction) Lighting
@@ -159,7 +148,7 @@ addRestriction(
       serverLevelRestrictions      // HashMap to add the restriction
 );
 </pre>
-<br>
+
 ''addRestriction'' is a method provided by the class Service. The first parameter is the restriction we want to add. ''getClassRestrictionsOnProperty'' is a part of every class in the ontology. It returns the restriction given to the passed property. Since we want to access the controlled lamps we adapt here the restrictions for this. Second parameter is the Property-Path and the last one a static HashMap where the restrictions are saved. Next Restriction is about the brightness of the lamps. We want to ensure that this is an Integer value that is either zero or 100 (no dimming). Therefore we are going to add the following:
 <br>
 <pre>
