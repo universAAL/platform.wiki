@@ -52,7 +52,7 @@ Once the definitions are clear the implementation is straight forward, and it ca
 
 Configurable Module interface defines a single method to be extended, configurationChanged with 2 parameters: a Scope and a value. This method will be called every time an entity changes (and during initialization, upon registration), the Scope of the entity will be provided, and the new value. 
 
-Configuration Modules should only change the internal values represented by the DEs through the interface method. This will maintain consistency of the configuration as a whole. If the confiruation has to be changed within the Configurable Module please read the [[Configuration-Framework#Advanced Configuration Definition|Advanced Configuration Definition section]].
+Configuration Modules should only change the internal values represented by the DEs through the interface method. This will maintain consistency of the configuration as a whole. If the confiruation has to be changed within the Configurable Module please read the [[Configuration-Framework#advanced-configuration-definition|Advanced Configuration Definition section]].
 
 Notice the type of value is an Object; the runtime type will depend on the definition provided by the DE. So if it is defined as an Integer it will receive an Integer java class, if cardinality is greater than 1, then the expected type is a List; if the DE is a Configuration File the expected type will be a java File class (if the file could not be cached by the framework a java URL class may be provided).
 
