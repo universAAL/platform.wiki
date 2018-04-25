@@ -71,12 +71,12 @@ A Profile is created by first defining which Service Ontology is being used as s
       // This profile is for getting all controlled lights
       ProvidedService prof1 = new ProvidedService(PROF1_GETALL);
       prof1.addOutput(OUTPUT_LAMPS, LightSource.MY_URI, 0, 0, new String[] { Lighting.PROP_CONTROLS });
-      profs[0] = prof1.myProfile;
+      profs[0] = prof1.getProfile();
       // This one is for turning on a lamp (set brightness 100%)
       ProvidedService prof2 = new ProvidedService(PROF2_TURNON);
       prof2.addFilteringInput(INPUT_LAMP, LightSource.MY_URI, 1, 1, new String[] { Lighting.PROP_CONTROLS });
-      prof2.myProfile.addChangeEffect(new String[]{Lighting.PROP_CONTROLS, LightSource.PROP_SOURCE_BRIGHTNESS }, new Integer(100));
-      profs[1] = prof2.myProfile;
+      prof2.getProfile().addChangeEffect(new String[]{Lighting.PROP_CONTROLS, LightSource.PROP_SOURCE_BRIGHTNESS }, new Integer(100));
+      profs[1] = prof2.getProfile();
       ...
    }
  }
