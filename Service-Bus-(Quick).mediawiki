@@ -63,22 +63,11 @@ Then there is the ''Service Callee'' itself. It is an extension of ServiceCallee
 A Profile is created by first defining which Service Ontology is being used as starting point. This is done by creating instances of the Provided Service. Then the arguments are added, as many as needed. The meaning of the operation is actually described by the combination of arguments and their restrictions.
 ```java
  //Provided Service code extending service ontology and defining restrictions and profiles
- public class ProvidedService extends Lighting {
+ public class ProvidedService {
    // Profiles and restrictions will be placed here
    static final ServiceProfile[] profs = new ServiceProfile[2];
-   private static Hashtable myRestrictions = new Hashtable();
    static {
-      // Extend Lighting without an Ontology class. Use universAAL context from Activator
-      OntologyManagement.getInstance().register(Activator.moduleContext,
-         new SimpleOntology(MY_URI, Lighting.MY_URI, new ResourceFactory() {
-         public Resource createInstance(String classURI,
-         String instanceURI, int factoryIndex) {
-         return new ProvidedLightingService(instanceURI);}
-         }));
-      // Custom restriction to say it only controls light bulbs
-      addRestriction(MergedRestriction.getFixedValueRestriction(LightSource.PROP_HAS_TYPE, ElectricLight.lightBulb),
-         new String[] { Lighting.PROP_CONTROLS, LightSource.PROP_HAS_TYPE }, myRestrictions);
-      // Then define here the Service Profiles:
+      // Define here the Service Profiles:
       // This profile is for getting all controlled lights
       ProvidedService prof1 = new ProvidedService(PROF1_GETALL);
       prof1.addOutput(OUTPUT_LAMPS, LightSource.MY_URI, 0, 0, new String[] { Lighting.PROP_CONTROLS });
