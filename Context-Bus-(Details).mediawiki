@@ -26,7 +26,9 @@ The following list details the communication flow between three exemplary applic
 [[RD_ContextBusMatchmaking.png|center|thumb|600px|Figure 1: Context bus matchmaking]]
 
 == Context Publishers and Context Events ==
-You already know that Context Publishers are applications that send a special type of message, the so-called Context Events, to the Context Bus. The bus takes it from there and distributes the messages to all applications that need to receive it. We will now show you how to implement a Context Publisher that observes the status of a (virtual) light source and publishes this information to the Context Bus. Note that the general procedure is the same for all Context Publishers, however, and that it's probably a good idea to try implementing your own Context Publisher once you have worked through this section (for example, a Context Publisher that periodically sends the current time to the Context Bus). Let's start with a simple stub. This stub is going to be pretty much the same for all of you custom Context Publisher classes (besides its name, the URI in line 1.06/1.07, and the type definition in line 1.08). You can actually create those stubs automatically by using the corresponding [https://github.com/universAAL/tools.eclipse-plugins/wiki/Project-and-Item-Wizards universAAL Studio Tools].
+This tutorial is available at [https://github.com/universAAL/samples/tree/master/tutorials/tut.context.bus.publisher samples/tutorials/tut.context.bus.publisher]
+
+You already know that Context Publishers are applications that send a special type of message, the so-called Context Events, to the Context Bus. The bus takes it from there and distributes the messages to all applications that need to receive it. We will now show you how to implement a Context Publisher that observes the status of a (virtual) light source and publishes this information to the Context Bus. Note that the general procedure is the same for all Context Publishers, however, and that it's probably a good idea to try implementing your own Context Publisher once you have worked through this section (for example, a Context Publisher that periodically sends the current time to the Context Bus). Let's start with a simple stub. This stub is going to be pretty much the same for all of you custom Context Publisher classes (besides its name, the URI, and the type definition). You can actually create those stubs automatically by using the corresponding [https://github.com/universAAL/tools.eclipse-plugins/wiki/Project-and-Item-Wizards universAAL Studio Tools].
 
 ```java
    ContextProvider provInfo = new ContextProvider("urn:org.universAAL.tutorial:tut.provider");
@@ -70,6 +72,8 @@ When you don't need to send any more context events, you need to close the publi
 ```
 
 == Context Subscribers and Restrictions ==
+This tutorial is available at [https://github.com/universAAL/samples/tree/master/tutorials/tut.context.bus.subscriber samples/tutorials/tut.context.bus.subscriber]
+
 Context Subscribers are the counterparts of Context Publishers. They register so-called Context Event Patters at the Context Bus in which they specify, what types of Context Events they are interested in. The Context Bus matches all Context Events it receives against the registered Context Event Patterns and forwards copies of the Context Events to those Context Subscribers, that have registered themselves for this type of Context Event. The following code snippet shows a stub for a Context Subscriber class. Simple enough, all Context Subscribers must inherit from the class ContextSubscriber.
 
 ```java
@@ -97,8 +101,10 @@ How to specify what types of Context Events we would like to receive from the Co
 ```java
 public static ContextEventPattern[] getContextSubscriptionParams() {
    ContextEventPattern cep = new ContextEventPattern();
-   cep.addRestriction(MergedRestriction.getAllValuesRestriction(ContextEvent.PROP_RDF_SUBJECT, LightActuator.MY_URI));
-   cep.addRestriction(MergedRestriction.getFixedValueRestriction(ContextEvent.PROP_RDF_PREDICATE, ValueDevice.PROP_HAS_VALUE));
+   cep.addRestriction(MergedRestriction.getAllValuesRestriction(
+       ContextEvent.PROP_RDF_SUBJECT, LightActuator.MY_URI));
+   cep.addRestriction(MergedRestriction.getFixedValueRestriction(
+       ContextEvent.PROP_RDF_PREDICATE, ValueDevice.PROP_HAS_VALUE));
     return new ContextEventPattern[] { cep };
 }
 ```
@@ -115,6 +121,8 @@ public void handleContextEvent(ContextEvent event) {
 ```
 
 == Tryout ==
+This tutorial is available at [https://github.com/universAAL/samples/tree/master/tutorials/tut.context.bus.tryout samples/tutorials/tut.context.bus.tryout]
+
 
 
 
