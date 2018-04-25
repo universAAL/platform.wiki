@@ -2,11 +2,14 @@ This section provides more detailed information about how to configure the unive
 
 == Configuration Files ==
 
-The [https://github.com/universAAL/distro.karaf/releases| universAAL releases] have been prepared by modifying Apache Karaf with some extra configuration files. This section describes the configuration files we added for the purpose of universAAL.
+The [https://github.com/universAAL/distro.karaf/releases| universAAL releases] have been prepared by modifying Apache Karaf with some extra configuration files. This section describes the configuration files we added for the purpose of universAAL. Similar files can also be found for Pax.
 
 The configuration files are located in subfolder:
 * Karaf: etc
 * Pax: rundir/confadmin or rundir/etc
+
+The file extension may also be different: Karaf mostly uses ".cfg" whereas Pax mostly uses ".properties". In the following use the Karaf way, i.e. the subfolder "etc" and file extension ".cfg".
+
 
 === universAAL MW configuration files ===
 The universAAL middleware relies on the following configuration files (universaal-3.2.0-on-karaf is home directory of the universAAL release) :
