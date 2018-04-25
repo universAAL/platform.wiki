@@ -123,7 +123,11 @@ public void handleContextEvent(ContextEvent event) {
 == Tryout ==
 This tutorial is available at [https://github.com/universAAL/samples/tree/master/tutorials/tut.context.bus.tryout samples/tutorials/tut.context.bus.tryout]
 
+The Tryout project is a combination of publisher and subscriber. It should not be started in an OSGi environment, instead you should run it as a JUnit test. In Eclipse, right-click on the project and select "Run As - JUnit test". You will see that it runs considerably faster than starting up the whole OSGi environment by skipping the low-level network modules of universAAL and starting only the required modules in unit testing mode.
 
+The Tryout project is meant to play around with the parameters and check the results. Just make some small changes and quickly execute to experiment with the parameters of the context bus matchmaking.
+
+In addition to the context bus matchmaking you can also start the [https://github.com/universAAL/tools.runtime/wiki/Log-Monitor Log Monitor] in unit testing mode to get further information. Please refer to the source code to uncomment the lines needed to activate the Log Monitor.
 
 
 
