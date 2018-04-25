@@ -249,7 +249,7 @@ The second method handles message of the Service Bus. When a service with START_
 
 The screenshots so far have shown the old GUI Handler which was completely re-written and enhanced with skinning ability. The following Figure shows the Main Dialog of the new GUI Handler with bluesteel skinning, it is based on Java Swing. The menu at the bottom showing the buttons 'Exit', 'uCC', and 'uStore' can be hidden.
 
-[Screenshot_GUI_Handler_main_menu_2.png|thumb|center|border|800px|Figure 7: Screenshot of ''Dialog Manager'' main menu shown with the new GUI Handler (bluesteel)]]
+[[Screenshot_GUI_Handler_main_menu_2.png|thumb|center|border|800px|Figure 7: Screenshot of ''Dialog Manager'' main menu shown with the new GUI Handler (bluesteel)]]
 
 == UI with semantic input (a.k.a. declarative UI) ==
 universAAL is a semantic framework and it's UI couldn't be less. Throughout this subsection you will learn how to use the semantic powers of universAAL and the uAAL UI Framework in your advance.
