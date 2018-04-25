@@ -8,4 +8,4 @@ As universAAL uses a modular design approach with the ability to add, remove, an
 *** The "[https://github.com/universAAL/tools.eclipse-plugins/wiki/Pax-Runner Pax Runner]"-tab provides a comfortable way to create the list of bundles to run. All bundles need to be provided in the list.
 *** The "[https://github.com/universAAL/tools.eclipse-plugins/wiki/uAAL-Pax-Runner uAAL Pax Runner]"-tab is a universAAL-specific modification of the Pax Runner. You only need to select the projects in your Eclipse workspace and the middleware version to use and the tool resolves all dependencies.
 ** [https://github.com/universAAL/distro.pax/wiki External Runner]: can be used to run universAAL outside of Eclipse with Pax Runner.
-* [http://github.com/universAAL/nativeandroid Native Android]: is a porting of universAAL to Android; universAAL can be started directly as a native Android application.
+* [http://github.com/universAAL/nativeandroid/wiki Native Android]: is a porting of universAAL to Android; universAAL can be started directly as a native Android application.
