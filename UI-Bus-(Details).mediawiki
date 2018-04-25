@@ -41,11 +41,14 @@ The following picture shows examples of the different dialog types. Although thi
 [[Quickstart_DialogTypes.png|frame|border|center|Figure 3: Dialog types]]
 
 A new form can be created by one of the following static methods:
+
+```java
   Form.newSystemMenu (String formTitle);
   Form.newMessage    (String formTitle, String message);
   Form.newSubdialog  (String formTitle, String parentDialogURI);
   Form.newDialog     (String formTitle, Resource dataRoot);
   Form.newDialog     (String formTitle, String dataRootType);
+```
 
 Like all information that is sent to the buses, the dialog package is modeled in RDF and consists of subclasses of org.universAAL.middleware.rdf.Resource (which is defined in the module mw.data.representation). The dialog specific classes (the dialog package) can be found in mw.bus.ui in the package org.universAAL.middleware.ui.rdf. The main class Form is also depicted in the following Figure in the bottom left. The form controls are not described in detail in this tutorial; more information can be found in javadoc for the respective classes.
 
