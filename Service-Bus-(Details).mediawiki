@@ -134,6 +134,13 @@ In this simple example, we are not interested in any return value. We could, how
       ...
 ```
 
+Equivalent to the context bus publisher:<br>
+when you don't need to send any more service requests, you need to close the caller to free all resources. However, if you need to send multiple service requests, you should re-use your caller object.
+
+```java
+   caller.close();
+```
+
 == Tryout ==
 This tutorial is available at [https://github.com/universAAL/samples/tree/master/tutorials/tut.service.bus.tryout samples/tutorials/tut.service.bus.tryout]
 
