@@ -11,7 +11,7 @@ Just as with the Context Bus, there are two types of applications that communica
 
 In a way, the Service Bus works similar to a broker on a stock exchange. There are those who want to buy, the Service Callers, and there are those that want to sell, the Service Callees. Because the market situation is too complex for an individual buyer or seller to find all possible trading partners and to efficiently determine the best option, they turn to a broker, who gathers all buying and selling proposals. The broker then decides for the best way how to match buying and selling proposals such that the highest possible amount of them can be settled. This is exactly, what the Service Bus does: it arranges "deals" between buyers, the Service Callers, and sellers, the Service Callees.       
 
-The following list shows the individual steps of the communication process (see also Figure 1). The two Service Callee applications E1 and E2 offer services and the Service Caller application R1 requests the performance of a service by sending an appropriate Service Request to the Service Bus.
+The following list shows the individual steps of the communication process (see also the following Figure). The two Service Callee applications E1 and E2 offer services and the Service Caller application R1 requests the performance of a service by sending an appropriate Service Request to the Service Bus.
 
 * The two Service Callees E1 and E2 register Service Profiles at the Service Bus. They use these to specify to the bus, which services they intend to offer (1).
 * The Service Caller application R1 sends a Service Request to the Service Bus in which it states, what kind of service it requires another application to perform (2).
@@ -24,32 +24,30 @@ The following list shows the individual steps of the communication process (see 
 [[RD_ServiceBusMatchmaking.png|center|thumb|500px|Figure 1: Service bus matchmaking]]
 
 == Service Callees and Service Profiles ==
-Service Callees are applications that offer services to other applications. They do this by registering appropriate Service Profiles at the Service Bus. These Service Profiles define, what services a specific Service Callee is capable of performing. All Service Callees must inherit (directly or indirectly) from the parent class ServiceCallee (package org.universAAL.middleware.service). Let's start with a simple Service Callee stub. By changing the name, you can reuse this stub for all of your custom Service Callee applications.
+This tutorial is available at [https://github.com/universAAL/samples/tree/master/tutorials/tut.service.bus.callee samples/tutorials/tut.service.bus.callee]
 
-<pre>
-public class SCallee extends ServiceCallee {
+Service Callees are applications that offer services to other applications. They do this by registering appropriate Service Profiles at the Service Bus. These Service Profiles define, what services a specific Service Callee is capable of performing. All Service Callees must inherit (directly or indirectly) from the parent class ServiceCallee. Let's start with a simple Service Callee stub. By changing the name, you can reuse this stub for all of your custom Service Callee applications.
 
-  protected SCallee(ModuleContext context, ServiceProfile[] myServices) {
-    super(context, myServices);
+```java
+public class MyServiceCallee extends ServiceCallee {
+
+  protected MyServiceCallee(ModuleContext context) {
+    super(context, getProfiles());
   }
 
-  protected SCallee(ModuleContext context) {
-    super(context, SCalleeProvidedServices.profiles);
-  }
+  public static ServiceProfile[] getProfiles() {..}
 
-  public void communicationChannelBroken() {
-    // empty
-  }
+  public void communicationChannelBroken() {..}
 
-  public ServiceResponse handleCall(ServiceCall call) { 
-    return null;
-  }
+  public ServiceResponse handleCall(ServiceCall call) {..}
 }
-</pre>
+```
 
-Pretty straightforward code, thus far. Our class inherits from ServiceCallee, has two constructors and two mandatory methods. You have already encountered one of them, that's the communicationChannelBroken()-method. It has the same functionality as it has in for the Context Subscriber classes (check the [[RD Managing Context Information |previous chapter]]), meaning that it gets called automatically when our class loses connection to the bus. We will leave it blank again, but you definitely want to put some error handling here for your own applications (which, for example, could try to reestablish the connection or just log the error). The second mandatory method is handleCall(). This method gets called by the Service Bus when a Service Request matches the Service Profile that our Service Callee registered at the bus. In other words: this is where we need to trigger the execution of the service that we offered. We will get back to this method in a bit.
+Pretty straightforward code, thus far. Our class inherits from ServiceCallee, has a constructors and two mandatory methods (the method getProfiles() can also be realized as method of a different class). You have already encountered one of them, that's the communicationChannelBroken()-method. It has the same functionality as it has in for the Context Subscriber classes (check the [[Context-Bus-(Details) |chapter about Context-Bus-(Details)]]), meaning that it gets called automatically when our class loses connection to the bus. We will leave it blank again, but you definitely want to put some error handling here for your own applications (which, for example, could try to reestablish the connection or just log the error). The second mandatory method is handleCall(). This method gets called by the Service Bus when a Service Request matches the Service Profile that our Service Callee registered at the bus. In other words: this is where we need to trigger the execution of the service that we offered. We will get back to this method in a bit.
 
-Note that both constructors do nothing but to simply call the constructor of the parent class, handing it both a ModuleContext object (just passing it on) and an array of the type ServiceProfiles (package org.universAAL.middleware.service.owls.profile). The two-arg constructor gets this ServiceProfile array as its second argument while the one-arg constructor, retrieves it from the static method of another class, in the case of our example called "SCalleeProvidedServices". Using such a helper class for the definition of our Service Profiles allows us to classes small. Note that this is not a must, though. If you prefer, you can define the Service Profiles for your Service Callee application in the same class and this is perfectly fine. Let's take a look at the stub for our helper class.
+Note that the constructor does nothing but to simply call the constructor of the parent class, handing it both a ModuleContext object (just passing it on) and an array of the type ServiceProfiles that it retrieves from the static method getProfiles(). You can also define the profiles in another class, usually called ProvidedXXService. Using such a helper class for the definition of our Service Profiles allows us to classes small. Note that this is not a must, though. If you prefer, you can define the Service Profiles for your Service Callee application in the same class and this is perfectly fine.
+
+Let's take a look at the stub for our helper class.
 
 <pre>
 public class SCalleeProvidedService {
