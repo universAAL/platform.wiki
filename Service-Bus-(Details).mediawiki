@@ -71,8 +71,8 @@ public static ServiceProfile[] getProfiles() {
 Sticking to our LightActuator example, we want to implement a Service Callee that controls a light actuator, maybe a lamp in the living room. We will go with a simple light here, one that can only be turned on. Naturally, you would also have a service to turn the light off, and a service to query the set of devices that this service manages. As can be seen in the last line, the method getProfiles() returns an array of all the profiles of our service callee; thus, you can define an arbitrary number of profiles.
 
 We start our service by creating a new instance of ''DeviceService'' by passing the URI we want to use for the service (SERVICE_TURN_ON). All further definitions are based on this Service class of the appropriate ontology, i.e. we will define at which property path (in the RDF-Graph, starting from the Service class) we expect a certain input, effect, or output. In this example, the turnOn service defines that 
-# at property path ''controls'' needs to be an input of type LightActuator. It must be exactly one value (cardinality is min=1 and max=1) and the input can be retrieved with the URI INPUT_LIGHT_URI.
-# the value at property path ''controls - hasValue'' needs to be changed to 100.
+* at property path ''controls'' needs to be an input of type LightActuator. It must be exactly one value (cardinality is min=1 and max=1) and the input can be retrieved with the URI INPUT_LIGHT_URI.
+* the value at property path ''controls - hasValue'' needs to be changed to 100 (in percent).
 
 Maybe you ask yourself at this point "Why do I need to have this profiles defined in this way?". Here we have one main feature using the semantic middleware universAAL. Later, when services are requested, we do not need to give the concrete Name of a profile (and therefore a special function to perform). To a request we will only add the inputs we want to give and the outputs we expect and the middleware use the profile (from e.g. all available services based on ''DeviceService'') that best fits to our needs. This allows us to decouple caller and callee completely. Last thing to do is to save the profile in an array and return this array.
 
@@ -106,60 +106,35 @@ where 'controlledLights' would be a java.util.List of all the light actuators.
 == Service Callers and Service Requests ==
 This tutorial is available at [https://github.com/universAAL/samples/tree/master/tutorials/tut.service.bus.caller samples/tutorials/tut.service.bus.caller]
 
-Now that we have our Service Callee up and running, it's time to implement an application that actually requests the services that our Callee has to offer, a Service Caller. The Service Caller does this by sending a Service Request to the Service Bus in which it specifies, what the services are that it would like Service Callees to perform on its behalf. For our exemplary application, we want a Service Caller that requests a specific light source to change its brightness value. You can connect this Service Caller application to a simple Java Swing GUI and thus trigger the corresponding change requests by simple button clicks. The following code provides an example for such a Service Caller class. 
-<br>
-<pre>
-public class LightingServiceCaller {
+Now that we have our Service Callee up and running, it's time to implement an application that actually requests the services that our Callee has to offer, a Service Caller. The Service Caller does this by sending a Service Request to the Service Bus in which it specifies, what the services are that it would like Service Callees to perform on its behalf. For our exemplary application, we want a Service Caller that requests a specific light actuator to change its (brightness) value. You can connect this Service Caller application to a simple Java Swing GUI and thus trigger the corresponding change requests by simple button clicks. The following code provides an example for such a Service Caller class. 
 
-   private static ServiceCaller caller;   
-   private static final String LIGHTING_CONSUMER_NAMESPACE
-      = "http://ontology.universAAL.org/LightingConsumer.owl#";   
-   private static final String OUTPUT_LIST_OF_LAMPS
-      = LIGHTING_CONSUMER_NAMESPACE + "controlledLamps";
-   
-   protected LightingServiceCaller(ModuleContext context) {
-      caller = new DefaultServiceCaller(context);
-   }
-   
-   public ServiceRequest getAllLampsRequest() {
-      ServiceRequest getAllLamps = new ServiceRequest(new Lighting(), null);
-      getAllLamps.addRequiredOutput(OUTPUT_LIST_OF_LAMPS, new String[] { Lighting.PROP_LIGHT_SOURCE });
-      return getAllLamps;
-   }
-   
-   public String[] getControlledLamps() {
-      ServiceResponse sr = caller.call(getAllLampsRequest());
+```java
+   ServiceCaller caller = new DefaultServiceCaller(mc);
+   ServiceRequest turnOn = new ServiceRequest(new DeviceService(), null);
+   turnOn.addValueFilter(new String[] { DeviceService.PROP_CONTROLS },
+      new LightActuator("urn:org.universAAL.space:KitchenLight"));
+   turnOn.addChangeEffect(
+      new String[] { DeviceService.PROP_CONTROLS, ValueDevice.PROP_HAS_VALUE },
+      new Integer(100));
+   caller.call(turnOn);
+```
 
-      if (sr.getCallStatus() == CallStatus.succeeded){
-         List<LightSource> lampList = sr.getOutput(OUTPUT_LIST_OF_LAMPS, true);
-         String[] lamps = new String[lampList.size()];
-         for (int i=0; i<lamps.length; i++)
-            lamps[i] = ((LightSource)lampList.get(i)).getURI();
-         return lamps;
-      }
+Note that we are instantiating an object of the type ''Default''ServiceCaller, rather than an object of the type ServiceCaller. DefaultServiceCaller is a convenience class that somewhat simplifies the handling of Service Callers and that should be sufficient for most requirements.
 
-      return null;
-   }
-   
-   private ServiceRequest getLampValueRequest(String lampURI, int value) {
-      ServiceRequest request = new ServiceRequest( new Lighting(), null);
-      request.addValueFilter(new String[] { Lighting.PROP_LIGHT_SOURCE }, new LightSource(lampURI));   
-      request.addChangeEffect(
-         new String[] {Lighting.PROP_LIGHT_SOURCE, LightSource.PROP_BRIGHTNESS},
-         new Integer(value)
-      );
-      return request;
-   }
-    
-   public boolean switchLamp(String lampURI, boolean on){
-      ServiceResponse sr = caller.call(getLampValueRequest(lampURI, on ? 100 : 0));   
-      return sr.getCallStatus() == CallStatus.succeeded;
-   }
-}
-</pre>
-<br>
-Note that within the constructor, we are instantiating an object of the type DefaultServiceCaller (package org.universAAL.middleware.service), rather than an object of the type ServiceCaller (package org.universAAL.middleware.service). DefaultServiceCaller is a convenience class that somewhat simplifies the handling of Service Callers and that should be sufficient for most requirements.  
-The method getAllLampsRequest() creates a Service Request that asks for all the available light sources in the system. We must pass two arguments to the constructor. First, a Service object, that's an object which is the instance of class that inherits directly or indirectly from the Service ontology class. This specifies to the Service Bus the type of services that our Service Request is about (in this case it's about "Lighting" services). The second parameter specifies the exact user that is involved in the Service Request. You should leave this parameter unspecified for now (just put "null"), because it serves no purpose in the current version of the platform (the addition of corresponding functionality is scheduled for one of the upcoming releases). In the next line, we add the "Required Output" of this Service Request. This is to indicate that we expect to get an output OUTPUT_LIST_OF_LAMPS from the path Lighting.PROP_LIGHT_SOURCE. Note that OUTPUT_LIST_OF_LAMPS do not have to be similar with the output-property in the Service Callee. This is only to identify the output later in the request like is done in the following method as done in the getControlledLamps()-method.
-<br>
-<br>
-Here we use getAllLampsRequest to create a request that we pass to the call method of the Service Caller (created in the constructor). As feedback we get back a ServiceResponse object. From where we got the result we do not know (without further steps) and all this is completely up to the system. If the call-status of the request is not CallStatus.succeeded it has been failed and we have to return null. Otherwise we have a look at the requested output by passing the URI of the output to the method getOutput from ServiceResponse. Like we defined in the server this is a list with LightSources. We iterate the list, extract the URI's and return the result. One additional Service Request is needed to control the different lamps after we received them. This is done with the getLampValueRequest()-method and the switchLamp()-method. Let's first have a look at switchLamp. Here we again pass a ServiceRequest object to the call-method of ServiceCaller and return if the operation has been a success or not. A little bit more complicated is getLampValueRequest. The creation of the ServiceRequest object is similar to the one in getAllLampsRequest. But then we have no output put need to define an input value. First we use addValueFilter to filter the affected elements of the request to be a part of Lighting.PROP_LIGHT_SOURCE and a light-source with lampURI. Then we add the change-effect with addChangeEffect and pass the path to the property to change and the value to set the light source to.
+We create a Service Request that requests to turn on the light actuator, i.e. setting its (brightness) value to 100 (in percent). First, we create the Service Request by passing the class of services we are interested in. In this case, it's the DeviceService. The second parameter specifies the exact user that is involved in the Service Request. We will leave this parameter unspecified for now (just put "null"). The remaining two settings of the turnOn request are very much similar to the seervice profile we have specified above for the Service Callee:
+* at property path ''controls'' needs to be (exactly one) resource with the URI "urn:org.universAAL.space:KitchenLight" that is of type LightActuator
+* the value at property path ''controls - hasValue'' needs to be changed to 100 (in percent).
+The last line will actually call the service(s) by providing the Service Request to the service bus via the DefaultServiceCaller.
+
+In this simple example, we are not interested in any return value. We could, however, at least check whether the request was successful by changing the code to this:
+
+```java
+   ServiceResponse sr = caller.call(turnOn);
+   if (sr.getCallStatus() == CallStatus.succeeded)
+      ...
+```
+
+== Tryout ==
+This tutorial is available at [https://github.com/universAAL/samples/tree/master/tutorials/tut.service.bus.tryout samples/tutorials/tut.service.bus.tryout]
+
+Equivalent to the [[Context-Bus-(Details)#Tryout | Context Bus Tryout]], the Tryout project is a combination of caller and callee, and is meant to experiment with the parameters of the service bus matchmaking.
