@@ -97,7 +97,7 @@ In our simple example, the service does not have a return value. Thus, the respo
 Let's assume we would define another service profile, SERVICE_GET_CONTROLLED_LIGHTS, that will return a list of all the light actuators that our application manages. The service profile would look like this:
 
 ```java
-   Service getAll = new DeviceService(SERVICE_GET_ALL);
+   Service getAll = new DeviceService(SERVICE_GET_CONTROLLED_LIGHTS);
    getAll.addOutput(OUTPUT_LIGHTS, LightActuator.MY_URI, 0, -1,
       new String[] { DeviceService.PROP_CONTROLS });
 ```
@@ -106,7 +106,7 @@ And the service response would look like this:
 
 ```java
    ServiceResponse sr = new ServiceResponse(CallStatus.succeeded);
-   sr.addOutput(new ProcessOutput(SCalleeProvidedService.OUTPUT_CONTROLLED_LAMPS, controlledLights));
+   sr.addOutput(new ProcessOutput(OUTPUT_LIGHTS, controlledLights));
 ```
 
 where 'controlledLights' would be a java.util.List of all the light actuators.
@@ -152,8 +152,10 @@ A potential service request would be to retrieve a list of all light actuators.
 
 ```java
    ServiceRequest getAll = new ServiceRequest(new DeviceService(), null);
-   getAll.addTypeFilter(new String[] { DeviceService.PROP_CONTROLS }, LightActuator.MY_URI);
-   getAll.addRequiredOutput(OUTPUT_LIST_OF_LIGHTS, new String[] { DeviceService.PROP_CONTROLS });
+   getAll.addTypeFilter(new String[] { DeviceService.PROP_CONTROLS },
+      LightActuator.MY_URI);
+   getAll.addRequiredOutput(OUTPUT_LIST_OF_LIGHTS,
+      new String[] { DeviceService.PROP_CONTROLS });
 ```
 
 First, we add a type filter at the property path 'controls'. This means that we only want to call services that control LightActuators. This is required because the DeviceService and its property PROP_CONTROLS are very generic and are used for all kinds of devices. If we would omit this type filter, we would get a list of all devices. Then, we add a required output at the same path together with a URI (OUTPUT_LIST_OF_LIGHTS) that will later be used to retrieve the list of lights from the service response.
