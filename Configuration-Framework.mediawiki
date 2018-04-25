@@ -42,7 +42,7 @@ Once the definitions are clear the implementation is straight forward, and it ca
 #Create a Configurable Module. A module that implements the Configurable Module, so it contains the callback method for the Configuration Manager to provide the configuration. 
 #:''HINT'': the configurable module can be the module activator class, so the configuration of the module is centralized.
 #Locate the Configuration Manager. A snipped can be found in the [https://github.com/universAAL/samples/tree/master/smp.configurable.module sample provided], but basically is using the universAAL container interfaces to locate the service.
-#:<code> ConfigurationManager configM = (ConfigurationManager) context.getContainer().fetchSharedObject(context, new Object[]{ConfigurationManager.class.getName()});</code>
+#:<code>ConfigurationManager configM = (ConfigurationManager) context.getContainer().fetchSharedObject(context, new Object[]{ConfigurationManager.class.getName()});</code>
 #Register the configuration Modules. Upon registration configurable modules will be associated to the entities they respond to.
 #:<code>configM.register(ConfigurationCentral.configurations, MyConfigurableModule);</code>
 #:''HINT'': more than one configurable module can be registered, so the configuration can be directly provided to the classes that need it. 
