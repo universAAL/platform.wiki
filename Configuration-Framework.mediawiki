@@ -29,7 +29,7 @@ The last definition type is not a configuration definition itself, it is used to
 
 To uniquely identify each entity the Scope class is provided. Every Scope contains an id, but the scope can be determined according to the expected usage of the configuration entity:
 
-[[platform/Scopes.png|center|thumb|600px|Figure 2: Scope definition overview]]
+[[Scopes.png|center|thumb|600px|Figure 2: Scope definition overview]]
 
 *'''SpaceScope''': modules defining or consuming DEs from this scope are all over the uSpace. The configuration described by this scope may apply to the uSpace itself, in this case take care not confuse configuration with possible profiling definitions of the uSpace itself. uSpace scope can be seen as a global placeholder for configurations that apply all over the uSpace.
 *'''ApplicationScope''': When configurations apply only for an application this scope should be used. The scope still applies to the whole uSpace (it is distributed along all the instances). Application id is provided per application, this way two different applications can use the same scope id without interfering with each other, as long as their appId is different.
