@@ -47,179 +47,38 @@ Pretty straightforward code, thus far. Our class inherits from ServiceCallee, ha
 
 Note that the constructor does nothing but to simply call the constructor of the parent class, handing it both a ModuleContext object (just passing it on) and an array of the type ServiceProfiles that it retrieves from the static method getProfiles(). You can also define the profiles in another class, usually called ProvidedXXService. Using such a helper class for the definition of our Service Profiles allows us to classes small. Note that this is not a must, though. If you prefer, you can define the Service Profiles for your Service Callee application in the same class and this is perfectly fine.
 
-Let's take a look at the stub for our helper class.
+Before we define the service profiles, we need to define some URI's. In this example, we only provide a single service to turn on a light actuator. This service needs as input the URI of that actuator, so we also define a URI for that input parameter.
 
-<pre>
-public class SCalleeProvidedService {
+```java
+ public static String SERVICE_TURN_ON = "urn:org.universAAL.tutorial:tut.callee#srvTurnOn";
+ public static String INPUT_LIGHT_URI = "urn:org.universAAL.tutorial:tut.callee#inLampURI";
+```
 
-   public static ServiceProfile[] profiles = new ServiceProfile[3];
-   private static Hashtable serverLevelRestrictions = new Hashtable();
+Now let's take a look at the method getProfiles() that will define the profile of the service we want to offer to other applications.
 
+```java
+public static ServiceProfile[] getProfiles() {
+   Service turnOn = new DeviceService(SERVICE_TURN_ON);
+   turnOn.addFilteringInput(INPUT_LIGHT_URI, LightActuator.MY_URI, 1, 1,
+      new String[] { DeviceService.PROP_CONTROLS });
+   turnOn.getProfile().addChangeEffect(
+      new String[] { DeviceService.PROP_CONTROLS, ValueDevice.PROP_HAS_VALUE },
+      new Integer(100));
+   return new ServiceProfile[] { turnOn.getProfile() };
 }
-</pre>
+```
 
-We define and instantiate a Hashtable (you will see why, in a minute) and a static array of the type ServiceProfile, which we can access from our main Callee class. You have probably already guessed that the number of elements in the array needs to match the number of services that our Service Callee class is going to offer. In our case, it's going to be three of them, so that's why we created an array with three slots. Sticking to our lamp example from chapters [[RD Understanding Ontologies |one]] and [[RD Managing Context Information |two]], we want to implement a Service Callee that controls a light source, maybe a lamp in the living room. We will go with a simple lamp here, one that can only be turned on and off, so that's already two services we would want to offer to other applications (namely, to turn the lamp that our application controls on or off). We should also add the means for other applications to determine, what types of devices our Service Callee application is controlling, or, put differently, ''what'' can be turned on and off using the two services we intend to offer. We will thus add a third service, which sends the corresponding list of device types back to the Service Bus (which in turn forwards this list to the requesting application). 
+Sticking to our LightActuator example, we want to implement a Service Callee that controls a light actuator, maybe a lamp in the living room. We will go with a simple light here, one that can only be turned on. Naturally, you would also have a service to turn the light off, and a service to query the set of devices that this service manages. As can be seen in the last line, the method getProfiles() returns an array of all the profiles of our service callee; thus, you can define an arbitrary number of profiles.
 
-The next thing we need to do is to define an URI for the namespace of the Callee and give the Callee itself an URI. Therefore we are going to add the following two attributes to the class:
+We start our service by creating a new instance of ''DeviceService'' by passing the URI we want to use for the service (SERVICE_TURN_ON). All further definitions are based on this Service class of the appropriate ontology, i.e. we will define at which property path (in the RDF-Graph, starting from the Service class) we expect a certain input, effect, or output. In this example, the turnOn service defines that 
+# at property path ''controls'' needs to be an input of type LightActuator. It must be exactly one value (cardinality is min=1 and max=1) and the input can be retrieved with the URI INPUT_LIGHT_URI.
+# the value at property path ''controls - hasValue'' needs to be changed to 100.
 
-<pre>
-public static final String LIGHTING_CALLEE_NAMESPACE
-   = "http://ontology.universAAL.org/LightingCallee.owl#";
-public static final String MY_URI
-   = LIGHTING_CALLEE_NAMESPACE + "LightingService";
-</pre>
+Maybe you ask yourself at this point "Why do I need to have this profiles defined in this way?". Here we have one main feature using the semantic middleware universAAL. Later, when services are requested, we do not need to give the concrete Name of a profile (and therefore a special function to perform). To a request we will only add the inputs we want to give and the outputs we expect and the middleware use the profile (from e.g. all available services based on ''DeviceService'') that best fits to our needs. This allows us to decouple caller and callee completely. Last thing to do is to save the profile in an array and return this array.
 
-As long as the namespace is a valid URI prefix there are no further restrictions to it. Note that the attribute ''MY_URI'' is mandatory and must be included in every class that is based on a class from the universAAL middleware. Therefore our next step is to extend here the service-class ''Lighting'' of the [https://github.com/universAAL/ontology/wiki/Lighting Lighting Ontology]. This means to change the class definition as follows:
 
-<pre>
-public class SCalleeProvidedService extends Lighting {
-   // ... 
-}
-</pre>
 
-Next we need three additional URIs, one for service we plan to provide. So we will add the following attributes to the class SCalleeProvidedService:
-
-<pre>
-// a service for determining the device type
-static final String SERVICE_GET_CONTROLLED_LAMPS
-   = LIGHTING_SERVER_NAMESPACE + "getControlledLamps";
-
-// a service for switching the lamp off
-static final String SERVICE_TURN_OFF
-   = LIGHTING_SERVER_NAMESPACE + "turnOff";
-
-// a service for switching the lamp on
-static final String SERVICE_TURN_ON
-   = LIGHTING_SERVER_NAMESPACE + "turnOn";
-</pre>
-
-There are no restrictions for these names except that the Strings should start with the previously defined namespace (LIGHTING_SERVER_NAMESPACE). For every function like ''turnOff'' we will later create an appropriate Service Profile (respective its own instance of a service-based class). This profile is a well defined description what a service can handle and what outputs we can expect. In this simple example, we only want to provide to switch on/off the lamps or get the lamps controlled by the server. But for the profiles to switch on/off the lamps we will later need an input that indicated which lamp we want to change and we need an output for the controlled lamps. Also for this in-/outputs we need to define URIs and therefore new attributes:
-
-<pre>
-static final String INPUT_LAMP_URI = LIGHTING_SERVER_NAMESPACE + "lampURI";
-static final String OUTPUT_CONTROLLED_LAMPS = LIGHTING_SERVER_NAMESPACE + "controlledLamps";
-</pre>
-
-A last preparation before we are going to define the provided functionality is to implement a basic constructor for our derived service-class:
-
-<pre>
-private SCalleeProvidedService(String uri) {
-   super(uri);
-}
-</pre>
-
-The constructor should be private, because we will create the services for switching the lamps on/off in the class itself and need it nowhere else. Now we are going to implement step by step the static part of the class. First we start the static block somewhere in the class (best after the static attributes)
-
-<pre>
-static {
-</pre>
-
-Now we are going to register the SCalleeProvidedService to the universAAL middleware:
-
-<pre>
-OntologyManagement.getInstance().register(myModuleContext,
-   new SimpleOntology(MY_URI, Lighting.MY_URI,
-      new ResourceFactory() {
-         @Override
-         public Resource createInstance(String classURI,
-            String instanceURI, int factoryIndex) {
-            return new SCalleeProvidedService(instanceURI);
-            }
-       }));
-</pre>
-
-Every class that is a part of an ontology managed by universAAL needs to be registered to the ontology management. In the ont.lighting ontology project, according classes have been created automatically. But since SCalleeProvidedService is a new sibling of the ontology class Lighting, we need to register it also. For the simple case like here that we have only one new class to register we can take use of the ''SimpleOntology''. All we need here ist to pass the URI of the class to be registered (SCalleeProvidedService.MY_URI), the URI of its super-class and a new instance of ''ResourceFactory''. Here we have simply to return an instance of SCalleeProvidedService with the given ''instanceURI''. All this needs to be done to allow (de-)serialization of classes that are a part of the ontology (transform them to text and back to classes). Check the [[RD Understanding Ontologies | ontologies chapter]] for more information. As a next step we define two variables that will simplify the following code:
-
-<pre>
-String[] ppControls = new String[] { Lighting.PROP_LIGHT_SOURCE};
-String[] ppBrightness = new String[] { Lighting.PROP_LIGHT_SOURCE, LightSource.PROP_BRIGHTNESS};  
-</pre>
-
-The "pp" at the beginning of the local variables is an abbreviation for ''Property-Path''. If we are later going to access properties (reading, changing, ...) a Property-Path denotes the path in the RDF-Graph. So ''ppControls'' indicates the path to the controlled lamps from the server. ''ppBrightness'' indicates the property ''PROP_BRIGHTNESS'' from the controlled lamps. If ppBrithness would be a object-property we could continue this list. Next we want to do is to define ''Restrictions''. A Restriction are a well known concept of OWL and they are the basic possibility to associate properties (that are currently nothing more then a alphanumeric value) with a concrete description (like the type). First thing we want to do is to copy the restriction given to the derived property ''Lighting.PROP_LIGHT_SOURCE''. If you have a look at the [[RD AAL Studio Transformations | example in the Transformation chapter]], this property has been automatically created by the transformation tool as an interpretation of the association from ''Lighting'' to ''LightSource''. Copy the restriction is quite easy:
-
-<pre>
-addRestriction(
-    MergedRestriction) Lighting
-      .getClassRestrictionsOnProperty(Lighting.MY_URI, Lighting.PROP_LIGHT_SOURCE).copy(), 
-      ppControls,                  // Property-Path of the Restriction (since we are at root
-                                   // it is equal to the property)
-      serverLevelRestrictions      // HashMap to add the restriction
-);
-</pre>
-
-''addRestriction'' is a method provided by the class Service. The first parameter is the restriction we want to add. ''getClassRestrictionsOnProperty'' is a part of every class in the ontology. It returns the restriction given to the passed property. Since we want to access the controlled lamps we adapt here the restrictions for this. Second parameter is the Property-Path and the last one a static HashMap where the restrictions are saved. Next Restriction is about the brightness of the lamps. We want to ensure that this is an Integer value that is either zero or 100 (no dimming). Therefore we are going to add the following:
-<br>
-<pre>
-addRestriction(
-   MergedRestriction.getAllValuesRestrictionWithCardinality(
-      LightSource.PROP_BRIGHTNESS,                                         // URI of the property
-      new Enumeration(new Integer[] { new Integer(0), new Integer(100) }), // Type
-      1,                                                                   // min. cardinality
-      1                                                                    // max. cardinality
-    ),
-    ppBrightness,
-    serverLevelRestrictions
-);
-</pre>
-<br>
-For this restriction there are some static methods provided by the class ''MergedRestriction''. Here we are using ''getAllValuesRestrictionWithCardinality'' to indicate that the property ''LightSource.PROP_BRIGHTNESS'' is a single value (which is defined by setting both its minimum and its maximum cardinality to 1) that have to be an integer value which is either 0 or 100. The Property-Path is here ''ppBrightness'' that indicated that we set the given property from a controlled light source. The used ''Enumeration'' class is a part of the middleware and you need to add ''import org.universAAL.middleware.owl.Enumeration''. Now we can define our needed three services:
-<br>
-<pre>
-SCalleeProvidedService getControlledLamps = new SCalleeProvidedService(SERVICE_GET_CONTROLLED_LAMPS);
-getControlledLamps.addOutput(OUTPUT_CONTROLLED_LAMPS, LightSource.MY_URI, 0, 0, ppControls);
-profiles[0] = getControlledLamps.myProfile;
-
-SCalleeProvidedService turnOff = new SCalleeProvidedService(SERVICE_TURN_OFF);
-turnOff.addFilteringInput(INPUT_LAMP_URI, LightSource.MY_URI, 1, 1, ppControls);
-turnOff.myProfile.addChangeEffect(ppBrightness, new Integer(0));
-profiles[1] = turnOff.myProfile;
-
-SCalleeProvidedService turnOn = new SCalleeProvidedService(SERVICE_TURN_ON);
-turnOn.addFilteringInput(INPUT_LAMP_URI, LightSource.MY_URI, 1, 1, ppControls);
-turnOn.myProfile.addChangeEffect(ppBrightness, new Integer(100));
-profiles[2] = turnOn.myProfile;
-</pre>
-<br>
-First we are going to create the service to get the controlled lamps. Therefore we create a new instance of ''SCalleeProvidedService'' by passing the URI we want to use for the service (SERVICE_GET_CONTROLLED_LAMPS). The only thing this service have is an output which we define by using ''addOutput'' from the class ''Service''. Here we need to first pass the URI of the output (first parameter). With parameter three and four (max./min. cardinality) we say that the service delivers an indefinite number of LightSource (second parameter) objects that are controlled by this class of services (fifth parameter). Both following definitions are quite similar, but have different values (on=100, off=0) to be set for the source brightness. First we create for both a new instance of ''SCalleeProvidedService'' by passing the URI of the service we want to create (SERVICE_TURN_ON or SERVICE_TURN_OFF). Next is to indicate that we need an input for this service. This can be done by using ''addFilteringInput''. Here this adds a filter to the path ''ppControls'' which let only passes one device that is of type ''LightSource''. Finally we use the provided method ''addChangeEffect'' (''myProfile'' is a public attribute of type ''ServiceProfile'' and is part of the base class ''Service'') to indicate the property we are want to change and the value to set (could be also done by an appropriate additional input).
-<br>
-<br>
-Maybe you ask yourself at this point "Why do I need to have this profiles defined in this way?". Here we have one main feature using the semantic middleware universAAL. Later, when services are requested, we do not need to give the concrete Name of a profile (and therefore a special function to perform). To a request we will only add the inputs we want to give and the outputs we expect and the middleware use the profile (from e.g. all available services based on ''Lighting'') that best fits to our needs. This allows us to decouple caller and callee completely. Last thing to do is to save the profile in the array ''profiles'' and if not already done please add also the missing closing bracket "}" of the static-block. Now that we have created our Service Profiles, it's time to return to our original Callee class, SCallee. Here's the code stub again. 
-<br>
-<pre>
-public class SCallee extends ServiceCallee {
-
-  protected SCallee(ModuleContext context, ServiceProfile[] myServices) {
-    super(context, myServices);
-  }
-
-  protected SCallee(ModuleContext context) {
-    super(context, SCalleeProvidedServices.profiles);
-  }
-
-  public void communicationChannelBroken() {
-    // empty
-  }
-
-  public ServiceResponse handleCall(ServiceCall call) { 
-    return null;
-  }
-
-}
-</pre>
-<br>
-You can see that our class is based on "ServiceCallee", which provides the basis for all Service Callee classes. Sticking with best practices, we should define an URI prefix for the lamps that our Callee controls:
-<br>
-<pre>
-static final String LAMP_URI_PREFIX = SCalleeProvidedService.LIGHTING_SERVER_NAMESPACE + "controlledLamp";
-</pre>
-<br>
-We also want to create a list that holds these.
-<br>
-<pre>
-private ArrayList controlledLamps = new ArrayList(); // will be filled in the constructor  
-</pre>
-<br>
-''ArrayList'' is the standard implementation from ''java.util''. To every service call, one of three possible responses is returned. The first case is that the call succeeds - the corresponding response message contains the result values as delivered by the Callee. The second case is a mismatch - if none of the registered Service Callees is capable of providing the requested functionality, then the Service Bus sends an appropriate failure notification to the Caller. The third case is that a matching Callee has been found, but errors have occurred during the handling of the call (e.g., wrong or missing input). We need to respond with an error message:
+To every service call, one of three possible responses is returned. The first case is that the call succeeds - the corresponding response message contains the result values as delivered by the Callee. The second case is a mismatch - if none of the registered Service Callees is capable of providing the requested functionality, then the Service Bus sends an appropriate failure notification to the Caller. The third case is that a matching Callee has been found, but errors have occurred during the handling of the call (e.g., wrong or missing input). We need to respond with an error message:
 <br>
 <pre>
 private static final ServiceResponse invalidInput
