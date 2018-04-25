@@ -76,85 +76,36 @@ We start our service by creating a new instance of ''DeviceService'' by passing 
 
 Maybe you ask yourself at this point "Why do I need to have this profiles defined in this way?". Here we have one main feature using the semantic middleware universAAL. Later, when services are requested, we do not need to give the concrete Name of a profile (and therefore a special function to perform). To a request we will only add the inputs we want to give and the outputs we expect and the middleware use the profile (from e.g. all available services based on ''DeviceService'') that best fits to our needs. This allows us to decouple caller and callee completely. Last thing to do is to save the profile in an array and return this array.
 
+Now we come to the "core" of every Service Callee - its handleCall()-method:
 
-
-To every service call, one of three possible responses is returned. The first case is that the call succeeds - the corresponding response message contains the result values as delivered by the Callee. The second case is a mismatch - if none of the registered Service Callees is capable of providing the requested functionality, then the Service Bus sends an appropriate failure notification to the Caller. The third case is that a matching Callee has been found, but errors have occurred during the handling of the call (e.g., wrong or missing input). We need to respond with an error message:
-<br>
-<pre>
-private static final ServiceResponse invalidInput
-   = new ServiceResponse(CallStatus.serviceSpecificFailure);
-static {
-   invalidInput.addOutput(
-      new ProcessOutput(ServiceResponse.PROP_SERVICE_SPECIFIC_ERROR, "Invalid input!"));
-} 
-</pre>
-<br>
-''ServiceResponse'' is a class provided by the middleware, just like ''CallStatus''. In the static part we add an output to the result including a short message ("Invalid input") by using the function ''addOutput'' provided by ''ServiceResponse''. This needs to have a ''org.universAAL.middleware.service.owls.process.ProcessOutput'' as input. We will see this again later, so here it is enough to see that we handle a standard value (''ServiceResponse.PROP_SERVICE_SPECIFIC_ERROR'') and a message ("Invalid input!"). Note that while there currently is only one type of error (namely ServiceResponse.PROP_SERVICE_SPECIFIC_ERROR), you can add a custom message as String value which may later help to identify the problem. Let's now fill in the one-arg constructor (you can delete the two-args constructor if you like, as we will not use it).
-<br>
-<pre>
-protected SCallee(ModuleContext context) {
-   super(context, SCalleeProvidedService.profiles);
-   
-   for (int i=0; i<4; i++) {
-       LightSource light = new LightSource(LAMP_URI_PREFIX + i);
-       light.setBrightness(0);
-       controlledLamps.add(light);
-   }
-}       
-</pre>
-<br>
-The normal case is that we are going to use the profiles we have previously defined in SCalleeProvidedService and pass them to the parent class' constructor. As a second step for our constructor, we create our lamps (''org.universaal.ontology.lighting.LightSource'') like created in our ontology (''ont.lighting'' ontology project) and add them to the list of ''controlledLamps''. Every lamp URI is a combination of the LAMP_URI_PREFIX and its index in the array and is switch off at the beginning (brightness is set to zero). Now we come to the "core" of every Service Callee - its handleCall()-method:
-<br>
-<pre>
+```java
 public ServiceResponse handleCall(ServiceCall call) {
    String operation = call.getProcessURI();
- 
-   if (operation.startsWith(SCalleeProvidedService.SERVICE_GET_CONTROLLED_LAMPS))
-      return getControlledLamps();
- 
-   Object input = call.getInputValue(SCalleeProvidedService.INPUT_LAMP_URI);
- 
-   if (operation.startsWith(SCalleeProvidedService.SERVICE_TURN_OFF))
-      return setLampBrightness(input.toString(), 0);
- 
-   if (operation.startsWith(SCalleeProvidedService.SERVICE_TURN_ON))
-      return setLampBrightness(input.toString(), 100);
- 
-   return null;
-}    
-</pre>
-<br>
-To ''handleCall'' every valid Service Request at the Service Bus that matches one of our Service Profiles is forwarded. Here we use the defined URIs of the services to determine the needed request. With ''call.getProcessURI()'' we get the URI of the profile that had best fit to the original request passed from the Service Bus (if there were any similarities) to the local node. First the class ''ServiceCall'' provides the function ''getProcessURI'', which is at least in the prefix similar to the Service-URIs. Therefore we simply have to show if it corresponds to our defined profiles and create/return an appropriate request (the individual methods are handled below). For SERVICE_GET_CONTROLLED_LAMPS we do not have any input, but for the other both services. To get the input we can use ''getInputValue'' and passing the URI of the input we want to have. Now lets have a look on how we are going to create a Service Response in the ''getControlledLamps'' method:
-<br>
-<pre>
-private ServiceResponse getControlledLamps() {
+   if (operation.startsWith(SERVICE_TURN_ON)) {
+      Object input = call.getInputValue(INPUT_LIGHT_URI);
+      System.out.println("Received service call with parameter " + input);
+      return new ServiceResponse(CallStatus.succeeded);
+   }
+   return new ServiceResponse(CallStatus.serviceSpecificFailure);
+}
+```
+
+To ''handleCall'' every valid Service Request at the Service Bus that matches one of our Service Profiles is forwarded. Here we use the defined URIs of the services to determine the needed request. With ''call.getProcessURI()'' we get the URI of the profile that had best fit to the original request passed from the Service Bus (if there were any similarities) to the local node. First the class ''ServiceCall'' provides the function ''getProcessURI'', which is at least in the prefix similar to the Service-URIs. Therefore we simply have to show if it corresponds to our defined profiles and create/return an appropriate response. For SERVICE_TURN_ON, we have an input and we can get this input by calling ''getInputValue'' and passing the URI of the input we want to have.
+
+In our simple example, the service does not have a return value. Thus, the response is just the status of executing the service, i.e. it is either CallStatus.succeeded or CallStatus.serviceSpecificFailure.
+
+Let's assume we would define another service profile, SERVICE_GET_CONTROLLED_LIGHTS, that will return a list of all the light actuators that our application manages. The service response would look like this:
+
+```java
    ServiceResponse sr = new ServiceResponse(CallStatus.succeeded);
-   sr.addOutput(new ProcessOutput(SCalleeProvidedService.OUTPUT_CONTROLLED_LAMPS, controlledLamps));
-   return sr;
-}   
-</pre>
-<br>
-As you can see, we are first creating a ''ServiceResponse'' object with status "succeeded". To add the output we simply create a ''ProcessOutput'' where we passing the URI of the output and the list of controlled lamps (make sure that it's really a list and not an array). The handling of the lamp switch request is also quite simple:
-<br>
-<pre>
-private ServiceResponse setLampBrightness(String lampURI, int value) {
-   try {
-      int lampIndex = Integer.parseInt(lampURI.substring(LAMP_URI_PREFIX.length()));
-       LightSource light = (LightSource)controlledLamps.get(lampIndex);
-       // add methods to control real-lights here
-       light.setBrightness(value);
-       return new ServiceResponse(CallStatus.succeeded);
-     } catch (Exception e) {
-        return invalidInput;
-       }
-}    
-</pre>
-<br>
-First we are parsing the index of the lamp from the passed URI and then change the value of the appropriate lamp. If you want to connect real light sources (e.g., via Konnex) here is the place to add calls to native libs or whatever. In case the last letter of the URI is not a number we return the previous defined error-response ''invalidInput''. Finally we return a ''CallStatus.succeeded'' standard Service Response (since we have no output here).
-<br>
-<br>
+   sr.addOutput(new ProcessOutput(SCalleeProvidedService.OUTPUT_CONTROLLED_LAMPS, controlledLights));
+```
+
+where 'controlledLights' would be a java.util.List of all the light actuators.
 
 == Service Callers and Service Requests ==
+This tutorial is available at [https://github.com/universAAL/samples/tree/master/tutorials/tut.service.bus.caller samples/tutorials/tut.service.bus.caller]
+
 Now that we have our Service Callee up and running, it's time to implement an application that actually requests the services that our Callee has to offer, a Service Caller. The Service Caller does this by sending a Service Request to the Service Bus in which it specifies, what the services are that it would like Service Callees to perform on its behalf. For our exemplary application, we want a Service Caller that requests a specific light source to change its brightness value. You can connect this Service Caller application to a simple Java Swing GUI and thus trigger the corresponding change requests by simple button clicks. The following code provides an example for such a Service Caller class. 
 <br>
 <pre>
