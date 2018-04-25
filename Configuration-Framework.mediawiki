@@ -2,9 +2,9 @@ The universAAL configuration Framework has two features that no other configurat
 *'''Distribution''': The ability of sharing and managing configuration In a distributed environment i.e: exchanging configuration information between nodes in the same network.
 *'''Semantic''': The units of configuration can be described, in fact is mandatory for all to provide a human readable description, and in the case of parameters their type can be specified.
 
-An uSpace is a universAAL concept, it contains one or more instances of universAAL middleware (or nodes) each instance can contain many modules that can interact which each other, and not restricted to the modules residing in the same instance but, thanks to the middleware, any module in the uSpace.
+A uSpace is a universAAL concept, it contains one or more instances of universAAL middleware (or nodes) each instance can contain many modules that can interact which each other, and not restricted to the modules residing in the same instance but, thanks to the middleware, any module in the uSpace.
 
-The basic approach for configuration in universAAL is that each of the instances in the uSpace will contain a special module, the Configuration Manager which, as its name implies it will manage the configuration of each instance, and collaboratively the configuration of the whole AALSpce. 
+The basic approach for configuration in universAAL is that each of the instances in the uSpace will contain a special module, the Configuration Manager which, as its name implies it will manage the configuration of each instance, and collaboratively the configuration of the whole uSpace. 
 
 Modules that require configuration register the configuration they need in the Configuration Manager of their Instance. The Configuration Manager will have all the configuration entities that any of the modules in its instance may require stored; so when a module registers it can query this storage and provide the latest configuration (using a callback notification type mechanism). If there is no information, it will try to provide the default configuration (if the registering module provides it) and also store it as current configuration.
 
@@ -17,7 +17,7 @@ If you are only interested in developing applications in universAAL you should o
 ===Definitions===
 Before going in to implementation details, different definitions used to provide the characteristics of the configuration required by your module will have to be explained.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/platform/ConfigurationDefinition.png|center|thumb|600px|Figure 1: Definition of Configuration Entities]]
+[[ConfigurationDefinition.png|center|thumb|600px|Figure 1: Definition of Configuration Entities]]
 
 The unit of Configuration information is defined as a '''Described Entity''' (DE); it has a unique identifier (see later, Scope) and an internationalizable description. DEs are used to define the configuration required by modules, and the Configuration Manager is based upon this interface to identify store and update the configuration.
 
@@ -29,9 +29,9 @@ The last definition type is not a configuration definition itself, it is used to
 
 To uniquely identify each entity the Scope class is provided. Every Scope contains an id, but the scope can be determined according to the expected usage of the configuration entity:
 
-[[https://raw.githubusercontent.com/wiki/universAAL/platform/Scopes.png|center|thumb|600px|Figure 2: Scope definition overview]]
+[[platform/Scopes.png|center|thumb|600px|Figure 2: Scope definition overview]]
 
-*'''AALSpaceScope''': modules defining or consuming DEs from this scope are all over the uSpace. The configuration described by this scope may apply to the uSpace itself, in this case take care not confuse configuration with possible profiling definitions of the uSpace itself. uSpace scope can be seen as a global placeholder for configurations that apply all over the uSpace.
+*'''SpaceScope''': modules defining or consuming DEs from this scope are all over the uSpace. The configuration described by this scope may apply to the uSpace itself, in this case take care not confuse configuration with possible profiling definitions of the uSpace itself. uSpace scope can be seen as a global placeholder for configurations that apply all over the uSpace.
 *'''ApplicationScope''': When configurations apply only for an application this scope should be used. The scope still applies to the whole uSpace (it is distributed along all the instances). Application id is provided per application, this way two different applications can use the same scope id without interfering with each other, as long as their appId is different.
 *'''InstanceScope''': This scope is restricted to the instance itself. Therefore it will not be distributed (although it still can be queried and changed remotely). Modules inside the same instance can share the instance scope configurations. These configurations may configure the instance itself.
 *'''ApplicationPartScope''': The same as ApplicationScope, but one level of granularity finer, i.e: a part within an application can define its own scope, so it is not interfered by other parts’ configuration.
@@ -48,11 +48,11 @@ Once the definitions are clear the implementation is straight forward, and it ca
 #:''HINT'': more than one configurable module can be registered, so the configuration can be directly provided to the classes that need it. 
 #:''HINT'': the list (or array) of described entities can be implemented as a static property (or method) of the Configurable Module, so the configuration is defined and processed in the same source file.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/platform/ConfigurationRegistrationSequence.png|center|thumb|600px|Figure 3: Sequence diagram for basic configuration definition]]
+[[ConfigurationRegistrationSequence.png|center|thumb|600px|Figure 3: Sequence diagram for basic configuration definition]]
 
 Configurable Module interface defines a single method to be extended, configurationChanged with 2 parameters: a Scope and a value. This method will be called every time an entity changes (and during initialization, upon registration), the Scope of the entity will be provided, and the new value. 
 
-Configuration Modules should only change the internal values represented by the DEs through the interface method. This will maintain consistency of the configuration as a whole. If the confiruation has to be changed within the Configurable Module please read the [[RD Configuration FW#Advanced Configuration Definition|Advanced Configuration Definition section]].
+Configuration Modules should only change the internal values represented by the DEs through the interface method. This will maintain consistency of the configuration as a whole. If the confiruation has to be changed within the Configurable Module please read the [[Configuration-Framework#Advanced Configuration Definition|Advanced Configuration Definition section]].
 
 Notice the type of value is an Object; the runtime type will depend on the definition provided by the DE. So if it is defined as an Integer it will receive an Integer java class, if cardinality is greater than 1, then the expected type is a List; if the DE is a Configuration File the expected type will be a java File class (if the file could not be cached by the framework a java URL class may be provided).
 
@@ -88,7 +88,8 @@ Not all applications should provide a configuration interface; a configuration i
 
 ===Definitions===
 The Edition of configuration is an extension of the definition. All the functionality of the DE is extended so it can be edited.
-[[https://raw.githubusercontent.com/wiki/universAAL/platform/ConfigurationEditorsDefinitions.png|center|thumb|600px|Figure 4: Extended Definition interfaces for edition]]
+
+[[ConfigurationEditorsDefinitions.png|center|thumb|600px|Figure 4: Extended Definition interfaces for edition]]
 
 For both configuration parameter and file there is a default set, so the root entity configuration has the methods to directly set to default and check if the default is already set.
 DE does not offer the current value as main functionlity, so for each DE a getter is provided (getConfiguredValue, in case of Configuration Parameter type and pullFile in case of Configuration File type). For edition a setter is also provided (setValue for parameters, pushFile for files).
@@ -151,7 +152,7 @@ To define a DE is capable of self-configuration in addition to the interface fro
 
 When de DDE is registered, the Configuration Manager will register a '''DynamicDescribedEntityListener''' object which should be notified when either the description or the value (or file content) changes. There are two separate methods in this interface for each change.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/platform/ConfigurationDDESequence.png|center|thumb|600px|Figure 5: Sequence diagram showing registration of a DDE and valueChanged event]]
+[[ConfigurationDDESequence.png|center|thumb|600px|Figure 5: Sequence diagram showing registration of a DDE and valueChanged event]]
 
 The implementation is quite similar to any DE, make sure it is registered upon registration a Dynamic Described Entity Listener will be registered.
 When the internal configuration changes just call the Listener, it will take care of validating, storing, propagating (announcing on the network the change) and notifying the required Configurable Modules.
