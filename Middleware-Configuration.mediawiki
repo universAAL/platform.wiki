@@ -123,16 +123,13 @@ Alternatively, and on Windows, append the following property at the end of the c
 * Run the universAAL release
 
 
-=== Run multiple Karaf instances with the universAAL middleware on the same node ===
-
-This subsection provides some more detailed with respect to the  [[Karaf-runner#Running_the_Lighting_example_on_2_Karaf_instances| basic tutorial]]
-
+=== Run multiple universAAL instances on the same node ===
 You can run more universAAL instances locally. This section describes:
-* Configure and Run 2 universAAL instances from Karaf
-* Configure and Run 2 universAAL instances from Felix@Eclipse
+* Configure and Run 2 universAAL instances with Karaf
+* Configure and Run 2 universAAL instances with Pax (Felix@Eclipse)
 
 
-'''Configure and Run 2 Karaf instances'''
+==== Configure and Run 2 universAAL instances with Karaf ====
 
 * Move to your first Karaf installation and copy and paste the universAAL distro, then  reaming it accordingly. For example:
  karaf4uAAL2.2.9-Linux/ ''the first instance''
@@ -199,10 +196,10 @@ In this case there exists just one uSpace called : Super Domestic Home
 
 In this case there are 2 peers:  COORDINATOR and PEER. The star * refers to the instance you are using.
 
-'''Configure and Run 2 universAAL instances from Felix@Eclipse'''
+==== Configure and Run 2 universAAL instances with Pax ====
 
 universAAL can be run also from Eclipse by means of the universAAL Plugin as reported in Figure 1.
-[[https://raw.githubusercontent.com/wiki/universAAL/platform/Plugin.png|600px|Figure 1: universAAL plugin]] 
+[[Plugin.png|600px|Figure 1: universAAL plugin]] 
 
 If you want to run 2 universAAL instances from Eclipse you must create two different configuration folders for each of the universAAL instances. 
 As you know (if not, please read: [[RD-Lighting-Example-2]]) every time you run universAAL from inside Eclipse, universAAL reads all the needed configuration files from the '''rundir''' folder inside you Eclipse workspace. For example:
@@ -212,7 +209,7 @@ Since you want to run 2 instances, every universAAL instance must use one '''run
 * services/mw.managers.aalspace.core.properties: this file configure the universAAL instance in order to act as COORDINATOR or PEER. You may want to run one instance as COORDINATOR and another one as PEER
 
 The next figure shows how to configure the run configuration plugin:
-[[https://raw.githubusercontent.com/wiki/universAAL/platform/Plugin2.png|800px|Figure 2: Configure 2 instances]] 
+[[Plugin2.png|800px|Figure 2: Configure 2 instances]] 
 
 Please modify
 * VM arguments: change the propery
