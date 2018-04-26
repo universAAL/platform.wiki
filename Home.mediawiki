@@ -35,8 +35,8 @@ __NOTOC__
 * [[Managers|The universAAL Managers]]
 * [[Container|Running in different Containers]]
 * Configuration 
+** [[Configuration Parameters|Configuration Parameters]]
 ** [[Configuration Framework|Configuration Framework]]
-** [[Middleware Configuration|Middleware Configuration]]
 * Alternative Bus APIs
 ** [https://github.com/universAAL/utilities/wiki/Utility-API Utility API]
 ** [[Annotated API| Annotation-based API for Service Bus]]
