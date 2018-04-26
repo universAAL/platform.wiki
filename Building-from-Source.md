@@ -1,23 +1,22 @@
-# Building from source
 
-1.Prerequisites:
+1. Prerequisites:
   * [Java Development Kit](http://www.oracle.com/technetwork/java/javase/downloads/index.html) 1.5+
   * [Maven](http://maven.apache.org/) 2.2.0 +
 
-2.clone the universAAL platform repository:
+2. clone the universAAL platform repository:
 
 ```
 git clone https://github.com/universAAL/platform
 ```
 
-3.initialise and update submodules:
+3. initialise and update submodules:
 
 ```
 cd platform
 git submodule update --init
 ```
 
-4.go to uAAL.pom and install:
+4. go to uAAL.pom and install:
 
 ```
 cd uAAL.pom
