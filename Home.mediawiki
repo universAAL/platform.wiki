@@ -1,17 +1,13 @@
 __NOTOC__
-[[https://raw.githubusercontent.com/wiki/universAAL/platform/universAAL_logo.png|300px]]
+[[universAAL_logo.png|300px]]
 
-
+<!--
 '''WARNING!'''
 
 '''This wiki is currently being restructured. Some parts may be missing, links broken etc.'''
 
 '''You can find a backup [https://github.com/cstockloew/platform/wiki here]'''
-
-==  ==
-==  ==
-==  ==
-==  ==
+-->
 
 == Reference Documentation ==
 === Introduction ===
