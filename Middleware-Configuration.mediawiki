@@ -234,11 +234,11 @@ to a custom value.
 For example, on Linux you can start karaf with the following command:
  JAVA_OPTS="-Djgroups.udp.mcast_port=4521" bin/karaf
 
-
+<!--
 === Discovery Connectors ===
 The discovery connector is responsible for:
 * announcing new uSpace
-* queryng for an existing uSpace
+* querying for an existing uSpace
 * be notified about the existence of a new uSpace
 
 The universAAL platform currently provides 3 uSpace discovery connectors:
@@ -272,7 +272,7 @@ In order to use the jGroups Discovery Connector you need to:
   Default stack using IP multicasting. It is similar to the "udp"
   stack in stacks.xml, but doesn't use streaming state transfer and flushing
   author: Bela Ban
- -->
+ --><!--
  <config xmlns="urn:org:jgroups"
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:schemaLocation="urn:org:jgroups http://www.jgroups.org/schema/JGroups-3.0.xsd">
@@ -340,3 +340,4 @@ In order to use the jGroups Discovery Connector you need to:
       </discoveryChannel>
 
 * Add the jGroups Discovery Connector to your OSGi environment: Felix@Eclipse or Karaf
+-->
