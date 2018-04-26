@@ -10,35 +10,38 @@ The configuration files are located in subfolder:
 
 The file extension may also be different: Karaf mostly uses ".cfg" whereas Pax mostly uses ".properties". In the following we use the Karaf way, i.e. the subfolder "etc" and file extension ".cfg".
 
-=== universAAL MW configuration files ===
+=== universAAL configuration files ===
 The universAAL middleware relies on the following configuration files (universaal-3.2.0-on-karaf is home directory of the universAAL release) :
 
 * Communication connector, it allows nodes to exchange messages over the network. The default communication connector is based on jGroups:
- universaal-3.2.0-on-karaf/etc/mw.connectors.communication.jgroups.core.cfg
+ etc/mw.connectors.communication.jgroups.core.cfg
 
-* Discovery connector, it allows node to discover and announce an uSpace, the default discovery connector is based on SLP protocol:
- universaal-3.2.0-on-karaf/etc/mw.connectors.discovery.slp.core.cfg
+* Discovery connector, it allows nodes to discover and announce a uSpace, the default discovery connector is based on SLP protocol:
+ etc/mw.connectors.discovery.slp.core.cfg
 
-* uSpace Manager, it controls and manages the creation or join/leave to/from an AAL Space
- universaal-3.2.0-on-karaf/etc/mw.managers.aalspace.core.cfg
+* uSpace Manager, it controls and manages the creation or join/leave to/from a Space
+ etc/mw.managers.space.core.cfg
+ etc/mw.managers.aalspace.core.cfg (for version <= 3.4.0)
 
 Note the following properties:
-# '''aalSpaceConfigurationPath=etc/''' default location for all the configurations 
+# '''spaceConfigurationPath=etc/''' default location for all the configurations (''aalSpaceConfigurationPath'' for version <= 3.4.0)
 # '''peerRole=COORDINATOR''' role played by this instance, it can be '''PEER''' or '''COORDINATOR'''
 
-* Deploy manager, it controls the installation and un-installation of AAL application in the MW (it is controlled by the uCC component)
- universaal-3.2.0-on-karaf/etc/mw.managers.deploy.core.cfg
+* Deploy manager, it controls the installation and un-installation of applications in the Middleware (it is controlled by the uCC component)
+ etc/mw.managers.deploy.core.cfg
 
 * uSpace module
- universaal-3.2.0-on-karaf/etc/mw.modules.aalspace.core.cfg
+ etc/mw.modules.space.core.cfg
+ etc/mw.modules.aalspace.core.cfg (for version <= 3.4.0)
 
-Moreover, the etc folder contains some directory containing some configuration file. In particular
+Moreover, the etc folder contains some directories containing configuration files. In particular
 * Static ID of the peer
- universaal-3.2.0-on-karaf/etc/mw.managers.aalspace.osgi/peer.ids
+ etc/mw.managers.space.osgi/peer.ids
+ etc/mw.managers.aalspace.osgi/peer.ids (for version <= 3.4.0)
 
 Remove such file if you want the node to force creating a new random ID
 * Configuration for the multi-tenant feature of the universAAL middleware
- universaal-3.2.0-on-karaf/etc/ri.gateway.multitenant
+ etc/ri.gateway.multitenant
 
 
 === Apache Karaf configuration files ===
