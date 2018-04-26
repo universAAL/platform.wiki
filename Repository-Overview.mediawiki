@@ -1,5 +1,5 @@
 This is a quick reference guide for the most relevant wikis in our repositories and what they contain.
-== Expert Groups ==
+== Repositories ==
 *[https://github.com/universAAL/middleware/wiki MIDDLEWARE]: The modules that build up the core of the universAAL platform, divided in [https://github.com/universAAL/middleware/wiki/Container Container], [https://github.com/universAAL/middleware/wiki/Discovery-and-Peering Discovery & Peering], [https://github.com/universAAL/middleware/wiki/Communication Communication] and [https://github.com/universAAL/middleware/wiki/Data-Representation Data Representation].
 *[https://github.com/universAAL/ontology/wiki ONTOLOGY]: A collection of all of universAAL's own "official" ontologies so far.
 *[https://github.com/universAAL/context/wiki CONTEXT]: Context-awareness modules: a [https://github.com/universAAL/context/wiki/Context-History-Entrepot semantic data and history store], providers of [https://github.com/universAAL/context/wiki/Profiling-Server user profiles] and [https://github.com/universAAL/context/wiki/uSpace-Server uSpace profiles], and one [https://github.com/universAAL/context/wiki/Situation-Reasoner generic] and one [https://github.com/universAAL/context/wiki/Reliability-Reasoner specific] context reasoner.
