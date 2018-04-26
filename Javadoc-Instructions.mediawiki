@@ -1,15 +1,17 @@
 ==Why?==
 Javadoc is probably the most resourceful tool for developers when using universAAL (in and outside universAAL), Since release 1.1.0 Javadoc is attached to all artifacts, and Eclipse will automatically download it (along with the source code). In practical terms Javadoc will be displayed whenever any universAAL class or method is used. As developer of universAAL, Javadoc is a very important part of the coding to pay attention to if you really want developers to enjoy using your software.
 
-Javadoc is compiled nightly as part of the [http://depot.universaal.org/hudson/ Hudson server] routine. This compilation also generates class diagrams (as long as the artifact's pom inherits from org.universAAL:uAAL.pom, or any of its offspring). For all projects configured in Hudson; all Javadoc is published, and accessible in the Hudson server.
+Javadoc is compiled nightly as part of the [https://universaal.github.io/platform/apidocs/index.html Continuous Integration] routine. This compilation also generates class diagrams (as long as the artifact's pom inherits from org.universAAL:uAAL.pom, or any of its offspring).
 
 Since release 1.1.0, all releases have their Javadoc published in developer's depot website (see [http://depot.universaal.org/Resources/maven-site/latest/apidocs/index.html Javadoc for latest release]). As any universAAL publication Javadoc must meet the documentation quality standards, so make sure Javadoc is as readable, understandable and useful as our dear developers deserve!
 
 ==How?==
 Javadoc is any comment in the form of
+```java
  /**
   *
   */
+```
 (pay attention to the extra asterisk) in front of any class, attribute or method.
 
 This comment will be processed specially by Javadoc, like a documentation compiler and will enable you to:
@@ -25,9 +27,13 @@ As any good-lucking web page, javadoc will need images<!-- pics or GTFO! -->, si
 Be sure to read carefully [http://maven.apache.org/plugins/maven-javadoc-plugin/examples/javadoc-resources.html how to attach resources to javadoc].
 
 The recommended way to attach files (not just images, but example .java files too; in fact any type of file useful to explain and/or use your code) is to create a "doc-files" folder in your package . Then reference it in the Javadoc comments of any of the classes in that package either with:
+```html
  <img src="doc-files/MyImage.png"/>
-or 
+```
+or
+```html
  <a href="doc-files/MyFile.java"> Link to MyFile </a>
+```
 
 of course being html tags, these can be completed with as many attributes as you wish.
 
