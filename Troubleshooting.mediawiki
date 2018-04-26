@@ -2,7 +2,7 @@ Most of the problems that you may run into can be solved by following the famous
 
 == Installation ==
 Issues that occur when trying to install the universAAL development environment.
-== M2eclipse cannot be installed ==
+=== M2eclipse cannot be installed ===
 ''Symptoms:'' You get an error like this:
  Cannot complete the install because one or more required items could not be found.
    Software being installed: m2e - Maven Integration for Eclipse (includes Incubating components) 1.6.1.20150625-2338 (org.eclipse.m2e.feature.feature.group 1.6.1.20150625-2338)
@@ -27,6 +27,7 @@ Issues that occur when trying to start the universAAL platform.
 [[https://raw.githubusercontent.com/wiki/universAAL/platform/Problem_felix.main-2.0.1.link_could_not_be_downloaded.png|center]]
 
 ''Workaround:'' just start again. Normally, it works at the second time. 
+Make sure you have the latest version of the tools installed.
 
 === Extremely long start up ===
 ''Symptoms:'' When starting universAAL (e.g. in Eclipse) it takes more than a minute (up to 20 minutes and more) until the container finally shows up, e.g. until the Felix container welcomes me with the the typical "Welcome to Felix" message. In the console, there may be references to "scm.ops4j.org".
