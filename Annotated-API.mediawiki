@@ -131,7 +131,7 @@ The difference between Level 2 and Level 3 is mostly the ontology. Thanks to tha
 
 == Level 1 - Full ontological API ==
 Now, when developer has working prototype based on the ontology, he can proceed to the AAPI Level 1 where all semantic information is provided. The interface itself is identical to the interface of Level 2. However, annotations of all methods are extended to define semantics which were presented in the non-simplified Lighting example [Fig. 7].
- 
+
 ```java
 7.01: @UniversAALService(namespace = LightingInterfaceLevel1.namespace, name = "LightingService")
 7.02: @OntologyClasses(value = { Lighting.class })
