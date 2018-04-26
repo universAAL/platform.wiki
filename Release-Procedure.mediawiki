@@ -1,25 +1,22 @@
 == Introduction ==
-This page describes how to run the universAAL platform by using a pre-configured OSGi execution environment. Please consider the following links:
+This page describes how to create a new release of the universAAL platform and testing it using a pre-configured OSGi execution environment. Please consider the following links:
 
 * Learn more about the universAAL middleware (architecture of the middleware, building blocks and some useful implementation details: [https://github.com/universAAL/middleware/wiki]
 * How to start using the universAAL platform: [http://depot.universaal.org/]
 
 ==Prerequisites==
 The universAAL platform requires:
-* Java 1.6 JDK, please configure also the JAVA_HOME environment variable
- export JAVA_HOME=<PATH TO YOUR JAVA command, ie. usr/java/jdk1.5.0_07/bin/java>
+* Java 1.8 JDK, please configure also the JAVA_HOME environment variable
+ export JAVA_HOME=<PATH TO YOUR JAVA command, e.g. usr/java/jdk1.5.0_07/bin/java>
 
 * Maven installed, preferably 3.0.0+.
 
-* OSGi execution environment. We recommend to run the universAAL platform with Apache Karaf and develop by means of our AAL Studio [[RD-Development-Environment| Eclipse-based IDE well integrated with Felix]]
+* OSGi execution environment. We recommend to run the universAAL platform with Apache Karaf and develop by means of our [https://github.com/universAAL/tools.eclipse-plugins/wiki universAAL Studio]
 
 == Creating a universAAL release ==
 
-1.  Run script [https://github.com/universAAL/platform/blob/master/uAAL.pom/src/scripts/PreReleaseBranch.sh  platform/uAAL.pom/src/scripts/PreReleaseBranch.sh] with arguments '''New_Release_Version''' '''Next_Development_Version'''. This will create a branch called prerelease_'''New_Release_Version''' that can be used to [[RD-Instructions-Release#testing-universaal-release | test the release]] before the actual release is done (remember to maven-install locally the prerelease branch if you are testing on a different machine). On root repository of platform repo run something like:
-  uAAL.pom/src/scripts/PreReleaseBranch.sh 3.4.0 3.4.1-SNAPSHOT
-
-2.  Once the checks are cleared run [https://github.com/universAAL/platform/blob/master/uAAL.pom/src/scripts/ReleaseDo.sh platform/uAAL.pom/src/scripts/ReleaseDo.sh] with the argument '''New_Release_Version'''. This script will checkout the latest version of the prerelease branch (created in the previous step), check for building errors, deploy to maven repository, tag the release and remove the banch, and lastly push all the changes (deletion and tag) to github.On root repository of platform repo run something like:
-  uAAL.pom/src/scripts/ReleaseDo.sh 3.4.0
+# Run script [https://github.com/universAAL/platform/blob/master/uAAL.pom/src/scripts/PreReleaseBranch.sh  platform/uAAL.pom/src/scripts/PreReleaseBranch.sh] with arguments '''New_Release_Version''' '''Next_Development_Version'''. This will create a branch called prerelease_'''New_Release_Version''' that can be used to [[RD-Instructions-Release#testing-universaal-release | test the release]] before the actual release is done (remember to maven-install locally the prerelease branch if you are testing on a different machine). On root repository of platform repo run something like: <pre>uAAL.pom/src/scripts/PreReleaseBranch.sh 3.4.0 3.4.1-SNAPSHOT</pre>
+#  Once the checks are cleared run [https://github.com/universAAL/platform/blob/master/uAAL.pom/src/scripts/ReleaseDo.sh platform/uAAL.pom/src/scripts/ReleaseDo.sh] with the argument '''New_Release_Version'''. This script will checkout the latest version of the prerelease branch (created in the previous step), check for building errors, deploy to maven repository, tag the release and remove the banch, and lastly push all the changes (deletion and tag) to github. On root repository of platform repo run something like: <pre>uAAL.pom/src/scripts/ReleaseDo.sh 3.4.0</pre>
 
 == Testing universAAL release ==
 
@@ -27,7 +24,7 @@ Steps to check a release on a Unix box are as follows.
 
 === Starting up Karaf ===
 
-Get the Karaf distro (karaf4uAAL2.2.9) from [https://github.com/universAAL/distro.karaf]. This is our pre-configured universAAL distro based on Apache Karaf
+Get the Karaf distro (e.g. karaf4uAAL2.2.9) from [https://github.com/universAAL/distro.karaf]. This is our pre-configured universAAL distro based on Apache Karaf
   $ export KARAF_DEBUG=off
 This will switch off the Karaf debug configuration, if you want to debug Karaf at runtime please do not type the previous command
   $ cd support-release
@@ -163,5 +160,7 @@ In the line output by each of the above commands watch out for
 
 Version numbers in parenthesis at the end of each row should all be the same.
 
+<!--
 == Testing R-API (TO DO) ==
 https://github.com/universAAL/remote/wiki/Remote-API
+-->
