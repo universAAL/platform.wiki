@@ -95,7 +95,8 @@ Moreover we modified the Karaf script file located in:
 ::We noticed that by removing the previous line ('''-Djava.net.preferIPv4Stack=true''') the universAAL middleware is not correctly started under Unix systems, we recommend to NOT modify the Karaf start up script. If you find some troubles starting the universAAL mw under Unix, try exporting the following environmental variable before stating the universAAL Middleware: 
  $ export JAVA_OPTS='-Djava.net.preferIPv4Stack=true -Dnet.slp.port=5555'
 
-=== Run universAAL middleware without network ===
+== Running universAAL ==
+=== Run universAAL without network ===
 
 You can run the universAAL middleware without the network. In this is the case you will use your loopback network interface.
 
@@ -234,8 +235,7 @@ to a custom value.
 For example, on Linux you can start karaf with the following command:
  JAVA_OPTS="-Djgroups.udp.mcast_port=4521" bin/karaf
 
-<!--
-=== Discovery Connectors ===
+<!-- === Discovery Connectors ===
 The discovery connector is responsible for:
 * announcing new uSpace
 * querying for an existing uSpace
