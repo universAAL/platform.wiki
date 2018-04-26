@@ -156,7 +156,7 @@ Moreover please note that:
  uAAL1/bin/karaf
 
 ::At this point you should see the creation of the channels:
-
+ 
  -------------------------------------------------------------------
  GMS: address=c69ec5c4-6176-4660-b921-2c0d242a5b71, cluster=mw.modules.space.osgi8888, physical address=192.168.1.2:61427
  -------------------------------------------------------------------
@@ -200,15 +200,16 @@ You can type the following universAAL OSGi commands.
 ::In this case there are 2 peers:  COORDINATOR and PEER. The star * refers to the instance you are using.
 
 ==== Configure and Run 2 universAAL instances with Pax ====
-universAAL can be run also from Eclipse by means of the universAAL Plugin as reported in Figure 1.
+universAAL can be run also from Eclipse by means of the universAAL Plugin as reported in the following Figure.
+
 [[Plugin.png|600px|Figure 1: universAAL plugin]] 
 
 If you want to run 2 universAAL instances from Eclipse you must create two different configuration folders for each of the universAAL instances. 
-As you know (if not, please read: [[RD-Lighting-Example-2]]) every time you run universAAL from inside Eclipse, universAAL reads all the needed configuration files from the '''rundir''' folder inside you Eclipse workspace. For example:
- ${workspace_loc}/rundir/smp.lighting 
+Every time you run universAAL from inside Eclipse, universAAL reads all the needed configuration files from the '''rundir''' folder inside you Eclipse workspace. For example:
+ ${workspace_loc}/rundir
 Since you want to run 2 instances, every universAAL instance must use one '''rundir''' folder with its own configuration files. The next configuration files are modified by every universAAL instance:
-* mw.managers.aalspace.osgi/peer.ids: this file stores the last ID for the universAAL instance, if such file is duplicated in every universAAL instance, all the instances will share erroneously the same ID
-* services/mw.managers.aalspace.core.properties: this file configure the universAAL instance in order to act as COORDINATOR or PEER. You may want to run one instance as COORDINATOR and another one as PEER
+* mw.managers.space.osgi/peer.ids: this file stores the last ID for the universAAL instance, if such file is duplicated in every universAAL instance, all the instances will share erroneously the same ID
+* services/mw.managers.space.core.properties: this file configure the universAAL instance in order to act as COORDINATOR or PEER. You may want to run one instance as COORDINATOR and another one as PEER
 
 The next figure shows how to configure the run configuration plugin:
 [[Plugin2.png|800px|Figure 2: Configure 2 instances]] 
@@ -216,9 +217,9 @@ The next figure shows how to configure the run configuration plugin:
 Please modify
 * VM arguments: change the propery
  -Dbundles.configuration.location=${workspace_loc}/rundir2/confadmin
-in order to point to '''rundir''' folder different from the first instance
+::in order to point to '''rundir''' folder different from the first instance
 * Working directory path: change the path to e.g.  
-  ${workspace_loc}/rundir/smp.lighting
+  ${workspace_loc}/rundir2/smp.lighting
 
 === Isolating multiple universAAL instances ===
 For creating several instance of universAAL that DO NOT SHARE the same environment you need only to modify the file Home.space by changing the '''spaceId''' tag.
