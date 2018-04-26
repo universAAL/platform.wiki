@@ -24,7 +24,7 @@ These instructions are for developers willing to build the universAAL source cod
 #**If you have the Eclipse Maven plugin, you can: ''right-click the project > Run as > Maven Install''.
 #**If you installed standalone Maven, open a console command line, go to the folder that holds the POM.xml file of the project and type ''mvn install''.
 #'''Download Karaf Distro'''
-#*You can use a Karaf distribution ready to run universAAL in : [https://github.com/universAAL/distro.karaf] [https://github.com/universAAL/distro.karaf/archive/karaf2.2.9.zip (ZIP)]. Or, alternatively, direct download from [http://universaal.aaloa.org/ http://universaal.aaloa.org/]
+#*You can use a Karaf distribution ready to run universAAL in : [https://github.com/universAAL/distro.karaf/releases]. <!--Or, alternatively, direct download from [http://universaal.aaloa.org/ http://universaal.aaloa.org/]-->
 #*It is compatible with Windows and Linux. Different branches use different versions of Karaf.
 #'''Run Karaf'''
 #*First configure Karaf and universAAL with the configuration files and folders in ''etc'' folder, but by default distros are properly set up for common usage.
