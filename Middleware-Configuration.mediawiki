@@ -92,36 +92,35 @@ Moreover we modified the Karaf script file located in:
 ::We added some properties to the script files, in particular:
  OPTS="-Dkaraf.startLocalConsole=true -Dkaraf.startRemoteShell=true -Djava.net.preferIPv4Stack=true"
 
-::We noticed that by removing the previous line ('''-Djava.net.preferIPv4Stack=true''') the universAAL middleware is not correctly started under Unix systems, we recommend to NOT modify the Karaf start up script. 
-If you find some troubles starting the universAAL mw under Unix, try exporting the following environmental variable before stating the universAAL Middleware: 
+::We noticed that by removing the previous line ('''-Djava.net.preferIPv4Stack=true''') the universAAL middleware is not correctly started under Unix systems, we recommend to NOT modify the Karaf start up script. If you find some troubles starting the universAAL mw under Unix, try exporting the following environmental variable before stating the universAAL Middleware: 
  $ export JAVA_OPTS='-Djava.net.preferIPv4Stack=true -Dnet.slp.port=5555'
 
 === Run universAAL middleware without network ===
 
 You can run the universAAL middleware without the network. In this is the case you will use your loopback network interface.
 
-* First of all you '''must''' have all the bundles installed locally (in your .m2 directory). Remember that without Internet, Karaf cannot download any bundle at runtime. You need at lease to install with Maven the following universAAL projects
-# [https://github.com/universAAL/middleware| universAAL middleware]
-# [https://github.com/universAAL/distro.karaf| univerAAL Karaf distro]
+* First of all you '''must''' have all the bundles installed locally (in your .m2 directory). Remember that without Internet, Karaf cannot download any bundle at runtime. You need at least to install with Maven the following universAAL projects
+# [https://github.com/universAAL/middleware universAAL middleware]
+# [https://github.com/universAAL/distro.karaf univerAAL Karaf distro]
 
 Usually you need to move to the pom directory,
  universAAL-middleware/trunk/pom
 
 and type
- mvn install [optionally if tests fail, '''mvn -DskipTests install''']
+ mvn install [optionally if tests fail, 'mvn -DskipTests install']
 
-* To desable SLP, You need to add a special property before starting Karaf:
+* To disable SLP, You need to add a special property before starting Karaf:
 On Linux export this variable from the console:
  export JAVA_OPTS='-Djava.net.preferIPv4Stack=true -Dnet.slp.port=5555 -Dnet.slp.interfaces=127.0.0.1'
 
-Alternatively, and on Windows, append the following property at the end of the configuration file ''universaal-3.2.0-on-karaf/etc/system.properties'' :
+Alternatively, and on Windows, append the following property at the end of the configuration file ''etc/system.properties'' :
  net.slp.interfaces=127.0.0.1
 
 * To [http://jgroups.org/tutorial/index.html#_using_jgroups_without_a_network  disable JGroups broadcasting] of messaging to the network you need to add this property:
 
  jgroups.bind_addr=127.0.0.1
 
-* Run the [[Karaf-runner|universAAL release]]
+* Run the universAAL release
 
 
 === Run multiple Karaf instances with the universAAL middleware on the same node ===
