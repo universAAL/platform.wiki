@@ -45,11 +45,10 @@ Remove such file if you want the node to force creating a new random ID
 
 
 === Apache Karaf configuration files ===
-
 The universAAL release has been created by also modifying some default Karaf configuration files:
 
 * We added some URLs containing the universAAL features we want to ship in every universAAL release
- universaal-3.2.0-on-karaf/etc/org.ops4j.pax.url.mvn.cfg
+ etc/org.ops4j.pax.url.mvn.cfg
 
 Note the list of URLs:
  org.ops4j.pax.url.mvn.repositories= \
@@ -58,9 +57,9 @@ Note the list of URLs:
  http://svn.apache.org/repos/asf/servicemix/m2-repo, \
  http://repository.springsource.com/maven/bundles/release, \
  http://repository.springsource.com/maven/bundles/external, \
- '''http://depot.universaal.org/maven-repo/releases, \
+ http://depot.universaal.org/maven-repo/releases, \
  http://depot.universaal.org/maven-repo/snapshots@snapshots, \
- http://depot.universaal.org/maven-repo/thirdparty'''
+ http://depot.universaal.org/maven-repo/thirdparty
 
 Karaf, at start up, reads such URLs and download the name of the features available to be installed. Indeed if you type 
  $ karaf@uAAL>features:list
@@ -68,33 +67,33 @@ Karaf, at start up, reads such URLs and download the name of the features availa
 You will see a huge list of features
 
 * We added some default properties for Karaf
- universaal-3.2.0-on-karaf/etc/system.properties
+ etc/system.properties
 
 In particular we added
-* the default SLP port used to announce and to discover uSpaces
+** the default SLP port used to announce and to discover uSpaces
  net.slp.port=5555
-* the default timeout for SLP
+** the default timeout for SLP
  net.slp.multicastTimeouts=500,750
-* the default configuration for jGroups based on IPv4
+** the default configuration for jGroups based on IPv4
  java.net.preferIPv4Stack=true
-* the default location of the bundle configurations
+** the default location of the bundle configurations
  bundles.configuration.location=etc/
 
 Optionally, it is possible to add the following properties in order to cipher the reception and send of messages among nodes:
  universaal.security.enabled=true
  bouncycastle.key=support-release/etc
 
-and copying in universaal-3.2.0-on-karaf/etc of every node you want to run the same keyfile (e.g. sodapop.key).
+and copying in etc/ of every node you want to run the same keyfile (e.g. sodapop.key).
 
 Moreover we modified the Karaf script file located in:
- universaal-3.2.0-on-karaf/bin/karaf.sh [LINUX]
- universaal-3.2.0-on-karaf/bin/karaf.bat [WIN]
+ bin/karaf.sh [LINUX]
+ bin/karaf.bat [WIN]
 
 We added some properties to the script files, in particular:
  OPTS="-Dkaraf.startLocalConsole=true -Dkaraf.startRemoteShell=true -Djava.net.preferIPv4Stack=true"
 
 We noticed that by removing the previous line ('''-Djava.net.preferIPv4Stack=true''') the universAAL middleware is not correctly started under Unix systems, we recommend to NOT modify the Karaf start up script. 
-If you find some troubles starting the universAAL mw under Unix, try exporting the following environmental variable before stating the universAAL MW: 
+If you find some troubles starting the universAAL mw under Unix, try exporting the following environmental variable before stating the universAAL Middleware: 
  $ export JAVA_OPTS='-Djava.net.preferIPv4Stack=true -Dnet.slp.port=5555'
 
 === Run universAAL middleware without network ===
