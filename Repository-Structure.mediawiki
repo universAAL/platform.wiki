@@ -9,10 +9,10 @@ The basic components of the Runtime Support Platform are handled by seven Expert
 * [https://github.com/universAAL/service/wiki Service Infrastructure]
 * [https://github.com/universAAL/ui/wiki User Interaction Management]
 * [https://github.com/universAAL/remote/wiki Remote Interoperability]
-Each EG is represented by one project in GForge/GIT and offers information and reference about the group and its developments. This section describes how these Wiki pages are structured.
+Each EG is represented by one repository in GIT and offers information and reference about the group and its developments. This section describes how these Wiki pages are structured.
 The overall structure is depicted in the following figure. Please note that other projects (ontologies, porting to Android, tools, services..) may have a different structure.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/platform/EG_Wiki_structure.png|900px]]
+[[EG_Wiki_structure.png|900px]]
 
 Each EG is described in 2+n Wiki pages that describe the developments of the EG in a top-down manner. The first page presents some general information about the group (Introduction) and the second page presents some general design decisions for the whole group (or big parts of the group). The remaining Wiki pages describe the different Building Blocks (BB) as defined in the universAAL Concrete Architecture. Each BB is described in one Wiki page and provides information about the components (i.e. software artefacts) contained in this block.
 The components (as well as the BBs) are horizontally aligned, as shown in the figure above. That means that the structure of components is the same for all components making it easy to find the required information.
@@ -22,18 +22,14 @@ The first Wiki page presents some general information about the EG:
 # '''ID Card'''<br/>Provides information about how to run all the components and links to further information (e.g. SVN, tracker, forums, Javadoc).
 # '''Definition'''<br/>Provides an introduction to the EG; the scope may be further refined in a separate subsection.
 # '''Relationship to the Concrete Architecture'''<br/>Shows which parts of the Concrete Architecture are handled by the EG and how the BBs are distributed in the following Wiki pages.
-# '''Requirements'''<br/>Lists the requirements from D1.2 that are (partially) fulfilled by the results of this EG. Each EG may define further requirements.
 
 == Wiki Page 2: "General Design Decisions" ==
 The second Wiki page presents some general design decisions for the whole group (or big parts of the group). Most of these decisions were taken during the consolidation phase of universAAL:
-# '''Design Decisions'''<br/>Provides some general design decisions of the EG about how to realize the tasks described in definition and scope. The design decisions are based on a comparison of the related design decisions from the input projects as well as new argumentations and ideas resulted from the group internal discussions.
-# '''Analysis of input projects'''<br/>Provides an analysis of input projects (projects as defined by universAAL as well as external libraries and projects).
-# '''Adoption of technologies'''<br/>Lists the technologies from input projects that are adopted in universAAL.
+It provides some general design decisions of the EG about how to realize the tasks described in definition and scope. The design decisions are based on a comparison of the related design decisions from the input projects as well as new argumentations and ideas resulted from the group internal discussions.
 
 == Wiki Page 3+: Building Blocks ==
 The remaining Wiki pages describe the different BBs as they are separated in page 1, “Relationship to the Concrete Architecture”. Each BB is described in exactly one Wiki page. Generally, the structure for each BB Wiki page is as follows:
 # '''Black-box description'''<br/>Description of the BB as a black-box.
-# '''Requirements'''<br/>The requirements from D1.2 that are (partially) fulfilled by this BB.
 # '''Design decisions'''<br/>Analysis of the building block based on the above two info items and in the context of the general design decisions from the consolidation process in order to derive a concrete set of software artefacts comprising the implementation of the building block, each with its own dedicated description
 # '''Component 1'''<br/>(see next section)
 # '''Component 2'''<br/>(see next section)
@@ -42,8 +38,7 @@ The remaining Wiki pages describe the different BBs as they are separated in pag
 === Components ===
 Each component (in most cases a component is exactly one software artifact/bundle) is described in the following way:
 # '''Black-box description'''<br/>Equivalent to BB: describe the component as a black-box.
-# '''Bundles'''<br/>The bundle ID Card. Similar to the EG ID Card this provides information about how to run the component and links to further information (e.g. SVN, tracker, forums, Javadoc). It should use abbreviations according to the EG ID Card to shorten the links (e.g. to avoid problems with line breaks in the PDF export). For example, if the EG ID Card defines the link to Continuous Integration as<br/>http://depot.universaal.org/hudson/job/middleware and the link to Continuous Integration of the component is<br/>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.data.representation.core/] then this can be abbreviated as<br/>&lt;ci-middleware&gt;/org.universAAL.middleware$mw.data.representation.core<br/>Thus, the links are shorter and printable but the link can still be easily reconstructed.
-# '''Requirements'''<br/>Equivalent to BB: the requirements from D1.2 that are (partially) fulfilled by this component.
+# '''Bundles'''<br/>The bundle ID Card. Similar to the EG ID Card this provides information about how to run the component and links to further information.
 # '''Features'''<br/>A short list of all functionalities that this component provides.
 # '''Design decisions & Specification'''<br/>The design decisions that have led to the concrete implementation of the component. It may contain many subsections, e.g. class diagrams, overview of concepts..
 #* .. some concept ..
@@ -54,10 +49,6 @@ Each component (in most cases a component is exactly one software artifact/bundl
 #* '''Provided context events'''<br/>Provided context events (if the component acts as context publisher); may contain code samples.
 #* '''User Interaction'''<br/>Description of user interface; may contain code samples.
 # '''Implementation'''<br/>This section about the actual implementation is typically very short. Most information should be given in the design decisions and a detailed description about the API is available as Javadoc.
-#* '''Initial implementation from selected input projects'''<br/>Describes which parts of the implemented bundle are taken from external sources, i.e. the input projects (credit to the input project).
-#* '''Work Division'''<br/>Describes which partner is working on the bundle and, if there is more than one partner, how the development was divided between those partners (credit to the partner).
-#* '''Development plan'''<br/>The plan for development in universAAL including the status of the tasks.
-# '''Test cases'''<br/>A list of tests that have been performed to validate this component, e.g. Unit Tests.
 
 === Special Case: BB with only one Component ===
 In case the BB comprises only one component, the structure is simplified because the first three sections of the BB are basically equivalent to the sections of the component. Thus, the structure of the BB is the structure of the component. If this is the case, the black-box description should end with an appropriate comment, e.g. the Service Management BB consists only of the service bus, thus the comment could be: "''This building block consists of a single component: the service bus.''"
