@@ -48,7 +48,7 @@ These instructions are for running universAAL in non-developer environments or u
 #*Download Java JDK (not JRE) from [http://www.oracle.com/technetwork/es/java/javase/downloads/index.html http://www.oracle.com/technetwork/es/java/javase/downloads/index.html]
 #*Versions: Currently Java 8 is not supported. The middleware is compatible with Java 1.5 and above, but different managers may require higher versions.
 #'''Download Karaf Distro'''
-#*You can download the [https://github.com/universAAL/distro.karaf/archive/karaf2.2.9.zip Karaf distro] as explained in the above instructions or, if you already have a folder of a Karaf distro downloaded somewhere, you can copy/paste it to the destination where you want it to run, e.g. another computer.
+#*You can download the [https://github.com/universAAL/distro.karaf/releases Karaf distro] as explained in the above instructions or, if you already have a folder of a Karaf distro downloaded somewhere, you can copy/paste it to the destination where you want it to run, e.g. another computer.
 #'''Run Karaf'''
 #*You can configure Karaf and universAAL with the configuration files and folders found in ''etc'' folder, but by default distro is properly set up for common usage.
 #*Open the Karaf distro folder, go to ''bin'' folder and execute the ''karaf'' script that fits your OS.
