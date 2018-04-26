@@ -55,6 +55,7 @@ Please note, that maven needs to be configured correctly for this to work. This 
 
 ===Manual Creation===
 You can manually create a functional manifest at your bundle directory (where the pom file is located) in a file called ''uaal-manifest.xml''. The basic structure in XML format is as follows:
+```xml
  <application>
     <permissions>
        <bus name>
@@ -70,13 +71,14 @@ You can manually create a functional manifest at your bundle directory (where th
        .. more buses here
     </permissions>
  </application>
+```
 The tag ''bus name'' is one of {mw.bus.context, mw.bus.service, mw.bus.ui} and ''type'' is one of {advertisement, requirement} as given in the table above.
 
 ===Creation with Unit Tests===
 Functional manifests can also be created programmatically during unit tests. This has the advantage that the normal API can be used and, typically, also existing methods can be exploited. For example, if you already have a method ''getAllLampsRequest()'' that returns a ServiceRequest, then this method can be called from the unit test. For requests with specific values there is a possibility to generalize the request so that this value is variable.
 
 The unit tests looks like this:
-
+```java
  public class ManifestTest extends ManifestTestCase {
     protected void setUp() throws Exception {
         super.setUp();
@@ -92,6 +94,7 @@ The unit tests looks like this:
         writeManifest();
     }
  }
+```
 In the method ''setUp'' all the required ontologies are registered (in the right order). The method ''testCreateManifest'' actuall creates the manifest by calling the method ''add'' with title, description, and the permission (ServiceRequest, ServiceProfile, ContextEventPattern etc) for all the permissions. At the end, you have to call ''writeManifest'' which dumps all the information into the file ''target/uaal-manifest.xml''.
 
 There are some special cases:
