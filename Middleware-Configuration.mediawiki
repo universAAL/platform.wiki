@@ -132,37 +132,30 @@ You can run more universAAL instances locally. This section describes:
 ==== Configure and Run 2 universAAL instances with Karaf ====
 
 * Move to your first Karaf installation and copy and paste the universAAL distro, then  reaming it accordingly. For example:
- karaf4uAAL2.2.9-Linux/ ''the first instance''
- karaf4uAAL2.2.9-LinuxY/ ''the second instance''
+ uAAL1/  (the first instance)
+ uAAL2/  (the second instance)
 
-
-* Move to the second instance (karaf4uAAL2.2.9-LinuxY) and edit the following configuration file: 
- karaf4uAAL2.2.9-LinuxY/etc/org.apache.karaf.management.cfg
-In particular edit:
+* Move to the second instance (uAAL2) and edit the following configuration file: 
+ uAAL2/etc/org.apache.karaf.management.cfg
+::In particular edit:
  rmiRegistryPort=1099 change to rmiRegistryPort=1111
  rmiServerPort=44444 change to rmiServerPort=44441
 
-* Edit the role of the karaf4uAAL2.2.9-LinuxY instance, in particular edit the configuration file :
- karaf4uAAL2.2.9-LinuxY/etc/mw.managers.aalspace.core.cfg
-and change:
-  peerRole=COORDINATOR to  peerRole=PEER
+* Edit the role of the uAAL2 instance, in particular edit the configuration file :
+ uAAL2/etc/mw.managers.space.core.cfg
+::and change:
+  peerRole=COORDINATOR  to  peerRole=PEER
 
-In this way the karaf4uAAL2.2.9-LinuxY  instance is a  PEER and the first instance is a COORDINATOR. Moreover please note that:
+::In this way the uAAL2 instance is a PEER and the first instance is a COORDINATOR.
 
+Moreover please note that:
 * If you are using Linux, please export this variable from the terminal you are using for run the Karaf instances
  export JAVA_OPTS='-Djava.net.preferIPv4Stack=true -Dnet.slp.port=5555'
 
-* Run the first instance as described previousl '''Run the MW'''
+* Run the first instance (uAAL1) by calling
+ uAAL1/bin/karaf
 
-* Move to karaf4uAAL2.2.9-LinuxY/bin and run from the terminal
- bin/karaf.bar or bin/karaf.sh
-
-* Now you can install and run the ''second'' MW feature. From the Karaf console type:
- karaf@root> features:install uAAL-MW  
-
-At this point you should see the creation of the channels:
-
-karaf@root> features:install uAAL-MW
+::At this point you should see the creation of the channels:
 
  -------------------------------------------------------------------
  GMS: address=3d0d1d96-c6f9-4808-814d-462527dcd127, cluster=mw.modules.uSpacemodule.osgi, physical address=X.X.X.X:46566
@@ -177,14 +170,17 @@ karaf@root> features:install uAAL-MW
  GMS: address=3d0d1d96-c6f9-4808-814d-462527dcd127, cluster=mw.bus.service.osgi, physical address=X.X.X.X:45171
  -------------------------------------------------------------------
 
+* Run the second instance (uAAL2) by calling
+ uAAL2/bin/karaf
+
 You can type the following universAAL OSGi commands.
 * List the uSpaces:
  karaf@root> universaal:spaces
  Found: 1 AAL Spaces
  ----------------------------------------
  * myHome3 - Super Domestic Home - 8888 - 3d0d1d96-c6f9-4808-814d-462527dcd127 - mw.modules.aalspacemodule.osgi - http://aaloa.isti.cnr.it/udp.xml
-In this case there exists just one uSpace called : Super Domestic Home
- 
+::In this case there exists just one uSpace called : Super Domestic Home
+
 * List the remote or local peers that join to the same uSpace
  karaf@root> universaal:peers
 
@@ -194,10 +190,9 @@ In this case there exists just one uSpace called : Super Domestic Home
  * Peer ID: 3d0d1d96-c6f9-4808-814d-462527dcd127 - Peer Role: COORDINATOR
  Peer ID: dee05f72-864a-4236-9644-4123d6dc0fc6 - Peer Role: PEER
 
-In this case there are 2 peers:  COORDINATOR and PEER. The star * refers to the instance you are using.
+::In this case there are 2 peers:  COORDINATOR and PEER. The star * refers to the instance you are using.
 
 ==== Configure and Run 2 universAAL instances with Pax ====
-
 universAAL can be run also from Eclipse by means of the universAAL Plugin as reported in Figure 1.
 [[Plugin.png|600px|Figure 1: universAAL plugin]] 
 
