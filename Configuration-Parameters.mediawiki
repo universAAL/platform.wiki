@@ -52,7 +52,7 @@ The universAAL release has been created by also modifying some default Karaf con
 
 ::Note the list of URLs:
  org.ops4j.pax.url.mvn.repositories= \
- http://repo1.maven.org/maven2, \
+ https://repo1.maven.org/maven2, \
  http://repository.apache.org/content/groups/snapshots-group@snapshots@noreleases, \
  http://svn.apache.org/repos/asf/servicemix/m2-repo, \
  http://repository.springsource.com/maven/bundles/release, \
