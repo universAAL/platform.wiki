@@ -60,7 +60,7 @@ __NOTOC__
 * [[Troubleshooting|Troubleshooting]]
 
 == Links ==
-*[http://www.universaal.info universAAL Homepage]
-*[http://depot.universaal.org/Resources/app-doc/latest/ JavaDoc]
-*[http://depot.universaal.org/maven-repo Maven Bundle Repository]
-*[http://depot.universaal.org universAAL Developer Depot: Legacy Links]
+*[https://www.universaal.info universAAL Homepage]
+*[https://depot.universaal.org/Resources/app-doc/latest/ JavaDoc]
+*[https://depot.universaal.org/maven-repo Maven Bundle Repository]
+*[https://depot.universaal.org universAAL Developer Depot: Legacy Links]
